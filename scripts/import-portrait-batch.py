@@ -8,7 +8,9 @@ PLAN=ROOT/"assets/portraits/batch-01.json"
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("zip",type=Path)
-    parser.add_argument("--import",dest="do_import",action="store_true",help="Copy reviewed-pending assets; never update the public manifest")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--import",dest="do_import",action="store_true",help="Copy reviewed-pending assets; never update the public manifest")
+    mode.add_argument("--verify-installed",action="store_true",help="Check installed files against the validated ZIP without changing them")
     args=parser.parse_args()
     plan=json.loads(PLAN.read_text(encoding="utf-8"))
     expected=set()
@@ -44,8 +46,16 @@ def main():
         # Only the manifest and README may appear outside the two approved ID folders.
         allowed=expected|{"PORTRAIT_BATCH_01_README.md","PORTRAIT_BATCH_01_MANIFEST.json"}
         if set(names)!=allowed: raise ValueError("Unexpected or missing entries")
+    targets=[ROOT/"assets/portraits"/id for id in validated]
+    if args.verify_installed:
+        for id,files in validated.items():
+            for path,data in files.items():
+                actual=ROOT/path
+                if not actual.is_file() or actual.read_bytes()!=data:
+                    raise ValueError("Installed file differs: "+path)
+        print("Verified 10 installed review files; no changes.")
+        return
     if args.do_import:
-        targets=[ROOT/"assets/portraits"/id for id in validated]
         if any(p.exists() for p in targets): raise ValueError("Existing person folder: no overwrite")
         base=ROOT/"assets/portraits"
         with tempfile.TemporaryDirectory(prefix=".portrait-batch-",dir=base) as td:

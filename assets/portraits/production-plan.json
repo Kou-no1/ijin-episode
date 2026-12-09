@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "styleId": "museum-painted-portrait-v1",
+  "createdAt": "2026-12-09",
+  "entries": [
+    {
+      "personId": "032",
+      "name": "伊能忠敬",
+      "assetId": "portrait-032-v1",
+      "priority": 1,
+      "status": "planned",
+      "generator": "GPT Images",
+      "likeness": "portrait_after_death",
+      "reference": {
+        "name": "香取市 伊能忠敬記念館：伊能忠敬像（死後に弟子が制作と推定）",
+        "url": "https://www.city.katori.lg.jp/sightseeing/museum/document/id1.html",
+        "status": "source_page_located"
+      },
+      "notes": "生前写真なし。死後の肖像を手がかりにする。",
+      "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：伊能忠敬。江戸後期、晩年の男性。剃った額と月代、髷、落ち着いた色の着物。古い地図と測量の記録。 生前写真なし。死後の肖像を手がかりにする。",
+      "rightsStatus": "pending_review",
+      "original": null,
+      "derivatives": null
+    },
+    {
+      "personId": "002",
+      "name": "北里柴三郎",
+      "assetId": "portrait-002-v1",
+      "priority": 2,
+      "status": "planned",
+      "generator": "GPT Images",
+      "likeness": "historical_photo",
+      "reference": {
+        "name": "国立国会図書館：近代日本人の肖像",
+        "url": "https://www.ndl.go.jp/portrait/datas/259/",
+        "status": "source_page_located"
+      },
+      "notes": "史料写真を参考にした絵画。",
+      "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：北里柴三郎。明治末〜大正期、壮年〜晩年の男性。時代に合う洋装、細菌学の顕微鏡とノート。 史料写真を参考にした絵画。",
+      "rightsStatus": "pending_review",
+      "original": null,
+      "derivatives": null
+    },
+    {
+      "personId": "030",
+      "name": "渋沢栄一",
+      "assetId": "portrait-030-v1",
+      "priority": 3,
+      "status": "planned",
+      "generator": "GPT Images",
+      "likeness": "historical_photo",
+      "reference": {
+        "name": "国立国会図書館：近代日本人の肖像",
+        "url": "https://www.ndl.go.jp/portrait/datas/104/",
+        "status": "source_page_located"
+      },
+      "notes": "史料写真を参考にした絵画。",
+      "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：渋沢栄一。明治末〜大正期、年配の男性。洋装、帳簿と本。 史料写真を参考にした絵画。",
+      "rightsStatus": "pending_review",
+      "original": null,
+      "derivatives": null
+    },
+    {
+      "personId": "064",
+      "name": "ナイチンゲール",
+      "assetId": "portrait-064-v1",
+      "priority": 4,
+      "status": "planned",
+      "generator": "GPT Images",
+      "likeness": "historical_photo",
+      "reference": {
+        "name": "National Portrait Gallery：Henry Heringによる肖像（1856–1857年頃）",
+        "url": "https://www.npg.org.uk/collections/search/portrait/mw71193/Florence-Nightingale",
+        "status": "source_page_located"
+      },
+      "notes": "現代のナース服や赤十字の記号を入れない。",
+      "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：ナイチンゲール。1856〜1857年頃、30代の英国女性。ヴィクトリア期の控えめなドレスと頭飾り、資料ノート。 現代のナース服や赤十字の記号を入れない。",
+      "rightsStatus": "pending_review",
+      "original": null,
+      "derivatives": null
+    },
+    {
+      "personId": "062",
+      "name": "アンネ・フランク",
+      "assetId": "portrait-062-v1",
+      "priority": 5,
+      "status": "planned",
+      "generator": "GPT Images",
+      "likeness": "historical_photo",
+      "reference": {
+        "name": "Anne Frank House：コレクション",
+        "url": "https://www.annefrank.org/en/museum/collection/anne-frank-collection/",
+        "status": "source_page_located"
+      },
+      "notes": "尊厳を守り、迫害の場面や感情を創作しない。",
+      "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：アンネ・フランク。1942年頃、10代前半の少女。時代に合う日常着。赤い格子柄の日記帳。静かで自然な構図。 尊厳を守り、迫害の場面や感情を創作しない。",
+      "rightsStatus": "pending_review",
+      "original": null,
+      "derivatives": null
+    },
+    {
+      "personId": "N29",
+      "name": "葛飾応為",
+      "assetId": "portrait-N29-v1",
+      "priority": 6,
+      "status": "planned",
+      "generator": "GPT Images",
+      "likeness": "uncertain_likeness",
+      "reference": {
+        "name": "太田記念美術館：葛飾応為の作品",
+        "url": "https://www.ukiyoe-ota-muse.jp/collection/list05/",
+        "status": "source_page_located"
+      },
+      "notes": "正確な容貌・年齢は不詳。作品資料は容貌を証明しない。想像図を明記。",
+      "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：葛飾応為。江戸後期の成人女性絵師。実用的な着物と結髪。絵筆、絵具、簡素な行灯。 正確な容貌・年齢は不詳。作品資料は容貌を証明しない。想像図を明記。",
+      "rightsStatus": "pending_review",
+      "original": null,
+      "derivatives": null
+    },
+    {
+      "personId": "N07",
+      "name": "山中伸弥",
+      "assetId": "portrait-N07-v1",
+      "priority": 7,
+      "status": "planned",
+      "generator": "GPT Images",
+      "likeness": "modern_photo",
+      "reference": {
+        "name": "京都大学iPS細胞研究所：人物資料の確認候補",
+        "url": "https://www.cira.kyoto-u.ac.jp/",
+        "status": "candidate_unverified"
+      },
+      "notes": "公式肖像の照合は未実施。",
+      "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：山中伸弥。現代の成人男性研究者。スーツまたは白衣。研究ノート。 公式肖像の照合は未実施。",
+      "rightsStatus": "pending_review",
+      "original": null,
+      "derivatives": null
+    },
+    {
+      "personId": "N16",
+      "name": "吉野彰",
+      "assetId": "portrait-N16-v1",
+      "priority": 8,
+      "status": "planned",
+      "generator": "GPT Images",
+      "likeness": "modern_photo",
+      "reference": {
+        "name": "ノーベル賞公式：人物資料の確認候補",
+        "url": "https://www.nobelprize.org/",
+        "status": "candidate_unverified"
+      },
+      "notes": "公式肖像の照合は未実施。",
+      "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：吉野彰。現代の成人男性研究者。スーツ、電池の研究資料。 公式肖像の照合は未実施。",
+      "rightsStatus": "pending_review",
+      "original": null,
+      "derivatives": null
+    },
+    {
+      "personId": "N10",
+      "name": "赤崎勇",
+      "assetId": "portrait-N10-v1",
+      "priority": 9,
+      "status": "planned",
+      "generator": "GPT Images",
+      "likeness": "modern_photo",
+      "reference": {
+        "name": "ノーベル賞公式：人物資料の確認候補",
+        "url": "https://www.nobelprize.org/",
+        "status": "candidate_unverified"
+      },
+      "notes": "公式肖像の照合は未実施。",
+      "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：赤崎勇。現代の年配の男性研究者。スーツ、半導体試料、青い光。 公式肖像の照合は未実施。",
+      "rightsStatus": "pending_review",
+      "original": null,
+      "derivatives": null
+    },
+    {
+      "personId": "N05",
+      "name": "小柴昌俊",
+      "assetId": "portrait-N05-v1",
+      "priority": 10,
+      "status": "planned",
+      "generator": "GPT Images",
+      "likeness": "modern_photo",
+      "reference": {
+        "name": "東京大学：人物資料の確認候補",
+        "url": "https://www.u-tokyo.ac.jp/",
+        "status": "candidate_unverified"
+      },
+      "notes": "公式肖像の照合は未実施。",
+      "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：小柴昌俊。20世紀後半の年配の男性研究者。スーツ、観測記録。 公式肖像の照合は未実施。",
+      "rightsStatus": "pending_review",
+      "original": null,
+      "derivatives": null
+    },
+    {
+      "personId": "N14",
+      "name": "梶田隆章",
+      "assetId": "portrait-N14-v1",
+      "priority": 11,
+      "status": "planned",
+      "generator": "GPT Images",
+      "likeness": "modern_photo",
+      "reference": {
+        "name": "東京大学宇宙線研究所：人物資料の確認候補",
+        "url": "https://www.icrr.u-tokyo.ac.jp/",
+        "status": "candidate_unverified"
+      },
+      "notes": "公式肖像の照合は未実施。",
+      "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：梶田隆章。現代の成人男性研究者。スーツ、観測ノート。 公式肖像の照合は未実施。",
+      "rightsStatus": "pending_review",
+      "original": null,
+      "derivatives": null
+    },
+    {
+      "personId": "066",
+      "name": "杉原千畝",
+      "assetId": "portrait-066-v1",
+      "priority": 12,
+      "status": "planned",
+      "generator": "GPT Images",
+      "likeness": "historical_photo",
+      "reference": {
+        "name": "外務省外交史料館：人物資料の確認候補",
+        "url": "https://www.mofa.go.jp/mofaj/annai/honsho/shiryo/",
+        "status": "candidate_unverified"
+      },
+      "notes": "公式肖像の照合は未実施。",
+      "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：杉原千畝。1940年頃、40歳前後の男性外交官。時代に合うスーツ、ペンと書類。 公式肖像の照合は未実施。",
+      "rightsStatus": "pending_review",
+      "original": null,
+      "derivatives": null
+    }
+  ]
+}

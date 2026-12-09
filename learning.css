@@ -38,3 +38,16 @@
 .ijin-feedback{background:#f3ead8;border-left:4px solid #9a8353;padding:10px 12px;margin:12px 0;color:#24344d}.ijin-feedback:empty{display:none}
 .ijin-timeline-chosen{margin:10px 0 14px;padding-left:26px}.ijin-timeline-chosen li{padding:3px 0}.ijin-verified-events{padding-left:24px}.ijin-mission-panel button:focus-visible{outline:3px solid #946400;outline-offset:2px}.ijin-mission-panel button{margin-bottom:8px}
 @media print{.ijin-mission-panel{display:none!important}}
+
+/* GPT Images raster portraits; old illustrations remain available until approval. */
+.portrait-shell{display:inline-grid;position:relative;flex:none;place-items:center;width:var(--portrait-size);aspect-ratio:4/5;max-width:100%;overflow:hidden;border-radius:12px;background:#eee2cd;border:1px solid #cdbd9e;vertical-align:middle}
+.portrait-shell .portrait-raster{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 36%;border:0;border-radius:0;background:#eee2cd}
+.portrait-shell--thumb{width:var(--portrait-size);aspect-ratio:1/1}.portrait-shell--thumb .portrait-raster{object-position:50% 30%}
+.portrait-shell--card{width:min(100%,var(--portrait-size));aspect-ratio:4/5}.portrait-raster-fallback{font-size:2rem;font-weight:700;color:#24344d}
+.portrait-figure--generated{width:min(42%,232px);align-self:flex-start;margin:0}.portrait-figure--generated .portrait-shell{width:100%}
+.portrait-figure--generated .portrait-caption{width:100%;font-size:12px;line-height:1.5;overflow-wrap:anywhere;text-align:center}
+.portrait-figure--generated details{width:100%;max-width:100%}.portrait-figure--generated details a{display:block;margin:6px 0;overflow-wrap:anywhere}
+.ijin-compare-card .ijin-person:has(.portrait-shell--card){display:flex;flex-direction:column;text-align:center;align-items:center;gap:10px}.ijin-compare-card .portrait-shell--card{width:min(100%,136px)}
+.ijin-person .portrait-shell .portrait-art,.ijin-mission-card .portrait-shell .portrait-art{width:100%;height:100%}
+@media(max-width:500px){.person-heading:has(.portrait-figure--generated){flex-direction:column;align-items:center;text-align:center}.portrait-figure--generated{width:min(64%,232px);align-self:center}}
+@media print{.portrait-shell{break-inside:avoid}}

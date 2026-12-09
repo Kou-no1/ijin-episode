@@ -207,7 +207,7 @@ const nav=document.createElement('section');nav.id='ijin-learning';nav.className
 const listStart=document.getElementById('region-tabs');
 listStart.before(nav);
 const listing=[listStart,document.querySelector('.tag-cards'),document.querySelector('.toolbar'),grid].filter(Boolean);
-function personButton(id){const p=byId.get(id);if(!p)return '';const eps=epByPerson.get(id)||[];return '<button type="button" class="ijin-person" data-open="'+esc(id)+'">'+renderPersonPortrait(p,54,true)+'<span><strong>'+p.nameHtml+'</strong><small>'+esc(eps[0]?.title||p.field)+'</small></span><span aria-hidden="true">›</span></button>';}
+function personButton(id,variant='thumb'){const p=byId.get(id);if(!p)return '';const eps=epByPerson.get(id)||[];return '<button type="button" class="ijin-person" data-open="'+esc(id)+'">'+renderPersonPortrait(p,variant==='card'?136:54,true,variant)+'<span><strong>'+p.nameHtml+'</strong><small>'+esc(eps[0]?.title||p.field)+'</small></span><span aria-hidden="true">›</span></button>';}
 function personTopics(id){return [...new Set((epByPerson.get(id)||[]).flatMap(e=>e.tags))];}
 function similarPeople(p){
  const common=new Set(personTopics(p.id));const generic=new Set(['努力','挑戦','科学','研究','継続','忍耐','勇気','志']);
@@ -216,7 +216,7 @@ function similarPeople(p){
 function compareHtml(){
  const pp=state.compare.map(id=>byId.get(id)).filter(Boolean);
  if(!pp.length)return '<h3>人物を読み比べる</h3><p>人物のページで「読み比べに追加」を押すと、3人まで並べられます。</p>';
- return '<h3>人物を読み比べる（'+pp.length+'/3）</h3><p>時代、分野、話の題名を見比べて、共通点や違いを考えよう。生没年は既存資料の表記です。</p><div class="ijin-compare-grid">'+pp.map(p=>'<article class="ijin-compare-card">'+personButton(p.id)+'<dl><dt>生きた時代</dt><dd>'+esc(p.years)+'</dd><dt>国・地域</dt><dd>'+esc(p.country)+'</dd><dt>分野</dt><dd>'+esc(p.field)+'</dd><dt>キーワード</dt><dd>'+esc(personTopics(p.id).slice(0,8).join('・'))+'</dd><dt>読める話</dt><dd>'+epByPerson.get(p.id).map(ep=>'<span class="ijin-compare-episode">'+esc(ep.title)+'</span>').join('')+'</dd></dl><button type="button" data-compare-remove="'+esc(p.id)+'">読み比べから外す</button></article>').join('')+'</div><p>考えるヒント：何を変えようとした？ どんな人と協力した？ 時代が違うと何が変わる？</p>';
+ return '<h3>人物を読み比べる（'+pp.length+'/3）</h3><p>時代、分野、話の題名を見比べて、共通点や違いを考えよう。生没年は既存資料の表記です。</p><div class="ijin-compare-grid">'+pp.map(p=>'<article class="ijin-compare-card">'+personButton(p.id,'card')+'<dl><dt>生きた時代</dt><dd>'+esc(p.years)+'</dd><dt>国・地域</dt><dd>'+esc(p.country)+'</dd><dt>分野</dt><dd>'+esc(p.field)+'</dd><dt>キーワード</dt><dd>'+esc(personTopics(p.id).slice(0,8).join('・'))+'</dd><dt>読める話</dt><dd>'+epByPerson.get(p.id).map(ep=>'<span class="ijin-compare-episode">'+esc(ep.title)+'</span>').join('')+'</dd></dl><button type="button" data-compare-remove="'+esc(p.id)+'">読み比べから外す</button></article>').join('')+'</div><p>考えるヒント：何を変えようとした？ どんな人と協力した？ 時代が違うと何が変わる？</p>';
 }
 function missionHtml(){
  if(!missionAPI)return '<h3>人生の転機</h3><p>準備中です。</p>';

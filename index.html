@@ -276,6 +276,8 @@
 
 <button type="button" id="back-to-top" class="back-to-top" aria-label="ページの上に戻る">▲</button>
 
+<script src="assets/portraits/manifest.js"></script>
+<script src="portraits.js"></script>
 <script>
 /* ============================================================
    設定：スプレッドシートを「ウェブに公開」してCSV形式のURLを
@@ -2259,7 +2261,9 @@ function drawPersonPortraitSvg(personId, spec) {
 // ページ内で画像を共有し、検索や絞り込みのたびにSVGを作り直さない。
 const portraitSources = new Map();
 
-function renderPersonPortrait(person, size, lazy = false) {
+function renderPersonPortrait(person, size, lazy = false, variant = 'thumb') {
+  const raster = window.IJIN_PORTRAITS?.render(person, size, lazy, variant, window.IJIN_PORTRAIT_ASSETS);
+  if (raster) return raster;
   const spec = PERSON_PORTRAITS[person.id];
   if (!spec) return renderAvatar(person, size);
 
@@ -2322,8 +2326,14 @@ const IMAGINED_PORTRAIT_REFERENCES = {
 };
 
 function renderDetailPortrait(person) {
+  const raster = window.IJIN_PORTRAITS?.resolve(window.IJIN_PORTRAIT_ASSETS, person.id, 'main');
+  if (raster) {
+    const links = raster.references.map(s => '<a class="portrait-reference" href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(s.name) + '</a>').join('');
+    return '<figure class="portrait-figure portrait-figure--generated">' + renderPersonPortrait(person, 232, false, 'main') +
+      '<figcaption class="portrait-caption"><span class="portrait-label" data-portrait-status>' + escapeHtml(window.IJIN_PORTRAITS.label(raster.likeness)) + '</span><span>史料写真ではありません</span><details><summary>参考資料を見る</summary>' + links + '</details></figcaption></figure>';
+  }
   const portrait = renderPersonPortrait(person, 112);
-  if (!Object.hasOwn(IMAGINED_PORTRAIT_REFERENCES, person.id)) return portrait;
+  if (!Object.hasOwn(IMAGINED_PORTRAIT_REFERENCES, person.id)) return '<figure class="portrait-figure">' + portrait + '<figcaption class="portrait-caption">従来のイラスト<br>史料写真ではありません</figcaption></figure>';
 
   const reference = IMAGINED_PORTRAIT_REFERENCES[person.id];
   const link = reference
@@ -2332,7 +2342,7 @@ function renderDetailPortrait(person) {
       escapeHtml(person.name + 'の参考資料（別のタブで開きます）') + '">参考資料</a>'
     : '';
   return '<figure class="portrait-figure">' + portrait + '<figcaption class="portrait-caption">' +
-    '<span class="portrait-label"><ruby>想像図<rt>そうぞうず</rt></ruby></span>' + link +
+    '<span class="portrait-label"><ruby>想像図<rt>そうぞうず</rt></ruby></span><span>史料写真ではありません</span>' + link +
     '</figcaption></figure>';
 }
 

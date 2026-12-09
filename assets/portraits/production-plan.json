@@ -22,7 +22,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v06.zip",
+      "draftPack": "ijin_portrait_pack_v07.zip",
       "draftOriginalSha256": "d8731cb6af9c7b6c32708730c50ea3bcb4d7a78afb6f9337862ef22075466d7a"
     },
     {
@@ -44,7 +44,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v06.zip",
+      "draftPack": "ijin_portrait_pack_v07.zip",
       "draftOriginalSha256": "33af5a27681d1c073f1eb5ecf379751b7e2fbc2c836cf1fbc1e685aea28c9341"
     },
     {
@@ -68,7 +68,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v06.zip",
+      "draftPack": "ijin_portrait_pack_v07.zip",
       "draftOriginalSha256": "0290e4dbe1fc1d0bbfa7794ffe4ca57abaf2d690113ed5db6b04918b6cf09bb7"
     },
     {
@@ -91,7 +91,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v06.zip",
+      "draftPack": "ijin_portrait_pack_v07.zip",
       "draftOriginalSha256": "4853d6c1214d41f0acee6a69c2e3dd665e0cc2d6cfba3a743a623284816bb9dc"
     },
     {
@@ -115,7 +115,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v06.zip",
+      "draftPack": "ijin_portrait_pack_v07.zip",
       "draftOriginalSha256": "03f13d919c362261d68e6fe7f09cfbfe598352063ede9ecb86d8456606b5f846"
     },
     {
@@ -139,7 +139,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v06.zip",
+      "draftPack": "ijin_portrait_pack_v07.zip",
       "draftOriginalSha256": "170c9e2dcad9d6af2658643152de24c53098bd6bc8a2363df6c8a2ed2826216d"
     },
     {
@@ -246,15 +246,20 @@
       "generator": "GPT Images",
       "likeness": "historical_photo",
       "reference": {
-        "name": "外務省外交史料館：人物資料の確認候補",
-        "url": "https://www.mofa.go.jp/mofaj/annai/honsho/shiryo/",
-        "status": "candidate_unverified"
+        "name": "早稲田大学：杉原千畝 命のビザ発給80年（掲載肖像）",
+        "url": "https://www.waseda.jp/top/news/70952",
+        "status": "source_page_located",
+        "additionalUrl": "https://www.mofa.go.jp/mofaj/annai/honsho/shiryo/qa/senzen_03.html",
+        "checkedAt": "2026-12-10"
       },
-      "notes": "単独生成を試みたが集合画または別人物の画像となったため不採用。単独肖像未制作。公式肖像との照合も未実施。",
+      "notes": "早稲田大学の公開肖像と外務省の外交史料Q&Aを参照して単独画を生成。1940年前後の外交官を想定した絵画。書類、地球儀、万年筆は演出で史料ではない。容貌・衣装・権利の正式確認は未完了。",
       "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：杉原千畝。1940年頃、40歳前後の男性外交官。時代に合うスーツ、ペンと書類。 公式肖像の照合は未実施。",
       "rightsStatus": "pending_review",
       "original": null,
-      "derivatives": null
+      "derivatives": null,
+      "draftStatus": "generated_external_review_pending",
+      "draftPack": "ijin_portrait_pack_v07.zip",
+      "draftOriginalSha256": "608b249e10bdb546bea6cbf7a2a5d3554e0b0b50783045f43cbc2feeab95f165"
     }
   ]
 }

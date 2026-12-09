@@ -232,6 +232,7 @@
   .back-to-top:focus-visible{ outline:3px solid var(--color-gold); outline-offset:2px; }
   @media (prefers-reduced-motion: reduce){ * { transition:none !important; } }
 </style>
+<link rel="stylesheet" href="learning.css">
 </head>
 <body>
 <div class="page">
@@ -2386,7 +2387,7 @@ function buildDetailHtml(person, episodes){
   var tags = episodes.length ? episodes[0].tags : [];
   var tagsHtml = tags.map(function(t){ return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('');
 
-  var hasQuotes = person.quotes && person.quotes.length > 0;
+  var hasQuotes = false; // 未確認の名言はデータに保持し、出典確認まで表示しない。
   var quotesHtml = hasQuotes ? person.quotes.map(function(q){ return '<li>' + escapeHtml(q) + '</li>'; }).join('') : '';
   var quotesSectionHtml = hasQuotes
     ? '<h3 class="quotes-title">この人の名言</h3><ul class="quote-list">' + quotesHtml + '</ul>'
@@ -2718,7 +2719,13 @@ function openDetail(personId){
   var episodes = EPISODES.filter(function(e){ return e.personId === personId; });
   detailSection.hidden = false;
   detailSection.innerHTML = buildDetailHtml(person, episodes);
-  bindDetailControls(person, episodes);
+  if (typeof window.bindMetanControls === "function") window.bindMetanControls(person, episodes);
+  else { // 音声拡張が読み込めなくても別の合成音声へ切り替えない。
+    document.getElementById("close-detail-btn").addEventListener("click", closeDetail);
+    ["play-btn","pause-btn","stop-btn","rate-range","speech-voice"].forEach(function(id){ document.getElementById(id).disabled=true; });
+    document.getElementById("speech-warning").hidden=false;
+    document.getElementById("speech-warning").textContent="四国めたんの音声は準備中です。本文は読めます。";
+  }
   detailSection.scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
@@ -2816,5 +2823,7 @@ initBackToTop();
 renderGrid();
 loadPhotosFromSheet(CSV_URL);
 </script>
+<script src="audio/manifest.js"></script>
+<script src="learning.js"></script>
 </body>
 </html>

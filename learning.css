@@ -1,0 +1,27 @@
+/* v2.5: 目的・発達段階からの導線 */
+[hidden]{display:none!important}
+.ijin-learning{margin:18px 0 24px;padding:18px;border:1px solid #cdbd9e;border-radius:18px;background:#fffdf8;color:#24344d}
+.ijin-eyebrow{font-size:13px;letter-spacing:.06em;color:#635331}
+.ijin-learning h2{font-size:clamp(22px,4.8vw,29px);line-height:1.45;margin:4px 0 6px}
+.ijin-learning h3{font-size:18px;margin:18px 0 8px}.ijin-lead,.ijin-learning p{margin:8px 0;font-size:15px}
+.ijin-actions,.ijin-grades,.ijin-unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ijin-learning button,.ijin-secondary,.ijin-inquiry button,.ijin-episode-actions button,.ijin-audio button{font:inherit;font-size:16px;line-height:1.4;min-height:48px;border-radius:10px;border:1px solid #9a8353;padding:10px 12px;color:#24344d;background:#fffdf8;cursor:pointer}
+.ijin-actions button{min-height:72px;text-align:left;background:#f4ede0}
+.ijin-actions button:first-child{background:#24344d;color:#fff;border-color:#24344d}
+.ijin-learning button strong,.ijin-learning button small{display:block;overflow-wrap:anywhere}
+.ijin-learning button small{font-size:13px;font-weight:400;margin-top:4px}
+.ijin-learning button[aria-pressed=true],.ijin-secondary[aria-pressed=true],.ijin-episode-actions button[aria-pressed=true]{background:#24344d;color:#fff;border-color:#24344d}
+.ijin-unit-grid button{text-align:left;min-height:80px}.ijin-person{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;width:100%;margin:8px 0}
+.ijin-person .portrait-art{width:54px;height:60px;object-fit:cover}
+.ijin-note{font-size:13px!important;color:#524c42}.ijin-record{display:block;color:#59431a;font-weight:700;font-size:12px}
+.ijin-adults{border-top:1px solid #dcd3be;padding-top:10px;margin-top:18px}.ijin-adults summary{cursor:pointer;min-height:48px;padding:8px 0;font-weight:700}.ijin-adult-actions,.ijin-episode-actions,.ijin-audio-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.ijin-learning button:focus-visible,.ijin-secondary:focus-visible,.ijin-episode-actions button:focus-visible,.ijin-inquiry button:focus-visible,.ijin-audio button:focus-visible{outline:3px solid #946400;outline-offset:2px}
+.ijin-learning button:active,.ijin-episode-actions button:active{transform:translateY(1px)}.ijin-learning button:disabled,.ijin-audio button:disabled,.ijin-episode-actions button:disabled{opacity:.55;cursor:not-allowed}
+.ijin-audio{max-width:none;border-radius:12px;display:flex;flex-direction:column;align-items:stretch;padding:12px;gap:8px}.ijin-audio .ijin-audio-buttons button{width:auto;height:auto;min-width:72px;border-radius:9px;padding:8px 14px}
+.ijin-audio label{display:flex;align-items:center;gap:8px;font-size:14px}.ijin-audio label input{flex:1;min-width:0}.ijin-audio p{margin:0}.ijin-voice-credit{display:block;font-size:12px}
+.ijin-episode-actions{margin:12px 0 28px}.ijin-inquiry{border-top:2px solid #dcd3be;margin-top:24px;padding-top:16px}.ijin-inquiry label{display:block;margin:12px 0}.ijin-inquiry textarea{display:block;width:100%;font:inherit;line-height:1.5;resize:vertical;padding:8px;border:1px solid #9a8353;border-radius:8px}
+.detail-top{gap:8px;flex-wrap:wrap;justify-content:space-between}.close-btn,.tag-card,.btn-random,.toolbar input,.toolbar select,.btn-group button{min-height:48px}
+@media(min-width:600px){.ijin-grades{grid-template-columns:repeat(5,minmax(0,1fr))}.ijin-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:359px){.ijin-learning{padding:12px}.ijin-actions,.ijin-unit-grid{grid-template-columns:1fr}.ijin-audio .ijin-audio-buttons button{min-width:0}.toolbar input[type=text]{min-width:0}}
+@media(prefers-reduced-motion:reduce){.ijin-learning button:active,.ijin-episode-actions button:active{transform:none}}
+@media print{body{background:white;color:black}.site-header,.site-footer,.ijin-learning,.region-tabs,.tag-cards,.toolbar,.grid,.back-to-top,.detail-top,.ijin-audio,.speech-warning,.speech-status,.ijin-episode-actions,.controls,.ijin-adult-actions{display:none!important}.page{max-width:none;padding:0}.card{border:0;padding:0}.ijin-inquiry textarea{min-height:70px;overflow:visible;break-inside:avoid}.ijin-inquiry label{break-inside:avoid}}

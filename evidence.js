@@ -85,5 +85,99 @@ window.IJIN_EVIDENCE = {
       }
     ],
     "reviewed": []
+  },
+  "N07": {
+    "title": "資料と本文を読み比べる",
+    "summary": "2006年のマウスiPS細胞と2007年のヒトiPS細胞の報告。",
+    "question": "発見した技術を人の治療に使う前に、なぜ確認が必要なのかな？",
+    "answer": "安全性や効果を研究し、どのように使えるかを確かめる必要があるから。",
+    "sources": [
+      {
+        "name": "京都大学iPS細胞研究所：iPS細胞とは",
+        "url": "https://www.cira.kyoto-u.ac.jp/j/faq/faq_ips.html"
+      }
+    ],
+    "reviewed": [
+      "N07-02"
+    ]
+  },
+  "N16": {
+    "title": "資料と本文を読み比べる",
+    "summary": "他の研究者の材料研究を受けて1985年にリチウムイオン電池の原型を完成。",
+    "question": "発明に先立つ研究や、製品化を担う技術者はなぜ重要？",
+    "answer": "既存の発見を組み合わせ、実際に安全に使える製品へ改良するため。",
+    "sources": [
+      {
+        "name": "科学技術振興機構：吉野彰氏の講演",
+        "url": "https://scienceportal.jst.go.jp/stories/20191101_01/"
+      }
+    ],
+    "reviewed": [
+      "N16-02"
+    ]
+  },
+  "N10": {
+    "title": "資料と本文を読み比べる",
+    "summary": "窒化ガリウムの結晶と電気的性質に関する研究が高効率青色LEDにつながった。",
+    "question": "完成した道具だけでなく、材料を研究することにどんな価値がある？",
+    "answer": "従来は難しかった性能や新しい用途を実現する土台になる。",
+    "sources": [
+      {
+        "name": "名古屋大学：青色LEDのIEEE Milestone認定",
+        "url": "https://www.nagoya-u.ac.jp/info/press/ledieee_milestone.html"
+      }
+    ],
+    "reviewed": [
+      "N10-02"
+    ]
+  },
+  "W07": {
+    "title": "資料と本文を読み比べる",
+    "summary": "1831年、コイルを使った電磁誘導の実験。発電機の原理へ。",
+    "question": "電流が流れた瞬間を観察することには、どんな意味がある？",
+    "answer": "何を変えたときに現象が起きるかを調べ、原因を考える手がかりになる。",
+    "sources": [
+      {
+        "name": "英国王立研究所：Faraday's ring-coil apparatus",
+        "url": "https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus"
+      },
+      {
+        "name": "英国王立研究所：Faraday's generator",
+        "url": "https://www.rigb.org/explore-science/explore/collection/michael-faradays-generator"
+      }
+    ],
+    "reviewed": [
+      "W07-02"
+    ]
+  },
+  "W14": {
+    "title": "資料と本文を読み比べる",
+    "summary": "元素の規則性から未発見の元素を予想し、表に空欄を残した。",
+    "question": "分からないマスを空けておくことは、なぜ科学的なのかな？",
+    "answer": "未確認のことを事実と混同せず、後から確かめられる予想として残せるため。",
+    "sources": [
+      {
+        "name": "英国王立化学会：Development of the periodic table",
+        "url": "https://periodic-table.rsc.org/history/about"
+      }
+    ],
+    "reviewed": [
+      "W14-02"
+    ]
+  },
+  "N29": {
+    "title": "資料と本文を読み比べる",
+    "summary": "明暗の対比で夜の情景を描いた肉筆画。提灯の文字も作者を知る資料。",
+    "question": "画面のどこが光源で、どこに影ができているかな？",
+    "answer": "提灯や室内の明かりを見つけ、照らされたものと暗い部分を比べてみよう。",
+    "sources": [
+      {
+        "name": "太田記念美術館：葛飾応為 吉原格子先之図",
+        "url": "https://www.ukiyoe-ota-muse.jp/collection/list05/"
+      }
+    ],
+    "reviewed": [
+      "N29-02"
+    ]
   }
 };

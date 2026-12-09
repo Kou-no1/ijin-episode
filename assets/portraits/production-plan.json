@@ -22,7 +22,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v04.zip",
+      "draftPack": "ijin_portrait_pack_v05.zip",
       "draftOriginalSha256": "d8731cb6af9c7b6c32708730c50ea3bcb4d7a78afb6f9337862ef22075466d7a"
     },
     {
@@ -44,7 +44,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v04.zip",
+      "draftPack": "ijin_portrait_pack_v05.zip",
       "draftOriginalSha256": "33af5a27681d1c073f1eb5ecf379751b7e2fbc2c836cf1fbc1e685aea28c9341"
     },
     {
@@ -68,7 +68,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v04.zip",
+      "draftPack": "ijin_portrait_pack_v05.zip",
       "draftOriginalSha256": "0290e4dbe1fc1d0bbfa7794ffe4ca57abaf2d690113ed5db6b04918b6cf09bb7"
     },
     {
@@ -91,7 +91,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v04.zip",
+      "draftPack": "ijin_portrait_pack_v05.zip",
       "draftOriginalSha256": "4853d6c1214d41f0acee6a69c2e3dd665e0cc2d6cfba3a743a623284816bb9dc"
     },
     {
@@ -105,13 +105,18 @@
       "reference": {
         "name": "Anne Frank House：コレクション",
         "url": "https://www.annefrank.org/en/museum/collection/anne-frank-collection/",
-        "status": "source_page_located"
+        "status": "source_page_located",
+        "checkedAt": "2026-12-10",
+        "additionalUrl": "https://www.annefrank.org/en/timeline/14/anne-receives-a-diary/"
       },
-      "notes": "尊厳を守り、迫害の場面や感情を創作しない。",
+      "notes": "1942年5月頃の公開肖像資料とアンネ・フランクの家の日記資料ページを確認。13歳頃のイメージで個別生成した。史料写真ではなく再構成画。正式な容貌・衣装・権利確認は未完了。",
       "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：アンネ・フランク。1942年頃、10代前半の少女。時代に合う日常着。赤い格子柄の日記帳。静かで自然な構図。 尊厳を守り、迫害の場面や感情を創作しない。",
       "rightsStatus": "pending_review",
       "original": null,
-      "derivatives": null
+      "derivatives": null,
+      "draftStatus": "generated_external_review_pending",
+      "draftPack": "ijin_portrait_pack_v05.zip",
+      "draftOriginalSha256": "03f13d919c362261d68e6fe7f09cfbfe598352063ede9ecb86d8456606b5f846"
     },
     {
       "personId": "N29",
@@ -124,9 +129,11 @@
       "reference": {
         "name": "太田記念美術館：葛飾応為の作品",
         "url": "https://www.ukiyoe-ota-muse.jp/collection/list05/",
-        "status": "source_page_located"
+        "status": "source_page_located",
+        "additionalUrl": "https://www.ukiyoe-ota-muse.jp/katsushikaoi2026/",
+        "checkedAt": "2026-12-10"
       },
-      "notes": "正確な容貌・年齢は不詳。作品資料は容貌を証明しない。想像図を明記。",
+      "notes": "太田記念美術館の作品資料と展覧会ページを確認。正確な容貌は不明。今回の集合生成画は個別原本として採用しない。単独肖像は未制作。",
       "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：葛飾応為。江戸後期の成人女性絵師。実用的な着物と結髪。絵筆、絵具、簡素な行灯。 正確な容貌・年齢は不詳。作品資料は容貌を証明しない。想像図を明記。",
       "rightsStatus": "pending_review",
       "original": null,

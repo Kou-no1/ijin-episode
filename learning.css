@@ -51,3 +51,15 @@
 .ijin-person .portrait-shell .portrait-art,.ijin-mission-card .portrait-shell .portrait-art{width:100%;height:100%}
 @media(max-width:500px){.person-heading:has(.portrait-figure--generated){flex-direction:column;align-items:center;text-align:center}.portrait-figure--generated{width:min(64%,232px);align-self:center}}
 @media print{.portrait-shell{break-inside:avoid}}
+
+/* Birth-period portrait gallery */
+.ijin-learning .ijin-birth-entry{display:block;width:100%;text-align:left;background:#f4ede0;border-color:#9a8353;margin:12px 0;min-height:72px;padding:14px}
+.ijin-birth-filter{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.ijin-birth-filter button{flex:1 1 85px}
+.ijin-era-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.ijin-era-grid button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;min-height:92px}
+.ijin-era-grid button span{font-size:13px}.ijin-birth-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ijin-birth-person{min-width:0;border:1px solid #cdbd9e;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:8px;background:#fffdf8}
+.ijin-birth-person>button:first-child{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;flex:1;border:0;min-width:0;text-align:center;padding:6px}
+.ijin-birth-person>button:first-child .portrait-art{max-width:100%;height:auto}.ijin-birth-person .portrait-shell{width:min(100%,136px)}
+.ijin-birth-person small,.ijin-birth-person strong{overflow-wrap:anywhere;font-size:13px}.ijin-birth-person strong{font-size:16px}
+.ijin-birth-person .ijin-birth-compare{font-size:13px;padding:6px}
+@media(max-width:540px){.ijin-birth-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:360px){.ijin-era-grid{grid-template-columns:1fr}.ijin-birth-person{padding:5px}.ijin-birth-person strong{font-size:15px}}

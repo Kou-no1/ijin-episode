@@ -52,9 +52,11 @@
       "reference": {
         "name": "国立国会図書館：近代日本人の肖像",
         "url": "https://www.ndl.go.jp/portrait/datas/104/",
-        "status": "source_page_located"
+        "status": "source_page_located",
+        "additionalUrl": "https://www.shibusawa.or.jp/eiichi/siryou_link.html",
+        "checkedAt": "2026-12-09"
       },
-      "notes": "史料写真を参考にした絵画。",
+      "notes": "国立国会図書館の肖像掲載ページ・渋沢栄一記念財団の資料リンクを確認。画像そのものの容貌照合・商用利用確認は未完了。",
       "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：渋沢栄一。明治末〜大正期、年配の男性。洋装、帳簿と本。 史料写真を参考にした絵画。",
       "rightsStatus": "pending_review",
       "original": null,

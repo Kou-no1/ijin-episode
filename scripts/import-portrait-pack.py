@@ -4,7 +4,19 @@ import argparse, hashlib, io, json, re, shutil, stat, tempfile, zipfile
 from pathlib import Path
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
-PLAN = ROOT / 'assets/portraits/pack-v03.json'
+def load_plan(zpath):
+    match = re.fullmatch(r'ijin_portrait_pack_v([0-9]{2,4})\.zip', zpath.name)
+    if not match: raise ValueError('Unexpected pack filename')
+    version = match.group(1)
+    path = ROOT / 'assets/portraits' / ('pack-v'+version+'.json')
+    if not path.is_file(): raise ValueError('No trusted repository plan: '+path.name)
+    plan = json.loads(path.read_text(encoding='utf-8'))
+    if plan.get('version') != 1 or plan.get('packageName') != zpath.name or plan.get('pack') != 'portrait-pack-v'+version or plan.get('status') != 'review_pending':
+        raise ValueError('Trusted plan does not match pack')
+    if not isinstance(plan.get('entries'), list) or not 1 <= len(plan['entries']) <= 24:
+        raise ValueError('Pack must contain 1–24 persons')
+    if zpath.stat().st_size > 95_000_000: raise ValueError('Pack exceeds 95 MB')
+    return plan
 
 def verify(zpath, plan):
     files = {}
@@ -54,8 +66,16 @@ def install(files, base):
         if not target.is_dir(): raise ValueError('Invalid existing folder '+pid)
         for name,data in content.items():
             path=target/name
-            if path.is_symlink() or not path.is_file() or path.read_bytes()!=data:
-                raise ValueError('Existing file differs; refusing overwrite: '+str(path))
+            if path.is_symlink() or not path.is_file():
+                raise ValueError('Missing or unsafe existing file: '+str(path))
+            actual = path.read_bytes()
+            if actual == data: continue
+            if name == 'meta.json':
+                before, after = json.loads(data), json.loads(actual)
+                keys = ('personId','name','assetId','generator','likeness','original','derivatives')
+                if all(before.get(k) == after.get(k) for k in keys) and after.get('status') in ('review_pending','approved') and after.get('rightsStatus') in ('pending_review','approved'):
+                    continue  # preserve human review notes and approval; never rewrite existing metadata
+            raise ValueError('Existing file differs; refusing overwrite: '+str(path))
     with tempfile.TemporaryDirectory(prefix='.portrait-pack-',dir=base) as temp:
         stage=Path(temp); installed=[]
         try:
@@ -74,7 +94,7 @@ def install(files, base):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('zip', type=Path); p.add_argument('--import',dest='do_import',action='store_true')
-    args=p.parse_args(); plan=json.loads(PLAN.read_text(encoding='utf-8'))
+    args=p.parse_args(); plan=load_plan(args.zip)
     files=verify(args.zip, plan)
     if args.do_import:
         count=install(files, ROOT/'assets/portraits'); print(f'Imported {count} new draft folders; {len(files)-count} already matched. Approval manifest unchanged.')

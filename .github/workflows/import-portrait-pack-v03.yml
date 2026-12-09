@@ -1,10 +1,10 @@
-name: Import portrait pack v03
+name: Import versioned portrait packs
 on:
   push:
     branches:
       - rebuild/learning-metan-20261209
     paths:
-      - ijin_portrait_pack_v03.zip
+      - 'ijin_portrait_pack_v*.zip'
 permissions:
   contents: write
 concurrency:
@@ -19,26 +19,37 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: rebuild/learning-metan-20261209
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install verification library
         run: python -m pip install Pillow==12.3.0
-      - name: Verify and import draft portraits only
+      - name: Verify and import only the updated registered archives
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
         run: |
           set -euo pipefail
-          python scripts/import-portrait-pack.py ijin_portrait_pack_v03.zip
-          python scripts/import-portrait-pack.py ijin_portrait_pack_v03.zip --import
+          test "$(git branch --show-current)" = rebuild/learning-metan-20261209
+          git diff --name-only --diff-filter=AM -z "$BEFORE" "$AFTER" -- 'ijin_portrait_pack_v*.zip' > /tmp/ijin-packs
+          while IFS= read -r -d '' pack; do
+            test -f "$pack"
+            python scripts/import-portrait-pack.py "$pack"
+            python scripts/import-portrait-pack.py "$pack" --import
+          done < /tmp/ijin-packs
           python scripts/prepare-portraits.py --check
-      - name: Commit only validated draft folders
+      - name: Commit only verified draft folders
+        shell: bash
         run: |
           set -euo pipefail
-          git add -- assets/portraits/032 assets/portraits/002 assets/portraits/030
+          git add -- assets/portraits/
           if git diff --cached --quiet; then
             echo 'All draft folders already matched.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Import validated three-person portrait pack (review pending)'
+          git commit -m 'Import validated portrait pack (preserve review status)'
           git push origin HEAD:refs/heads/rebuild/learning-metan-20261209

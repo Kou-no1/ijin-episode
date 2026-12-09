@@ -22,7 +22,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v03.zip",
+      "draftPack": "ijin_portrait_pack_v04.zip",
       "draftOriginalSha256": "d8731cb6af9c7b6c32708730c50ea3bcb4d7a78afb6f9337862ef22075466d7a"
     },
     {
@@ -44,7 +44,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v03.zip",
+      "draftPack": "ijin_portrait_pack_v04.zip",
       "draftOriginalSha256": "33af5a27681d1c073f1eb5ecf379751b7e2fbc2c836cf1fbc1e685aea28c9341"
     },
     {
@@ -68,7 +68,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v03.zip",
+      "draftPack": "ijin_portrait_pack_v04.zip",
       "draftOriginalSha256": "0290e4dbe1fc1d0bbfa7794ffe4ca57abaf2d690113ed5db6b04918b6cf09bb7"
     },
     {
@@ -80,15 +80,19 @@
       "generator": "GPT Images",
       "likeness": "historical_photo",
       "reference": {
-        "name": "National Portrait Gallery：Henry Heringによる肖像（1856–1857年頃）",
+        "name": "National Portrait Gallery: Florence Nightingale, Henry Hering (late 1856–1857), NPG x16140",
         "url": "https://www.npg.org.uk/collections/search/portrait/mw71193/Florence-Nightingale",
-        "status": "source_page_located"
+        "status": "source_page_located",
+        "checkedAt": "2026-12-09"
       },
-      "notes": "現代のナース服や赤十字の記号を入れない。",
+      "notes": "1856〜1857年頃の肖像資料の書誌を確認。生成画の容貌・衣装・小物は史料照合・権利確認前。ランプ・統計資料は教育的演出。",
       "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：ナイチンゲール。1856〜1857年頃、30代の英国女性。ヴィクトリア期の控えめなドレスと頭飾り、資料ノート。 現代のナース服や赤十字の記号を入れない。",
       "rightsStatus": "pending_review",
       "original": null,
-      "derivatives": null
+      "derivatives": null,
+      "draftStatus": "generated_external_review_pending",
+      "draftPack": "ijin_portrait_pack_v04.zip",
+      "draftOriginalSha256": "4853d6c1214d41f0acee6a69c2e3dd665e0cc2d6cfba3a743a623284816bb9dc"
     },
     {
       "personId": "062",

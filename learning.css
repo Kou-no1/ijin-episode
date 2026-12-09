@@ -25,3 +25,5 @@
 @media(max-width:359px){.ijin-learning{padding:12px}.ijin-actions,.ijin-unit-grid{grid-template-columns:1fr}.ijin-audio .ijin-audio-buttons button{min-width:0}.toolbar input[type=text]{min-width:0}}
 @media(prefers-reduced-motion:reduce){.ijin-learning button:active,.ijin-episode-actions button:active{transform:none}}
 @media print{body{background:white;color:black}.site-header,.site-footer,.ijin-learning,.region-tabs,.tag-cards,.toolbar,.grid,.back-to-top,.detail-top,.ijin-audio,.speech-warning,.speech-status,.ijin-episode-actions,.controls,.ijin-adult-actions{display:none!important}.page{max-width:none;padding:0}.card{border:0;padding:0}.ijin-inquiry textarea{min-height:70px;overflow:visible;break-inside:avoid}.ijin-inquiry label{break-inside:avoid}}
+
+.ijin-evidence{margin:24px 0;padding:16px;border:1px solid #cdbd9e;background:#f9f4e8;border-radius:12px}.ijin-evidence h3,.ijin-evidence h4{margin:0 0 8px}.ijin-evidence a{color:#24344d;text-decoration:underline;display:inline-block;padding:6px 0}.ijin-evidence summary{cursor:pointer;padding:10px 0;min-height:48px;font-weight:700}.ijin-evidence li{overflow-wrap:anywhere}

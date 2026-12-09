@@ -1,0 +1,79 @@
+{
+  "base": "e144173526122c8baf03f1fcd099f6bf4bab0bfb",
+  "reviewedAt": "2026-12-09",
+  "people": [
+    {
+      "id": "J59",
+      "name": "田村藍水",
+      "nameHtml": "<ruby>田村<rt>たむら</rt></ruby><ruby>藍水<rt>らんすい</rt></ruby>",
+      "reading": "たむららんすい",
+      "legacyNameHtml": "<ruby>田村<rt>たむら</rt></ruby><ruby>藍水<rt>あいすい</rt></ruby>",
+      "legacyReading": "たむらあいすい",
+      "years": "1756〜1799年",
+      "country": "日本",
+      "field": "思想家・国学者",
+      "photo": null,
+      "quotes": [],
+      "legacyId": "J59",
+      "legacyQuotes": [
+        "薬草の知識は、この国の民を救う力になる。",
+        "西洋の学問にも、学ぶべきことは多い。",
+        "本草学は、医の道の礎である。"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "032-01",
+      "personId": "032",
+      "title": "50歳から日本地図づくりを始めた測量家",
+      "tags": [
+        "挑戦",
+        "忍耐",
+        "測量"
+      ],
+      "body": "伊能忠敬は、下総国（今の千葉県）の商家の家に生まれ、婿養子として酒造業などを営む家を継ぎました。家業を立て直して財産を築いたのち、50歳で家督を息子に譲り、江戸に出て天文学や測量術を学び始めます。当時としては遅い学び直しでしたが、忠敬は熱心に勉強を重ね、正確な日本地図を作るという夢を抱くようになりました。55歳から71歳で亡くなるまでの17年間、日本全国を自分の足で歩いて測量し、その距離はおよそ4万キロメートル、地球一周分にもおよびます。忠敬の死後に完成した「大日本沿海輿地全図」は、驚くほど正確な日本地図として、後の時代に大きな影響を与えました。",
+      "bodyHtml": "<ruby>伊能忠敬<rt>いのうただたか</rt></ruby>は、<ruby>下総国<rt>しもうさのくに</rt></ruby>（<ruby>今<rt>いま</rt></ruby>の<ruby>千葉県<rt>ちばけん</rt></ruby>）の<ruby>商家<rt>しょうか</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>に<ruby>生<rt>う</rt></ruby>まれ、<ruby>婿養子<rt>むこようし</rt></ruby>として<ruby>酒造<rt>しゅぞう</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>などを<ruby>営<rt>いとな</rt></ruby>む<ruby>家<rt>いえ</rt></ruby>を<ruby>継<rt>つ</rt></ruby>ぎました。<ruby>家業<rt>かぎょう</rt></ruby>を<ruby>立<rt>た</rt></ruby>て<ruby>直<rt>なお</rt></ruby>して<ruby>財産<rt>ざいさん</rt></ruby>を<ruby>築<rt>きず</rt></ruby>いたのち、<ruby>50歳<rt>ごじゅっさい</rt></ruby>で<ruby>家督<rt>かとく</rt></ruby>を<ruby>息子<rt>むすこ</rt></ruby>に<ruby>譲<rt>ゆず</rt></ruby>り、<ruby>江戸<rt>えど</rt></ruby>に<ruby>出<rt>で</rt></ruby>て<ruby>天文学<rt>てんもんがく</rt></ruby>や<ruby>測量<rt>そくりょう</rt></ruby><ruby>術<rt>じゅつ</rt></ruby>を<ruby>学<rt>まな</rt></ruby>び<ruby>始<rt>はじ</rt></ruby>めます。<ruby>当時<rt>とうじ</rt></ruby>としては<ruby>遅<rt>おそ</rt></ruby>い<ruby>学<rt>まな</rt></ruby>び<ruby>直<rt>なお</rt></ruby>しでしたが、<ruby>忠敬<rt>ただたか</rt></ruby>は<ruby>熱心<rt>ねっしん</rt></ruby>に<ruby>勉強<rt>べんきょう</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ね、<ruby>正確<rt>せいかく</rt></ruby>な<ruby>日本<rt>にっぽん</rt></ruby><ruby>地図<rt>ちず</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るという<ruby>夢<rt>ゆめ</rt></ruby>を<ruby>抱<rt>いだ</rt></ruby>くようになりました。<ruby>55歳<rt>ごじゅうごさい</rt></ruby>から<ruby>71歳<rt>ななじゅういっさい</rt></ruby>で<ruby>亡<rt>な</rt></ruby>くなるまでの<ruby>17年間<rt>じゅうななねんかん</rt></ruby>、<ruby>日本<rt>にっぽん</rt></ruby><ruby>全国<rt>ぜんこく</rt></ruby>を<ruby>自分<rt>じぶん</rt></ruby>の<ruby>足<rt>あし</rt></ruby>で<ruby>歩<rt>ある</rt></ruby>いて<ruby>測量<rt>そくりょう</rt></ruby>し、その<ruby>距離<rt>きょり</rt></ruby>はおよそ<ruby>4万<rt>よんまん</rt></ruby>キロメートル、<ruby>地球<rt>ちきゅう</rt></ruby><ruby>一周<rt>いっしゅう</rt></ruby><ruby>分<rt>ぶん</rt></ruby>にもおよびます。<ruby>忠敬<rt>ただたか</rt></ruby>の<ruby>死後<rt>しご</rt></ruby>に<ruby>完成<rt>かんせい</rt></ruby>した「<ruby>大日本沿海輿地全図<rt>だいにほんえんかいよちぜんず</rt></ruby>」は、<ruby>驚<rt>おどろ</rt></ruby>くほど<ruby>正確<rt>せいかく</rt></ruby>な<ruby>日本<rt>にっぽん</rt></ruby><ruby>地図<rt>ちず</rt></ruby>として、<ruby>後<rt>あと</rt></ruby>の<ruby>時代<rt>じだい</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>影響<rt>えいきょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えました。",
+      "titleHtml": "<ruby>50歳<rt>ごじゅっさい</rt></ruby>から<ruby>日本<rt>にっぽん</rt></ruby><ruby>地図<rt>ちず</rt></ruby>づくりを<ruby>始<rt>はじ</rt></ruby>めた<ruby>測量<rt>そくりょう</rt></ruby><ruby>家<rt>か</rt></ruby>"
+    },
+    {
+      "id": "032-02",
+      "personId": "032",
+      "title": "もうひとつのエピソード",
+      "tags": [
+        "冒険"
+      ],
+      "body": "商人として財を成した伊能忠敬は、49歳で家業を退いた後、江戸に出て、自分よりも19歳も年下の天文学者・高橋至時に弟子入りし、熱心に天文学と測量術を学び始めた。「死ぬ日まで、あと少しでも遠くを測りたい」という思いのもと、71歳で亡くなるまでの17年間、自らの足で日本全国を歩き続けて測量を行い、その総距離は4万キロメートル、地球一周に相当するともいわれる。彼の死の3年後、弟子たちの手によって、当時としては驚くほど正確な日本地図「大日本沿海輿地全図」が完成した。この地図はのちにシーボルトが国外へ持ち出そうとして発覚し、大きな事件にもなっている。晩年から始めた学びが、日本の地理学の歴史を大きく塗り替える偉業につながったという生き方は、多くの人に勇気を与えている。測量の際には歩幅を一定に保つ訓練を重ね、驚くほど正確な距離を歩測だけで割り出したという逸話も残る。",
+      "bodyHtml": "<ruby>商人<rt>しょうにん</rt></ruby>として<ruby>財<rt>ざい</rt></ruby>を<ruby>成<rt>な</rt></ruby>した<ruby>伊能忠敬<rt>いのうただたか</rt></ruby>は、<ruby>49歳<rt>よんじゅうきゅうさい</rt></ruby>で<ruby>家業<rt>かぎょう</rt></ruby>を<ruby>退<rt>しりぞ</rt></ruby>いた<ruby>後<rt>あと</rt></ruby>、<ruby>江戸<rt>えど</rt></ruby>に<ruby>出<rt>で</rt></ruby>て、<ruby>自分<rt>じぶん</rt></ruby>よりも<ruby>19歳<rt>じゅうきゅうさい</rt></ruby>も<ruby>年下<rt>としした</rt></ruby>の<ruby>天文学<rt>てんもんがく</rt></ruby><ruby>者<rt>しゃ</rt></ruby>・<ruby>高橋<rt>たかはし</rt></ruby><ruby>至時<rt>よしとき</rt></ruby>に<ruby>弟子<rt>でし</rt></ruby><ruby>入<rt>い</rt></ruby>りし、<ruby>熱心<rt>ねっしん</rt></ruby>に<ruby>天文学<rt>てんもんがく</rt></ruby>と<ruby>測量<rt>そくりょう</rt></ruby><ruby>術<rt>じゅつ</rt></ruby>を<ruby>学<rt>まな</rt></ruby>び<ruby>始<rt>はじ</rt></ruby>めた。「<ruby>死<rt>し</rt></ruby>ぬ<ruby>日<rt>ひ</rt></ruby>まで、あと<ruby>少<rt>すこ</rt></ruby>しでも<ruby>遠<rt>とお</rt></ruby>くを<ruby>測<rt>はか</rt></ruby>りたい」という<ruby>思<rt>おも</rt></ruby>いのもと、<ruby>71歳<rt>ななじゅういっさい</rt></ruby>で<ruby>亡<rt>な</rt></ruby>くなるまでの<ruby>17年間<rt>じゅうななねんかん</rt></ruby>、<ruby>自<rt>みずか</rt></ruby>らの<ruby>足<rt>あし</rt></ruby>で<ruby>日本<rt>にっぽん</rt></ruby><ruby>全国<rt>ぜんこく</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>き<ruby>続<rt>つづ</rt></ruby>けて<ruby>測量<rt>そくりょう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>い、その<ruby>総<rt>そう</rt></ruby><ruby>距離<rt>きょり</rt></ruby>は<ruby>4万<rt>よんまん</rt></ruby>キロメートル、<ruby>地球<rt>ちきゅう</rt></ruby><ruby>一周<rt>いっしゅう</rt></ruby>に<ruby>相当<rt>そうとう</rt></ruby>するともいわれる。<ruby>彼<rt>かれ</rt></ruby>の<ruby>死<rt>し</rt></ruby>の<ruby>3年<rt>さんねん</rt></ruby><ruby>後<rt>ご</rt></ruby>、<ruby>弟子<rt>でし</rt></ruby>たちの<ruby>手<rt>て</rt></ruby>によって、<ruby>当時<rt>とうじ</rt></ruby>としては<ruby>驚<rt>おどろ</rt></ruby>くほど<ruby>正確<rt>せいかく</rt></ruby>な<ruby>日本<rt>にっぽん</rt></ruby><ruby>地図<rt>ちず</rt></ruby>「<ruby>大日本沿海輿地全図<rt>だいにほんえんかいよちぜんず</rt></ruby>」が<ruby>完成<rt>かんせい</rt></ruby>した。この<ruby>地図<rt>ちず</rt></ruby>はのちにシーボルトが<ruby>国外<rt>こくがい</rt></ruby>へ<ruby>持<rt>も</rt></ruby>ち<ruby>出<rt>だ</rt></ruby>そうとして<ruby>発覚<rt>はっかく</rt></ruby>し、<ruby>大<rt>おお</rt></ruby>きな<ruby>事件<rt>じけん</rt></ruby>にもなっている。<ruby>晩年<rt>ばんねん</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>めた<ruby>学<rt>まな</rt></ruby>びが、<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>地理学<rt>ちりがく</rt></ruby>の<ruby>歴史<rt>れきし</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく<ruby>塗<rt>ぬ</rt></ruby>り<ruby>替<rt>か</rt></ruby>える<ruby>偉業<rt>いぎょう</rt></ruby>につながったという<ruby>生<rt>い</rt></ruby>き<ruby>方<rt>かた</rt></ruby>は、<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>に<ruby>勇気<rt>ゆうき</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えている。<ruby>測量<rt>そくりょう</rt></ruby>の<ruby>際<rt>さい</rt></ruby>には<ruby>歩幅<rt>ほはば</rt></ruby>を<ruby>一定<rt>いってい</rt></ruby>に<ruby>保<rt>たも</rt></ruby>つ<ruby>訓練<rt>くんれん</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ね、<ruby>驚<rt>おどろ</rt></ruby>くほど<ruby>正確<rt>せいかく</rt></ruby>な<ruby>距離<rt>きょり</rt></ruby>を<ruby>歩測<rt>ほそく</rt></ruby>だけで<ruby>割<rt>わ</rt></ruby>り<ruby>出<rt>だ</rt></ruby>したという<ruby>逸話<rt>いつわ</rt></ruby>も<ruby>残<rt>のこ</rt></ruby>る。",
+      "titleHtml": "もうひとつのエピソード",
+      "source": "legacy",
+      "sourceId": "032"
+    },
+    {
+      "id": "J59-01",
+      "personId": "J59",
+      "title": "この人の歩み",
+      "tags": [
+        "教育"
+      ],
+      "body": "田村藍水は、薬草や鉱物などを研究する本草学に優れ、江戸幕府から命じられて、それまで輸入に頼っていた朝鮮人参(御種人参)を、江戸小石川の薬園で長年の試行錯誤の末に国内栽培することに成功した学者である。その功績によって幕府の医官に取り立てられ、実学的な研究を重んじる姿勢で多くの弟子を育てた。中でも門下から出た平賀源内は、藍水の勧めもあって、全国から薬草や珍しい産物を集めて展示する「物産会」を1757年に江戸で開催し、これが後の博覧会や物産展の先駆けとなったとされる。藍水自身も日本各地の物産を調べ上げて紹介する活動に力を注ぎ、蘭学が本格的に広まる前の時代に、実際に観察し確かめることを重んじる学問の姿勢を日本に根づかせた人物として知られている。藍水の薬園での試行錯誤は、後に息子の門下から出た平賀源内らの多才な活躍にもつながり、実際に確かめることを重んじる本草学の精神は、後の博物学の発展にも受け継がれている。",
+      "bodyHtml": "<ruby>田村藍水<rt>たむららんすい</rt></ruby>は、<ruby>薬草<rt>やくそう</rt></ruby>や<ruby>鉱物<rt>こうぶつ</rt></ruby>などを<ruby>研究<rt>けんきゅう</rt></ruby>する<ruby>本草学<rt>ほんぞうがく</rt></ruby>に<ruby>優<rt>すぐ</rt></ruby>れ、<ruby>江戸<rt>えど</rt></ruby><ruby>幕府<rt>ばくふ</rt></ruby>から<ruby>命<rt>めい</rt></ruby>じられて、それまで<ruby>輸入<rt>ゆにゅう</rt></ruby>に<ruby>頼<rt>たよ</rt></ruby>っていた<ruby>朝鮮<rt>ちょうせん</rt></ruby><ruby>人参<rt>にんじん</rt></ruby>(<ruby>御種人参<rt>おたねにんじん</rt></ruby>)を、<ruby>江戸<rt>えど</rt></ruby><ruby>小石川<rt>こいしかわ</rt></ruby>の<ruby>薬園<rt>やくえん</rt></ruby>で<ruby>長年<rt>ながねん</rt></ruby>の<ruby>試行錯誤<rt>しこうさくご</rt></ruby>の<ruby>末<rt>すえ</rt></ruby>に<ruby>国内<rt>こくない</rt></ruby><ruby>栽培<rt>さいばい</rt></ruby>することに<ruby>成功<rt>せいこう</rt></ruby>した<ruby>学者<rt>がくしゃ</rt></ruby>である。その<ruby>功績<rt>こうせき</rt></ruby>によって<ruby>幕府<rt>ばくふ</rt></ruby>の<ruby>医官<rt>いかん</rt></ruby>に<ruby>取<rt>と</rt></ruby>り<ruby>立<rt>た</rt></ruby>てられ、<ruby>実学<rt>じつがく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>研究<rt>けんきゅう</rt></ruby>を<ruby>重<rt>おも</rt></ruby>んじる<ruby>姿勢<rt>しせい</rt></ruby>で<ruby>多<rt>おお</rt></ruby>くの<ruby>弟子<rt>でし</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てた。<ruby>中<rt>なか</rt></ruby>でも<ruby>門下<rt>もんか</rt></ruby>から<ruby>出<rt>で</rt></ruby>た<ruby>平賀源内<rt>ひらがげんない</rt></ruby>は、<ruby>藍水<rt>らんすい</rt></ruby>の<ruby>勧<rt>すす</rt></ruby>めもあって、<ruby>全国<rt>ぜんこく</rt></ruby>から<ruby>薬草<rt>やくそう</rt></ruby>や<ruby>珍<rt>めずら</rt></ruby>しい<ruby>産物<rt>さんぶつ</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>めて<ruby>展示<rt>てんじ</rt></ruby>する「<ruby>物産<rt>ぶっさん</rt></ruby><ruby>会<rt>かい</rt></ruby>」を<ruby>1757年<rt>せんななひゃくごじゅうななねん</rt></ruby>に<ruby>江戸<rt>えど</rt></ruby>で<ruby>開催<rt>かいさい</rt></ruby>し、これが<ruby>後<rt>あと</rt></ruby>の<ruby>博覧会<rt>はくらんかい</rt></ruby>や<ruby>物産展<rt>ぶっさんてん</rt></ruby>の<ruby>先駆<rt>さきが</rt></ruby>けとなったとされる。<ruby>藍水<rt>らんすい</rt></ruby><ruby>自身<rt>じしん</rt></ruby>も<ruby>日本<rt>にっぽん</rt></ruby><ruby>各地<rt>かくち</rt></ruby>の<ruby>物産<rt>ぶっさん</rt></ruby>を<ruby>調<rt>しら</rt></ruby>べ<ruby>上<rt>あ</rt></ruby>げて<ruby>紹介<rt>しょうかい</rt></ruby>する<ruby>活動<rt>かつどう</rt></ruby>に<ruby>力<rt>ちから</rt></ruby>を<ruby>注<rt>そそ</rt></ruby>ぎ、<ruby>蘭学<rt>らんがく</rt></ruby>が<ruby>本格的<rt>ほんかくてき</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>まる<ruby>前<rt>まえ</rt></ruby>の<ruby>時代<rt>じだい</rt></ruby>に、<ruby>実際<rt>じっさい</rt></ruby>に<ruby>観察<rt>かんさつ</rt></ruby>し<ruby>確<rt>たし</rt></ruby>かめることを<ruby>重<rt>おも</rt></ruby>んじる<ruby>学問<rt>がくもん</rt></ruby>の<ruby>姿勢<rt>しせい</rt></ruby>を<ruby>日本<rt>にっぽん</rt></ruby>に<ruby>根<rt>ね</rt></ruby>づかせた<ruby>人物<rt>じんぶつ</rt></ruby>として<ruby>知<rt>し</rt></ruby>られている。<ruby>藍水<rt>らんすい</rt></ruby>の<ruby>薬園<rt>やくえん</rt></ruby>での<ruby>試行錯誤<rt>しこうさくご</rt></ruby>は、<ruby>後<rt>あと</rt></ruby>に<ruby>息子<rt>むすこ</rt></ruby>の<ruby>門下<rt>もんか</rt></ruby>から<ruby>出<rt>で</rt></ruby>た<ruby>平賀源内<rt>ひらがげんない</rt></ruby>らの<ruby>多才<rt>たさい</rt></ruby>な<ruby>活躍<rt>かつやく</rt></ruby>にもつながり、<ruby>実際<rt>じっさい</rt></ruby>に<ruby>確<rt>たし</rt></ruby>かめることを<ruby>重<rt>おも</rt></ruby>んじる<ruby>本草学<rt>ほんぞうがく</rt></ruby>の<ruby>精神<rt>せいしん</rt></ruby>は、<ruby>後<rt>あと</rt></ruby>の<ruby>博物学<rt>はくぶつがく</rt></ruby>の<ruby>発展<rt>はってん</rt></ruby>にも<ruby>受<rt>う</rt></ruby>け<ruby>継<rt>つ</rt></ruby>がれている。",
+      "titleHtml": "この<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>み",
+      "source": "legacy",
+      "sourceId": "J59"
+    },
+    {
+      "id": "064-02",
+      "personId": "064",
+      "title": "もうひとつのエピソード",
+      "tags": [
+        "医学"
+      ],
+      "body": "イギリスの看護師フローレンス・ナイチンゲールは、1854年に始まったクリミア戦争に従軍し、劣悪な衛生環境に置かれた野戦病院で兵士たちの看病にあたった。夜どおしランプを手に病室を見回ったことから「クリミアの天使」「ランプを持つ貴婦人」と呼ばれ、負傷兵たちの心の支えとなった。彼女は病気の原因を数字で示すため、死因ごとの割合を花びらのような図で表す独自のグラフを考案し、衛生状態を改善することで死亡率を劇的に下げられることを説得力をもって示した。この功績によりイギリス王立統計協会の女性初の会員に選ばれている。1860年にはロンドンに看護学校を設立し、看護を経験だけに頼るものから科学的な学問へと押し上げた、近代看護の母である。1859年に著した「看護覚え書」は、清潔な環境や新鮮な空気の大切さを説く実践的な内容で、出版から160年以上たった今も世界中の看護師に読み継がれている一冊となっている。",
+      "bodyHtml": "イギリスの<ruby>看護師<rt>かんごし</rt></ruby>フローレンス・ナイチンゲールは、<ruby>1854年<rt>せんはっぴゃくごじゅうよねん</rt></ruby>に<ruby>始<rt>はじ</rt></ruby>まったクリミア<ruby>戦争<rt>せんそう</rt></ruby>に<ruby>従軍<rt>じゅうぐん</rt></ruby>し、<ruby>劣悪<rt>れつあく</rt></ruby>な<ruby>衛生<rt>えいせい</rt></ruby><ruby>環境<rt>かんきょう</rt></ruby>に<ruby>置<rt>お</rt></ruby>かれた<ruby>野戦<rt>やせん</rt></ruby><ruby>病院<rt>びょういん</rt></ruby>で<ruby>兵士<rt>へいし</rt></ruby>たちの<ruby>看病<rt>かんびょう</rt></ruby>にあたった。<ruby>夜<rt>よ</rt></ruby>どおしランプを<ruby>手<rt>て</rt></ruby>に<ruby>病室<rt>びょうしつ</rt></ruby>を<ruby>見回<rt>みまわ</rt></ruby>ったことから「クリミアの<ruby>天使<rt>てんし</rt></ruby>」「ランプを<ruby>持<rt>も</rt></ruby>つ<ruby>貴婦人<rt>きふじん</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ばれ、<ruby>負傷兵<rt>ふしょうへい</rt></ruby>たちの<ruby>心<rt>こころ</rt></ruby>の<ruby>支<rt>ささ</rt></ruby>えとなった。<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>病気<rt>びょうき</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>を<ruby>数字<rt>すうじ</rt></ruby>で<ruby>示<rt>しめ</rt></ruby>すため、<ruby>死因<rt>しいん</rt></ruby>ごとの<ruby>割合<rt>わりあい</rt></ruby>を<ruby>花<rt>はな</rt></ruby>びらのような<ruby>図<rt>ず</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>す<ruby>独自<rt>どくじ</rt></ruby>のグラフを<ruby>考案<rt>こうあん</rt></ruby>し、<ruby>衛生状態<rt>えいせいじょうたい</rt></ruby>を<ruby>改善<rt>かいぜん</rt></ruby>することで<ruby>死亡率<rt>しぼうりつ</rt></ruby>を<ruby>劇的<rt>げきてき</rt></ruby>に<ruby>下<rt>さ</rt></ruby>げられることを<ruby>説得力<rt>せっとくりょく</rt></ruby>をもって<ruby>示<rt>しめ</rt></ruby>した。この<ruby>功績<rt>こうせき</rt></ruby>によりイギリス<ruby>王立<rt>おうりつ</rt></ruby><ruby>統計<rt>とうけい</rt></ruby><ruby>協会<rt>きょうかい</rt></ruby>の<ruby>女性<rt>じょせい</rt></ruby><ruby>初<rt>はつ</rt></ruby>の<ruby>会員<rt>かいいん</rt></ruby>に<ruby>選<rt>えら</rt></ruby>ばれている。<ruby>1860年<rt>せんはっぴゃくろくじゅうねん</rt></ruby>にはロンドンに<ruby>看護<rt>かんご</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>を<ruby>設立<rt>せつりつ</rt></ruby>し、<ruby>看護<rt>かんご</rt></ruby>を<ruby>経験<rt>けいけん</rt></ruby>だけに<ruby>頼<rt>たよ</rt></ruby>るものから<ruby>科学的<rt>かがくてき</rt></ruby>な<ruby>学問<rt>がくもん</rt></ruby>へと<ruby>押<rt>お</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げた、<ruby>近代<rt>きんだい</rt></ruby><ruby>看護<rt>かんご</rt></ruby>の<ruby>母<rt>はは</rt></ruby>である。<ruby>1859年<rt>せんはっぴゃくごじゅうきゅうねん</rt></ruby>に<ruby>著<rt>あらわ</rt></ruby>した「<ruby>看護<rt>かんご</rt></ruby><ruby>覚<rt>おぼ</rt></ruby>え<ruby>書<rt>がき</rt></ruby>」は、<ruby>清潔<rt>せいけつ</rt></ruby>な<ruby>環境<rt>かんきょう</rt></ruby>や<ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>空気<rt>くうき</rt></ruby>の<ruby>大切<rt>たいせつ</rt></ruby>さを<ruby>説<rt>と</rt></ruby>く<ruby>実践的<rt>じっせんてき</rt></ruby>な<ruby>内容<rt>ないよう</rt></ruby>で、<ruby>出版<rt>しゅっぱん</rt></ruby>から<ruby>160年<rt>ひゃくろくじゅうねん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>たった<ruby>今<rt>いま</rt></ruby>も<ruby>世界中<rt>せかいじゅう</rt></ruby>の<ruby>看護師<rt>かんごし</rt></ruby>に<ruby>読<rt>よ</rt></ruby>み<ruby>継<rt>つ</rt></ruby>がれている<ruby>一冊<rt>いっさつ</rt></ruby>となっている。",
+      "titleHtml": "もうひとつのエピソード",
+      "source": "legacy",
+      "sourceId": "W22"
+    }
+  ]
+}

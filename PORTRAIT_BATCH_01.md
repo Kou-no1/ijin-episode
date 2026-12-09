@@ -13,3 +13,6 @@ python scripts/prepare-portraits.py --check
 ## ZIPを直接アップロードする方法（今回追加）
 GitHubの開発ブランチのルートに、ファイル名を変えず ijin_portrait_batch01_review.zip をアップロードしてください。専用のGitHub Actionsは、このブランチへのこのZIPのpushだけで起動し、既存台帳のSHA-256・寸法・メタデータを照合してから、2人分の画像とメタデータ計10ファイルを開発ブランチへコミットします。承認manifest、main、既存のデータは変更しません。既存素材があるときは一致する場合だけ成功し、上書きしません。GitHub Actionsが有効で書込権限が必要です。実際のActions実行はZIPアップロード後となり、現時点では未検証です。
 レビュー専用の portrait-review.html で3種のサイズを確認できます。ローカルで開く場合はZIP内の assets/portraits 以下も同じフォルダに展開してください。画像未登録時は明示的にエラー表示します。チェックは作業メモで、公開承認にはなりません。
+
+## GitHub登録前にZIPを確認
+portrait-zip-review.html を最新版Chrome/Edgeで開いてZIPを選ぶ。固定台帳と一致した場合のみ試作画像を表示し、外部への送信・公開承認・ファイル変更は行わない。

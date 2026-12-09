@@ -50,3 +50,6 @@ python check.py index.html / node --test speech.test.cjs / node --test learning.
 
 ### Phase 3B：ZIP再受領・取込自動化（2026-12-09）
 受領ZIPの原本2枚・WebP6枚を実ファイルのSHA-256・寸法・形式で照合済み。2人の史料の参照ページを再確認。レビュー専用HTML、既存ファイル照合オプション、開発ブランチ限定のZIP push起動ワークフローを追加。画像の直接転送・自動取込実行・公開承認は未完了。mainと公開画像manifestは維持。
+
+### Phase 3D：端末内ZIPレビュー
+開発ブランチのツリーとActions履歴を確認。ZIP・画像本体は未登録、Actions実行0件。新規 portrait-zip-review.html は固定台帳を内蔵し、ZIPを選ぶとブラウザ内だけで原本2枚・WebP6枚のSHA-256、寸法、人物ID・レビュー状態を照合する。承認やアップロードは行わない。正常ZIPと画像改変・余分なファイル・破損ZIPの検証をNode VMで実施（画像デコーダは代替、実画像の寸法はPillowで確認）。ローカルページへのブラウザナビゲーションが環境の制限でできなかったため、実ブラウザ表示は未検証。main、既存313話、承認manifestは変更しない。GitHubへのバイナリ転送は未実施。

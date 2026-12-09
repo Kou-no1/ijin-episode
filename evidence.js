@@ -179,5 +179,153 @@ window.IJIN_EVIDENCE = {
     "reviewed": [
       "N29-02"
     ]
+  },
+  "N05": {
+    "title": "資料から転機を読み解く",
+    "summary": "装置の目的を広げて弱い信号を観測できるよう改良した。",
+    "question": "改良が新しい発見につながった理由は？",
+    "answer": "以前は見分けにくかった信号も観測できるようになった。",
+    "sources": [
+      {
+        "name": "東京大学：地下1000メートルで証拠を捕まえる",
+        "url": "https://www.u-tokyo.ac.jp/focus/ja/features/f_00038.html"
+      }
+    ],
+    "reviewed": [
+      "N05-02"
+    ],
+    "reviewedAt": "2026-12-09"
+  },
+  "N14": {
+    "title": "資料から転機を読み解く",
+    "summary": "予想と違う観測結果をニュートリノ振動で説明した。",
+    "question": "予想と違うデータはどのように扱う？",
+    "answer": "データを書き換えず、原因を考え、観測結果と照らし合わせる。",
+    "sources": [
+      {
+        "name": "米国エネルギー省：A Nobel for Neutrinos",
+        "url": "https://science.osti.gov/hep/Highlights/2015/HEP-2015-11-a"
+      },
+      {
+        "name": "東京大学宇宙線研究所：年表",
+        "url": "https://www-sk.icrr.u-tokyo.ac.jp/about/history/"
+      }
+    ],
+    "reviewed": [
+      "N14-02"
+    ],
+    "reviewedAt": "2026-12-09"
+  },
+  "N18": {
+    "title": "資料から転機を読み解く",
+    "summary": "クラゲの発光研究で見つかったGFPは後の細胞研究に役立った。",
+    "question": "発見したものが別の研究に役立つのはなぜ？",
+    "answer": "後の研究者が性質に着目し、新しい利用方法を考えたから。",
+    "sources": [
+      {
+        "name": "名古屋大学：下村脩の研究",
+        "url": "https://www.chem.nagoya-u.ac.jp/museum/%E4%B8%8B%E6%9D%91%E8%84%A9/"
+      },
+      {
+        "name": "Nature：Osamu Shimomura (1928–2018)",
+        "url": "https://www.nature.com/articles/d41586-018-07401-1"
+      }
+    ],
+    "reviewed": [
+      "N18-02"
+    ],
+    "reviewedAt": "2026-12-09"
+  },
+  "N13": {
+    "title": "資料から転機を読み解く",
+    "summary": "土壌の微生物の研究と製薬会社との共同研究が薬の開発につながった。",
+    "question": "研究が薬の開発につながった過程は？",
+    "answer": "菌が作る物質を調べ、専門の研究者が協力して開発を進めた。",
+    "sources": [
+      {
+        "name": "北里大学：大村博士の研究成果",
+        "url": "https://www.kitasato-u.ac.jp/nobelprize/research_result.html"
+      },
+      {
+        "name": "大村智記念学術館：大村智博士の紹介",
+        "url": "https://omura-museum.yamanashi.ac.jp/profile/"
+      }
+    ],
+    "reviewed": [
+      "N13-02"
+    ],
+    "reviewedAt": "2026-12-09"
+  },
+  "N17": {
+    "title": "資料から転機を読み解く",
+    "summary": "気候モデルは物理法則を使い条件を変えた場合の変化を調べる。",
+    "question": "気候モデルの目的は？",
+    "answer": "条件を変えた場合の気候の変化を計算し、観測と照らして理解を深める。",
+    "sources": [
+      {
+        "name": "気象庁：気候変動による影響を正しく理解し将来に備えるために",
+        "url": "https://www.jma.go.jp/jma/kishou/books/hakusho/2022/index4.html"
+      },
+      {
+        "name": "米国物理学会：2021 Nobel Prize in Physics",
+        "url": "https://www.aps.org/apsnews/2021/11/2021-nobel-prize-in-physics-awarded-for-research-in-complex-systems"
+      }
+    ],
+    "reviewed": [
+      "N17-02"
+    ],
+    "reviewedAt": "2026-12-09"
+  },
+  "N03": {
+    "title": "資料から転機を読み解く",
+    "summary": "特定の高分子材料の電気的性質を変えられることが明らかになった。",
+    "question": "この研究から考えられることは？",
+    "answer": "材料の種類や条件によって、電気の通しやすさが変わることがある。",
+    "sources": [
+      {
+        "name": "筑波大学：白川英樹",
+        "url": "https://www.tsukuba.ac.jp/about/outline-identity/nobel/shirakawa/"
+      },
+      {
+        "name": "筑波大学：白川英樹名誉教授 訃報（2026年9月3日）",
+        "url": "https://www.tsukuba.ac.jp/news/20260903154606.html"
+      }
+    ],
+    "reviewed": [
+      "N03-02"
+    ],
+    "reviewedAt": "2026-12-09"
+  },
+  "062": {
+    "title": "資料から転機を読み解く",
+    "summary": "アンネは日記を書き直し、複数の原稿が残った。",
+    "question": "二つの原稿を読み比べると何が分かる？",
+    "answer": "作者がどんな表現を変えたかを調べられる。ほかの史料と合わせて当時を考えよう。",
+    "sources": [
+      {
+        "name": "アンネ・フランクの家：日記の二つの版と原稿",
+        "url": "https://www.annefrank.org/en/anne-frank/diary/complete-works-anne-frank/"
+      }
+    ],
+    "reviewed": [
+      "062-02"
+    ],
+    "reviewedAt": "2026-12-09"
+  },
+  "066": {
+    "title": "資料から転機を読み解く",
+    "summary": "外交史料館の記録では2000通以上の通過ビザを発給した。",
+    "question": "歴史の数字を読むときに大切なことは？",
+    "answer": "ビザの通数と移動した人の人数を区別し、資料を確かめる。",
+    "sources": [
+      {
+        "name": "外務省外交史料館：杉原千畝（国立国会図書館）",
+        "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000075514&page=ref_view"
+      }
+    ],
+    "reviewed": [
+      "066-02"
+    ],
+    "reviewedAt": "2026-12-09"
   }
 };

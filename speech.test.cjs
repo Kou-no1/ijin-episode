@@ -87,7 +87,7 @@ test('per-episode overrides are scoped; explicit ruby takes precedence',()=>{
   assert.equal(c.applySpeechReadings('上方',c.buildSpeechReadings(person('001'),{id:'other'})),original);
 });
 
-test('all 305 episodes produce speech without HTML markup, with unchanged catalog data',()=>{
+test('all 313 episodes produce speech without HTML markup, with unchanged catalog data',()=>{
   const {context:c,person}=setup();
   const before=JSON.stringify(c.EPISODES);
   for(const ep of c.EPISODES) {
@@ -97,7 +97,7 @@ test('all 305 episodes produce speech without HTML markup, with unchanged catalo
     assert(!/[\u3400-\u9fff々〆〇]/.test(chunks.join('')),ep.id+' has unread kanji');
     assert.equal(chunks[0],c.rubySpeechText(ep.titleHtml)+'。',ep.id+' heading');
   }
-  assert.equal(c.EPISODES.length,305);
+  assert.equal(c.EPISODES.length,313);
   assert.equal(c.PEOPLE.length,232);
   assert.equal(JSON.stringify(c.EPISODES),before);
 });

@@ -107,9 +107,10 @@
 /* Master v2.7: print links and dedicated inquiry worksheet; no other page UI. */
 .ijin-worksheet-link{display:block;box-sizing:border-box;min-height:48px;margin:12px 0;padding:10px 14px;border:1px solid #9a8353;border-radius:9px;color:#24344d;background:#fffdf8;text-align:center;font-weight:700;overflow-wrap:anywhere}
 #ijin-print-note{display:none}
+@page ijinInquiry{size:A4;margin:12mm}
 @media print{
  body.ijin-printing-note> :not(#ijin-print-note){display:none!important}
- body.ijin-printing-note #ijin-print-note{display:block!important;background:white;color:#111;font-family:'BIZ UDGothic',sans-serif;font-size:12pt;line-height:1.55;padding:0;margin:0}
+ body.ijin-printing-note #ijin-print-note{page:ijinInquiry;display:block!important;background:white;color:#111;font-family:'BIZ UDGothic',sans-serif;font-size:12pt;line-height:1.55;padding:0;margin:0}
  .ijin-print-header{font-size:10pt;border-bottom:2px solid #222;padding-bottom:6px}
  #ijin-print-note h1{font-size:21pt;margin:12px 0 5px}
  .ijin-print-flow{display:flex;gap:6px;align-items:center;margin:14px 0;break-inside:avoid}

@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "pack": "scene-pack-v02",
+  "packageName": "ijin_scene_pack_v02.zip",
+  "entries": [
+    {
+      "version": 1,
+      "sceneId": "W07-02",
+      "episodeId": "W07-02",
+      "personId": "W07",
+      "title": "ファラデーの実験室を観察しよう",
+      "generator": "GPT Images",
+      "generationId": "da86faa0-661d-4b4e-968f-e1d3534b0d56",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "kind": "historical_reconstruction",
+      "caption": "AIによる1831年の実験室の再構成イラスト。実物の配線・寸法・計器・人物像を復元した史料ではありません。回路図や実験の手順として使用しないでください。",
+      "alt": "昔の実験室で、鉄の輪と二組のコイル、針のある電流計を思わせる道具、記録帳を前に考える研究者を描いた再構成画。",
+      "original": {
+        "path": "assets/scenes/W07-02/original.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2763588,
+        "sha256": "9459578f45591632e2c0866f9d985b935def789b2631e3c813dd80a2d6557255"
+      },
+      "main": {
+        "path": "assets/scenes/W07-02/scene-main.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 491980,
+        "sha256": "49cc83411e44ace42688776af9f908e41ca12fdf15442fe7995d0044df6e01ef"
+      },
+      "points": [
+        {
+          "id": "ring",
+          "title": "鉄の輪（てつのわ）",
+          "short": "磁気を伝える鉄の輪",
+          "description": "実物の装置では、鉄の輪の反対側にそれぞれコイルを巻きました。輪は磁気の変化を伝える役割を持ちます。絵の輪の大きさや形は実物と一致するとは限りません。",
+          "cropBox": [
+            575,
+            760,
+            970,
+            950
+          ],
+          "asset": {
+            "path": "assets/scenes/W07-02/crop-ring.webp",
+            "width": 395,
+            "height": 190,
+            "bytes": 32184,
+            "sha256": "946cf42fb83dbc6ee1080abb2cdd2e585deae6da51a7922ab2c3e4f4a7092764"
+          }
+        },
+        {
+          "id": "coils",
+          "title": "二組のコイル",
+          "short": "電流と磁気の変化",
+          "description": "英国王立研究所の資料によると、ファラデーは鉄の輪に二組の導線を巻き、綿で絶縁しました。一方の電流が変わると、もう一方に短い間だけ電流が流れました。絵の巻き方や配線は模式的な演出です。",
+          "cropBox": [
+            425,
+            595,
+            1065,
+            935
+          ],
+          "asset": {
+            "path": "assets/scenes/W07-02/crop-coils.webp",
+            "width": 640,
+            "height": 340,
+            "bytes": 107744,
+            "sha256": "64cd1bde2e064ba9b3482b89d832c5266a75c74e5ceb5628f1de9fbe61779436"
+          }
+        },
+        {
+          "id": "detector",
+          "title": "電流を調べる道具",
+          "short": "一瞬の変化を観察",
+          "description": "電流がいつ流れるかを観察することが重要でした。王立研究所の資料では、別の磁石とコイルの実験に検流計をつないで針の動きを調べたことが確認できます。この絵の計器は演出で、8月の実験に使った実物の再現ではありません。",
+          "cropBox": [
+            1140,
+            195,
+            1525,
+            700
+          ],
+          "asset": {
+            "path": "assets/scenes/W07-02/crop-detector.webp",
+            "width": 385,
+            "height": 505,
+            "bytes": 69042,
+            "sha256": "e33df94d2c91e3c8ec98189af127852971639996faafd1f0a0808feb603896b6"
+          }
+        },
+        {
+          "id": "notes",
+          "title": "記録（きろく）",
+          "short": "観察を記録する",
+          "description": "ファラデーは実験について日記に記録を残しています。条件や変化を記録すれば、あとで実験結果を振り返れます。画中の文字は生成されたもので、実際の日記の文章ではありません。",
+          "cropBox": [
+            1105,
+            735,
+            1536,
+            985
+          ],
+          "asset": {
+            "path": "assets/scenes/W07-02/crop-notes.webp",
+            "width": 431,
+            "height": 250,
+            "bytes": 46510,
+            "sha256": "f630b5c47b5f57de0f33ce8cbc2e87614395fb09fbc05da6cac40d89f24f857e"
+          }
+        }
+      ],
+      "question": {
+        "prompt": "1831年の鉄の輪を使った実験で、もう一方のコイルに電流が流れたのはどんなときでしょう？",
+        "options": [
+          "一方のコイルに同じ電流が流れ続けている間ずっと",
+          "一方のコイルに電流を流し始めたとき",
+          "コイルを置いて何もしないとき"
+        ],
+        "correct": 1,
+        "explanation": "一方に電流を流し始めると磁気の状態が変わり、もう一方に短い間だけ電流が流れました。変化したときの観察が発見の手がかりです。"
+      },
+      "references": [
+        {
+          "name": "英国王立研究所：Michael Faraday's ring-coil apparatus",
+          "url": "https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus"
+        },
+        {
+          "name": "英国王立研究所：Michael Faraday's generator",
+          "url": "https://www.rigb.org/explore-science/explore/collection/michael-faradays-generator"
+        }
+      ],
+      "reviewNotes": "1831年8月の鉄の輪と二組のコイルの実験を学ぶための再構成画。計器は同年10月の磁石とコイルの実験を含む時代背景の説明に使用。輪の寸法・絶縁の状態・導線の接続・電源・計器の形状と時期・衣装・研究室は実物資料と未照合であり、史実の確認と権利確認が必要。"
+    }
+  ]
+}

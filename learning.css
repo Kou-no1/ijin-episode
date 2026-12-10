@@ -147,3 +147,11 @@
 .ijin-history-quiz button small{white-space:normal}
 .ijin-history-quiz-result{margin:8px 0;padding:8px;background:#fffdf8;border-radius:8px;overflow-wrap:anywhere}
 @media(max-width:420px){.ijin-history-event{grid-template-columns:minmax(0,1fr)}.ijin-history-event button{max-width:none;width:100%}.ijin-history-decades{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Evidence links belong to the event, not the portrait. */
+.ijin-history-sources{grid-column:1/-1;border-top:1px solid #e2d9c9;padding-top:4px;min-width:0}
+.ijin-history-sources summary{cursor:pointer;min-height:44px;padding:10px 4px;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.ijin-history-sources summary:focus-visible,.ijin-history-sources a:focus-visible{outline:3px solid #946400;outline-offset:2px}
+.ijin-history-sources ul{margin:0 0 4px;padding-left:20px;font-size:14px}
+.ijin-history-sources a{display:inline-block;padding:6px 0;color:#244974;overflow-wrap:anywhere}
+.ijin-history-decades button strong{font-size:13px;font-variant-numeric:tabular-nums}

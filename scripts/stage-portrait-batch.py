@@ -7,6 +7,7 @@ The destination must not exist and must not be inside the repository.
 """
 import argparse
 import importlib.util
+from html import escape
 import json
 import os
 import shutil
@@ -28,7 +29,9 @@ def require(condition, message):
         raise ValueError(message)
 
 def validate_destination(destination, root):
-    target = Path(destination).expanduser().resolve()
+    requested = Path(destination).expanduser()
+    require(not requested.is_symlink(), 'Destination must not be a symlink')
+    target = requested.resolve()
     root = Path(root).resolve()
     require(target != root and root not in target.parents, 'Destination must be OUTSIDE the repository')
     require(not target.exists() and not target.is_symlink(), 'Destination already exists; choose a new review folder')
@@ -57,6 +60,36 @@ def review_record(entry, verified):
         'reviewedAt': None,
         'notes': '',
     }
+
+
+def render_gallery(report):
+    def e(value):
+        return escape(str(value), quote=True)
+
+    def source_link(ref):
+        url = str(ref.get('url', ''))
+        if not url.startswith('https://'):
+            return '<span>参考資料のURLを要確認</span>'
+        return '<a href="' + e(url) + '" target="_blank" rel="noopener noreferrer">' + e(ref.get('name', '参考資料')) + '</a>'
+
+    cards = []
+    for row in report['entries']:
+        ident = row['personId']
+        # IDs came from the verified plan; permit only the application's existing ID format.
+        require(len(ident) == 3 and ident.isascii() and (ident.isdigit() or (ident[0].isupper() and ident[1:].isdigit())), 'Invalid portrait ID')
+        base = 'assets/portraits/' + ident + '/'
+        refs = [source_link(row['reference'])]
+        if row['reference'].get('additionalUrl'):
+            refs.append(source_link({'url': row['reference']['additionalUrl'], 'name': '補足資料'}))
+        label = {'historical_photo': '史料写真を参考にした再構成', 'modern_photo': '現代の写真を参考にした再構成', 'portrait_after_death': '死後の肖像を参考にした再構成', 'uncertain_likeness': '正確な容貌が不明な人物の想像図'}.get(row['likeness'], '容貌区分を確認')
+        figures = []
+        for filename, title in [('original.png', '原本'), ('portrait-main.webp', '詳細表示'), ('portrait-thumb.webp', 'サムネイル'), ('portrait-card.webp', 'カード')]:
+            url = e(base + filename)
+            figures.append('<figure><a href="' + url + '" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="' + url + '" alt="' + e(row['name'] + 'の' + title) + '"></a><figcaption>' + title + '</figcaption></figure>')
+        cards.append('<article><h2>' + e(ident + '｜' + row['name']) + '</h2><p class="pending">未承認・審査待ち</p><p>' + e(label) + '</p><div class="images">' + ''.join(figures) + '</div><p>原本：' + e(' × '.join(map(str, row['originalSize']))) + ' px</p><ul>' + ''.join('<li>' + link + '</li>' for link in refs) + '</ul><p class="note">容貌・時代背景・トリミング・権利・教材としての表記を照合し、REVIEW_CHECKLIST.json に記録してください。</p></article>')
+    return ('<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>肖像画レビュー｜非公開用</title><style>'
+            'body{margin:0;background:#f3eee4;color:#24344d;font:16px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:20px}article{border:1px solid #cdbd9e;background:white;border-radius:12px;padding:16px;margin:14px 0}h1,h2{line-height:1.4}h2{font-size:20px}.pending{font-weight:700;color:#78481b}.images{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}figure{margin:0;min-width:0}img{display:block;width:100%;height:220px;object-fit:contain;background:#f5f1e7}figcaption{text-align:center;font-size:13px}a{color:#244974;overflow-wrap:anywhere}a:focus-visible{outline:3px solid #8b641b}.note{font-size:14px}@media(max-width:600px){.images{grid-template-columns:repeat(2,minmax(0,1fr))}img{height:160px}}'
+            '</style></head><body><main><h1>肖像画レビュー（非公開用）</h1><p>整合性確認済み ' + e(report['verifiedPeople']) + '人。画像の内容や利用条件は未審査です。このページは承認や公開を行いません。</p>' + ''.join(cards) + '</main></body></html>\n')
 
 def stage_batch(archive, destination, plan, root=ROOT, checker=None):
     target = validate_destination(destination, root)
@@ -94,16 +127,17 @@ def stage_batch(archive, destination, plan, root=ROOT, checker=None):
             'entries': [review_record(e, lookup[e['personId']]) for e in entries],
         }
         (out / 'REVIEW_CHECKLIST.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        (out / 'REVIEW_GALLERY.html').write_text(render_gallery(report), encoding='utf-8')
         (out / 'REVIEW_README.md').write_text(
             '# 肖像画レビュー用フォルダ\n\n'
             'ZIPの整合性確認だけが完了しています。容貌・時代背景・構図・出典・利用条件は未審査です。\n'
-            '原本と main / thumb / card の全画像を参考資料と照合し、REVIEW_CHECKLIST.json に記録してください。\n'
+            'REVIEW_GALLERY.html をブラウザで開き、原本と main / thumb / card の全画像を参考資料と照合し、REVIEW_CHECKLIST.json に記録してください。\n'
             '容貌不詳の人物は想像図として扱い、写真や正確な容貌と誤解されない表示を確認してください。\n'
             'このフォルダを公開リポジトリにコピーしたり、審査記録だけで自動承認したりしないでください。\n'
             '承認対象だけを既存の prepare-portraits.py の手順で登録し、manifest を検証します。\n',
             encoding='utf-8')
         # No overwrite. Reserve the destination atomically via mkdir and remove it on failure.
-        target.mkdir(exist_ok=False)
+        target.mkdir(mode=0o700, exist_ok=False)
         try:
             # Same filesystem; transfer each verified entry only after all checks succeeded.
             for child in out.iterdir():

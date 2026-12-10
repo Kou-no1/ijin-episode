@@ -316,6 +316,143 @@ openDetail=function(id,episodeId){
 };
 closeDetail=function(){oldClose();nav.hidden=false;listing.forEach(e=>e.hidden=false);renderNav();renderGrid();window.scrollTo({top:lastY,behavior:'auto'});if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else nav.querySelector('[data-action="free"]')?.focus({preventScroll:true});};
 function trackFor(ep){const m=window.IJIN_VOICEVOX_AUDIO?.[ep.id];if(!m||m.voice!=='VOICEVOX:四国めたん'||m.style!=='ノーマル'||typeof m.hash!=='string'||!/^[a-f0-9]{64}$/.test(m.hash))return null;return m.file==='audio/'+ep.id+'-'+m.hash.slice(0,12)+'.mp3'?m:null;}
+/* 2026-12-10 v2.6: source literacy, hints and transfer; no storage schema change. */
+const SOURCE_LAB_CASES = {
+  "032": {
+    "title": "地図はどう完成した？",
+    "source": "国土地理院：伊能図",
+    "url": "https://service.gsi.go.jp/kochizu/app/about/inoutaizu_saisyokuzu",
+    "summary": "1800〜1816年に全国測量を行い、忠敬の死後の1821年に完成図がまとめられた。大図・中図・小図は縮尺が異なる。",
+    "items": [
+      {
+        "claim": "地図の完成には忠敬の死後も続いた仕事が関わっている。",
+        "supported": true,
+        "hint": "測量と完成は同じ年かな？",
+        "why": "完成は1821年で、忠敬の死後も作業が続いた。"
+      },
+      {
+        "claim": "この資料で忠敬が測量中に仲間にかけた言葉まで正確に分かる。",
+        "supported": false,
+        "hint": "会話を記録した資料かな？",
+        "why": "この要約には具体的な会話の記録がない。日記や手紙なども調べよう。"
+      }
+    ],
+    "transfer": "地図を作るために、測る人以外にどんな役割が必要かな？"
+  },
+  "064": {
+    "title": "数字で病院の課題を伝える",
+    "source": "総務省統計局：ナイチンゲールと統計",
+    "url": "https://www.stat.go.jp/naruhodo/15_episode/episode/nightingale.html",
+    "summary": "傷病者のデータを分析し、死亡と病院の衛生状態などの関係を調べた。統計に詳しくない人にも伝わるよう図を使った。",
+    "items": [
+      {
+        "claim": "図を使った目的の一つは、数字に詳しくない人にも問題を伝えることだった。",
+        "supported": true,
+        "hint": "誰に伝えるための工夫だった？",
+        "why": "資料には分かりやすく伝える工夫が記されている。"
+      },
+      {
+        "claim": "この資料だけで、どの病院でも同じ対策が必ず成功すると分かる。",
+        "supported": false,
+        "hint": "一つの時代の記録から、すべての場合を決められる？",
+        "why": "他の病院や時代に当てはまるかは、条件と新しいデータを確かめる必要がある。"
+      }
+    ],
+    "transfer": "学校で改善したいことを伝えるなら、どんな情報を集めて図にするとよいかな？"
+  },
+  "N10": {
+    "title": "青色LEDを支えた材料研究",
+    "source": "名古屋大学：青色LEDがIEEE Milestoneに認定",
+    "url": "https://www.nagoya-u.ac.jp/info/press/ledieee_milestone.html",
+    "summary": "青色LEDの開発には適した材料を作る難しさがあった。赤﨑勇・天野浩らは1985年に良質な窒化ガリウムの単結晶を作り、研究を進めた。",
+    "items": [
+      {
+        "claim": "青色LEDには材料そのものの研究が重要だった。",
+        "supported": true,
+        "hint": "開発を難しくしていたのは何を作ること？",
+        "why": "材料の作製が困難で、結晶の研究が行われた。"
+      },
+      {
+        "claim": "赤﨑勇は研究のすべてを一人で行ったと分かる。",
+        "supported": false,
+        "hint": "資料には何人の研究者が出てくる？",
+        "why": "天野浩らとの研究も記されている。共同研究の役割も調べよう。"
+      }
+    ],
+    "transfer": "身近な製品を選び、材料・部品・完成品を研究する人について考えよう。"
+  },
+  "N29": {
+    "title": "作品の光と作者を調べる",
+    "source": "太田記念美術館：コレクション5",
+    "url": "https://www.ukiyoe-ota-muse.jp/collection/list05/",
+    "summary": "葛飾応為の作品『吉原格子先之図』は暗い夜と明るい室内の対比を工夫している。画中の提灯の文字も作者を確かめる手がかりとなる。",
+    "items": [
+      {
+        "claim": "光と影の対比は、この作品を読み解く手がかりになる。",
+        "supported": true,
+        "hint": "明るいところと暗いところを比べよう。",
+        "why": "美術館の解説は明暗の表現を作品の特徴としている。"
+      },
+      {
+        "claim": "絵を見れば描かれた人が実際に話した言葉を正確に知ることができる。",
+        "supported": false,
+        "hint": "絵と会話の記録は同じかな？",
+        "why": "絵は視覚表現の資料だが、実際の会話を正確に記録したものとは限らない。"
+      }
+    ],
+    "transfer": "身近な絵や写真で、見える事実と自分の解釈を分けて説明しよう。"
+  },
+  "002": {
+    "title": "研究の積み重ねと人材育成",
+    "source": "北里大学薬学部：学祖 北里柴三郎",
+    "url": "https://www.kitasato-u.ac.jp/pharm/faculty/kitasato/",
+    "summary": "1889〜1890年に破傷風の研究で成果を上げ、1892年に研究所を設立した。自らの研究に加え、門下生の研究も支援した。",
+    "items": [
+      {
+        "claim": "北里柴三郎は自分の研究だけでなく、研究する人を育てることにも関わった。",
+        "supported": true,
+        "hint": "本人以外にどんな人が登場する？",
+        "why": "大学の資料には門下生の研究と北里による支援が記載されている。"
+      },
+      {
+        "claim": "北里の研究で、すべての感染症が治るようになったと分かる。",
+        "supported": false,
+        "hint": "どんな病気に関する研究が紹介されている？",
+        "why": "特定の研究成果から、すべての感染症が治るとは判断できない。"
+      }
+    ],
+    "transfer": "一人で調べることと仲間と調べることのよさを考えよう。"
+  }
+};
+function createSourceLab(personId,doc,data){
+ const c=Object.hasOwn(data,personId)?data[personId]:null;if(!c)return null;
+ const el=(tag,cls,value)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+ const section=el('section','ijin-evidence ijin-source-lab');section.setAttribute('aria-label','資料探偵ミッション');
+ section.append(el('h3','','資料探偵ミッション'),el('h4','',c.title),el('p','','資料から分かることと、この資料だけでは分からないことを見分けよう。'));
+ const details=el('details','');details.open=true;details.append(el('summary','','資料の要約'),el('p','',c.summary));
+ const link=el('a','',c.source);link.href=c.url;link.target='_blank';link.rel='noopener noreferrer';details.append(link,el('p','ijin-note','資料の確認日：2026-12-10。学習用の要約です。本文全体や生成画像の監修を示すものではありません。'));section.append(details);
+ const correct=new Set();const status=el('p','ijin-note','');status.setAttribute('role','status');
+ function update(){status.textContent=correct.size+' / '+c.items.length+' 問できた'+(correct.size===c.items.length?'！ 次は下の問いを自分の言葉で考えよう。':'。');}
+ c.items.forEach((item,i)=>{
+  const box=el('section','ijin-scene-panel');box.append(el('h4','',(i+1)+'　'+item.claim));
+  const group=el('div','ijin-unit-grid');group.setAttribute('role','group');group.setAttribute('aria-label','問題'+(i+1)+'の選択肢');
+  const feedback=el('p','ijin-scene-feedback','選んでみよう。');feedback.setAttribute('role','status');
+  const hint=el('details','');hint.append(el('summary','','考える手がかり'),el('p','',item.hint));
+  const buttons=[];
+  for(const [value,label] of [[true,'資料からいえる'],[false,'この資料だけではいえない']]){
+   const b=el('button','',label);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{
+    buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    if(value===item.supported){correct.add(i);feedback.textContent='正解！ '+item.why;}
+    else {correct.delete(i);feedback.textContent='もう一度、要約や手がかりを読んで考えよう。';}
+    update();
+   });buttons.push(b);group.append(b);
+  }
+  box.append(group,hint,feedback);section.append(box);
+ });
+ section.append(status);update();
+ const transfer=el('div','ijin-scene-panel');transfer.append(el('h4','','別の場面でも考えてみよう'),el('p','',c.transfer),el('p','ijin-note','考えたことは下の探究メモや授業ノートに書こう。答えは一つではありません。'));section.append(transfer);
+ section.append(el('p','ijin-note','このミッションの回答は保存しません。何度でも取り組めます。'));return section;
+}
 function bindMetanControls(person,episodes){
  const sizeMap={small:['16px','19px'],medium:['18px','22px'],large:['22px','26px']};
  const sizeButtons=detailSection.querySelectorAll('[data-size]');
@@ -359,6 +496,7 @@ function bindMetanControls(person,episodes){
  const related=similarPeople(person);
  if(related.length){const sec=document.createElement('section');sec.className='ijin-related';sec.innerHTML='<h3>似たテーマの人物へ</h3><p>分野やキーワードの共通点から選んだ人物です。直接の交流を示すものではありません。</p>'+related.map(x=>personButton(x.p.id)+(x.shared.length?'<p class="ijin-note">共通のテーマ：'+esc(x.shared.join('・'))+'</p>':'')).join('');sec.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openDetail(b.dataset.open);});detailSection.append(sec);}
  if(evidence){const section=document.createElement('section');section.className='ijin-evidence';section.innerHTML='<h3>資料からたしかめよう</h3><h4>'+esc(evidence.title)+'</h4><p>'+esc(evidence.summary)+'</p><p><strong>考えてみよう：</strong>'+esc(evidence.question)+'</p><details><summary>考え方のヒントを見る</summary><p>'+esc(evidence.answer)+'</p></details><h4>調べるための資料</h4><ul>'+evidence.sources.map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.name)+'</a></li>').join('')+'</ul><p class="ijin-note">資料の確認日：2026-12-09。人物の全エピソードの史実確認を完了したという意味ではありません。</p>';detailSection.append(section);}
+ const sourceLab=createSourceLab(person.id,document,SOURCE_LAB_CASES);if(sourceLab)detailSection.append(sourceLab);
  const personMissions=missionAPI?.missions.filter(m=>m.personId===person.id)||[];
  if(personMissions.length){const section=document.createElement('section');section.className='ijin-mission-panel';section.innerHTML='<h3>この人物の転機を考える</h3>';personMissions.forEach(m=>{const b=document.createElement('button');b.type='button';b.className='ijin-secondary';b.textContent=m.title+' に挑戦';b.addEventListener('click',()=>{closeDetail();startMission(m.id);});section.append(b);});detailSection.append(section);}
  const note=document.createElement('section');note.className='ijin-inquiry';note.innerHTML='<h3>この人から学んだこと</h3><p>本文を根拠に、自分の言葉で考えてみよう。</p><label>① どんなことに取り組んだ？<textarea maxlength="500" rows="3"></textarea></label><label>② どんなくふうや協力があった？<textarea maxlength="500" rows="3"></textarea></label><label>③ 今の自分や社会につながることは？<textarea maxlength="500" rows="3"></textarea></label><p class="ijin-note">名前などの個人情報は書かないでね。メモは端末内にだけ保存します。</p><div class="ijin-adult-actions"><button type="button" data-note="save">メモを保存する</button><button type="button" data-note="print">印刷する</button></div><p role="status" class="ijin-note" data-note="status"></p>';

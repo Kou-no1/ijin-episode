@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "pack": "portrait-pack-v1201",
+  "packageName": "ijin_portrait_pack_v1201.zip",
+  "status": "review_pending",
+  "entries": [
+    {
+      "personId": "N14",
+      "name": "梶田隆章",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/N14/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "2fe4230e0b2c30667951035ada577b452480eecb18473cf338e2a3cd6ba94ce4"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/N14/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "sha256": "c0e4b9f006c170dc96b250f8bf8991c074db6384445d10b1668d08123a668700",
+          "bytes": 217258
+        },
+        "thumb": {
+          "path": "assets/portraits/N14/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "sha256": "4a5efb68072304abb90a50872bc59473b7e95019a8800c4318c58418afec8895",
+          "bytes": 10032
+        },
+        "card": {
+          "path": "assets/portraits/N14/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "sha256": "32c5c2c89b6e8515cb8a307b0adf9504c3195c1abf84fa149e001b13e7266cfc",
+          "bytes": 45908
+        }
+      }
+    }
+  ]
+}

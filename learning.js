@@ -205,7 +205,7 @@ let storageOK=true,view='course',lastFocus=null,lastY=0;
 let activeMission='',timelineOrder=[],timelineFeedback='';
 let activeSourcePair='';const sourcePairAnswers=new Map();
 let sceneGroup='all';
-let linkGroup='all',activeLink='';const linkAnswers=new Map();
+let linkGroup='all',activeLink='',activeTrail='';const linkAnswers=new Map();
 let birthPeriod='',birthRegion='all',birthPage=1;
 const birthPageSize=18;
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}catch{storageOK=false;} const s=document.getElementById('ijin-save-status');if(s)s.textContent=storageOK?'学習記録はこの端末だけに保存します。':'端末に保存できません。記録はこの画面を閉じると消えることがあります。';}
@@ -346,6 +346,11 @@ const LINK_KINDS = {
     "label": "学習上の比較",
     "connector": "共通テーマ",
     "direction": false
+  },
+  "research": {
+    "label": "研究成果の継承",
+    "connector": "研究成果を受け継ぐ",
+    "direction": true
   }
 };
 const LINK_ROWS = [
@@ -364,6 +369,10 @@ const LINK_ROWS = [
       [
         "東京工業大学：吉野彰さんの特別授業",
         "https://www.titech.ac.jp/news/2020/047705"
+      ],
+      [
+        "吉野彰さんのインタビュー：教育出版 Educo 53号",
+        "https://www.kyoiku-shuppan.co.jp/educo/files/Educo53_forHP.pdf#page=2"
       ]
     ],
     "q": "二人のつながりを最も正しく表すのは？",
@@ -391,6 +400,10 @@ const LINK_ROWS = [
       [
         "北里大学：北里とコッホの絆",
         "https://park.kitasato-u.ac.jp/article/Master_RobertKoch"
+      ],
+      [
+        "国立国会図書館：北里柴三郎",
+        "https://www.ndl.go.jp/portrait/datas/259"
       ]
     ],
     "q": "北里はどのようにコッホから学んだ？",
@@ -506,6 +519,110 @@ const LINK_ROWS = [
     "correct": 1,
     "why": "これは学習上の比較です。二人の交流を確認したという意味ではありません。",
     "transfer": "学校の中で調べたことを、地図やグラフで伝える方法を考えよう。"
+  },
+  {
+    "id": "davy-faraday",
+    "kind": "mentor",
+    "from": "W19",
+    "to": "W07",
+    "title": "講演のノートから研究の道へ",
+    "story": "製本の仕事をしていたファラデーはデービーの科学講演を聞き、まとめたノートを送りました。1813年、英国王立研究所で助手となり、デービーのもとで研究の経験を積みました。",
+    "sources": [
+      [
+        "英国王立研究所：Michael Faraday's research and work",
+        "https://www.rigb.org/explore-science/explore/collection/michael-faradays-research-and-work"
+      ],
+      [
+        "英国王立研究所：Humphry Davy",
+        "https://www.rigb.org/explore-science/explore/person/sir-humphry-davy-1778-1829"
+      ]
+    ],
+    "q": "ファラデーが研究の道に進む手がかりになったものは？",
+    "choices": [
+      "講演を聞き、自分でまとめたノート",
+      "未来の電池の実物",
+      "科学の勉強をすべてやめること"
+    ],
+    "correct": 0,
+    "why": "講演から学び、ノートにまとめたことが研究の機会につながりました。",
+    "transfer": "今日学んだことを一つ、あとで読み返せるように記録しよう。"
+  },
+  {
+    "id": "kitasato-shiga",
+    "kind": "mentor",
+    "from": "002",
+    "to": "003",
+    "title": "新しい医学研究を担う人を育てる",
+    "story": "北里柴三郎は帰国後に研究所を設立し、研究者の育成にも取り組みました。その門下生の一人、志賀潔は1897年に赤痢菌を発見しました。",
+    "sources": [
+      [
+        "北里大学薬学部：学祖 北里柴三郎",
+        "https://www.kitasato-u.ac.jp/pharm/faculty/kitasato/"
+      ],
+      [
+        "北里柴三郎記念博物館：北里柴三郎の生涯",
+        "https://www.kitasato.ac.jp/jp/kinen-shitsu/shibasaburo/lifetime.html"
+      ]
+    ],
+    "q": "北里が研究者を育てたことは、何につながった？",
+    "choices": [
+      "研究はすべて同じ結果になった",
+      "研究する人が減った",
+      "門下生が新しい研究に取り組む機会が広がった"
+    ],
+    "correct": 2,
+    "why": "研究者を育てることは、次の発見や社会への貢献を支えることにつながります。",
+    "transfer": "自分が身につけた知識を、ほかの人に伝える方法を考えよう。"
+  },
+  {
+    "id": "brahe-kepler",
+    "kind": "research",
+    "from": "W33",
+    "to": "W34",
+    "title": "観測の記録から惑星の法則へ",
+    "story": "ティコ・ブラーエは望遠鏡が使われる前の時代に、精密な天体観測を続けました。助手となったケプラーは、ブラーエの残した観測記録を用いて惑星の運動を分析し、惑星の運動の法則を導きました。",
+    "sources": [
+      [
+        "NASA：惑星運動の歴史",
+        "https://science.nasa.gov/earth/earth-observatory/planetary-motion/"
+      ]
+    ],
+    "q": "ケプラーが惑星の運動を考える手がかりにしたものは？",
+    "choices": [
+      "自分の予想だけ",
+      "ブラーエが集めた天体観測の記録",
+      "後世の宇宙探査機"
+    ],
+    "correct": 1,
+    "why": "積み重ねた観測記録が、法則を見つけるための根拠になりました。",
+    "transfer": "月の見える位置などを毎日記録すると、何を調べられそうかな？"
+  },
+  {
+    "id": "kepler-newton",
+    "kind": "research",
+    "from": "W34",
+    "to": "008",
+    "title": "惑星の動きの規則から、その理由へ",
+    "story": "ケプラーは惑星の運動を法則として表しました。ニュートンはその法則を手がかりに、万有引力と運動の法則によって惑星がどのように動くかを説明しました。二人が直接研究したことを示す関係ではありません。",
+    "sources": [
+      [
+        "NASA：Orbits and Kepler’s Laws",
+        "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/"
+      ],
+      [
+        "NASA：惑星運動の歴史",
+        "https://science.nasa.gov/earth/earth-observatory/planetary-motion/"
+      ]
+    ],
+    "q": "ケプラーとニュートンの研究の違いは？",
+    "choices": [
+      "ニュートンは惑星の運動を重力などの法則で説明した",
+      "二人とも観測や数学を使わなかった",
+      "ニュートンは惑星が動かないと証明した"
+    ],
+    "correct": 0,
+    "why": "ケプラーが見いだした運動の規則を、ニュートンはさらに運動と重力の法則で説明しました。",
+    "transfer": "観察して分かった規則と、その理由を説明することの違いを考えよう。"
   }
 ];
 function validConnections(rows,kinds,people){
@@ -519,18 +636,82 @@ function validConnections(rows,kinds,people){
 function connectionsHtml(rows,kinds,people,group,active,answers,esc,portrait){
  const detail=rows.find(r=>r.id===active);
  if(!detail){const filters=[["all","すべて"],...Object.entries(kinds).map(([id,k])=>[id,k.label])];const filtered=rows.filter(r=>group==="all"||r.kind===group);
- return '<h3>時代をつなぐ人物相関図</h3><p>人はどう学び、協力し、知識を次の世代へつないだのかな？</p><p class="ijin-note">矢印は師から弟子、著作から読者への方向を示します。共通テーマは実際の交流を意味しません。</p><div class="ijin-scene-filters" role="group" aria-label="つながりの種類">'+filters.map(([id,label])=>'<button type="button" data-link-group="'+esc(id)+'" aria-pressed="'+(id===group)+'">'+esc(label)+'</button>').join('')+'</div><p>このページで確認した問題 '+rows.filter(r=>answers.get(r.id)===r.correct).length+' / '+rows.length+'</p><div class="ijin-link-list">'+(filtered.map(r=>'<button type="button" class="ijin-link-card" data-link-open="'+esc(r.id)+'"><span class="ijin-link-kind">'+esc(kinds[r.kind].label)+'</span><span class="ijin-link-names">'+esc(people.get(r.from).name)+' '+(kinds[r.kind].direction?'→':'↔')+' '+esc(people.get(r.to).name)+'</span><strong>'+esc(r.title)+'</strong><small>'+(answers.get(r.id)===r.correct?'✓ 問題を確認済み':'つながりを調べる')+'</small></button>').join('')||'<p>この種類のつながりは準備中です。</p>')+'</div><p class="ijin-note">回答はページを開いている間だけ保持します。</p>';}
+ return '<h3>時代をつなぐ人物相関図</h3><p>人はどう学び、協力し、知識を次の世代へつないだのかな？</p><p class="ijin-note">矢印は師弟・著作・研究成果の継承を示します。共通テーマは実際の交流を意味しません。</p><div class="ijin-scene-filters" role="group" aria-label="つながりの種類">'+filters.map(([id,label])=>'<button type="button" data-link-group="'+esc(id)+'" aria-pressed="'+(id===group)+'">'+esc(label)+'</button>').join('')+'</div><p>このページで確認した問題 '+rows.filter(r=>answers.get(r.id)===r.correct).length+' / '+rows.length+'</p><div class="ijin-link-list">'+(filtered.map(r=>'<button type="button" class="ijin-link-card" data-link-open="'+esc(r.id)+'"><span class="ijin-link-kind">'+esc(kinds[r.kind].label)+'</span><span class="ijin-link-names">'+esc(people.get(r.from).name)+' '+(kinds[r.kind].direction?'→':'↔')+' '+esc(people.get(r.to).name)+'</span><strong>'+esc(r.title)+'</strong><small>'+(answers.get(r.id)===r.correct?'✓ 問題を確認済み':'つながりを調べる')+'</small></button>').join('')||'<p>この種類のつながりは準備中です。</p>')+'</div><p class="ijin-note">回答はページを開いている間だけ保持します。</p>';}
  const r=detail,k=kinds[r.kind],selected=answers.get(r.id);
  const pCard=id=>{const p=people.get(id);return '<div class="ijin-link-person">'+portrait(p,100,true,'card')+'<strong>'+esc(p.name)+'</strong><small>'+esc(p.years||'')+'</small><button type="button" data-link-person="'+esc(id)+'">人物を読む</button></div>';};
  return '<button type="button" class="ijin-secondary" data-action="link-list">← 人物相関図に戻る</button><h3>'+esc(r.title)+'</h3><div class="ijin-link-diagram">'+pCard(r.from)+'<div class="ijin-link-connector"><strong>'+esc(k.connector)+'</strong><span aria-hidden="true">'+(k.direction?'→':'↔')+'</span><small>'+esc(k.label)+'</small></div>'+pCard(r.to)+'</div><p>'+esc(r.story)+'</p><details class="ijin-link-sources"><summary>根拠となる資料</summary><ul>'+r.sources.map(([name,url])=>'<li><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a></li>').join('')+'</ul><p class="ijin-note">資料確認：2026-12-10。人物の全エピソードの確認を意味しません。</p></details><div class="ijin-mission-panel"><h4>つながりを確かめよう</h4><p>'+esc(r.q)+'</p><div class="ijin-mission-choices">'+r.choices.map((c,i)=>'<button type="button" data-link-answer="'+i+'" aria-pressed="'+(selected===i)+'">'+esc(c)+'</button>').join('')+'</div><p role="status" class="ijin-feedback">'+(selected===r.correct?'✓ 正解！ '+esc(r.why):selected!==undefined?'もう一度、関係の説明を読んで考えてみよう。':'答えを選んでね。')+'</p></div><div class="ijin-mission-panel"><h4>自分の学びにつなげよう</h4><p>'+esc(r.transfer)+'</p><p class="ijin-note">答えは一つではありません。</p></div>';
 }
 function setConnectionAnswer(rows,id,value,answers){const row=rows.find(r=>r.id===id);if(!row||!/^[012]$/.test(value))return false;answers.set(id,Number(value));return true;}
 function currentLinks(){return validConnections(LINK_ROWS,LINK_KINDS,byId);}
+const LINK_TRAILS = [
+  {
+    "id": "science-learning",
+    "title": "科学を学び、次の世代へ",
+    "description": "講演から学んだ研究者の本が、未来の発明家へ届く。",
+    "steps": [
+      "davy-faraday",
+      "candle"
+    ],
+    "reflection": "学ぶ人が、今度は誰かに教える人になる。あなたなら何を伝えたい？"
+  },
+  {
+    "id": "medicine",
+    "title": "医学研究を受け継ぐ",
+    "description": "国を越えた学びから、新しい研究者を育てるまで。",
+    "steps": [
+      "koch-kitasato",
+      "kitasato-shiga"
+    ],
+    "reflection": "研究の成果だけでなく、研究する人を育てることにはどんな価値があるかな？"
+  },
+  {
+    "id": "planetary",
+    "title": "惑星の観測から重力の法則へ",
+    "description": "観測記録、法則、理由の説明をつないで考えよう。",
+    "steps": [
+      "brahe-kepler",
+      "kepler-newton"
+    ],
+    "reflection": "観察・規則・理由を、自分の理科の学習でも区別してみよう。"
+  }
+];
+function validTrails(trails,rows){
+ const byId=new Map(rows.map(r=>[r.id,r])),seen=new Set();
+ return trails.filter(t=>{
+  if(!t||!/^[a-z][a-z0-9-]{0,50}$/.test(t.id)||seen.has(t.id)||![t.title,t.description,t.reflection].every(x=>typeof x==='string'&&x.trim())||!Array.isArray(t.steps)||t.steps.length<2||t.steps.length>5||new Set(t.steps).size!==t.steps.length)return false;
+  const edges=t.steps.map(id=>byId.get(id));if(edges.some(r=>!r||!['mentor','book','research'].includes(r.kind)))return false;
+  if(edges.some((r,i)=>i>0&&edges[i-1].to!==r.from))return false;
+  const persons=[edges[0].from,...edges.map(r=>r.to)];if(new Set(persons).size!==persons.length)return false;
+  seen.add(t.id);return true;
+ });
+}
+function trailCardsHtml(trails,rows,people,answers,esc){
+ const byId=new Map(rows.map(r=>[r.id,r]));
+ return '<section class="ijin-trail-hub"><h3>発見のリレー</h3><p>3人以上を順にたどって、知識が受け継がれた道筋を学ぼう。</p><div class="ijin-link-list">'+trails.map(t=>{
+ const edges=t.steps.map(id=>byId.get(id)),names=[edges[0].from,...edges.map(r=>r.to)].map(id=>people.get(id)?.name||'');
+ const n=edges.filter(r=>answers.get(r.id)===r.correct).length;
+ return '<button type="button" class="ijin-link-card ijin-trail-card" data-trail-open="'+esc(t.id)+'"><strong>'+esc(t.title)+'</strong><span class="ijin-link-names">'+names.map(esc).join(' → ')+'</span><small>'+esc(t.description)+'</small><small>このページの正解 '+n+' / '+edges.length+'</small></button>';
+ }).join('')+'</div><p class="ijin-note">矢印は資料で確認した学びや研究成果の継承を示します。全員が直接交流したという意味ではありません。回答はページを開いている間だけ保持します。</p></section>';
+}
+function trailStepHtml(t,rows,kinds,people,active,answers,esc,portrait,renderConnection){
+ const byId=new Map(rows.map(r=>[r.id,r])),edges=t.steps.map(id=>byId.get(id)),i=t.steps.indexOf(active);
+ if(i<0||edges.some(r=>!r))return '';
+ const n=edges.filter(r=>answers.get(r.id)===r.correct).length;
+ const peopleIds=[edges[0].from,...edges.map(r=>r.to)];
+ const ribbon='<ol class="ijin-trail-path" aria-label="発見のリレーの流れ">'+peopleIds.map((id,j)=>'<li'+(j===i||j===i+1?' class="is-current"':'')+'><strong>'+esc(people.get(id).name)+'</strong>'+(j<edges.length?'<small>'+esc(kinds[edges[j].kind].connector)+'</small>':'')+'</li>').join('')+'</ol>';
+ const steps='<div class="ijin-trail-steps" role="group" aria-label="リレーの区間">'+edges.map((r,j)=>'<button type="button" data-trail-step="'+j+'" aria-pressed="'+(i===j)+'">'+(j+1)+' '+esc(kinds[r.kind].label)+(answers.get(r.id)===r.correct?' ✓':'')+'</button>').join('')+'</div>';
+ const header='<button type="button" class="ijin-secondary" data-action="trail-back">← 発見のリレー一覧</button><h3>'+esc(t.title)+'</h3><p>区間 '+(i+1)+' / '+edges.length+'　正解 '+n+' / '+edges.length+'</p>'+ribbon+steps;
+ const body=renderConnection(rows,kinds,people,'all',active,answers,esc,portrait).replace('<button type="button" class="ijin-secondary" data-action="link-list">← 人物相関図に戻る</button>','');
+ const footer='<div class="ijin-trail-steps">'+(i>0?'<button type="button" data-trail-step="'+(i-1)+'">前の区間</button>':'')+(i<edges.length-1?'<button type="button" data-trail-step="'+(i+1)+'">次の区間へ →</button>':'<button type="button" data-action="trail-back">リレー一覧へ</button>')+'</div>'+(i===edges.length-1?'<div class="ijin-mission-panel"><h4>リレーを振り返ろう</h4><p>'+esc(t.reflection)+'</p><p class="ijin-note">正解数は学習の途中経過です。答えが分からないときは資料を読み返してみよう。</p></div>':'');
+ return header+body+footer;
+}
+function trailStepId(t,raw){return t&&/^[0-4]$/.test(raw)&&Number(raw)<t.steps.length?t.steps[Number(raw)]:null;}
+function currentTrails(){return validTrails(LINK_TRAILS,currentLinks());}
 function renderNav(){
  const c=IJIN_COURSES.find(x=>x.id===state.grade);
  const u=c?.units.find(x=>x.id===state.unit)||c?.units[0];
  let content='';
- if(view==='links'){content=connectionsHtml(currentLinks(),LINK_KINDS,byId,linkGroup,activeLink,linkAnswers,esc,renderPersonPortrait);}
+ if(view==='links'){const rows=currentLinks(),trails=currentTrails(),t=trails.find(x=>x.id===activeTrail);content=t?trailStepHtml(t,rows,LINK_KINDS,byId,activeLink,linkAnswers,esc,renderPersonPortrait,connectionsHtml):(!activeLink?trailCardsHtml(trails,rows,byId,linkAnswers,esc):'')+connectionsHtml(rows,LINK_KINDS,byId,linkGroup,activeLink,linkAnswers,esc,renderPersonPortrait);}
  else if(view==='scenes'){content=sceneCatalogHtml(currentSceneRows(),sceneGroup,esc,renderPersonPortrait);}
  else if(view==='source'){content=sourceHubHtml(SOURCE_LAB_CASES,SOURCE_PAIRS,byId,activeSourcePair,sourcePairAnswers,esc,renderPersonPortrait);}
  else if(view==='birth'){content=birthGalleryHtml();}
@@ -549,7 +730,7 @@ function renderNav(){
  '<button type="button" data-action="unknown" class="ijin-secondary">何から学べばいい？</button>'+
  (birthAPI?'<button type="button" class="ijin-birth-entry" data-action="birth"><strong>時代別肖像ギャラリー</strong><small>同じ頃に生まれた人を見つける</small></button>':'')+
  '<button type="button" class="ijin-scene-entry" data-action="scenes"><strong>歴史の現場を探検する</strong><small>研究室・発明・美術を場面から学ぶ</small></button>'+
- '<button type="button" class="ijin-link-entry" data-action="links"><strong>時代をつなぐ人物相関図</strong><small>師弟・共同研究・本を通じた学び</small></button>'+
+ '<button type="button" class="ijin-link-entry" data-action="links"><strong>時代をつなぐ人物相関図</strong><small>発見のリレー・師弟・共同研究</small></button>'+
  '<button type="button" class="ijin-birth-entry" data-action="source"><strong>資料探偵ミッション</strong><small>根拠を見つける・二人を読み比べる</small></button>'+
  (missionAPI?'<button type="button" class="ijin-mission-entry" data-action="mission"><strong>人生の転機を読み解く</strong><small>発見の理由を選び、出来事を並べる｜'+missionAPI.missions.filter(m=>state.missions[m.id]?.completed&&state.missions[m.id]?.timelineDone).length+'/'+missionAPI.missions.length+' 完了</small></button>':'')+'<div class="ijin-recs">'+content+'</div>'+
  '<details class="ijin-adults"><summary>先生・保護者の方／学習記録の管理</summary><p>人物の挑戦・工夫・協力者を読み比べ、根拠のある感想をまとめます。既存の本文・人物像には出典の確認が必要な内容もあります。調べ学習では一次資料と照合してください。</p><p>音声：VOICEVOX:四国めたん（ノーマル）。準備済み音声だけを再生します。</p><p id="ijin-save-status">'+(storageOK?'学習記録はこの端末だけに保存します。':'端末に保存できません。')+'</p><div class="ijin-adult-actions"><button type="button" data-action="export">記録を保存する（JSON）</button><button type="button" data-action="reset">この端末の記録を消す</button></div></details>';
@@ -558,8 +739,10 @@ function renderNav(){
 function scrollToList(){listStart.scrollIntoView({block:'start',behavior:'auto'});const input=document.getElementById('search-input');input?.focus({preventScroll:true});}
 nav.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||!nav.contains(b))return;
- if(b.dataset.linkGroup){if(b.dataset.linkGroup!=='all'&&!Object.hasOwn(LINK_KINDS,b.dataset.linkGroup))return;linkGroup=b.dataset.linkGroup;activeLink='';view='links';renderNav();nav.querySelector('[data-link-group="'+linkGroup+'"]')?.focus({preventScroll:true});return;}
- if(b.dataset.linkOpen){if(!currentLinks().some(r=>r.id===b.dataset.linkOpen))return;activeLink=b.dataset.linkOpen;view='links';renderNav();focusSourceHeading();return;}
+ if(b.dataset.trailOpen){const t=currentTrails().find(x=>x.id===b.dataset.trailOpen);if(!t)return;activeTrail=t.id;activeLink=t.steps[0];view='links';renderNav();focusSourceHeading();return;}
+ if(b.hasAttribute('data-trail-step')){const t=currentTrails().find(x=>x.id===activeTrail),id=trailStepId(t,b.dataset.trailStep);if(!id)return;activeLink=id;renderNav();focusSourceHeading();return;}
+ if(b.dataset.linkGroup){if(b.dataset.linkGroup!=='all'&&!Object.hasOwn(LINK_KINDS,b.dataset.linkGroup))return;linkGroup=b.dataset.linkGroup;activeLink='';activeTrail='';view='links';renderNav();nav.querySelector('[data-link-group="'+linkGroup+'"]')?.focus({preventScroll:true});return;}
+ if(b.dataset.linkOpen){if(!currentLinks().some(r=>r.id===b.dataset.linkOpen))return;activeTrail='';activeLink=b.dataset.linkOpen;view='links';renderNav();focusSourceHeading();return;}
  if(b.dataset.linkPerson){const r=currentLinks().find(x=>x.id===activeLink);if(r&&[r.from,r.to].includes(b.dataset.linkPerson))openDetail(b.dataset.linkPerson);return;}
  if(b.hasAttribute('data-link-answer')){if(setConnectionAnswer(currentLinks(),activeLink,b.dataset.linkAnswer,linkAnswers)){renderNav();nav.querySelector('[data-link-answer="'+b.dataset.linkAnswer+'"]')?.focus({preventScroll:true});}return;}
  if(b.dataset.sceneGroup){if(!['all','science','history','art','other'].includes(b.dataset.sceneGroup))return;sceneGroup=b.dataset.sceneGroup;view='scenes';renderNav();nav.querySelector('[data-scene-group="'+sceneGroup+'"]')?.focus({preventScroll:true});return;}
@@ -581,8 +764,8 @@ nav.addEventListener('click',e=>{
  if(b.dataset.unit){state.unit=b.dataset.unit;view='course';persist();renderNav();nav.querySelector('[data-unit="'+state.unit+'"]')?.focus();return;}
  switch(b.dataset.action){
  case 'free':scrollToList();break;
- case 'links':linkGroup='all';activeLink='';view='links';renderNav();focusSourceHeading();break;
- case 'link-list':activeLink='';view='links';renderNav();focusSourceHeading();break;
+ case 'links':linkGroup='all';activeLink='';activeTrail='';view='links';renderNav();focusSourceHeading();break;
+ case 'trail-back':case 'link-list':activeTrail='';activeLink='';view='links';renderNav();focusSourceHeading();break;
  case 'scenes':view='scenes';sceneGroup='all';renderNav();focusSourceHeading();break;
  case 'source':case 'source-list':activeSourcePair='';view='source';renderNav();focusSourceHeading();break;
  case 'birth':view='birth';renderNav();nav.querySelector('[data-birth-era]')?.focus();break;
@@ -596,7 +779,7 @@ nav.addEventListener('click',e=>{
  case 'read':view='read';renderNav();nav.querySelector('[data-action="read"]')?.focus();break;
  case 'unknown':{if(!state.grade)state.grade='g12';state.unit='';view='course';persist();renderNav();nav.querySelector('.ijin-recs')?.scrollIntoView({block:'nearest'});nav.querySelector('[data-unit]')?.focus({preventScroll:true});break;}
  case 'export':{const blob=new Blob([JSON.stringify({version:1,...state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='ijin-learning.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break;}
- case 'reset':if(window.confirm('この端末の学年・読んだ話・気になる人物・メモを消しますか？')){state=clean(null);sourcePairAnswers.clear();activeSourcePair='';linkAnswers.clear();activeLink='';linkGroup='all';view='course';persist();renderNav();renderGrid();}break;
+ case 'reset':if(window.confirm('この端末の学年・読んだ話・気になる人物・メモを消しますか？')){state=clean(null);sourcePairAnswers.clear();activeSourcePair='';linkAnswers.clear();activeLink='';activeTrail='';linkGroup='all';view='course';persist();renderNav();renderGrid();}break;
  }
 });
 const oldRenderCard=renderCard;
@@ -876,7 +1059,7 @@ function bindMetanControls(person,episodes){
  if(evidence){const section=document.createElement('section');section.className='ijin-evidence';section.innerHTML='<h3>資料からたしかめよう</h3><h4>'+esc(evidence.title)+'</h4><p>'+esc(evidence.summary)+'</p><p><strong>考えてみよう：</strong>'+esc(evidence.question)+'</p><details><summary>考え方のヒントを見る</summary><p>'+esc(evidence.answer)+'</p></details><h4>調べるための資料</h4><ul>'+evidence.sources.map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.name)+'</a></li>').join('')+'</ul><p class="ijin-note">資料の確認日：2026-12-09。人物の全エピソードの史実確認を完了したという意味ではありません。</p>';detailSection.append(section);}
  const sourceLab=createSourceLab(person.id,document,SOURCE_LAB_CASES);if(sourceLab)detailSection.append(sourceLab);
  const connected=currentLinks().filter(r=>r.from===person.id||r.to===person.id);
- if(connected.length){const section=document.createElement('section');section.className='ijin-related';section.innerHTML='<h3>この人物からつながる学び</h3><p>資料に基づく関係と学習上の比較を区別しています。</p><div class="ijin-link-list">'+connected.map(r=>'<button type="button" class="ijin-secondary" data-detail-link="'+esc(r.id)+'">'+esc(LINK_KINDS[r.kind].label)+'｜'+esc(byId.get(r.from===person.id?r.to:r.from).name)+'<small> '+esc(r.title)+'</small></button>').join('')+'</div>';section.addEventListener('click',e=>{const b=e.target.closest('[data-detail-link]');if(!b||!connected.some(r=>r.id===b.dataset.detailLink))return;linkGroup='all';activeLink=b.dataset.detailLink;view='links';closeDetail();focusSourceHeading();});detailSection.append(section);}
+ if(connected.length){const section=document.createElement('section');section.className='ijin-related';section.innerHTML='<h3>この人物からつながる学び</h3><p>資料に基づく関係と学習上の比較を区別しています。</p><div class="ijin-link-list">'+connected.map(r=>'<button type="button" class="ijin-secondary" data-detail-link="'+esc(r.id)+'">'+esc(LINK_KINDS[r.kind].label)+'｜'+esc(byId.get(r.from===person.id?r.to:r.from).name)+'<small> '+esc(r.title)+'</small></button>').join('')+'</div>';section.addEventListener('click',e=>{const b=e.target.closest('[data-detail-link]');if(!b||!connected.some(r=>r.id===b.dataset.detailLink))return;linkGroup='all';activeTrail='';activeLink=b.dataset.detailLink;view='links';closeDetail();focusSourceHeading();});detailSection.append(section);}
  const personMissions=missionAPI?.missions.filter(m=>m.personId===person.id)||[];
  if(personMissions.length){const section=document.createElement('section');section.className='ijin-mission-panel';section.innerHTML='<h3>この人物の転機を考える</h3>';personMissions.forEach(m=>{const b=document.createElement('button');b.type='button';b.className='ijin-secondary';b.textContent=m.title+' に挑戦';b.addEventListener('click',()=>{closeDetail();startMission(m.id);});section.append(b);});detailSection.append(section);}
  const note=document.createElement('section');note.className='ijin-inquiry';note.innerHTML='<h3>この人から学んだこと</h3><p>本文を根拠に、自分の言葉で考えてみよう。</p><label>① どんなことに取り組んだ？<textarea maxlength="500" rows="3"></textarea></label><label>② どんなくふうや協力があった？<textarea maxlength="500" rows="3"></textarea></label><label>③ 今の自分や社会につながることは？<textarea maxlength="500" rows="3"></textarea></label><p class="ijin-note">名前などの個人情報は書かないでね。メモは端末内にだけ保存します。</p><div class="ijin-adult-actions"><button type="button" data-note="save">メモを保存する</button><button type="button" data-note="print">印刷する</button></div><p role="status" class="ijin-note" data-note="status"></p>';

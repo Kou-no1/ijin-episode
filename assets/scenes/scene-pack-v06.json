@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "pack": "scene-pack-v06",
+  "packageName": "ijin_scene_pack_v06.zip",
+  "entries": [
+    {
+      "version": 1,
+      "sceneId": "N29-02",
+      "episodeId": "N29-02",
+      "personId": "N29",
+      "title": "葛飾応為から学ぶ 夜の光と影",
+      "generator": "GPT Images",
+      "generationId": "18214fad-1204-42b6-93d7-c56699a260da",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "kind": "historical_reconstruction",
+      "caption": "AIによる江戸の夜の架空の書物屋を描いた学習用イラスト。葛飾応為の作品そのものでも、実際の吉原の情景を復元した史料でもありません。原作は美術館の資料で鑑賞しましょう。",
+      "alt": "架空の江戸の夜の通り。店先の提灯と格子の奥の明かり、暗い人物の輪郭、青みがかった遠い通りが描かれている。",
+      "original": {
+        "path": "assets/scenes/N29-02/original.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2584716,
+        "sha256": "ec298669d601aa8bb909eb01e9cafb4a4ce43659fe8a9920bc1bdb475c888d3b"
+      },
+      "main": {
+        "path": "assets/scenes/N29-02/scene-main.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 426880,
+        "sha256": "4c7508f65d7e4e09aae715b3c726d9b6efdddc16e7f84b77692fc008485e8551"
+      },
+      "points": [
+        {
+          "id": "lantern",
+          "title": "提灯（ちょうちん）",
+          "short": "光のもとを見つける",
+          "description": "提灯の明かりが、近くの壁や地面を照らしています。絵を見るときは、まず光がどこから来るかを探してみましょう。応為の実際の作品にも複数の光源が描かれています。",
+          "cropBox": [
+            334,
+            215,
+            532,
+            484
+          ],
+          "asset": {
+            "path": "assets/scenes/N29-02/crop-lantern.webp",
+            "width": 198,
+            "height": 269,
+            "bytes": 18798,
+            "sha256": "53c389bbe6b038579ff37a029345de61111ef3827250f7384f1a387163094509"
+          }
+        },
+        {
+          "id": "lit",
+          "title": "光に照らされた面",
+          "short": "明るい場所を比べる",
+          "description": "店の中の本や棚には暖かい色の光が当たっています。明るい面と暗い面の違いが、ものの形や奥行きを伝える手がかりになります。",
+          "cropBox": [
+            773,
+            365,
+            1045,
+            657
+          ],
+          "asset": {
+            "path": "assets/scenes/N29-02/crop-lit.webp",
+            "width": 272,
+            "height": 292,
+            "bytes": 30730,
+            "sha256": "f4205955028fd3a569df60e6b780dd324574fb15b50d313ac9d47a2b2a72b073"
+          }
+        },
+        {
+          "id": "silhouette",
+          "title": "影になった人の形",
+          "short": "輪郭を読み取る",
+          "description": "人物は暗く描かれていますが、輪郭から姿勢が分かります。逆光のように、背景が明るく人物が暗いと、シルエットが目立ちます。原作にも影になった人物が描かれています。",
+          "cropBox": [
+            460,
+            266,
+            779,
+            963
+          ],
+          "asset": {
+            "path": "assets/scenes/N29-02/crop-silhouette.webp",
+            "width": 319,
+            "height": 697,
+            "bytes": 47662,
+            "sha256": "5777a5fd650734ca12fcb2f7a10939bf35cc25274f9d2fe8895fa2c9e03079c8"
+          }
+        },
+        {
+          "id": "contrast",
+          "title": "夜の明暗の対比",
+          "short": "暗さと明るさを比べる",
+          "description": "遠くの通りは青みがかった暗い色、店先は暖かい明るい色で表されています。暗い場所を残すと明かりがより目立ちます。色や明暗の使い方が夜の雰囲気を作ります。",
+          "cropBox": [
+            0,
+            257,
+            321,
+            815
+          ],
+          "asset": {
+            "path": "assets/scenes/N29-02/crop-contrast.webp",
+            "width": 321,
+            "height": 558,
+            "bytes": 37144,
+            "sha256": "528917f230ee365b70e1f1eee4e4a8734371fe0ea117a46ed2343a8081c987a2"
+          }
+        }
+      ],
+      "question": {
+        "prompt": "夜の絵で、光が当たる場所をより印象的に見せるには、どんな工夫が役立つでしょう？",
+        "options": [
+          "すべての場所を同じ明るさにする",
+          "明るい部分と暗い部分を比べて描く",
+          "暗い部分をすべて消してしまう"
+        ],
+        "correct": 1,
+        "explanation": "光が当たる部分と影を描き分けると、光の位置やものの形、夜の雰囲気が伝わります。明暗の対比は応為の作品を読み解く手がかりの一つです。"
+      },
+      "references": [
+        {
+          "name": "太田記念美術館：葛飾応為「吉原格子先之図」作品解説（原作を見る）",
+          "url": "https://www.ukiyoe-ota-muse.jp/collection/list05/"
+        },
+        {
+          "name": "太田記念美術館：肉筆画の魅力",
+          "url": "https://www.ukiyoe-ota-muse.jp/yoshiwarakoushi/"
+        },
+        {
+          "name": "太田記念美術館：夜景の系譜（2026年展覧会）",
+          "url": "https://www.ukiyoe-ota-muse.jp/katsushikaoi2026/"
+        }
+      ],
+      "reviewNotes": "学習画は原作の構図を複製せず、架空の書物屋で明暗を観察する別の場面。原作は吉原遊廓の情景を描いた肉筆画で、書物屋の絵ではありません。美術館の解説では提灯や室内の明かり、影の人物、三つの提灯に隠された署名が確認できます。原作の署名をこの学習画に探させないこと。衣装・建物・小道具は史料と未照合。正式な史実・権利審査は未実施。"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "pack": "portrait-pack-v0801",
+  "packageName": "ijin_portrait_pack_v0801.zip",
+  "status": "review_pending",
+  "entries": [
+    {
+      "personId": "N07",
+      "name": "山中伸弥",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/N07/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "fd3a51133602de9fbbffd0a42f46c4f009c009957d6c758d6faad4e99a4d6b76"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/N07/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "sha256": "971b7f2bc645eaa56f9c95426e0ce7ee8c4bb67ac4a451fd7eb137f263b60a8b",
+          "bytes": 209704
+        },
+        "thumb": {
+          "path": "assets/portraits/N07/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "sha256": "4d5a75520b1c77038e08900634d2e7427536aec0947c15f2797780487fcda3bd",
+          "bytes": 7754
+        },
+        "card": {
+          "path": "assets/portraits/N07/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "sha256": "fa85efde9db82a8c53fc8a5fe5e1bbb07198d4ed8197f36b5e33658af908bf0f",
+          "bytes": 38240
+        }
+      }
+    }
+  ]
+}

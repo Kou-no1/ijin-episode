@@ -219,3 +219,17 @@
 @media(max-width:480px){.ijin-album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ijin-card-album-summary{grid-template-columns:1fr}.ijin-card-album-summary>div{display:flex;align-items:baseline;justify-content:space-between;gap:6px}.ijin-card-portrait{aspect-ratio:1/1}.ijin-card-body h4{font-size:15px}}
 @media(max-width:330px){.ijin-album-grid{grid-template-columns:1fr}.ijin-card-paging{gap:4px}}
 @media print{.ijin-card-detail-note{display:none!important}}
+
+/* Album search: explicit submit so Japanese IME input is not interrupted. */
+.ijin-card-search{margin:14px 0;padding:12px;border:1px solid #cdbd9e;border-radius:12px;background:#f9f4e8}
+.ijin-card-search label{display:block;font-size:14px;font-weight:700;line-height:1.5;margin-bottom:8px}
+.ijin-card-search>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:stretch}
+.ijin-card-search input{width:100%;min-width:0;min-height:48px;padding:8px 10px;border:1px solid #9a8353;border-radius:9px;background:#fffdf8;color:#24344d;font:inherit;font-size:16px}
+.ijin-card-search input:focus-visible{outline:3px solid #946400;outline-offset:2px}
+.ijin-card-search button{min-height:48px;padding:8px 10px;font-size:14px}
+.ijin-card-search button[type=submit]{background:#24344d;color:#fff;border-color:#24344d}
+.ijin-card-extras{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.ijin-card-extras:empty{display:none}
+.ijin-card-extras button{font-size:13px;line-height:1.4;min-height:48px;overflow-wrap:anywhere}
+.ijin-card-filters button strong{font-size:14px;line-height:1.4}
+@media(max-width:420px){.ijin-card-search>div{grid-template-columns:1fr 1fr}.ijin-card-search input{grid-column:1/-1}.ijin-card-search button{width:100%}}

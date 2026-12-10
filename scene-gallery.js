@@ -15,6 +15,14 @@ function resolve(registry,id,preview=false){
  if(!Array.isArray(s.references)||!s.references.length||s.references.some(r=>!r||!nonempty(r.name)||!/^https:\/\//.test(r.url||'')))return null;
  return s;
 }
+function pointBounds(s,p){
+ const o=s?.original,m=s?.main,b=p?.cropBox;
+ if(!o||!m||!Array.isArray(b)||b.length!==4||!b.every(Number.isInteger))return null;
+ const w=o.width,h=o.height;if(![w,h,m.width,m.height].every(n=>Number.isInteger(n)&&n>0)||Math.abs(m.width*h-m.height*w)>Math.max(w,h))return null;
+ const [x,y,X,Y]=b;if(x<0||y<0||X>w||Y>h||X<=x||Y<=y||p.asset?.width!==X-x||p.asset?.height!==Y-y)return null;
+ return {left:x/w*100,top:y/h*100,width:(X-x)/w*100,height:(Y-y)/h*100,cx:(x+X)/2/w*100,cy:(y+Y)/2/h*100};
+}
+function observationProgress(total,seen){return Array.from({length:total},(_,i)=>seen.has(i)).filter(Boolean).length;}
 function create(registry,id,options={}){
  const s=resolve(registry,id,options.preview===true);if(!s)return null;
  const doc=options.document||root.document;if(!doc)return null;
@@ -23,13 +31,34 @@ function create(registry,id,options={}){
  const url=a=>options.preview===true&&typeof options.assetUrl==='function'?options.assetUrl(a.path):a.path;
  function image(a,alt){const figure=el('figure','ijin-scene-figure'),img=el('img','ijin-scene-image');img.alt=alt;img.width=a.width;img.height=a.height;img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>{img.hidden=true;figure.append(el('p','ijin-scene-note','画像を読み込めませんでした。説明文で学習できます。'));},{once:true});img.src=url(a);figure.append(img);return figure;}
  section.append(el('h4','',s.title));if(s.status!=='approved')section.append(el('p','ijin-scene-note','開発レビュー用・試作／未承認'));
- section.append(image(s.main,s.alt),el('p','ijin-scene-note',s.caption),el('h5','','絵の中のくふうを見つけよう'));
- const controls=el('div','ijin-scene-controls'),panel=el('div','ijin-scene-panel');controls.setAttribute('role','group');controls.setAttribute('aria-label','くわしく見る場所');
- const buttons=[];function show(i){const p=s.points[i];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));panel.replaceChildren(el('h5','',p.title),image(p.asset,p.title+'の切り出し'),el('p','',p.description),el('p','ijin-scene-note','原画の一部（'+p.asset.width+'×'+p.asset.height+'px）を表示しています。'));}
- s.points.forEach((p,i)=>{const b=el('button','ijin-scene-point',(i+1)+'　'+p.short);b.type='button';b.addEventListener('click',()=>show(i));buttons.push(b);controls.append(b);});section.append(controls,panel);show(0);
+ const stage=el('div','ijin-scene-stage'),mainFigure=image(s.main,s.alt),mainImg=mainFigure.querySelector('img');
+ const overlay=el('div','ijin-scene-hotspots');overlay.hidden=true;overlay.setAttribute('role','group');overlay.setAttribute('aria-label','絵の中の観察ポイント');
+ const frame=el('div','ijin-scene-bounds');frame.hidden=true;frame.setAttribute('aria-hidden','true');overlay.append(frame);stage.append(mainFigure,overlay);
+ section.append(stage,el('p','ijin-scene-note',s.caption),el('h5','','絵の中のくふうを見つけよう'),el('p','ijin-scene-note','絵の番号または下のボタンを押すと、詳しい部分を観察できます。'));
+ const controls=el('div','ijin-scene-controls'),panel=el('div','ijin-scene-panel'),progress=el('p','ijin-scene-note');controls.setAttribute('role','group');controls.setAttribute('aria-label','くわしく見る場所');progress.setAttribute('role','status');
+ const buttons=[],pins=[],positions=s.points.map(p=>pointBounds(s,p)),seen=new Set();let selected=-1;
+ function paint(){const n=observationProgress(s.points.length,seen);progress.textContent=n+' / '+s.points.length+' か所を開いた'+(n===s.points.length?'よ！ 次の問いも考えよう。':'よ。');buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===selected));b.textContent=(j+1)+'　'+s.points[j].short+(seen.has(j)?'（観察済み）':'');});pins.forEach((b,j)=>b?.setAttribute('aria-pressed',String(j===selected)));}
+ function show(i,mark=true){
+  if(!Number.isInteger(i)||i<0||i>=s.points.length)return;selected=i;if(mark)seen.add(i);const p=s.points[i],pos=positions[i];
+  frame.hidden=!pos;if(pos)for(const key of ['left','top','width','height'])frame.style[key]=pos[key]+'%';
+  const crop=image(p.asset,p.title+'の切り出し'),img=crop.querySelector('img');crop.classList.add('ijin-scene-crop');let expanded=false;
+  const zoom=el('button','ijin-scene-zoom','画像を拡大する');zoom.type='button';zoom.setAttribute('aria-pressed','false');
+  zoom.addEventListener('click',()=>{expanded=!expanded;crop.classList.toggle('is-expanded',expanded);zoom.textContent=expanded?'通常表示に戻す':'画像を拡大する';zoom.setAttribute('aria-pressed',String(expanded));if(!expanded){crop.scrollLeft=0;crop.scrollTop=0;}});
+  function unavailable(){expanded=false;zoom.disabled=true;zoom.setAttribute('aria-pressed','false');crop.classList.remove('is-expanded');zoom.textContent='画像は準備中';}
+  img.addEventListener('error',unavailable,{once:true});if(img.complete&&!img.naturalWidth)unavailable();
+  panel.replaceChildren(el('h5','',(i+1)+'　'+p.title),crop,zoom,el('p','',p.description),el('p','ijin-scene-note','原画の一部（'+p.asset.width+'×'+p.asset.height+'px）です。拡大しても原画以上の解像度にはなりません。'));paint();
+ }
+ s.points.forEach((p,i)=>{
+  const b=el('button','ijin-scene-point',(i+1)+'　'+p.short);b.type='button';b.addEventListener('click',()=>show(i));buttons.push(b);controls.append(b);
+  const pos=positions[i];if(!pos){pins.push(null);return;}const pin=el('button','ijin-scene-hotspot',String(i+1));pin.type='button';pin.setAttribute('aria-label',(i+1)+' '+p.short);pin.style.left=pos.cx+'%';pin.style.top=pos.cy+'%';pin.addEventListener('click',()=>{show(i);const h=panel.querySelector('h5');h.setAttribute('tabindex','-1');h.focus({preventScroll:true});panel.scrollIntoView?.({block:'nearest',behavior:'auto'});});pins.push(pin);overlay.append(pin);
+ });
+ function enable(){overlay.hidden=!pins.some(Boolean);}
+ mainImg.addEventListener('load',enable,{once:true});mainImg.addEventListener('error',()=>{overlay.hidden=true;},{once:true});if(mainImg.complete&&mainImg.naturalWidth>0)enable();
+ section.append(controls,progress,panel);show(0,false);
+ const observe=el('button','ijin-scene-observe','表示中の部分を観察したよ');observe.type='button';observe.addEventListener('click',()=>{if(selected>=0){seen.add(selected);paint();}});section.append(observe);
  const quiz=el('div','ijin-scene-quiz');quiz.append(el('h5','','考えてみよう'),el('p','',s.question.prompt));const choice=el('div','ijin-scene-controls'),feedback=el('p','ijin-scene-feedback','選んでみよう。');feedback.setAttribute('role','status');const answers=[];
- s.question.options.forEach((label,i)=>{const b=el('button','',label);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{answers.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));feedback.textContent=(i===s.question.correct?'正解！ ':'もう一度考えよう。 ')+s.question.explanation;});answers.push(b);choice.append(b);});quiz.append(choice,feedback);section.append(quiz);
+ s.question.options.forEach((label,i)=>{const b=el('button','',label);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{answers.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));feedback.textContent=i===s.question.correct?'正解！ '+s.question.explanation:'もう一度、観察ポイントや説明を読んで考えてみよう。';});answers.push(b);choice.append(b);});quiz.append(choice,feedback);section.append(quiz);
  const details=el('details','ijin-scene-sources');details.append(el('summary','','参考資料を見る'));const list=el('ul');for(const r of s.references){const li=el('li'),a=el('a','',r.name);a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);list.append(li);}details.append(list);section.append(details);return section;
 }
-const api={resolve,create};if(typeof module==='object'&&module.exports)module.exports=api;else root.IJIN_SCENE_GALLERY=api;
+const api={resolve,create,pointBounds,observationProgress};if(typeof module==='object'&&module.exports)module.exports=api;else root.IJIN_SCENE_GALLERY=api;
 })(typeof window==='object'?window:globalThis);

@@ -204,6 +204,7 @@ let state;try{state=clean(JSON.parse(localStorage.getItem(KEY)||'null'));}catch{
 let storageOK=true,view='course',lastFocus=null,lastY=0;
 let activeMission='',timelineOrder=[],timelineFeedback='';
 let activeSourcePair='';const sourcePairAnswers=new Map();
+let sceneGroup='all';
 let birthPeriod='',birthRegion='all',birthPage=1;
 const birthPageSize=18;
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}catch{storageOK=false;} const s=document.getElementById('ijin-save-status');if(s)s.textContent=storageOK?'学習記録はこの端末だけに保存します。':'端末に保存できません。記録はこの画面を閉じると消えることがあります。';}
@@ -245,11 +246,85 @@ function missionHtml(){
  return '<button type="button" data-action="mission-list" class="ijin-secondary">← ミッション一覧に戻る</button><h3>'+esc(p.name)+'｜'+esc(m.title)+'</h3><p class="ijin-note">資料に基づく学習問題。事実の順序や説明を考えます。</p><div class="ijin-mission-panel"><h4>1. 何が起きたのかな？</h4><p>'+esc(m.scenario)+'</p><button type="button" data-mission-read="'+esc(m.id)+'">本文と資料を読む</button><h4>2. 根拠を考えよう</h4><p>'+esc(m.prompt)+'</p><div class="ijin-mission-choices">'+m.choices.map(c=>'<button type="button" data-mission-answer="'+c.id+'" aria-pressed="'+(r.answer===c.id)+'">'+esc(c.label)+'</button>').join('')+'</div>'+(answered?'<div class="ijin-feedback" role="status"><strong>'+(correct?'✓ 根拠に合っています':'もう一度、資料と照らし合わせてみよう')+'</strong><p>'+esc(m.explanation)+'</p></div>':'')+'</div><div class="ijin-mission-panel"><h4>3. 出来事を古い順に並べよう</h4><p>出来事を押すと順番が決まります。選んだカードを押すと戻せます。</p><ol class="ijin-timeline-chosen">'+chosen.map(e=>'<li><button type="button" data-timeline-remove="'+e.id+'">'+esc(e.label)+'（取り消す）</button></li>').join('')+'</ol><div class="ijin-mission-choices">'+remaining.map(e=>'<button type="button" data-timeline-add="'+e.id+'">'+esc(e.label)+'</button>').join('')+'</div><button type="button" data-action="timeline-check" '+(allDone?'':'disabled')+'>順番をたしかめる</button><p class="ijin-feedback" role="status">'+esc(timelineFeedback)+'</p>'+(timelineFeedback.startsWith('✓')?'<ol class="ijin-verified-events">'+m.events.map(e=>'<li><strong>'+esc(e.year)+'</strong> '+esc(e.label)+'</li>').join('')+'</ol>':'')+'</div><button type="button" data-action="mission-next">次の転機を読む</button>';
 }
 function startMission(id){if(!missionAPI?.get(id))return;activeMission=id;timelineOrder=[];timelineFeedback='';view='mission';renderNav();const h=nav.querySelector('.ijin-recs h3');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});h.scrollIntoView({block:'start',behavior:'auto'});}}
+const SCENE_TOPICS = [
+  {
+    "id": "032-02",
+    "personId": "032",
+    "group": "history",
+    "label": "測量隊の仕事"
+  },
+  {
+    "id": "W07-02",
+    "personId": "W07",
+    "group": "science",
+    "label": "電磁誘導の実験"
+  },
+  {
+    "id": "W14-02",
+    "personId": "W14",
+    "group": "science",
+    "label": "周期表と未知の元素"
+  },
+  {
+    "id": "064-03",
+    "personId": "064",
+    "group": "history",
+    "label": "統計で社会を変える"
+  },
+  {
+    "id": "002-02",
+    "personId": "002",
+    "group": "science",
+    "label": "医学研究と人材育成"
+  },
+  {
+    "id": "N29-02",
+    "personId": "N29",
+    "group": "art",
+    "label": "夜の光と影"
+  },
+  {
+    "id": "N16-02",
+    "personId": "N16",
+    "group": "science",
+    "label": "電池の発明を支える工夫"
+  }
+];
+function sceneCatalog(topics,people,episodes,registry,api){
+ const out=[],seen=new Set();
+ const epById=new Map(episodes.map(e=>[e.id,e]));
+ const ids=[...topics,...Object.keys(registry||{}).filter(id=>!topics.some(t=>t.id===id)).map(id=>({id,personId:id.split('-')[0],group:'other',label:''}))];
+ for(const t of ids){
+  if(!/^(?:\d{3}|[A-Z]\d{2})-\d{2}$/.test(t.id)||seen.has(t.id))continue;
+  const person=people.get(t.personId),ep=epById.get(t.id);
+  if(!person||!ep||ep.personId!==person.id)continue;
+  const scene=api?.resolve(registry,t.id)||null;
+  // Unknown entries are shown only if they have passed the public resolver.
+  if(!scene&&!topics.some(x=>x.id===t.id))continue;
+  seen.add(t.id);out.push({...t,person,ep,scene});
+ }
+ return out;
+}
+function sceneCatalogHtml(rows,group,esc,portrait){
+ const filters=[['all','すべて'],['science','科学と発明'],['history','歴史と社会'],['art','美術'],['other','その他']];
+ const filtered=group==='all'?rows:rows.filter(r=>r.group===group);
+ const approved=rows.filter(r=>r.scene).length;
+ const filterHtml=filters.filter(([id])=>id==='all'||rows.some(r=>r.group===id)).map(([id,label])=>'<button type="button" data-scene-group="'+esc(id)+'" aria-pressed="'+(group===id)+'">'+esc(label)+'</button>').join('');
+ const cards=filtered.map(r=>{
+  const label=r.label||r.ep.title||r.person.name;
+  const approved=!!r.scene;
+  const thumb=approved?'<div class="ijin-scene-card-thumb"><img data-scene-thumb src="'+esc(r.scene.main.path)+'" alt="'+esc(r.scene.alt)+'" width="'+r.scene.main.width+'" height="'+r.scene.main.height+'" loading="lazy" decoding="async"><p hidden class="ijin-note ijin-scene-missing">画像を読み込めません。本文は読めます。</p></div>':'<div class="ijin-scene-card-preview">'+portrait(r.person,100,true,'card')+'<span>場面イラスト準備中</span></div>';
+  return '<article class="ijin-compare-card ijin-scene-catalog-card">'+thumb+'<p class="ijin-scene-card-label">'+(approved?'AI再構成画・観察教材':'本文・資料')+'</p><h4>'+esc(r.person.name)+'</h4><p>'+esc(label)+'</p><button type="button" data-scene-episode="'+esc(r.id)+'" class="ijin-secondary">'+(approved?'場面を観察する':'エピソードを読む')+'</button></article>';
+ }).join('');
+ return '<h3>歴史の現場を探検する</h3><p>研究、発明、美術などの場面から、人々の工夫を見つけよう。</p><p class="ijin-note">公開できる観察イラスト '+approved+'件／学べる場面 '+rows.length+'件。イラストは史料写真ではありません。画像が準備中でも本文や資料を読めます。</p><div class="ijin-scene-filters" role="group" aria-label="場面のテーマ">'+filterHtml+'</div><div class="ijin-compare-grid ijin-scene-catalog-grid">'+(cards||'<p>このテーマの教材は準備中です。</p>')+'</div>';
+}
+function currentSceneRows(){return sceneCatalog(SCENE_TOPICS,byId,EPISODES,window.IJIN_SCENE_ASSETS,window.IJIN_SCENE_GALLERY);}
 function renderNav(){
  const c=IJIN_COURSES.find(x=>x.id===state.grade);
  const u=c?.units.find(x=>x.id===state.unit)||c?.units[0];
  let content='';
- if(view==='source'){content=sourceHubHtml(SOURCE_LAB_CASES,SOURCE_PAIRS,byId,activeSourcePair,sourcePairAnswers,esc,renderPersonPortrait);}
+ if(view==='scenes'){content=sceneCatalogHtml(currentSceneRows(),sceneGroup,esc,renderPersonPortrait);}
+ else if(view==='source'){content=sourceHubHtml(SOURCE_LAB_CASES,SOURCE_PAIRS,byId,activeSourcePair,sourcePairAnswers,esc,renderPersonPortrait);}
  else if(view==='birth'){content=birthGalleryHtml();}
  else if(view==='mission'){content=missionHtml();}
  else if(view==='compare'){content=compareHtml();}
@@ -265,13 +340,17 @@ function renderNav(){
  '<p class="ijin-note">学年別のおすすめです。学校の必修単元や学習順序を示すものではありません。</p>'+
  '<button type="button" data-action="unknown" class="ijin-secondary">何から学べばいい？</button>'+
  (birthAPI?'<button type="button" class="ijin-birth-entry" data-action="birth"><strong>時代別肖像ギャラリー</strong><small>同じ頃に生まれた人を見つける</small></button>':'')+
+ '<button type="button" class="ijin-scene-entry" data-action="scenes"><strong>歴史の現場を探検する</strong><small>研究室・発明・美術を場面から学ぶ</small></button>'+
  '<button type="button" class="ijin-birth-entry" data-action="source"><strong>資料探偵ミッション</strong><small>根拠を見つける・二人を読み比べる</small></button>'+
  (missionAPI?'<button type="button" class="ijin-mission-entry" data-action="mission"><strong>人生の転機を読み解く</strong><small>発見の理由を選び、出来事を並べる｜'+missionAPI.missions.filter(m=>state.missions[m.id]?.completed&&state.missions[m.id]?.timelineDone).length+'/'+missionAPI.missions.length+' 完了</small></button>':'')+'<div class="ijin-recs">'+content+'</div>'+
  '<details class="ijin-adults"><summary>先生・保護者の方／学習記録の管理</summary><p>人物の挑戦・工夫・協力者を読み比べ、根拠のある感想をまとめます。既存の本文・人物像には出典の確認が必要な内容もあります。調べ学習では一次資料と照合してください。</p><p>音声：VOICEVOX:四国めたん（ノーマル）。準備済み音声だけを再生します。</p><p id="ijin-save-status">'+(storageOK?'学習記録はこの端末だけに保存します。':'端末に保存できません。')+'</p><div class="ijin-adult-actions"><button type="button" data-action="export">記録を保存する（JSON）</button><button type="button" data-action="reset">この端末の記録を消す</button></div></details>';
+ if(view==='scenes')nav.querySelectorAll('img[data-scene-thumb]').forEach(img=>{const fallback=()=>{img.hidden=true;const note=img.nextElementSibling;if(note)note.hidden=false;};img.addEventListener('error',fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback();});
 }
 function scrollToList(){listStart.scrollIntoView({block:'start',behavior:'auto'});const input=document.getElementById('search-input');input?.focus({preventScroll:true});}
 nav.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||!nav.contains(b))return;
+ if(b.dataset.sceneGroup){if(!['all','science','history','art','other'].includes(b.dataset.sceneGroup))return;sceneGroup=b.dataset.sceneGroup;view='scenes';renderNav();nav.querySelector('[data-scene-group="'+sceneGroup+'"]')?.focus({preventScroll:true});return;}
+ if(b.dataset.sceneEpisode){const row=currentSceneRows().find(x=>x.id===b.dataset.sceneEpisode);if(!row)return;openDetail(row.person.id,row.id);if(row.scene){const target=detailSection.querySelector('[data-scene-id="'+row.id+'"] h4');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'auto'});}}return;}
  if(b.dataset.birthEra){birthPeriod=b.dataset.birthEra;birthPage=1;view='birth';renderNav();nav.querySelector('[data-birth-era="'+birthPeriod+'"]')?.focus({preventScroll:true});return;}
  if(b.dataset.birthRegion){birthRegion=b.dataset.birthRegion;birthPage=1;view='birth';renderNav();nav.querySelector('[data-birth-region="'+birthRegion+'"]')?.focus({preventScroll:true});return;}
  if(b.dataset.birthCompare){const id=b.dataset.birthCompare;if(!byId.has(id))return;if(state.compare.includes(id))state.compare=state.compare.filter(x=>x!==id);else if(state.compare.length<3)state.compare.push(id);persist();renderNav();nav.querySelector('[data-birth-compare="'+id+'"]')?.focus({preventScroll:true});return;}
@@ -289,6 +368,7 @@ nav.addEventListener('click',e=>{
  if(b.dataset.unit){state.unit=b.dataset.unit;view='course';persist();renderNav();nav.querySelector('[data-unit="'+state.unit+'"]')?.focus();return;}
  switch(b.dataset.action){
  case 'free':scrollToList();break;
+ case 'scenes':view='scenes';sceneGroup='all';renderNav();focusSourceHeading();break;
  case 'source':case 'source-list':activeSourcePair='';view='source';renderNav();focusSourceHeading();break;
  case 'birth':view='birth';renderNav();nav.querySelector('[data-birth-era]')?.focus();break;
  case 'birth-more':{const before=birthPage*birthPageSize;birthPage++;renderNav();nav.querySelectorAll('.ijin-birth-person [data-open]')[before]?.focus();break;}
@@ -321,7 +401,7 @@ openDetail=function(id,episodeId){
  oldOpen(id);
  const ep=epByPerson.get(id)?.find(e=>e.id===episodeId);const target=ep?detailSection.querySelector('[data-episode-id="'+ep.id+'"]')?.previousElementSibling:detailSection.querySelector('h2');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});if(ep)target.scrollIntoView({block:'start',behavior:'auto'});}
 };
-closeDetail=function(){oldClose();nav.hidden=false;listing.forEach(e=>e.hidden=false);renderNav();renderGrid();window.scrollTo({top:lastY,behavior:'auto'});if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else if(view==='source'){const id=lastFocus?.dataset?.sourcePerson;const target=id&&byId.has(id)?nav.querySelector('[data-source-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="source"]'))?.focus({preventScroll:true});}else nav.querySelector('[data-action="free"]')?.focus({preventScroll:true});};
+closeDetail=function(){oldClose();nav.hidden=false;listing.forEach(e=>e.hidden=false);renderNav();renderGrid();window.scrollTo({top:lastY,behavior:'auto'});if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else if(view==='scenes'){const id=lastFocus?.dataset?.sceneEpisode;const target=currentSceneRows().some(x=>x.id===id)?nav.querySelector('[data-scene-episode="'+id+'"]'):null;(target||nav.querySelector('[data-action="scenes"]'))?.focus({preventScroll:true});}else if(view==='source'){const id=lastFocus?.dataset?.sourcePerson;const target=id&&byId.has(id)?nav.querySelector('[data-source-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="source"]'))?.focus({preventScroll:true});}else nav.querySelector('[data-action="free"]')?.focus({preventScroll:true});};
 function trackFor(ep){const m=window.IJIN_VOICEVOX_AUDIO?.[ep.id];if(!m||m.voice!=='VOICEVOX:四国めたん'||m.style!=='ノーマル'||typeof m.hash!=='string'||!/^[a-f0-9]{64}$/.test(m.hash))return null;return m.file==='audio/'+ep.id+'-'+m.hash.slice(0,12)+'.mp3'?m:null;}
 /* 2026-12-10 v2.6: source literacy, hints and transfer; no storage schema change. */
 const SOURCE_LAB_CASES = {

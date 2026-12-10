@@ -209,6 +209,7 @@ let linkGroup='all',activeLink='',activeTrail='';const linkAnswers=new Map();
 let birthPeriod='',birthRegion='all',birthPage=1;
 let historyGroup='all',historyCentury='all',historyDecade='all',historyQuizIndex=0,historyQuizChoice='';
 let historyCompareIds=[],historyCompareOrigin='history';
+let collectionStatus='all',collectionRegion='all',collectionPageNumber=1;
 const birthPageSize=18;
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}catch{storageOK=false;} const s=document.getElementById('ijin-save-status');if(s)s.textContent=storageOK?'学習記録はこの端末だけに保存します。':'端末に保存できません。記録はこの画面を閉じると消えることがあります。';}
 const nav=document.createElement('section');nav.id='ijin-learning';nav.className='ijin-learning';nav.setAttribute('aria-label','学年と目的から学ぶ');
@@ -221,6 +222,43 @@ function similarPeople(p){
  const common=new Set(personTopics(p.id));const generic=new Set(['努力','挑戦','科学','研究','継続','忍耐','勇気','志']);
  return PEOPLE.filter(x=>x.id!==p.id).map(x=>{const shared=personTopics(x.id).filter(t=>common.has(t)&&!generic.has(t));return {p:x,score:shared.length*3+(x.field===p.field?2:0),shared};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.p.id.localeCompare(b.p.id)).slice(0,4);
 }
+function collectionModel(people,episodesByPerson,readIds){
+ const read=new Set(Array.isArray(readIds)?readIds:[]);
+ return people.map(p=>{
+  const eps=episodesByPerson.get(p.id)||[],readCount=eps.filter(e=>read.has(e.id)).length;
+  return {person:p,total:eps.length,readCount,status:eps.length===0?'empty':readCount===0?'unread':readCount===eps.length?'complete':'reading',firstUnread:eps.find(e=>!read.has(e.id))?.id||'',firstRead:eps.find(e=>read.has(e.id))?.id||'',first:eps[0]?.id||''};
+ });
+}
+function collectionFilter(rows,status,region){
+ return rows.filter(r=>(status==='all'||(status==='collected'?r.readCount>0:r.status===status))&&(region==='all'||(region==='japan'?r.person.country==='日本':r.person.country!=='日本')));
+}
+function collectionCounts(rows){
+ return {total:rows.length,collected:rows.filter(r=>r.readCount>0).length,complete:rows.filter(r=>r.status==='complete').length,reading:rows.filter(r=>r.status==='reading').length,unread:rows.filter(r=>r.status==='unread').length,empty:rows.filter(r=>r.status==='empty').length,episodes:rows.reduce((n,r)=>n+r.total,0),read:rows.reduce((n,r)=>n+r.readCount,0)};
+}
+function collectionPage(rows,page,size=24){
+ const n=Math.max(1,Math.ceil(rows.length/size));const current=Number.isInteger(page)?Math.min(n,Math.max(1,page)):1;
+ return {page:current,pages:n,items:rows.slice((current-1)*size,current*size),first:rows.length?(current-1)*size+1:0,last:Math.min(rows.length,current*size)};
+}
+
+function currentCollection(){return collectionModel(PEOPLE,epByPerson,state.read);}
+function collectionPortrait(p){
+ const api=window.IJIN_PORTRAITS,registry=window.IJIN_PORTRAIT_ASSETS;
+ const resolved=api?.resolve(registry,p.id,'card'),art=resolved&&api?.render(p,152,true,'card',registry);
+ if(art)return '<div class="ijin-card-portrait">'+art+'<small>'+esc(api.label(resolved.likeness))+'</small></div>';
+ return '<div class="ijin-card-portrait ijin-card-portrait--pending"><span aria-hidden="true">'+esc(Array.from(p.name||'?')[0]||'?')+'</span><small>肖像画は準備中</small></div>';
+}
+function collectionHtml(){
+ const rows=currentCollection(),counts=collectionCounts(rows),scoped=collectionFilter(rows,collectionStatus,collectionRegion),page=collectionPage(scoped,collectionPageNumber);
+ const statuses=[['all','すべて',counts.total],['collected','読んだ人物',counts.collected],['reading','読みかけ',counts.reading],['complete','全話を読んだ',counts.complete],['unread','まだ読んでいない',counts.unread]];
+ const regions=[['all','すべての地域'],['japan','日本'],['foreign','海外・その他']];
+ const filters='<div class="ijin-card-filters" role="group" aria-label="読む進み具合">'+statuses.map(([id,label,n])=>'<button type="button" data-card-status="'+id+'" aria-pressed="'+(collectionStatus===id)+'"><strong>'+label+'</strong><small>'+n+'人</small></button>').join('')+'</div><div class="ijin-card-filters" role="group" aria-label="地域">'+regions.map(([id,label])=>'<button type="button" data-card-region="'+id+'" aria-pressed="'+(collectionRegion===id)+'">'+label+'</button>').join('')+'</div>';
+ const summary='<div class="ijin-card-album-summary"><div><strong>'+counts.collected+' / '+counts.total+'人</strong><small>1話以上読んだ人物</small></div><div><strong>'+counts.read+' / '+counts.episodes+'話</strong><small>読んだよの記録</small></div><div><strong>'+counts.complete+'人</strong><small>全話を読んだ人物</small></div></div><progress class="ijin-card-progress" max="'+Math.max(1,counts.total)+'" value="'+counts.collected+'" aria-label="読んだ人物の記録"></progress><p class="ijin-note">カードは「読んだよ」の記録から自動で表示されます。読むだけで内容を理解したと判定するものではありません。まだ読んでいない人物も自由に開けます。</p>';
+ const cards=page.items.map(r=>{const p=r.person,record=r.status==='complete'?'全'+r.total+'話を読んだ':r.status==='reading'?r.readCount+' / '+r.total+'話 読んだ':r.status==='empty'?'本文準備中':'まだ読んでいない';const action=r.status==='complete'?'読み返す':r.status==='reading'?'続きを読む':'人物を読む';
+  return '<article class="ijin-album-card" data-card-state="'+r.status+'"><div class="ijin-card-kicker"><span>人物 '+esc(p.id)+'</span><span>'+esc(record)+'</span></div>'+collectionPortrait(p)+'<div class="ijin-card-body"><h4>'+(p.nameHtml||esc(p.name))+'</h4><p>'+esc(p.field||'分野未分類')+'</p><p class="ijin-note">'+esc(p.years||'年代不詳')+'｜'+esc(p.country||'地域不詳')+'</p><progress max="'+Math.max(1,r.total)+'" value="'+r.readCount+'" aria-label="'+esc(p.name+'の読んだ話 '+r.readCount+'/'+r.total)+'"></progress><button type="button" data-card-open="'+esc(p.id)+'">'+action+' ›</button></div></article>';}).join('');
+ const paging='<div class="ijin-card-paging"><button type="button" data-card-page="prev" '+(page.page===1?'disabled':'')+'>← 前のページ</button><span role="status">'+page.page+' / '+page.pages+'</span><button type="button" data-card-page="next" '+(page.page===page.pages?'disabled':'')+'>次のページ →</button></div>';
+ return '<h3>わたしの偉人カード帳</h3><p>出会った人を並べて、読んだ話をもう一度見てみよう。</p>'+summary+filters+'<h4>人物カード '+page.first+'〜'+page.last+' / '+scoped.length+'人</h4>'+(cards?'<div class="ijin-album-grid">'+cards+'</div>'+paging:'<p>この条件の人物はまだいません。別の条件を選んでみよう。</p>')+'<p class="ijin-note">人物カードの番号は図鑑内のIDです。人物の順位や価値を示すものではありません。読了の記録は端末内だけに保存されます。</p>';
+}
+
 function birthGalleryHtml(){
  if(!birthAPI)return '<h3>時代別肖像ギャラリー</h3><p>準備中です。</p>';
  const pool=PEOPLE.filter(p=>birthRegion==='all'||(birthRegion==='japan'?p.country==='日本':p.country!=='日本'));
@@ -981,6 +1019,7 @@ function renderNav(){
  else if(view==='mission'){content=missionHtml();}
  else if(view==='compare'){content=compareHtml();}
  else if(view==='saved'){content='<h3>気になる人物</h3>'+(state.saved.length?state.saved.map(id=>personButton(id)).join(''):'<p>まだありません。人物のページで気になるボタンを押してね。</p>');}
+ else if(view==='collection'){content=collectionHtml();}
  else if(view==='read'){const ids=[...new Set(EPISODES.filter(e=>state.read.includes(e.id)).map(e=>e.personId))];content='<h3>読んだ人物</h3>'+(ids.length?ids.map(id=>personButton(id)).join(''):'<p>読んだ話に「読んだよ」をつけてみよう。</p>');}
  else if(c){content='<h3>'+esc(c.label)+'：何を学ぶ？</h3><p>'+esc(c.description)+'</p><div class="ijin-unit-grid">'+c.units.map(x=>'<button type="button" data-unit="'+x.id+'" aria-pressed="'+(u?.id===x.id)+'"><strong>'+esc(x.label)+'</strong><small>'+esc(x.description)+'</small></button>').join('')+'</div>'+(u?'<h3>まずはここから</h3><p>'+esc(u.description)+'</p>'+u.ids.map(id=>personButton(id)).join(''):'');}
  else{content='<p>学年を選ぶと、おすすめの人物と学び方が出てくるよ。学年を選ばず自由にさがしても大丈夫。</p>';}
@@ -988,6 +1027,7 @@ function renderNav(){
  '<div class="ijin-actions"><button type="button" data-action="free"><strong>自由に人物をさがす</strong><small>'+PEOPLE.length+'人の図鑑へ</small></button><button type="button" data-action="today"><strong>今日の人物を読む</strong><small>新しい出会い</small></button>'+
  (state.last?'<button type="button" data-open="'+esc(state.last)+'"><strong>つづきから</strong><small>'+esc(byId.get(state.last).name)+'</small></button>':'')+
  '<button type="button" data-action="saved"><strong>気になる人物</strong><small>'+state.saved.length+'人</small></button><button type="button" data-action="read"><strong>読んだ話</strong><small>'+state.read.length+' / '+EPISODES.length+'話</small></button><button type="button" data-action="compare"><strong>人物を読み比べる</strong><small>'+state.compare.length+' / 3人</small></button></div>'+
+ '<button type="button" class="ijin-album-entry" data-action="collection"><strong>わたしの偉人カード帳</strong><small>読んだ人物 '+collectionCounts(currentCollection()).collected+' / '+PEOPLE.length+'人｜人物を集めて読み返す</small></button>'+
  '<h3>何年生？</h3><div class="ijin-grades">'+IJIN_COURSES.map(x=>'<button type="button" data-grade="'+x.id+'" aria-pressed="'+(c?.id===x.id&&view==='course')+'">'+esc(x.label)+'</button>').join('')+'</div>'+
  '<p class="ijin-note">学年別のおすすめです。学校の必修単元や学習順序を示すものではありません。</p>'+
  '<button type="button" data-action="unknown" class="ijin-secondary">何から学べばいい？</button>'+
@@ -1011,6 +1051,10 @@ nav.addEventListener('click',e=>{
  if(b.hasAttribute('data-link-answer')){if(setConnectionAnswer(currentLinks(),activeLink,b.dataset.linkAnswer,linkAnswers)){renderNav();nav.querySelector('[data-link-answer="'+b.dataset.linkAnswer+'"]')?.focus({preventScroll:true});}return;}
  if(b.dataset.sceneGroup){if(!['all','science','history','art','other'].includes(b.dataset.sceneGroup))return;sceneGroup=b.dataset.sceneGroup;view='scenes';renderNav();nav.querySelector('[data-scene-group="'+sceneGroup+'"]')?.focus({preventScroll:true});return;}
  if(b.dataset.sceneEpisode){const row=currentSceneRows().find(x=>x.id===b.dataset.sceneEpisode);if(!row)return;openDetail(row.person.id,row.id);if(row.scene){const target=detailSection.querySelector('[data-scene-id="'+row.id+'"] h4');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'auto'});}}return;}
+ if(b.dataset.cardStatus){if(!['all','collected','reading','complete','unread'].includes(b.dataset.cardStatus))return;collectionStatus=b.dataset.cardStatus;collectionPageNumber=1;view='collection';renderNav();nav.querySelector('[data-card-status="'+collectionStatus+'"]')?.focus({preventScroll:true});return;}
+ if(b.dataset.cardRegion){if(!['all','japan','foreign'].includes(b.dataset.cardRegion))return;collectionRegion=b.dataset.cardRegion;collectionPageNumber=1;view='collection';renderNav();nav.querySelector('[data-card-region="'+collectionRegion+'"]')?.focus({preventScroll:true});return;}
+ if(b.dataset.cardPage){if(!['prev','next'].includes(b.dataset.cardPage))return;const current=collectionPage(collectionFilter(currentCollection(),collectionStatus,collectionRegion),collectionPageNumber);collectionPageNumber=Math.max(1,Math.min(current.pages,current.page+(b.dataset.cardPage==='next'?1:-1)));renderNav();const heading=nav.querySelector('.ijin-recs h4');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:'auto'});}return;}
+ if(b.dataset.cardOpen){const r=currentCollection().find(x=>x.person.id===b.dataset.cardOpen);if(r)openDetail(r.person.id,r.firstUnread||r.firstRead||r.first);return;}
  if(b.dataset.hcPerson){if(view!=='history-compare')return;historyCompareIds=historyCompareToggle(historyCompareIds,b.dataset.hcPerson,currentHistoryRows());renderNav();[...nav.querySelectorAll('[data-hc-person]')].find(x=>x.dataset.hcPerson===b.dataset.hcPerson)?.focus({preventScroll:true});return;}
  if(b.dataset.hcFromLink){const r=currentLinks().find(x=>x.id===b.dataset.hcFromLink);if(r&&historyCompareSelection([r.from,r.to],currentHistoryRows()).length===2)startHistoryCompare([r.from,r.to],'links');return;}
  if(b.dataset.hcLink){const r=currentLinks().find(x=>x.id===b.dataset.hcLink);if(view==='history-compare'&&r&&historyCompareIds.includes(r.from)&&historyCompareIds.includes(r.to)){linkGroup='all';activeTrail='';activeLink=r.id;view='links';renderNav();focusSourceHeading();}return;}
@@ -1053,10 +1097,11 @@ nav.addEventListener('click',e=>{
  case 'today':{const unseen=PEOPLE.filter(p=>(epByPerson.get(p.id)||[]).some(ep=>!state.read.includes(ep.id)));const pool=unseen.length?unseen:PEOPLE;openDetail(pool[Math.floor(Math.random()*pool.length)].id);break;}
  case 'compare':view='compare';renderNav();nav.querySelector('[data-action="compare"]')?.focus();break;
  case 'saved':view='saved';renderNav();nav.querySelector('[data-action="saved"]')?.focus();break;
+ case 'collection':collectionStatus='all';collectionRegion='all';collectionPageNumber=1;view='collection';renderNav();focusSourceHeading();break;
  case 'read':view='read';renderNav();nav.querySelector('[data-action="read"]')?.focus();break;
  case 'unknown':{if(!state.grade)state.grade='g12';state.unit='';view='course';persist();renderNav();nav.querySelector('.ijin-recs')?.scrollIntoView({block:'nearest'});nav.querySelector('[data-unit]')?.focus({preventScroll:true});break;}
  case 'export':{const blob=new Blob([JSON.stringify({version:1,...state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='ijin-learning.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break;}
- case 'reset':if(window.confirm('この端末の学年・読んだ話・気になる人物・メモを消しますか？')){state=clean(null);sourcePairAnswers.clear();activeSourcePair='';linkAnswers.clear();activeLink='';activeTrail='';linkGroup='all';historyGroup='all';historyCentury='all';historyDecade='all';historyQuizIndex=0;historyQuizChoice='';historyCompareIds=[];historyCompareOrigin='history';view='course';persist();renderNav();renderGrid();}break;
+ case 'reset':if(window.confirm('この端末の学年・読んだ話・気になる人物・メモを消しますか？')){state=clean(null);sourcePairAnswers.clear();activeSourcePair='';linkAnswers.clear();activeLink='';activeTrail='';linkGroup='all';historyGroup='all';historyCentury='all';historyDecade='all';historyQuizIndex=0;historyQuizChoice='';historyCompareIds=[];historyCompareOrigin='history';collectionStatus='all';collectionRegion='all';collectionPageNumber=1;view='course';persist();renderNav();renderGrid();}break;
  }
 });
 const oldRenderCard=renderCard;
@@ -1076,7 +1121,7 @@ openDetail=function(id,episodeId){
  oldOpen(id);
  const ep=epByPerson.get(id)?.find(e=>e.id===episodeId);const target=ep?detailSection.querySelector('[data-episode-id="'+ep.id+'"]')?.previousElementSibling:detailSection.querySelector('h2');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});if(ep)target.scrollIntoView({block:'start',behavior:'auto'});}
 };
-closeDetail=function(){oldClose();nav.hidden=false;listing.forEach(e=>e.hidden=false);renderNav();renderGrid();window.scrollTo({top:lastY,behavior:'auto'});if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else if(view==='history'||view==='history-compare'){const id=lastFocus?.dataset?.historyEvent;const target=[...nav.querySelectorAll('[data-history-event]')].find(x=>x.dataset.historyEvent===id);(target||nav.querySelector('[data-action="history"]'))?.focus({preventScroll:true});}else if(view==='links'){const id=lastFocus?.dataset?.linkPerson;const target=id&&byId.has(id)?nav.querySelector('[data-link-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="links"]'))?.focus({preventScroll:true});}else if(view==='scenes'){const id=lastFocus?.dataset?.sceneEpisode;const target=currentSceneRows().some(x=>x.id===id)?nav.querySelector('[data-scene-episode="'+id+'"]'):null;(target||nav.querySelector('[data-action="scenes"]'))?.focus({preventScroll:true});}else if(view==='source'){const id=lastFocus?.dataset?.sourcePerson;const target=id&&byId.has(id)?nav.querySelector('[data-source-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="source"]'))?.focus({preventScroll:true});}else nav.querySelector('[data-action="free"]')?.focus({preventScroll:true});};
+closeDetail=function(){oldClose();nav.hidden=false;listing.forEach(e=>e.hidden=false);renderNav();renderGrid();window.scrollTo({top:lastY,behavior:'auto'});if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else if(view==='collection'){const id=lastFocus?.dataset?.cardOpen;const target=[...nav.querySelectorAll('[data-card-open]')].find(x=>x.dataset.cardOpen===id);(target||nav.querySelector('[data-action="collection"]'))?.focus({preventScroll:true});}else if(view==='history'||view==='history-compare'){const id=lastFocus?.dataset?.historyEvent;const target=[...nav.querySelectorAll('[data-history-event]')].find(x=>x.dataset.historyEvent===id);(target||nav.querySelector('[data-action="history"]'))?.focus({preventScroll:true});}else if(view==='links'){const id=lastFocus?.dataset?.linkPerson;const target=id&&byId.has(id)?nav.querySelector('[data-link-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="links"]'))?.focus({preventScroll:true});}else if(view==='scenes'){const id=lastFocus?.dataset?.sceneEpisode;const target=currentSceneRows().some(x=>x.id===id)?nav.querySelector('[data-scene-episode="'+id+'"]'):null;(target||nav.querySelector('[data-action="scenes"]'))?.focus({preventScroll:true});}else if(view==='source'){const id=lastFocus?.dataset?.sourcePerson;const target=id&&byId.has(id)?nav.querySelector('[data-source-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="source"]'))?.focus({preventScroll:true});}else nav.querySelector('[data-action="free"]')?.focus({preventScroll:true});};
 function notePrintHtml(person,values,esc){
  const titles=['① 取り組んだこと','② くふう・協力・根拠','③ 自分の生活や社会とのつながり'];
  return '<div class="ijin-print-header">まなびたね｜偉人エピソード図鑑　探究メモ・v2.7</div><h1>'+esc(person.name)+'</h1><p>'+esc(person.years||'')+'　'+esc(person.country||'')+'</p><p>めあて：本文の事実をもとに、人物の工夫と自分の学びをつなげる。</p><div class="ijin-print-flow"><span>取り組み</span><b aria-hidden="true">→</b><span>工夫・根拠</span><b aria-hidden="true">→</b><span>自分の学び</span></div>'+titles.map((title,i)=>'<section class="ijin-print-box"><h2>'+title+'</h2>'+(typeof values[i]==='string'&&values[i].trim()?'<p class="ijin-print-response">'+esc(values[i])+'</p>':'<div class="ijin-print-lines">'+('<span></span>'.repeat(5))+'</div>')+'</section>').join('')+'<p class="ijin-print-footer">アプリの人物ページで本文・参考資料を確認しよう。氏名などの個人情報を入力する必要はありません。</p>';
@@ -1334,7 +1379,8 @@ function bindMetanControls(person,episodes){
  audio.addEventListener('ended',()=>{status.textContent='読み上げが終わりました。';try{audio.currentTime=0;}catch{}update();});
  audio.addEventListener('error',()=>{if(disposed||!loaded)return;failed=true;status.textContent='音声ファイルを読み込めません。話を選び直すか、本文を読んでください。';update();});
  warning.hidden=!!selected;warning.textContent='音声は準備中です。端末の別の声には切り替えません。本文は読めます。';
- episodes.forEach(ep=>{const body=detailSection.querySelector('[data-episode-id="'+ep.id+'"]');if(!body)return;const actions=document.createElement('div');actions.className='ijin-episode-actions';const b=document.createElement('button');b.type='button';b.textContent=trackFor(ep)?'この話を聞く':'音声準備中';b.disabled=!trackFor(ep);b.addEventListener('click',()=>{choose(ep);start();});const read=document.createElement('button');read.type='button';function paint(){const done=state.read.includes(ep.id);read.textContent=done?'✓ 読んだよ':'読んだよをつける';read.setAttribute('aria-pressed',String(done));}paint();read.addEventListener('click',()=>{state.read=state.read.includes(ep.id)?state.read.filter(x=>x!==ep.id):[...state.read,ep.id];persist();paint();});actions.append(b,read);body.after(actions);const scene=window.IJIN_SCENE_GALLERY?.create(window.IJIN_SCENE_ASSETS,ep.id);if(scene)actions.after(scene);});
+ episodes.forEach(ep=>{const body=detailSection.querySelector('[data-episode-id="'+ep.id+'"]');if(!body)return;const actions=document.createElement('div');actions.className='ijin-episode-actions';const b=document.createElement('button');b.type='button';b.textContent=trackFor(ep)?'この話を聞く':'音声準備中';b.disabled=!trackFor(ep);b.addEventListener('click',()=>{choose(ep);start();});const read=document.createElement('button');read.type='button';function paint(){const done=state.read.includes(ep.id);read.textContent=done?'✓ 読んだよ':'読んだよをつける';read.setAttribute('aria-pressed',String(done));}paint();read.addEventListener('click',()=>{state.read=state.read.includes(ep.id)?state.read.filter(x=>x!==ep.id):[...state.read,ep.id];persist();paint();updateAlbumNotice();});actions.append(b,read);body.after(actions);const scene=window.IJIN_SCENE_GALLERY?.create(window.IJIN_SCENE_ASSETS,ep.id);if(scene)actions.after(scene);});
+ const albumNotice=document.createElement('section');albumNotice.className='ijin-card-detail-note';albumNotice.innerHTML='<h3>偉人カード帳の記録</h3><p class="ijin-note" role="status"></p><button type="button" class="ijin-secondary">わたしの偉人カード帳を開く</button>';function updateAlbumNotice(){const n=episodes.filter(e=>state.read.includes(e.id)).length;albumNotice.querySelector('[role="status"]').textContent=episodes.length?n+' / '+episodes.length+'話を読んだ記録。読んだよをつけるとカード帳に反映されます。':'本文は準備中です。';}updateAlbumNotice();albumNotice.querySelector('button').addEventListener('click',()=>{collectionStatus='all';collectionRegion='all';collectionPageNumber=1;view='collection';closeDetail();focusSourceHeading();});detailSection.append(albumNotice);
  const evidence=window.IJIN_EVIDENCE?.[person.id];
  const toc=document.createElement('section');toc.className='ijin-contents';toc.innerHTML='<h3>読める話（'+episodes.length+'話）</h3><div class="ijin-toc"></div>';
  episodes.forEach(ep=>{const b=document.createElement('button');b.type='button';b.className='ijin-secondary';const target=detailSection.querySelector('[data-episode-id="'+ep.id+'"]');const reviewed=evidence?.reviewed?.includes(ep.id);b.textContent=(state.read.includes(ep.id)?'✓ ':'')+ep.title+(reviewed?'［資料確認］':'');b.addEventListener('click',()=>{const heading=target?.previousElementSibling;if(heading){heading.setAttribute('tabindex','-1');heading.scrollIntoView({block:'start',behavior:'auto'});heading.focus({preventScroll:true});}});toc.querySelector('.ijin-toc').append(b);});

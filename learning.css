@@ -184,3 +184,38 @@
 .ijin-learning .ijin-hc-connection{width:100%;text-align:left;margin:5px 0;padding:12px}
 @media(max-width:480px){.ijin-hc-picks{grid-template-columns:repeat(2,minmax(0,1fr))}.ijin-hc-uncertain{grid-template-columns:1fr}.ijin-hc-label{padding:6px;font-size:13px}.ijin-hc-table{min-width:480px}}
 @media(max-width:340px){.ijin-hc-picks button{flex-direction:column;text-align:center}.ijin-hc-labels{grid-template-columns:1fr}}
+
+/* Reading album: self-paced records, no rarity or time-limited rewards. */
+.ijin-learning .ijin-album-entry{display:block;width:100%;margin:12px 0;padding:14px;text-align:left;background:#eee7d4;min-height:76px;border-color:#9a8353}
+.ijin-album-entry strong{font-size:17px}
+.ijin-card-album-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 8px}
+.ijin-card-album-summary>div{min-width:0;border:1px solid #cdbd9e;border-radius:9px;background:#fffdf8;padding:10px;overflow-wrap:anywhere}
+.ijin-card-album-summary strong{display:block;font-size:18px;color:#24344d;font-variant-numeric:tabular-nums}
+.ijin-card-album-summary small{display:block;font-size:12px;line-height:1.5;margin-top:4px}
+.ijin-card-progress,.ijin-card-body progress{display:block;width:100%;height:10px;accent-color:#354968;margin:6px 0 10px}
+.ijin-card-filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ijin-card-filters button{flex:1 1 110px;min-height:48px;padding:8px 10px;text-align:center}
+.ijin-card-filters button small{font-size:12px}
+.ijin-album-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 16px}
+.ijin-album-card{display:flex;flex-direction:column;min-width:0;background:#fffdf8;border:1px solid #cdbd9e;border-radius:13px;overflow:hidden}
+.ijin-album-card[data-card-state="complete"]{border-color:#847043;box-shadow:inset 0 3px #847043}
+.ijin-album-card[data-card-state="reading"]{border-color:#81939e}
+.ijin-card-kicker{display:flex;justify-content:space-between;gap:5px;align-items:start;padding:8px;font-size:11px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.ijin-card-kicker>span:last-child{text-align:right;color:#51452c}
+.ijin-card-portrait{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:4/3;background:#ece5d7;margin:0 8px;padding:8px;border-radius:8px;min-width:0}
+.ijin-card-portrait .portrait-shell{width:min(100%,152px);height:auto;max-height:100%;min-height:0}
+.ijin-card-portrait .portrait-art{display:block;max-width:100%;height:auto;max-height:128px;object-fit:contain;margin:auto}
+.ijin-card-portrait small{font-size:10px;line-height:1.35;text-align:center;overflow-wrap:anywhere}
+.ijin-card-portrait--pending>span{display:grid;place-items:center;width:64px;height:64px;max-width:100%;border-radius:50%;border:1px solid #9b8c73;font:700 32px/1 serif;color:#4a4235;background:#f9f4e8}
+.ijin-card-body{padding:9px;flex:1;display:flex;flex-direction:column;min-width:0}
+.ijin-card-body h4{font-size:17px;line-height:1.55;margin:4px 0 3px;overflow-wrap:anywhere}
+.ijin-card-body p{font-size:13px;margin:3px 0;overflow-wrap:anywhere}
+.ijin-card-body progress{margin-top:auto;padding-top:0}
+.ijin-card-body button{width:100%;min-height:48px;font-size:14px;padding:8px 4px}
+.ijin-card-paging{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:10px 0}
+.ijin-card-paging button{font-size:14px;min-height:48px;padding:6px 4px}
+.ijin-card-detail-note{border:1px solid #cdbd9e;background:#f9f4e8;border-radius:12px;margin:16px 0;padding:12px}
+.ijin-card-detail-note h3{margin:0 0 6px}
+@media(max-width:480px){.ijin-album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ijin-card-album-summary{grid-template-columns:1fr}.ijin-card-album-summary>div{display:flex;align-items:baseline;justify-content:space-between;gap:6px}.ijin-card-portrait{aspect-ratio:1/1}.ijin-card-body h4{font-size:15px}}
+@media(max-width:330px){.ijin-album-grid{grid-template-columns:1fr}.ijin-card-paging{gap:4px}}
+@media print{.ijin-card-detail-note{display:none!important}}

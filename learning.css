@@ -63,3 +63,19 @@
 .ijin-birth-person small,.ijin-birth-person strong{overflow-wrap:anywhere;font-size:13px}.ijin-birth-person strong{font-size:16px}
 .ijin-birth-person .ijin-birth-compare{font-size:13px;padding:6px}
 @media(max-width:540px){.ijin-birth-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:360px){.ijin-era-grid{grid-template-columns:1fr}.ijin-birth-person{padding:5px}.ijin-birth-person strong{font-size:15px}}
+
+
+/* Historical scene gallery: published assets only, alternative reading paths. */
+.ijin-learning .ijin-scene-entry{display:block;width:100%;text-align:left;margin:12px 0;background:#24344d;color:#fff;border-color:#24344d;min-height:76px;padding:14px}
+.ijin-scene-filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.ijin-scene-filters button{flex:1 1 95px}
+.ijin-scene-catalog-card{display:flex;flex-direction:column;gap:7px;min-width:0;margin:0;padding:12px}
+.ijin-scene-catalog-card h4,.ijin-scene-catalog-card p{margin:0;overflow-wrap:anywhere}
+.ijin-scene-catalog-card button{margin-top:auto;width:100%;text-align:center}
+.ijin-scene-card-thumb{aspect-ratio:3/2;background:#eee4d2;border-radius:9px;overflow:hidden;display:grid;place-items:center}
+.ijin-scene-card-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.ijin-scene-card-preview{aspect-ratio:3/2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#f2e8d8;border-radius:9px;overflow:hidden;padding:6px}
+.ijin-scene-card-preview .portrait-shell{width:min(46%,78px);max-height:76%}.ijin-scene-card-preview .portrait-art{max-width:100%;height:auto}
+.ijin-scene-card-preview>span{font-size:12px;text-align:center;color:#524c42}
+.ijin-scene-card-label{font-size:12px!important;color:#635331;font-weight:700}
+.ijin-scene-missing{padding:8px;text-align:center}
+@media(max-width:430px){.ijin-scene-catalog-grid{grid-template-columns:1fr}}

@@ -805,11 +805,11 @@ function notePrintHtml(person,values,esc){
  return '<div class="ijin-print-header">まなびたね｜偉人エピソード図鑑　探究メモ・v2.7</div><h1>'+esc(person.name)+'</h1><p>'+esc(person.years||'')+'　'+esc(person.country||'')+'</p><p>めあて：本文の事実をもとに、人物の工夫と自分の学びをつなげる。</p><div class="ijin-print-flow"><span>取り組み</span><b aria-hidden="true">→</b><span>工夫・根拠</span><b aria-hidden="true">→</b><span>自分の学び</span></div>'+titles.map((title,i)=>'<section class="ijin-print-box"><h2>'+title+'</h2>'+(typeof values[i]==='string'&&values[i].trim()?'<p class="ijin-print-response">'+esc(values[i])+'</p>':'<div class="ijin-print-lines">'+('<span></span>'.repeat(5))+'</div>')+'</section>').join('')+'<p class="ijin-print-footer">アプリの人物ページで本文・参考資料を確認しよう。氏名などの個人情報を入力する必要はありません。</p>';
 }
 function printInquiry(person,values){
- const id='ijin-print-note';if(document.getElementById(id))return;
+ const id='ijin-print-note';const previous=document.getElementById(id);if(previous){previous.remove();document.body.classList.remove('ijin-printing-note');}
  const node=document.createElement('div');node.id=id;node.innerHTML=notePrintHtml(person,values,esc);
  const clean=()=>{document.body.classList.remove('ijin-printing-note');node.remove();window.removeEventListener('afterprint',clean);};
  document.body.append(node);document.body.classList.add('ijin-printing-note');window.addEventListener('afterprint',clean,{once:true});
- try{window.print();}finally{clean();}
+ try{window.print();}catch(error){clean();throw error;}
 }
 function trackFor(ep){const m=window.IJIN_VOICEVOX_AUDIO?.[ep.id];if(!m||m.voice!=='VOICEVOX:四国めたん'||m.style!=='ノーマル'||typeof m.hash!=='string'||!/^[a-f0-9]{64}$/.test(m.hash))return null;return m.file==='audio/'+ep.id+'-'+m.hash.slice(0,12)+'.mp3'?m:null;}
 /* 2026-12-10 v2.6: source literacy, hints and transfer; no storage schema change. */

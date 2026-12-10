@@ -207,6 +207,7 @@ let activeSourcePair='';const sourcePairAnswers=new Map();
 let sceneGroup='all';
 let linkGroup='all',activeLink='',activeTrail='';const linkAnswers=new Map();
 let birthPeriod='',birthRegion='all',birthPage=1;
+let historyGroup='all',historyDecade='all',historyQuizIndex=0,historyQuizChoice='';
 const birthPageSize=18;
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}catch{storageOK=false;} const s=document.getElementById('ijin-save-status');if(s)s.textContent=storageOK?'学習記録はこの端末だけに保存します。':'端末に保存できません。記録はこの画面を閉じると消えることがあります。';}
 const nav=document.createElement('section');nav.id='ijin-learning';nav.className='ijin-learning';nav.setAttribute('aria-label','学年と目的から学ぶ');
@@ -232,6 +233,67 @@ function birthGalleryHtml(){
  (items.length?'<div class="ijin-birth-grid">'+items.map(p=>'<article class="ijin-birth-person"><button type="button" data-open="'+esc(p.id)+'">'+renderPersonPortrait(p,136,true,'card')+'<strong>'+p.nameHtml+'</strong><small>'+esc(p.years)+'</small><small>'+esc(p.field)+'</small></button><button type="button" class="ijin-birth-compare" data-birth-compare="'+esc(p.id)+'" aria-pressed="'+state.compare.includes(p.id)+'" '+(!state.compare.includes(p.id)&&state.compare.length>=3?'disabled':'')+'>'+(state.compare.includes(p.id)?'✓ 比較に追加済み':'読み比べに追加')+'</button></article>').join('')+'</div>':'<p>この地域・年代の人物はありません。別の条件で探してね。</p>')+
  '<p class="ijin-note">表示 '+limit+' / '+n+'項目</p>'+(limit<n?'<button type="button" data-action="birth-more">続きを表示（最大18項目）</button>':'')+'<p class="ijin-note">読み比べ：'+state.compare.length+'/3人</p><button type="button" data-action="compare">選んだ人物を読み比べる</button>';
 }
+function timelineDate(raw){
+ const s=typeof raw==='string'?raw.trim():'';
+ let m=s.match(/^(\d{4})年$/);
+ if(m)return {kind:'exact',year:Number(m[1]),decade:Math.floor(Number(m[1])/10)*10};
+ m=s.match(/^(\d{4})年代(前半|後半)?$/);
+ if(m&&Number(m[1])%10===0)return {kind:'period',year:null,decade:Number(m[1])};
+ return {kind:'unplaced',year:null,decade:null};
+}
+function buildCrossTimeline(missions,evidence,people,episodes){
+ const rows=[],seen=new Set();
+ for(const m of missions||[]){
+  const source=evidence?.[m.personId];
+  if(!people.has(m.personId)||!episodes.get(m.personId)?.some(e=>e.id===m.episodeId)||!source?.reviewed?.includes(m.episodeId)||!Array.isArray(source.sources)||!source.sources.some(s=>typeof s.name==='string'&&/^https:\/\//.test(s.url||'')))continue;
+  for(const event of m.events||[]){
+   if(!event||typeof event.id!=='string'||typeof event.label!=='string'||!event.label.trim()||typeof event.year!=='string'||!event.year.trim())continue;
+   const id=m.id+'/'+event.id;
+   if(seen.has(id))continue;
+   seen.add(id);
+   rows.push({id,personId:m.personId,episodeId:m.episodeId,group:m.group,dateLabel:event.year,label:event.label,...timelineDate(event.year)});
+  }
+ }
+ return rows.sort((a,b)=>(a.decade??Infinity)-(b.decade??Infinity)||(a.year??Infinity)-(b.year??Infinity)||a.id.localeCompare(b.id));
+}
+function filterCrossTimeline(rows,group,decade){
+ return rows.filter(r=>(group==='all'||r.group===group)&&(decade==='all'||(decade==='unplaced'?r.decade===null:String(r.decade)===decade)));
+}
+function buildHistoryQuiz(rows){
+ const specs=[
+ ['turning-N05/event-3','turning-N14/event-2'],
+ ['turning-062/event-1','turning-066/event-2'],
+ ['turning-N03/event-2','turning-N17/event-1'],
+ ['turning-N18/event-3','turning-N13/event-4']
+ ];
+ const lookup=new Map(rows.map(r=>[r.id,r]));
+ return specs.map(ids=>ids.map(id=>lookup.get(id))).filter(p=>p.every(r=>r?.kind==='exact')&&p[0].year!==p[1].year&&p[0].personId!==p[1].personId).map(options=>({options,correct:options[0].year<options[1].year?options[0].id:options[1].id}));
+}
+
+function currentHistoryRows(){return buildCrossTimeline(missionAPI?.missions,window.IJIN_EVIDENCE,byId,epByPerson);}
+function historyEventHtml(r){
+ const p=byId.get(r.personId);
+ const date=r.kind==='exact'?'<time datetime="'+r.year+'">'+esc(r.dateLabel)+'</time>':'<span class="ijin-history-date">'+esc(r.dateLabel)+'</span>';
+ return '<article class="ijin-history-event"><div class="ijin-history-info">'+renderPersonPortrait(p,52,true)+'<div>'+date+'<strong>'+esc(p.name)+'</strong><p>'+esc(r.label)+'</p></div></div><button type="button" data-history-event="'+esc(r.id)+'" aria-label="'+esc(p.name+'：'+r.label+'の話を読む')+'">話を読む ›</button></article>';
+}
+function historyQuizHtml(rows){
+ const qs=buildHistoryQuiz(rows);if(!qs.length)return '';
+ const q=qs[historyQuizIndex%qs.length];
+ const selected=q.options.find(r=>r.id===historyQuizChoice),correct=selected?.id===q.correct;
+ const option=q.options.map(r=>'<button type="button" data-history-answer="'+esc(r.id)+'" aria-pressed="'+(selected?.id===r.id)+'"><strong>'+esc(byId.get(r.personId).name)+'</strong><small>'+esc(r.label)+'</small></button>').join('');
+ const result=correct?'✓ 正解！ '+q.options.slice().sort((a,b)=>a.year-b.year).map(r=>esc(r.dateLabel+'：'+r.label)).join(' → '):selected?'年表を見直して、もう一度考えよう。':'先に起きた出来事を選んでね。';
+ return '<section class="ijin-history-quiz"><h4>時代をくらべるミッション '+(historyQuizIndex%qs.length+1)+' / '+qs.length+'</h4><p>年表全体から出題。どちらの出来事が先かな？</p><div class="ijin-history-quiz-options" role="group" aria-label="先に起きた出来事">'+option+'</div><p class="ijin-history-quiz-result" role="status">'+result+'</p>'+(correct?'<button type="button" data-action="history-quiz-next">次の問題へ</button>':'')+'<p class="ijin-note">年の前後だけを問います。出来事の因果関係や人物の交流を意味しません。回答は保存しません。</p></section>';
+}
+function historyHtml(){
+ const rows=currentHistoryRows(),groups=['all',...new Set(rows.map(r=>r.group))],scoped=filterCrossTimeline(rows,historyGroup,'all');
+ const allDecades=[...new Set(rows.filter(r=>r.decade!==null).map(r=>r.decade))].sort((a,b)=>a-b);
+ const visible=filterCrossTimeline(rows,historyGroup,historyDecade),unplaced=visible.filter(r=>r.kind==='unplaced');
+ const bands=allDecades.map(d=>{const entries=visible.filter(r=>r.decade===d);if(!entries.length)return '';const exact=entries.filter(r=>r.kind==='exact'),period=entries.filter(r=>r.kind==='period');return '<section class="ijin-history-band"><h4>'+d+'年代</h4>'+exact.map(historyEventHtml).join('')+(period.length?'<p class="ijin-note">この年代の記録（特定の年・順序は示しません）</p>'+period.map(historyEventHtml).join(''):'')+'</section>';}).join('');
+ const filters='<div class="ijin-history-filters" role="group" aria-label="分野">'+groups.map(g=>'<button type="button" data-history-group="'+esc(g)+'" aria-pressed="'+(historyGroup===g)+'">'+esc(g==='all'?'全分野':g)+'</button>').join('')+'</div>';
+ const decades=['all',...allDecades.map(String),'unplaced'].map(d=>'<button type="button" data-history-decade="'+d+'" aria-pressed="'+(historyDecade===d)+'"><strong>'+(d==='all'?'全年代':d==='unplaced'?'年未確定':d+'年代')+'</strong><small>'+filterCrossTimeline(scoped,'all',d).length+'件</small></button>').join('');
+ return '<h3>時代を旅するビジュアル年表</h3><p>生まれた年ではなく、人物が関わる出来事を年代で読み比べよう。</p><p class="ijin-note">資料と照合済みの転機ミッションから '+new Set(rows.map(r=>r.personId)).size+'人・'+rows.length+'件を収録。掲載は一部です。年表は年代別の一覧で、時間間隔を縮尺どおりには示しません。同じ年の出来事の前後は未確認です。</p>'+filters+'<div class="ijin-history-decades" role="group" aria-label="年代">'+decades+'</div><p class="ijin-note" role="status">'+visible.length+'件を表示中</p>'+historyQuizHtml(rows)+(visible.length?bands+(unplaced.length?'<section class="ijin-history-unplaced"><h4>年を一つに決められない記録</h4><p class="ijin-note">「以降」「その後」など、年を特定できないため年表の位置に置いていません。</p>'+unplaced.map(historyEventHtml).join('')+'</section>':''):'<p>この分野・年代の記録はまだありません。別の条件を選んでね。</p>')+'<a class="ijin-worksheet-link" href="compare-worksheets.html" target="_blank" rel="noopener noreferrer">人物比較ワークで考える（A4）</a>';
+}
+
 function compareHtml(){
  const pp=state.compare.map(id=>byId.get(id)).filter(Boolean);
  const printLink='<a class="ijin-worksheet-link" href="compare-worksheets.html" target="_blank" rel="noopener noreferrer">2人の資料を読み比べる 学習プリント（4テーマ・児童用／解答用）</a>';
@@ -716,6 +778,7 @@ function renderNav(){
  else if(view==='scenes'){content=sceneCatalogHtml(currentSceneRows(),sceneGroup,esc,renderPersonPortrait);}
  else if(view==='source'){content=sourceHubHtml(SOURCE_LAB_CASES,SOURCE_PAIRS,byId,activeSourcePair,sourcePairAnswers,esc,renderPersonPortrait);}
  else if(view==='birth'){content=birthGalleryHtml();}
+ else if(view==='history'){content=historyHtml();}
  else if(view==='mission'){content=missionHtml();}
  else if(view==='compare'){content=compareHtml();}
  else if(view==='saved'){content='<h3>気になる人物</h3>'+(state.saved.length?state.saved.map(id=>personButton(id)).join(''):'<p>まだありません。人物のページで気になるボタンを押してね。</p>');}
@@ -730,6 +793,7 @@ function renderNav(){
  '<p class="ijin-note">学年別のおすすめです。学校の必修単元や学習順序を示すものではありません。</p>'+
  '<button type="button" data-action="unknown" class="ijin-secondary">何から学べばいい？</button>'+
  (birthAPI?'<button type="button" class="ijin-birth-entry" data-action="birth"><strong>時代別肖像ギャラリー</strong><small>同じ頃に生まれた人を見つける</small></button>':'')+
+ (missionAPI?'<button type="button" class="ijin-history-entry" data-action="history"><strong>時代を旅するビジュアル年表</strong><small>出来事を年代で比べる・先に起きたのはどっち？</small></button>':'')+
  '<button type="button" class="ijin-scene-entry" data-action="scenes"><strong>歴史の現場を探検する</strong><small>研究室・発明・美術を場面から学ぶ</small></button>'+
  '<button type="button" class="ijin-link-entry" data-action="links"><strong>時代をつなぐ人物相関図</strong><small>発見のリレー・師弟・共同研究</small></button>'+
  '<button type="button" class="ijin-birth-entry" data-action="source"><strong>資料探偵ミッション</strong><small>根拠を見つける・二人を読み比べる</small></button>'+
@@ -748,6 +812,10 @@ nav.addEventListener('click',e=>{
  if(b.hasAttribute('data-link-answer')){if(setConnectionAnswer(currentLinks(),activeLink,b.dataset.linkAnswer,linkAnswers)){renderNav();nav.querySelector('[data-link-answer="'+b.dataset.linkAnswer+'"]')?.focus({preventScroll:true});}return;}
  if(b.dataset.sceneGroup){if(!['all','science','history','art','other'].includes(b.dataset.sceneGroup))return;sceneGroup=b.dataset.sceneGroup;view='scenes';renderNav();nav.querySelector('[data-scene-group="'+sceneGroup+'"]')?.focus({preventScroll:true});return;}
  if(b.dataset.sceneEpisode){const row=currentSceneRows().find(x=>x.id===b.dataset.sceneEpisode);if(!row)return;openDetail(row.person.id,row.id);if(row.scene){const target=detailSection.querySelector('[data-scene-id="'+row.id+'"] h4');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'auto'});}}return;}
+ if(b.dataset.historyGroup){const groups=['all',...new Set(currentHistoryRows().map(r=>r.group))];if(!groups.includes(b.dataset.historyGroup))return;historyGroup=b.dataset.historyGroup;historyDecade='all';view='history';renderNav();[...nav.querySelectorAll('[data-history-group]')].find(x=>x.dataset.historyGroup===historyGroup)?.focus({preventScroll:true});return;}
+ if(b.dataset.historyDecade){const valid=['all','unplaced',...currentHistoryRows().filter(r=>r.decade!==null).map(r=>String(r.decade))];if(!valid.includes(b.dataset.historyDecade))return;historyDecade=b.dataset.historyDecade;view='history';renderNav();nav.querySelector('[data-history-decade="'+historyDecade+'"]')?.focus({preventScroll:true});return;}
+ if(b.dataset.historyEvent){const row=currentHistoryRows().find(r=>r.id===b.dataset.historyEvent);if(row)openDetail(row.personId,row.episodeId);return;}
+ if(b.dataset.historyAnswer){const qs=buildHistoryQuiz(currentHistoryRows());if(!qs.length)return;const q=qs[historyQuizIndex%qs.length];if(!q.options.some(r=>r.id===b.dataset.historyAnswer))return;historyQuizChoice=b.dataset.historyAnswer;renderNav();[...nav.querySelectorAll('[data-history-answer]')].find(x=>x.dataset.historyAnswer===historyQuizChoice)?.focus({preventScroll:true});return;}
  if(b.dataset.birthEra){birthPeriod=b.dataset.birthEra;birthPage=1;view='birth';renderNav();nav.querySelector('[data-birth-era="'+birthPeriod+'"]')?.focus({preventScroll:true});return;}
  if(b.dataset.birthRegion){birthRegion=b.dataset.birthRegion;birthPage=1;view='birth';renderNav();nav.querySelector('[data-birth-region="'+birthRegion+'"]')?.focus({preventScroll:true});return;}
  if(b.dataset.birthCompare){const id=b.dataset.birthCompare;if(!byId.has(id))return;if(state.compare.includes(id))state.compare=state.compare.filter(x=>x!==id);else if(state.compare.length<3)state.compare.push(id);persist();renderNav();nav.querySelector('[data-birth-compare="'+id+'"]')?.focus({preventScroll:true});return;}
@@ -769,6 +837,8 @@ nav.addEventListener('click',e=>{
  case 'trail-back':case 'link-list':activeTrail='';activeLink='';view='links';renderNav();focusSourceHeading();break;
  case 'scenes':view='scenes';sceneGroup='all';renderNav();focusSourceHeading();break;
  case 'source':case 'source-list':activeSourcePair='';view='source';renderNav();focusSourceHeading();break;
+ case 'history':historyGroup='all';historyDecade='all';historyQuizIndex=0;historyQuizChoice='';view='history';renderNav();focusSourceHeading();break;
+ case 'history-quiz-next':{const qs=buildHistoryQuiz(currentHistoryRows());if(qs.length){historyQuizIndex=(historyQuizIndex+1)%qs.length;historyQuizChoice='';renderNav();nav.querySelector('[data-history-answer]')?.focus({preventScroll:true});}break;}
  case 'birth':view='birth';renderNav();nav.querySelector('[data-birth-era]')?.focus();break;
  case 'birth-more':{const before=birthPage*birthPageSize;birthPage++;renderNav();nav.querySelectorAll('.ijin-birth-person [data-open]')[before]?.focus();break;}
  case 'mission':case 'mission-list':activeMission='';timelineOrder=[];timelineFeedback='';view='mission';renderNav();(nav.querySelector('[data-mission]')||nav.querySelector('[data-action="mission"]'))?.focus();break;
@@ -780,7 +850,7 @@ nav.addEventListener('click',e=>{
  case 'read':view='read';renderNav();nav.querySelector('[data-action="read"]')?.focus();break;
  case 'unknown':{if(!state.grade)state.grade='g12';state.unit='';view='course';persist();renderNav();nav.querySelector('.ijin-recs')?.scrollIntoView({block:'nearest'});nav.querySelector('[data-unit]')?.focus({preventScroll:true});break;}
  case 'export':{const blob=new Blob([JSON.stringify({version:1,...state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='ijin-learning.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break;}
- case 'reset':if(window.confirm('この端末の学年・読んだ話・気になる人物・メモを消しますか？')){state=clean(null);sourcePairAnswers.clear();activeSourcePair='';linkAnswers.clear();activeLink='';activeTrail='';linkGroup='all';view='course';persist();renderNav();renderGrid();}break;
+ case 'reset':if(window.confirm('この端末の学年・読んだ話・気になる人物・メモを消しますか？')){state=clean(null);sourcePairAnswers.clear();activeSourcePair='';linkAnswers.clear();activeLink='';activeTrail='';linkGroup='all';historyGroup='all';historyDecade='all';historyQuizIndex=0;historyQuizChoice='';view='course';persist();renderNav();renderGrid();}break;
  }
 });
 const oldRenderCard=renderCard;
@@ -800,7 +870,7 @@ openDetail=function(id,episodeId){
  oldOpen(id);
  const ep=epByPerson.get(id)?.find(e=>e.id===episodeId);const target=ep?detailSection.querySelector('[data-episode-id="'+ep.id+'"]')?.previousElementSibling:detailSection.querySelector('h2');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});if(ep)target.scrollIntoView({block:'start',behavior:'auto'});}
 };
-closeDetail=function(){oldClose();nav.hidden=false;listing.forEach(e=>e.hidden=false);renderNav();renderGrid();window.scrollTo({top:lastY,behavior:'auto'});if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else if(view==='links'){const id=lastFocus?.dataset?.linkPerson;const target=id&&byId.has(id)?nav.querySelector('[data-link-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="links"]'))?.focus({preventScroll:true});}else if(view==='scenes'){const id=lastFocus?.dataset?.sceneEpisode;const target=currentSceneRows().some(x=>x.id===id)?nav.querySelector('[data-scene-episode="'+id+'"]'):null;(target||nav.querySelector('[data-action="scenes"]'))?.focus({preventScroll:true});}else if(view==='source'){const id=lastFocus?.dataset?.sourcePerson;const target=id&&byId.has(id)?nav.querySelector('[data-source-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="source"]'))?.focus({preventScroll:true});}else nav.querySelector('[data-action="free"]')?.focus({preventScroll:true});};
+closeDetail=function(){oldClose();nav.hidden=false;listing.forEach(e=>e.hidden=false);renderNav();renderGrid();window.scrollTo({top:lastY,behavior:'auto'});if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else if(view==='history'){const id=lastFocus?.dataset?.historyEvent;const target=[...nav.querySelectorAll('[data-history-event]')].find(x=>x.dataset.historyEvent===id);(target||nav.querySelector('[data-action="history"]'))?.focus({preventScroll:true});}else if(view==='links'){const id=lastFocus?.dataset?.linkPerson;const target=id&&byId.has(id)?nav.querySelector('[data-link-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="links"]'))?.focus({preventScroll:true});}else if(view==='scenes'){const id=lastFocus?.dataset?.sceneEpisode;const target=currentSceneRows().some(x=>x.id===id)?nav.querySelector('[data-scene-episode="'+id+'"]'):null;(target||nav.querySelector('[data-action="scenes"]'))?.focus({preventScroll:true});}else if(view==='source'){const id=lastFocus?.dataset?.sourcePerson;const target=id&&byId.has(id)?nav.querySelector('[data-source-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="source"]'))?.focus({preventScroll:true});}else nav.querySelector('[data-action="free"]')?.focus({preventScroll:true});};
 function notePrintHtml(person,values,esc){
  const titles=['① 取り組んだこと','② くふう・協力・根拠','③ 自分の生活や社会とのつながり'];
  return '<div class="ijin-print-header">まなびたね｜偉人エピソード図鑑　探究メモ・v2.7</div><h1>'+esc(person.name)+'</h1><p>'+esc(person.years||'')+'　'+esc(person.country||'')+'</p><p>めあて：本文の事実をもとに、人物の工夫と自分の学びをつなげる。</p><div class="ijin-print-flow"><span>取り組み</span><b aria-hidden="true">→</b><span>工夫・根拠</span><b aria-hidden="true">→</b><span>自分の学び</span></div>'+titles.map((title,i)=>'<section class="ijin-print-box"><h2>'+title+'</h2>'+(typeof values[i]==='string'&&values[i].trim()?'<p class="ijin-print-response">'+esc(values[i])+'</p>':'<div class="ijin-print-lines">'+('<span></span>'.repeat(5))+'</div>')+'</section>').join('')+'<p class="ijin-print-footer">アプリの人物ページで本文・参考資料を確認しよう。氏名などの個人情報を入力する必要はありません。</p>';

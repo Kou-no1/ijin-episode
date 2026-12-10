@@ -1,10 +1,11 @@
-name: Import versioned portrait packs
+name: Import versioned portrait and scene packs
 on:
   push:
     branches:
       - rebuild/learning-metan-20261209
     paths:
       - 'ijin_portrait_pack_v*.zip'
+      - 'ijin_scene_pack_v01.zip'
 permissions:
   contents: write
 concurrency:
@@ -33,23 +34,29 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git branch --show-current)" = rebuild/learning-metan-20261209
-          git diff --name-only --diff-filter=AM -z "$BEFORE" "$AFTER" -- 'ijin_portrait_pack_v*.zip' > /tmp/ijin-packs
+          git diff --name-only --diff-filter=AM -z "$BEFORE" "$AFTER" -- 'ijin_portrait_pack_v*.zip' 'ijin_scene_pack_v01.zip' > /tmp/ijin-packs
           while IFS= read -r -d '' pack; do
             test -f "$pack"
-            python scripts/import-portrait-pack.py "$pack"
-            python scripts/import-portrait-pack.py "$pack" --import
+            if [[ "$pack" == ijin_scene_pack_v01.zip ]]; then
+              python scripts/import-scene-pack.py "$pack"
+              python scripts/import-scene-pack.py "$pack" --import
+            else
+              python scripts/import-portrait-pack.py "$pack"
+              python scripts/import-portrait-pack.py "$pack" --import
+            fi
           done < /tmp/ijin-packs
           python scripts/prepare-portraits.py --check
+          python scripts/import-scene-pack.py --check
       - name: Commit only verified draft folders
         shell: bash
         run: |
           set -euo pipefail
-          git add -- assets/portraits/
+          git add -- assets/portraits/ assets/scenes/
           if git diff --cached --quiet; then
             echo 'All draft folders already matched.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Import validated portrait pack (preserve review status)'
+          git commit -m 'Import validated visual assets (preserve review status)'
           git push origin HEAD:refs/heads/rebuild/learning-metan-20261209

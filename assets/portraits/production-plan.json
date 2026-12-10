@@ -22,7 +22,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v10.zip",
+      "draftPack": "ijin_portrait_pack_v11.zip",
       "draftOriginalSha256": "d8731cb6af9c7b6c32708730c50ea3bcb4d7a78afb6f9337862ef22075466d7a"
     },
     {
@@ -44,7 +44,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v10.zip",
+      "draftPack": "ijin_portrait_pack_v11.zip",
       "draftOriginalSha256": "33af5a27681d1c073f1eb5ecf379751b7e2fbc2c836cf1fbc1e685aea28c9341"
     },
     {
@@ -68,7 +68,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v10.zip",
+      "draftPack": "ijin_portrait_pack_v11.zip",
       "draftOriginalSha256": "0290e4dbe1fc1d0bbfa7794ffe4ca57abaf2d690113ed5db6b04918b6cf09bb7"
     },
     {
@@ -91,7 +91,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v10.zip",
+      "draftPack": "ijin_portrait_pack_v11.zip",
       "draftOriginalSha256": "4853d6c1214d41f0acee6a69c2e3dd665e0cc2d6cfba3a743a623284816bb9dc"
     },
     {
@@ -115,7 +115,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v10.zip",
+      "draftPack": "ijin_portrait_pack_v11.zip",
       "draftOriginalSha256": "03f13d919c362261d68e6fe7f09cfbfe598352063ede9ecb86d8456606b5f846"
     },
     {
@@ -139,7 +139,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v10.zip",
+      "draftPack": "ijin_portrait_pack_v11.zip",
       "draftOriginalSha256": "170c9e2dcad9d6af2658643152de24c53098bd6bc8a2363df6c8a2ed2826216d"
     },
     {
@@ -163,7 +163,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v10.zip",
+      "draftPack": "ijin_portrait_pack_v11.zip",
       "draftOriginalSha256": "fd3a51133602de9fbbffd0a42f46c4f009c009957d6c758d6faad4e99a4d6b76",
       "draftDeltaPack": "ijin_portrait_pack_v0801.zip"
     },
@@ -188,7 +188,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v10.zip",
+      "draftPack": "ijin_portrait_pack_v11.zip",
       "draftOriginalSha256": "fc6448cf30c599f61b7a73d2d597ec78d3979f13d5e5b5446b43c6fed425dbf9",
       "draftDeltaPack": "ijin_portrait_pack_v0901.zip"
     },
@@ -213,7 +213,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v10.zip",
+      "draftPack": "ijin_portrait_pack_v11.zip",
       "draftOriginalSha256": "e10f85f39ed6246aba4602568d783f5cecdfb18cacfba95fef46084b82931511",
       "draftDeltaPack": "ijin_portrait_pack_v1001.zip"
     },
@@ -226,15 +226,21 @@
       "generator": "GPT Images",
       "likeness": "modern_photo",
       "reference": {
-        "name": "東京大学：人物資料の確認候補",
-        "url": "https://www.u-tokyo.ac.jp/",
-        "status": "candidate_unverified"
+        "name": "東京大学理学系研究科・理学部：ノーベル賞展示",
+        "url": "https://www.s.u-tokyo.ac.jp/ja/gallery/nobelprize/",
+        "status": "source_page_located",
+        "additionalUrl": "https://www.u-tokyo.ac.jp/focus/ja/articles/t_z0508_00094.html",
+        "checkedAt": "2026-12-10"
       },
-      "notes": "公式肖像の照合は未実施。",
+      "notes": "東京大学の公開肖像と紹介ページを参照。白髪と洋装の単独再構成画。光電子増倍管を象徴する模型や研究ノートは演出で、観測装置の正確な復元ではない。容貌・権利の正式確認は未完了。",
       "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：小柴昌俊。20世紀後半の年配の男性研究者。スーツ、観測記録。 公式肖像の照合は未実施。",
       "rightsStatus": "pending_review",
       "original": null,
-      "derivatives": null
+      "derivatives": null,
+      "draftStatus": "generated_external_review_pending",
+      "draftPack": "ijin_portrait_pack_v11.zip",
+      "draftOriginalSha256": "649a695ffe044f610d226ca6f3c7e1003edc7ed11f040f2a73e871c11d8cef16",
+      "draftDeltaPack": "ijin_portrait_pack_v1101.zip"
     },
     {
       "personId": "N14",
@@ -245,11 +251,13 @@
       "generator": "GPT Images",
       "likeness": "modern_photo",
       "reference": {
-        "name": "東京大学宇宙線研究所：人物資料の確認候補",
-        "url": "https://www.icrr.u-tokyo.ac.jp/",
-        "status": "candidate_unverified"
+        "name": "東京大学理学系研究科・理学部：ノーベル賞展示",
+        "url": "https://www.s.u-tokyo.ac.jp/ja/gallery/nobelprize/",
+        "status": "source_page_located",
+        "additionalUrl": "https://www.icrr.u-tokyo.ac.jp/prwps/commemorative/nobel/index.html",
+        "checkedAt": "2026-12-10"
       },
-      "notes": "公式肖像の照合は未実施。",
+      "notes": "東京大学の公開肖像と受賞資料の参照先を確認。今回の生成は別人物の別案となったため不採用。梶田隆章の単独原画は未制作。",
       "prompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かし、写真偽装なし。実際の史料写真として扱わない。 人物：梶田隆章。現代の成人男性研究者。スーツ、観測ノート。 公式肖像の照合は未実施。",
       "rightsStatus": "pending_review",
       "original": null,
@@ -276,7 +284,7 @@
       "original": null,
       "derivatives": null,
       "draftStatus": "generated_external_review_pending",
-      "draftPack": "ijin_portrait_pack_v10.zip",
+      "draftPack": "ijin_portrait_pack_v11.zip",
       "draftOriginalSha256": "608b249e10bdb546bea6cbf7a2a5d3554e0b0b50783045f43cbc2feeab95f165"
     }
   ]

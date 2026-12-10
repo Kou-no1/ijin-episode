@@ -1,0 +1,404 @@
+{
+  "version": 1,
+  "pack": "portrait-pack-v11",
+  "packageName": "ijin_portrait_pack_v11.zip",
+  "status": "review_pending",
+  "entries": [
+    {
+      "personId": "032",
+      "name": "伊能忠敬",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/032/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "d8731cb6af9c7b6c32708730c50ea3bcb4d7a78afb6f9337862ef22075466d7a"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/032/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "bytes": 236856,
+          "sha256": "55c0370988c95c955446a3bfaf946dab2c2e5aabe9fc188f29b0dfccc38e5500"
+        },
+        "thumb": {
+          "path": "assets/portraits/032/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "bytes": 10508,
+          "sha256": "daada5e247c552a6484740993a0609a8a0f71bc1538aa36db43ea3db99ceed12"
+        },
+        "card": {
+          "path": "assets/portraits/032/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "bytes": 46428,
+          "sha256": "56e40e086f7ab7668f0a54454246478e6b3cca7443902a5e4cd24c3f24daf4db"
+        }
+      }
+    },
+    {
+      "personId": "002",
+      "name": "北里柴三郎",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/002/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "33af5a27681d1c073f1eb5ecf379751b7e2fbc2c836cf1fbc1e685aea28c9341"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/002/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "bytes": 202480,
+          "sha256": "79337bbf58669255f0e2447b39db6530590689b2ab167ed8d525f83a7333e268"
+        },
+        "thumb": {
+          "path": "assets/portraits/002/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "bytes": 8864,
+          "sha256": "69c93532b5f0b639c9cd3b3550ee93a97c453e919c265a479a386fdbc44bcd1b"
+        },
+        "card": {
+          "path": "assets/portraits/002/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "bytes": 36930,
+          "sha256": "b3a740a76cb421b7d48a604e305be0a17576806d34b0bce1c101721e8e874435"
+        }
+      }
+    },
+    {
+      "personId": "030",
+      "name": "渋沢栄一",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/030/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "0290e4dbe1fc1d0bbfa7794ffe4ca57abaf2d690113ed5db6b04918b6cf09bb7"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/030/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "sha256": "5cbbbf684f62ac08a576df0f37fc4702c9cf4971feb90560baa54edde863f7f1",
+          "bytes": 193618
+        },
+        "thumb": {
+          "path": "assets/portraits/030/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "sha256": "8498ced4e55b859dddb3f96d4c0dd2b39959129c5f64a87cc199164a559cfe5e",
+          "bytes": 7802
+        },
+        "card": {
+          "path": "assets/portraits/030/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "sha256": "7c9dfb16e3792395f0ce92a266754fc71e923df54d9d72cfee963f3ccc35d104",
+          "bytes": 32808
+        }
+      }
+    },
+    {
+      "personId": "064",
+      "name": "ナイチンゲール",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/064/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "4853d6c1214d41f0acee6a69c2e3dd665e0cc2d6cfba3a743a623284816bb9dc"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/064/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "sha256": "4b68bf429ee4bf7bdf74a9a89d7e4e010e1e180639f9e1b056f5c3d747156422",
+          "bytes": 221374
+        },
+        "thumb": {
+          "path": "assets/portraits/064/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "sha256": "4c35a9a2dd329768ab78c66e0e4f186df8430de863997115be929a1e5bf1128f",
+          "bytes": 10710
+        },
+        "card": {
+          "path": "assets/portraits/064/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "sha256": "91c766b195e4cfb849d7075b4295ecbf9186e455c81b62070846070aa26395a9",
+          "bytes": 46742
+        }
+      }
+    },
+    {
+      "personId": "062",
+      "name": "アンネ・フランク",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/062/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "03f13d919c362261d68e6fe7f09cfbfe598352063ede9ecb86d8456606b5f846"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/062/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "sha256": "cb84a17d75d02c42a2672ae8d148ee00b777810c102528b2fc4cfbdc09b0f06c",
+          "bytes": 212916
+        },
+        "thumb": {
+          "path": "assets/portraits/062/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "sha256": "043b8266f860356948897379216369c7725af798d106dad1cf57a5c5dded8dca",
+          "bytes": 10010
+        },
+        "card": {
+          "path": "assets/portraits/062/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "sha256": "c36b8631c0df7a9748d9b8ee3b48bf488a8897c1a99932ee9e35a37655d5e57e",
+          "bytes": 43618
+        }
+      }
+    },
+    {
+      "personId": "N29",
+      "name": "葛飾応為",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/N29/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "170c9e2dcad9d6af2658643152de24c53098bd6bc8a2363df6c8a2ed2826216d"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/N29/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "sha256": "1573dbc0de5d372054caa0828d77d607e1f8f6c6c2c50611c11c41c322560708",
+          "bytes": 235358
+        },
+        "thumb": {
+          "path": "assets/portraits/N29/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "sha256": "842317b55793b0ce613455bd291c1e440bdb3ab007888ba6db4d1c2a6db00dc1",
+          "bytes": 11104
+        },
+        "card": {
+          "path": "assets/portraits/N29/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "sha256": "cf58a5fc3ca036a85028d58993f161dd3e651c7ae517ff4b8bb5a45d36f44ae8",
+          "bytes": 48948
+        }
+      }
+    },
+    {
+      "personId": "066",
+      "name": "杉原千畝",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/066/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "608b249e10bdb546bea6cbf7a2a5d3554e0b0b50783045f43cbc2feeab95f165"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/066/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "sha256": "de0893f7e4a26ceacf863595f283742020f9370e553afed0e5caae0e4d0efefc",
+          "bytes": 204880
+        },
+        "thumb": {
+          "path": "assets/portraits/066/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "sha256": "a719cca6e2cf87112e79498e63922adfabc3ff933f7d38401966a157963624fa",
+          "bytes": 8164
+        },
+        "card": {
+          "path": "assets/portraits/066/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "sha256": "eb7b235128bc9650189895eca0fa8fffcff4c600bf0714ac18f7d3cb60a52a8f",
+          "bytes": 39600
+        }
+      }
+    },
+    {
+      "personId": "N07",
+      "name": "山中伸弥",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/N07/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "fd3a51133602de9fbbffd0a42f46c4f009c009957d6c758d6faad4e99a4d6b76"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/N07/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "sha256": "971b7f2bc645eaa56f9c95426e0ce7ee8c4bb67ac4a451fd7eb137f263b60a8b",
+          "bytes": 209704
+        },
+        "thumb": {
+          "path": "assets/portraits/N07/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "sha256": "4d5a75520b1c77038e08900634d2e7427536aec0947c15f2797780487fcda3bd",
+          "bytes": 7754
+        },
+        "card": {
+          "path": "assets/portraits/N07/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "sha256": "fa85efde9db82a8c53fc8a5fe5e1bbb07198d4ed8197f36b5e33658af908bf0f",
+          "bytes": 38240
+        }
+      }
+    },
+    {
+      "personId": "N16",
+      "name": "吉野彰",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/N16/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "fc6448cf30c599f61b7a73d2d597ec78d3979f13d5e5b5446b43c6fed425dbf9"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/N16/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "sha256": "ef8959c743b098c763451220bd04316622b0b6e9948d12b7ad6d6791ebf727c7",
+          "bytes": 208826
+        },
+        "thumb": {
+          "path": "assets/portraits/N16/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "sha256": "2bd2358b967b7d563387dbb3be3bd14eb4e499fd670f75d732458c69d30b669a",
+          "bytes": 7982
+        },
+        "card": {
+          "path": "assets/portraits/N16/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "sha256": "e89c1f7c377a091d42e316d76cd8eec2351289a7951727a8ee03c4144798523c",
+          "bytes": 41016
+        }
+      }
+    },
+    {
+      "personId": "N10",
+      "name": "赤崎勇",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/N10/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "e10f85f39ed6246aba4602568d783f5cecdfb18cacfba95fef46084b82931511"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/N10/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "sha256": "ebcff6c0e1dbd946e584dc2ff7e75a6edf7dd7eb57898973de2fd9be0100d263",
+          "bytes": 200042
+        },
+        "thumb": {
+          "path": "assets/portraits/N10/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "sha256": "887a12e0ab50c6c4394deb4130d48081adb948303af8b8e99a1fd56fcb73e776",
+          "bytes": 7836
+        },
+        "card": {
+          "path": "assets/portraits/N10/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "sha256": "c43fe0afb8c821fc43c2519898718abf70f1fdf19e59511232d9b984b292b908",
+          "bytes": 38154
+        }
+      }
+    },
+    {
+      "personId": "N05",
+      "name": "小柴昌俊",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/N05/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "649a695ffe044f610d226ca6f3c7e1003edc7ed11f040f2a73e871c11d8cef16"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/N05/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "sha256": "12a92ab474669ec94225ee725ebdbbae62134c658fc35b338dbce4608cda72ec",
+          "bytes": 219300
+        },
+        "thumb": {
+          "path": "assets/portraits/N05/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "sha256": "c1f93d60b725db3870599d3a090b26f906b51c8faa7577fa250d18068d8aff69",
+          "bytes": 9874
+        },
+        "card": {
+          "path": "assets/portraits/N05/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "sha256": "88f7a5114c384d373d9ea2086c8c038516b9dc849b954eb143a3043f010cac02",
+          "bytes": 45970
+        }
+      }
+    }
+  ]
+}

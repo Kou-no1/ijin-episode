@@ -687,7 +687,7 @@ function validTrails(trails,rows){
 }
 function trailCardsHtml(trails,rows,people,answers,esc){
  const byId=new Map(rows.map(r=>[r.id,r]));
- return '<section class="ijin-trail-hub"><h3>発見のリレー</h3><p>3人以上を順にたどって、知識が受け継がれた道筋を学ぼう。</p><div class="ijin-link-list">'+trails.map(t=>{
+ return '<section class="ijin-trail-hub"><h3>発見のリレー</h3><p>3人以上を順にたどって、知識が受け継がれた道筋を学ぼう。</p><a class="ijin-worksheet-link" href="worksheets.html" target="_blank" rel="noopener noreferrer">学習プリントを開く（A4・児童用／解答用）</a><div class="ijin-link-list">'+trails.map(t=>{
  const edges=t.steps.map(id=>byId.get(id)),names=[edges[0].from,...edges.map(r=>r.to)].map(id=>people.get(id)?.name||'');
  const n=edges.filter(r=>answers.get(r.id)===r.correct).length;
  return '<button type="button" class="ijin-link-card ijin-trail-card" data-trail-open="'+esc(t.id)+'"><strong>'+esc(t.title)+'</strong><span class="ijin-link-names">'+names.map(esc).join(' → ')+'</span><small>'+esc(t.description)+'</small><small>このページの正解 '+n+' / '+edges.length+'</small></button>';
@@ -700,7 +700,7 @@ function trailStepHtml(t,rows,kinds,people,active,answers,esc,portrait,renderCon
  const peopleIds=[edges[0].from,...edges.map(r=>r.to)];
  const ribbon='<ol class="ijin-trail-path" aria-label="発見のリレーの流れ">'+peopleIds.map((id,j)=>'<li'+(j===i||j===i+1?' class="is-current"':'')+'><strong>'+esc(people.get(id).name)+'</strong>'+(j<edges.length?'<small>'+esc(kinds[edges[j].kind].connector)+'</small>':'')+'</li>').join('')+'</ol>';
  const steps='<div class="ijin-trail-steps" role="group" aria-label="リレーの区間">'+edges.map((r,j)=>'<button type="button" data-trail-step="'+j+'" aria-pressed="'+(i===j)+'">'+(j+1)+' '+esc(kinds[r.kind].label)+(answers.get(r.id)===r.correct?' ✓':'')+'</button>').join('')+'</div>';
- const header='<button type="button" class="ijin-secondary" data-action="trail-back">← 発見のリレー一覧</button><h3>'+esc(t.title)+'</h3><p>区間 '+(i+1)+' / '+edges.length+'　正解 '+n+' / '+edges.length+'</p>'+ribbon+steps;
+ const header='<button type="button" class="ijin-secondary" data-action="trail-back">← 発見のリレー一覧</button><h3>'+esc(t.title)+'</h3><p>区間 '+(i+1)+' / '+edges.length+'　正解 '+n+' / '+edges.length+'</p>'+ribbon+steps+'<a class="ijin-worksheet-link" href="worksheets.html?course='+encodeURIComponent(t.id)+'" target="_blank" rel="noopener noreferrer">このコースの学習プリントを開く</a>';
  const body=renderConnection(rows,kinds,people,'all',active,answers,esc,portrait).replace('<button type="button" class="ijin-secondary" data-action="link-list">← 人物相関図に戻る</button>','');
  const footer='<div class="ijin-trail-steps">'+(i>0?'<button type="button" data-trail-step="'+(i-1)+'">前の区間</button>':'')+(i<edges.length-1?'<button type="button" data-trail-step="'+(i+1)+'">次の区間へ →</button>':'<button type="button" data-action="trail-back">リレー一覧へ</button>')+'</div>'+(i===edges.length-1?'<div class="ijin-mission-panel"><h4>リレーを振り返ろう</h4><p>'+esc(t.reflection)+'</p><p class="ijin-note">正解数は学習の途中経過です。答えが分からないときは資料を読み返してみよう。</p></div>':'');
  return header+body+footer;
@@ -800,6 +800,17 @@ openDetail=function(id,episodeId){
  const ep=epByPerson.get(id)?.find(e=>e.id===episodeId);const target=ep?detailSection.querySelector('[data-episode-id="'+ep.id+'"]')?.previousElementSibling:detailSection.querySelector('h2');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});if(ep)target.scrollIntoView({block:'start',behavior:'auto'});}
 };
 closeDetail=function(){oldClose();nav.hidden=false;listing.forEach(e=>e.hidden=false);renderNav();renderGrid();window.scrollTo({top:lastY,behavior:'auto'});if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else if(view==='links'){const id=lastFocus?.dataset?.linkPerson;const target=id&&byId.has(id)?nav.querySelector('[data-link-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="links"]'))?.focus({preventScroll:true});}else if(view==='scenes'){const id=lastFocus?.dataset?.sceneEpisode;const target=currentSceneRows().some(x=>x.id===id)?nav.querySelector('[data-scene-episode="'+id+'"]'):null;(target||nav.querySelector('[data-action="scenes"]'))?.focus({preventScroll:true});}else if(view==='source'){const id=lastFocus?.dataset?.sourcePerson;const target=id&&byId.has(id)?nav.querySelector('[data-source-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="source"]'))?.focus({preventScroll:true});}else nav.querySelector('[data-action="free"]')?.focus({preventScroll:true});};
+function notePrintHtml(person,values,esc){
+ const titles=['① 取り組んだこと','② くふう・協力・根拠','③ 自分の生活や社会とのつながり'];
+ return '<div class="ijin-print-header">まなびたね｜偉人エピソード図鑑　探究メモ・v2.7</div><h1>'+esc(person.name)+'</h1><p>'+esc(person.years||'')+'　'+esc(person.country||'')+'</p><p>めあて：本文の事実をもとに、人物の工夫と自分の学びをつなげる。</p><div class="ijin-print-flow"><span>取り組み</span><b aria-hidden="true">→</b><span>工夫・根拠</span><b aria-hidden="true">→</b><span>自分の学び</span></div>'+titles.map((title,i)=>'<section class="ijin-print-box"><h2>'+title+'</h2>'+(typeof values[i]==='string'&&values[i].trim()?'<p class="ijin-print-response">'+esc(values[i])+'</p>':'<div class="ijin-print-lines">'+('<span></span>'.repeat(5))+'</div>')+'</section>').join('')+'<p class="ijin-print-footer">アプリの人物ページで本文・参考資料を確認しよう。氏名などの個人情報を入力する必要はありません。</p>';
+}
+function printInquiry(person,values){
+ const id='ijin-print-note';if(document.getElementById(id))return;
+ const node=document.createElement('div');node.id=id;node.innerHTML=notePrintHtml(person,values,esc);
+ const clean=()=>{document.body.classList.remove('ijin-printing-note');node.remove();window.removeEventListener('afterprint',clean);};
+ document.body.append(node);document.body.classList.add('ijin-printing-note');window.addEventListener('afterprint',clean,{once:true});
+ try{window.print();}finally{clean();}
+}
 function trackFor(ep){const m=window.IJIN_VOICEVOX_AUDIO?.[ep.id];if(!m||m.voice!=='VOICEVOX:四国めたん'||m.style!=='ノーマル'||typeof m.hash!=='string'||!/^[a-f0-9]{64}$/.test(m.hash))return null;return m.file==='audio/'+ep.id+'-'+m.hash.slice(0,12)+'.mp3'?m:null;}
 /* 2026-12-10 v2.6: source literacy, hints and transfer; no storage schema change. */
 const SOURCE_LAB_CASES = {
@@ -1065,7 +1076,7 @@ function bindMetanControls(person,episodes){
  const note=document.createElement('section');note.className='ijin-inquiry';note.innerHTML='<h3>この人から学んだこと</h3><p>本文を根拠に、自分の言葉で考えてみよう。</p><label>① どんなことに取り組んだ？<textarea maxlength="500" rows="3"></textarea></label><label>② どんなくふうや協力があった？<textarea maxlength="500" rows="3"></textarea></label><label>③ 今の自分や社会につながることは？<textarea maxlength="500" rows="3"></textarea></label><p class="ijin-note">名前などの個人情報は書かないでね。メモは端末内にだけ保存します。</p><div class="ijin-adult-actions"><button type="button" data-note="save">メモを保存する</button><button type="button" data-note="print">印刷する</button></div><p role="status" class="ijin-note" data-note="status"></p>';
  const areas=[...note.querySelectorAll('textarea')];areas.forEach((x,i)=>x.value=state.notes[person.id]?.[i]||'');
  note.querySelector('[data-note="save"]').addEventListener('click',()=>{state.notes[person.id]=areas.map(x=>x.value);persist();note.querySelector('[data-note="status"]').textContent=storageOK?'メモを保存しました。':'この端末には保存できませんでした。';});
- note.querySelector('[data-note="print"]').addEventListener('click',()=>window.print());
+ note.querySelector('[data-note="print"]').addEventListener('click',()=>printInquiry(person,areas.map(x=>x.value)));
  detailSection.append(note);update();disposeSpeechControls=function(){disposed=true;token++;audio.pause();loaded='';audio.removeAttribute('src');audio.load();};
 }
 window.bindMetanControls=bindMetanControls;

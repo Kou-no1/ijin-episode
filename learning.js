@@ -203,6 +203,7 @@ function clean(raw){
 let state;try{state=clean(JSON.parse(localStorage.getItem(KEY)||'null'));}catch{state=clean(null);}
 let storageOK=true,view='course',lastFocus=null,lastY=0;
 let activeMission='',timelineOrder=[],timelineFeedback='';
+let activeSourcePair='';const sourcePairAnswers=new Map();
 let birthPeriod='',birthRegion='all',birthPage=1;
 const birthPageSize=18;
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}catch{storageOK=false;} const s=document.getElementById('ijin-save-status');if(s)s.textContent=storageOK?'学習記録はこの端末だけに保存します。':'端末に保存できません。記録はこの画面を閉じると消えることがあります。';}
@@ -248,7 +249,8 @@ function renderNav(){
  const c=IJIN_COURSES.find(x=>x.id===state.grade);
  const u=c?.units.find(x=>x.id===state.unit)||c?.units[0];
  let content='';
- if(view==='birth'){content=birthGalleryHtml();}
+ if(view==='source'){content=sourceHubHtml(SOURCE_LAB_CASES,SOURCE_PAIRS,byId,activeSourcePair,sourcePairAnswers,esc,renderPersonPortrait);}
+ else if(view==='birth'){content=birthGalleryHtml();}
  else if(view==='mission'){content=missionHtml();}
  else if(view==='compare'){content=compareHtml();}
  else if(view==='saved'){content='<h3>気になる人物</h3>'+(state.saved.length?state.saved.map(id=>personButton(id)).join(''):'<p>まだありません。人物のページで気になるボタンを押してね。</p>');}
@@ -263,6 +265,7 @@ function renderNav(){
  '<p class="ijin-note">学年別のおすすめです。学校の必修単元や学習順序を示すものではありません。</p>'+
  '<button type="button" data-action="unknown" class="ijin-secondary">何から学べばいい？</button>'+
  (birthAPI?'<button type="button" class="ijin-birth-entry" data-action="birth"><strong>時代別肖像ギャラリー</strong><small>同じ頃に生まれた人を見つける</small></button>':'')+
+ '<button type="button" class="ijin-birth-entry" data-action="source"><strong>資料探偵ミッション</strong><small>根拠を見つける・二人を読み比べる</small></button>'+
  (missionAPI?'<button type="button" class="ijin-mission-entry" data-action="mission"><strong>人生の転機を読み解く</strong><small>発見の理由を選び、出来事を並べる｜'+missionAPI.missions.filter(m=>state.missions[m.id]?.completed&&state.missions[m.id]?.timelineDone).length+'/'+missionAPI.missions.length+' 完了</small></button>':'')+'<div class="ijin-recs">'+content+'</div>'+
  '<details class="ijin-adults"><summary>先生・保護者の方／学習記録の管理</summary><p>人物の挑戦・工夫・協力者を読み比べ、根拠のある感想をまとめます。既存の本文・人物像には出典の確認が必要な内容もあります。調べ学習では一次資料と照合してください。</p><p>音声：VOICEVOX:四国めたん（ノーマル）。準備済み音声だけを再生します。</p><p id="ijin-save-status">'+(storageOK?'学習記録はこの端末だけに保存します。':'端末に保存できません。')+'</p><div class="ijin-adult-actions"><button type="button" data-action="export">記録を保存する（JSON）</button><button type="button" data-action="reset">この端末の記録を消す</button></div></details>';
 }
@@ -272,6 +275,9 @@ nav.addEventListener('click',e=>{
  if(b.dataset.birthEra){birthPeriod=b.dataset.birthEra;birthPage=1;view='birth';renderNav();nav.querySelector('[data-birth-era="'+birthPeriod+'"]')?.focus({preventScroll:true});return;}
  if(b.dataset.birthRegion){birthRegion=b.dataset.birthRegion;birthPage=1;view='birth';renderNav();nav.querySelector('[data-birth-region="'+birthRegion+'"]')?.focus({preventScroll:true});return;}
  if(b.dataset.birthCompare){const id=b.dataset.birthCompare;if(!byId.has(id))return;if(state.compare.includes(id))state.compare=state.compare.filter(x=>x!==id);else if(state.compare.length<3)state.compare.push(id);persist();renderNav();nav.querySelector('[data-birth-compare="'+id+'"]')?.focus({preventScroll:true});return;}
+ if(b.dataset.sourcePerson){const id=b.dataset.sourcePerson;if(!Object.hasOwn(SOURCE_LAB_CASES,id)||!byId.has(id))return;openDetail(id);const lab=detailSection.querySelector('.ijin-source-lab');const h=lab?.querySelector('h3');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});h.scrollIntoView({block:'start',behavior:'auto'});}return;}
+ if(b.dataset.sourcePair){if(!SOURCE_PAIRS.some(p=>p.id===b.dataset.sourcePair))return;activeSourcePair=b.dataset.sourcePair;view='source';renderNav();focusSourceHeading();return;}
+ if(b.hasAttribute('data-source-answer')){if(sourcePairAnswer(SOURCE_PAIRS,activeSourcePair,b.dataset.sourceAnswer,sourcePairAnswers)){renderNav();nav.querySelector('[data-source-answer="'+b.dataset.sourceAnswer+'"]')?.focus({preventScroll:true});}return;}
  if(b.dataset.mission){startMission(b.dataset.mission);return;}
  if(b.dataset.missionRead){const m=missionAPI?.get(b.dataset.missionRead);if(m)openDetail(m.personId,m.episodeId);return;}
  if(b.dataset.missionAnswer){const next=missionAPI?.answer(state.missions,activeMission,b.dataset.missionAnswer);if(next){state.missions=next;persist();renderNav();nav.querySelector('[data-mission-answer="'+b.dataset.missionAnswer+'"]')?.focus({preventScroll:true});}return;}
@@ -283,6 +289,7 @@ nav.addEventListener('click',e=>{
  if(b.dataset.unit){state.unit=b.dataset.unit;view='course';persist();renderNav();nav.querySelector('[data-unit="'+state.unit+'"]')?.focus();return;}
  switch(b.dataset.action){
  case 'free':scrollToList();break;
+ case 'source':case 'source-list':activeSourcePair='';view='source';renderNav();focusSourceHeading();break;
  case 'birth':view='birth';renderNav();nav.querySelector('[data-birth-era]')?.focus();break;
  case 'birth-more':{const before=birthPage*birthPageSize;birthPage++;renderNav();nav.querySelectorAll('.ijin-birth-person [data-open]')[before]?.focus();break;}
  case 'mission':case 'mission-list':activeMission='';timelineOrder=[];timelineFeedback='';view='mission';renderNav();(nav.querySelector('[data-mission]')||nav.querySelector('[data-action="mission"]'))?.focus();break;
@@ -294,7 +301,7 @@ nav.addEventListener('click',e=>{
  case 'read':view='read';renderNav();nav.querySelector('[data-action="read"]')?.focus();break;
  case 'unknown':{if(!state.grade)state.grade='g12';state.unit='';view='course';persist();renderNav();nav.querySelector('.ijin-recs')?.scrollIntoView({block:'nearest'});nav.querySelector('[data-unit]')?.focus({preventScroll:true});break;}
  case 'export':{const blob=new Blob([JSON.stringify({version:1,...state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='ijin-learning.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break;}
- case 'reset':if(window.confirm('この端末の学年・読んだ話・気になる人物・メモを消しますか？')){state=clean(null);view='course';persist();renderNav();renderGrid();}break;
+ case 'reset':if(window.confirm('この端末の学年・読んだ話・気になる人物・メモを消しますか？')){state=clean(null);sourcePairAnswers.clear();activeSourcePair='';view='course';persist();renderNav();renderGrid();}break;
  }
 });
 const oldRenderCard=renderCard;
@@ -424,6 +431,81 @@ const SOURCE_LAB_CASES = {
     "transfer": "一人で調べることと仲間と調べることのよさを考えよう。"
   }
 };
+/* Source-to-source comparison: uses existing source summaries, session only. */
+const SOURCE_PAIRS = [
+  {
+    "id": "records",
+    "title": "記録で伝える力",
+    "ids": [
+      "032",
+      "064"
+    ],
+    "question": "二人の仕事に共通する工夫として、資料の要約から考えられるのはどれ？",
+    "choices": [
+      "記録を残し、地図や図で情報を伝える。",
+      "他の人に知らせず、自分の感想だけで決める。",
+      "同じ年に同じ方法で調査する。"
+    ],
+    "correct": 0,
+    "hint": "測量の結果は何になった？ 病院のデータはどう伝えた？",
+    "explanation": "地図も統計の図も、集めた情報を整理し、ほかの人が理解する手がかりになる。二人の時代や目的、方法が同じという意味ではない。",
+    "transfer": "学校の中で調べたいことを一つ決め、地図とグラフのどちらで伝えるとよいか考えよう。"
+  },
+  {
+    "id": "collaboration",
+    "title": "一人の力と仲間の力",
+    "ids": [
+      "N10",
+      "002"
+    ],
+    "question": "二人の資料を読み比べると、研究についてどんなことがいえる？",
+    "choices": [
+      "発見には必ず一人だけが関わっていた。",
+      "研究は一人の成果だけでなく、協力や人材育成にも支えられる。",
+      "研究が成功すれば、すべての社会問題を解決できる。"
+    ],
+    "correct": 1,
+    "hint": "LEDの研究に登場する人たちと、北里の門下生に注目しよう。",
+    "explanation": "赤崎の材料研究には共同研究者が関わり、北里は研究する人の育成にも力を注いだ。個人の働きと周囲の協力の両方を調べることが大切。",
+    "transfer": "グループで調べ学習をするとき、役割をどう分ければ互いの力を生かせるか考えよう。"
+  },
+  {
+    "id": "visual",
+    "title": "絵や地図は何を教えてくれる？",
+    "ids": [
+      "N29",
+      "032"
+    ],
+    "question": "絵や地図を歴史の資料として使うときに、どんなことに気をつける？",
+    "choices": [
+      "絵や地図から、その場のすべての会話が分かる。",
+      "見たものの解釈はいつでも一つに決まる。",
+      "表現や位置などの情報を読み取り、分からないことは別の資料で確かめる。"
+    ],
+    "correct": 2,
+    "hint": "絵の明暗や地図の縮尺は調べられるね。会話まで分かるかな？",
+    "explanation": "絵や地図からは視覚的な表現や位置に関する手がかりが得られるが、会話や心情を断定することはできない。別の資料と照らし合わせよう。",
+    "transfer": "写真を一枚選び、写っている事実・自分の解釈・さらに知りたいことを一つずつ書こう。"
+  }
+];
+function sourceHubHtml(cases,pairs,people,activeId,answers,esc,portrait){
+ const list=Object.entries(cases).filter(([id])=>people.has(id));
+ const available=pairs.filter(p=>p.ids.length===2&&p.ids[0]!==p.ids[1]&&p.ids.every(id=>Object.hasOwn(cases,id)&&people.has(id)));
+ const m=available.find(p=>p.id===activeId);
+ const note='<p class="ijin-note">資料の学習用要約を使う活動です。人物の全エピソードの史実確認を示すものではありません。</p>';
+ if(!m){
+  const cards=list.map(([id,c])=>{const p=people.get(id);return '<button type="button" class="ijin-mission-card" data-source-person="'+esc(id)+'">'+portrait(p,54,true)+'<span><strong>'+esc(p.name)+'</strong><small>'+esc(c.title)+'｜'+c.items.length+'問</small></span><span aria-hidden="true">›</span></button>';}).join('');
+  const completed=available.filter(p=>answers.get(p.id)===p.correct).length;
+  return '<h3>資料探偵ミッション</h3><p>資料から分かる事実を見つけ、別の人物の資料と読み比べよう。</p>'+note+'<h4>1. 一人の資料を調べる</h4><div class="ijin-mission-list">'+(cards||'<p>資料を準備しています。</p>')+'</div><h4>2. 二人の資料を読み比べる</h4><p>この画面での達成：'+completed+' / '+available.length+' ミッション</p><div class="ijin-unit-grid">'+available.map(p=>'<button type="button" data-source-pair="'+esc(p.id)+'"><strong>'+esc(p.title)+'</strong><small>'+p.ids.map(id=>esc(people.get(id).name)).join(' × ')+'</small><small>'+(answers.get(p.id)===p.correct?'✓ できた':'挑戦する')+'</small></button>').join('')+'</div><p class="ijin-note">読み比べの回答はこのページを開いている間だけ保持します。</p>';
+ }
+ const selected=answers.get(m.id);const done=selected===m.correct;
+ return '<button type="button" class="ijin-secondary" data-action="source-list">← 資料探偵の一覧へ</button><h3>'+esc(m.title)+'</h3>'+note+'<div class="ijin-compare-grid">'+m.ids.map(id=>{const c=cases[id],p=people.get(id);return '<article class="ijin-compare-card"><h4>'+esc(p.name)+'</h4>'+portrait(p,100,true,'card')+'<p><strong>'+esc(c.title)+'</strong></p><p>'+esc(c.summary)+'</p><p><a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.source)+'</a></p><button type="button" class="ijin-secondary" data-source-person="'+esc(id)+'">この人物の資料を調べる</button></article>';}).join('')+'</div><div class="ijin-mission-panel"><h4>共通点や違いを見つけよう</h4><p>'+esc(m.question)+'</p><div class="ijin-mission-choices">'+m.choices.map((c,i)=>'<button type="button" data-source-answer="'+i+'" aria-pressed="'+(selected===i)+'">'+esc(c)+'</button>').join('')+'</div><details><summary>考える手がかり</summary><p>'+esc(m.hint)+'</p></details><p class="ijin-feedback" role="status">'+(done?'✓ 正解！ '+esc(m.explanation):selected!==undefined?'もう一度、二つの要約を読み比べよう。':'答えを選んでね。')+'</p></div><div class="ijin-mission-panel"><h4>自分の生活につなげよう</h4><p>'+esc(m.transfer)+'</p><p class="ijin-note">答えは一つではありません。授業ノートや家庭での話し合いに使えます。</p></div><p class="ijin-note">この読み比べの回答は端末に保存しません。</p>';
+}
+function sourcePairAnswer(pairs,id,raw,answers){
+ const m=pairs.find(p=>p.id===id);if(!m||!/^[0-2]$/.test(raw)||Number(raw)>=m.choices.length)return false;
+ answers.set(id,Number(raw));return true;
+}
+function focusSourceHeading(){const h=nav.querySelector('.ijin-recs h3');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});h.scrollIntoView({block:'start',behavior:'auto'});}}
 function createSourceLab(personId,doc,data){
  const c=Object.hasOwn(data,personId)?data[personId]:null;if(!c)return null;
  const el=(tag,cls,value)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
@@ -440,7 +522,7 @@ function createSourceLab(personId,doc,data){
   const hint=el('details','');hint.append(el('summary','','考える手がかり'),el('p','',item.hint));
   const buttons=[];
   for(const [value,label] of [[true,'資料からいえる'],[false,'この資料だけではいえない']]){
-   const b=el('button','',label);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{
+   const b=el('button','ijin-secondary',label);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{
     buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
     if(value===item.supported){correct.add(i);feedback.textContent='正解！ '+item.why;}
     else {correct.delete(i);feedback.textContent='もう一度、要約や手がかりを読んで考えよう。';}

@@ -321,7 +321,7 @@ openDetail=function(id,episodeId){
  oldOpen(id);
  const ep=epByPerson.get(id)?.find(e=>e.id===episodeId);const target=ep?detailSection.querySelector('[data-episode-id="'+ep.id+'"]')?.previousElementSibling:detailSection.querySelector('h2');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});if(ep)target.scrollIntoView({block:'start',behavior:'auto'});}
 };
-closeDetail=function(){oldClose();nav.hidden=false;listing.forEach(e=>e.hidden=false);renderNav();renderGrid();window.scrollTo({top:lastY,behavior:'auto'});if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else nav.querySelector('[data-action="free"]')?.focus({preventScroll:true});};
+closeDetail=function(){oldClose();nav.hidden=false;listing.forEach(e=>e.hidden=false);renderNav();renderGrid();window.scrollTo({top:lastY,behavior:'auto'});if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else if(view==='source'){const id=lastFocus?.dataset?.sourcePerson;const target=id&&byId.has(id)?nav.querySelector('[data-source-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="source"]'))?.focus({preventScroll:true});}else nav.querySelector('[data-action="free"]')?.focus({preventScroll:true});};
 function trackFor(ep){const m=window.IJIN_VOICEVOX_AUDIO?.[ep.id];if(!m||m.voice!=='VOICEVOX:四国めたん'||m.style!=='ノーマル'||typeof m.hash!=='string'||!/^[a-f0-9]{64}$/.test(m.hash))return null;return m.file==='audio/'+ep.id+'-'+m.hash.slice(0,12)+'.mp3'?m:null;}
 /* 2026-12-10 v2.6: source literacy, hints and transfer; no storage schema change. */
 const SOURCE_LAB_CASES = {
@@ -506,6 +506,7 @@ function sourcePairAnswer(pairs,id,raw,answers){
  answers.set(id,Number(raw));return true;
 }
 function focusSourceHeading(){const h=nav.querySelector('.ijin-recs h3');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});h.scrollIntoView({block:'start',behavior:'auto'});}}
+function sourceLabItems(items,id){return ['064','N29'].includes(id)?items.slice().reverse():items.slice();}
 function createSourceLab(personId,doc,data){
  const c=Object.hasOwn(data,personId)?data[personId]:null;if(!c)return null;
  const el=(tag,cls,value)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
@@ -515,7 +516,7 @@ function createSourceLab(personId,doc,data){
  const link=el('a','',c.source);link.href=c.url;link.target='_blank';link.rel='noopener noreferrer';details.append(link,el('p','ijin-note','資料の確認日：2026-12-10。学習用の要約です。本文全体や生成画像の監修を示すものではありません。'));section.append(details);
  const correct=new Set();const status=el('p','ijin-note','');status.setAttribute('role','status');
  function update(){status.textContent=correct.size+' / '+c.items.length+' 問できた'+(correct.size===c.items.length?'！ 次は下の問いを自分の言葉で考えよう。':'。');}
- c.items.forEach((item,i)=>{
+ sourceLabItems(c.items,personId).forEach((item,i)=>{
   const box=el('section','ijin-scene-panel');box.append(el('h4','',(i+1)+'　'+item.claim));
   const group=el('div','ijin-unit-grid');group.setAttribute('role','group');group.setAttribute('aria-label','問題'+(i+1)+'の選択肢');
   const feedback=el('p','ijin-scene-feedback','選んでみよう。');feedback.setAttribute('role','status');

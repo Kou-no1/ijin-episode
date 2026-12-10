@@ -155,3 +155,32 @@
 .ijin-history-sources ul{margin:0 0 4px;padding-left:20px;font-size:14px}
 .ijin-history-sources a{display:inline-block;padding:6px 0;color:#244974;overflow-wrap:anywhere}
 .ijin-history-decades button strong{font-size:13px;font-variant-numeric:tabular-nums}
+
+/* Shared-scale comparison; exact years only on the scale, with a readable event table. */
+.ijin-hc-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:12px 0}
+.ijin-hc-picks button{display:flex;align-items:center;gap:7px;text-align:left;min-height:66px;padding:7px;min-width:0;overflow-wrap:anywhere}
+.ijin-hc-picks .portrait-shell,.ijin-hc-label .portrait-shell{flex:none;width:48px;max-width:100%}
+.ijin-hc-picks .portrait-art,.ijin-hc-label .portrait-art{max-width:100%;height:auto}
+.ijin-hc-labels,.ijin-hc-uncertain{display:grid;grid-template-columns:repeat(var(--hc-count),minmax(0,1fr));gap:8px;margin:12px 0}
+.ijin-hc-label,.ijin-hc-uncertain section{background:#fffdf8;border:1px solid #cdbd9e;border-radius:10px;padding:10px;min-width:0;overflow-wrap:anywhere}
+.ijin-hc-label{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px}
+.ijin-hc-chart{border:1px solid #cdbd9e;border-radius:12px;background:#fffdf8;padding:14px 14px 18px;margin:12px 0}
+.ijin-hc-axis{display:flex;justify-content:space-between;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;gap:6px}
+.ijin-hc-lane{display:flex;flex-direction:column;gap:5px;margin:10px 0 16px}
+.ijin-hc-lane>strong{font-size:14px;overflow-wrap:anywhere}
+.ijin-hc-track{position:relative;height:20px;margin:0 6px;background:linear-gradient(transparent 9px,#aa9974 9px,#aa9974 11px,transparent 11px)}
+.ijin-hc-track:before,.ijin-hc-track:after{content:"";position:absolute;top:2px;width:1px;height:16px;background:#aa9974}
+.ijin-hc-track:before{left:0}.ijin-hc-track:after{right:0}
+.ijin-hc-dot{position:absolute;top:3px;width:14px;height:14px;transform:translateX(-50%);border-radius:50%;background:#24344d;border:2px solid #fffdf8;box-shadow:0 0 0 1px #24344d}
+.ijin-hc-table-wrap{max-width:100%;overflow-x:auto;margin:12px 0;border:1px solid #cdbd9e;border-radius:10px}
+.ijin-hc-table-wrap:focus-visible{outline:3px solid #946400;outline-offset:2px}
+.ijin-hc-table{width:100%;min-width:420px;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.ijin-hc-table caption{text-align:left;padding:8px}
+.ijin-hc-table th,.ijin-hc-table td{padding:7px;vertical-align:top;border-top:1px solid #e4dac9;border-right:1px solid #e4dac9;overflow-wrap:anywhere}
+.ijin-hc-table th:first-child{width:65px;font-variant-numeric:tabular-nums}
+.ijin-hc-table thead th{background:#f4ede0}.ijin-hc-table tbody th{background:#fffdf8;text-align:left}
+.ijin-hc-table .ijin-hc-event{width:100%;min-height:48px;text-align:left;padding:7px;font-size:14px;margin:0 0 5px}
+.ijin-hc-empty{color:#655d50}.ijin-hc-uncertain section button{width:100%;font-size:14px}
+.ijin-learning .ijin-hc-connection{width:100%;text-align:left;margin:5px 0;padding:12px}
+@media(max-width:480px){.ijin-hc-picks{grid-template-columns:repeat(2,minmax(0,1fr))}.ijin-hc-uncertain{grid-template-columns:1fr}.ijin-hc-label{padding:6px;font-size:13px}.ijin-hc-table{min-width:480px}}
+@media(max-width:340px){.ijin-hc-picks button{flex-direction:column;text-align:center}.ijin-hc-labels{grid-template-columns:1fr}}

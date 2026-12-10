@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "pack": "scene-pack-v03",
+  "packageName": "ijin_scene_pack_v03.zip",
+  "entries": [
+    {
+      "version": 1,
+      "sceneId": "W14-02",
+      "episodeId": "W14-02",
+      "personId": "W14",
+      "title": "メンデレーエフと元素の規則性を探そう",
+      "generator": "GPT Images",
+      "generationId": "081bc3d0-e8cb-48a0-a8fb-43b1c1eb318c",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "kind": "historical_reconstruction",
+      "caption": "AIによる研究場面の再構成イラスト。1869年の実際の研究室・容貌・カード・試料・配列を再現した史料ではありません。絵を周期表として使用しないでください。",
+      "alt": "19世紀の研究室をイメージした室内で、研究者が机の上のカードを並べ、空いた場所を考える再構成画。瓶やノートも描かれている。",
+      "original": {
+        "path": "assets/scenes/W14-02/original.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 3034612,
+        "sha256": "83ef90a1830720fba8c68926cee0a26010cc3caaf52b2f0f79aad85981cb88c4"
+      },
+      "main": {
+        "path": "assets/scenes/W14-02/scene-main.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 448880,
+        "sha256": "bada4ac16d910a7530499c35da8bbae0a687221f82258d466d68eeae08bb3db1"
+      },
+      "points": [
+        {
+          "id": "cards",
+          "title": "元素の情報カード",
+          "short": "性質を比べる",
+          "description": "メンデレーエフは元素の性質をカードに書き、並べ替えて規則性を探しました。絵のカードは学習用の演出で、当時のカードの文字や配列を再現したものではありません。",
+          "cropBox": [
+            350,
+            625,
+            690,
+            905
+          ],
+          "asset": {
+            "path": "assets/scenes/W14-02/crop-cards.webp",
+            "width": 340,
+            "height": 280,
+            "bytes": 31244,
+            "sha256": "ca8c4c561ce6afdc1e07eff475cec1c0dfec5ee4462d2cb2e2a0c345b9624d1a"
+          }
+        },
+        {
+          "id": "gap",
+          "title": "まだ分からない場所",
+          "short": "空欄から予想する",
+          "description": "既知の元素を整理したときに合わない場所を、無理に埋めず未知の元素がある可能性を考えました。後に性質の予想と新しい発見を比べることができました。絵の空欄はこの考え方を表す演出です。",
+          "cropBox": [
+            660,
+            716,
+            870,
+            850
+          ],
+          "asset": {
+            "path": "assets/scenes/W14-02/crop-gap.webp",
+            "width": 210,
+            "height": 134,
+            "bytes": 10594,
+            "sha256": "db18f10657c4d88091bf4692cc04f5bbe5c8f32de5066580c59415ffd51672fe"
+          }
+        },
+        {
+          "id": "samples",
+          "title": "物質の性質",
+          "short": "共通点を探す",
+          "description": "元素の分類には、原子の重さだけでなく化学的性質の共通点が重要でした。絵の瓶は研究室をイメージしたもので、色だけで中身の元素や性質を判断することはできません。",
+          "cropBox": [
+            1020,
+            337,
+            1468,
+            611
+          ],
+          "asset": {
+            "path": "assets/scenes/W14-02/crop-samples.webp",
+            "width": 448,
+            "height": 274,
+            "bytes": 51172,
+            "sha256": "d8480501b89d58d3375c0d74e48fdebea9e33d205ee607353061fa609d38ef1e"
+          }
+        },
+        {
+          "id": "notes",
+          "title": "研究の記録",
+          "short": "根拠を残す",
+          "description": "分かったことと予想したことを区別して記録すると、後で新しい資料と照らし合わせられます。画中のノートは実際のメンデレーエフの記録ではありません。",
+          "cropBox": [
+            1050,
+            600,
+            1536,
+            880
+          ],
+          "asset": {
+            "path": "assets/scenes/W14-02/crop-notes.webp",
+            "width": 486,
+            "height": 280,
+            "bytes": 51758,
+            "sha256": "ddee0ab11f0914970ea68d0daa006216805146e23f5008256b48ba8d75cbdb97"
+          }
+        }
+      ],
+      "question": {
+        "prompt": "メンデレーエフが元素の表に空欄を残したのはなぜでしょう？",
+        "options": [
+          "同じ種類の元素がなくなったから",
+          "まだ見つかっていない元素があると考えたから",
+          "表の見た目を整えるためだけ"
+        ],
+        "correct": 1,
+        "explanation": "既知の元素の性質の規則性から未知の元素の存在を考え、後の研究で確かめられる予想を残しました。"
+      },
+      "references": [
+        {
+          "name": "英国王立化学会：Development of the periodic table",
+          "url": "https://periodic-table.rsc.org/history/about"
+        },
+        {
+          "name": "英国王立化学会：Finding the periodic table",
+          "url": "https://www.rsc.org/news/2019/january/finding-the-periodic-table"
+        },
+        {
+          "name": "Science History Institute：An Element of Order",
+          "url": "https://www.sciencehistory.org/stories/magazine/an-element-of-order/"
+        }
+      ],
+      "reviewNotes": "1869年の周期分類と後の予測を学ぶための再構成画。画中のカード、空欄、瓶、ノート、天秤、景観、人物の年齢や衣装は史料と未照合。正確な元素配列・数値・試料の同定には使用しない。周期表の発展には他の研究者も関わり、すべての予想が正しかったわけではない。史実・権利の正式審査は未実施。"
+    }
+  ]
+}

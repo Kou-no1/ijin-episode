@@ -92,3 +92,13 @@
 .ijin-link-sources summary{cursor:pointer;padding:12px 0;font-weight:700}.ijin-link-sources a{overflow-wrap:anywhere;color:#244974}
 .ijin-related .ijin-link-list button{text-align:left}.ijin-related .ijin-link-list small{display:block}
 @media(max-width:360px){.ijin-link-diagram{grid-template-columns:minmax(0,1fr);gap:4px}.ijin-link-connector span{transform:rotate(90deg)}.ijin-link-person .portrait-shell{max-width:76px}}
+
+
+/* 発見のリレー: 各区間を明示し、本文・資料へ接続する。 */
+.ijin-trail-hub{border:1px solid #cdbd9e;border-radius:14px;padding:14px;background:#f9f4e8;margin:16px 0}
+.ijin-learning .ijin-trail-card{background:#fffdf8;border-color:#9a8353}
+.ijin-trail-path{list-style:none;margin:12px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ijin-trail-path li{flex:1 1 110px;min-width:0;border:1px solid #cdbd9e;border-radius:10px;padding:8px;background:#fffdf8;overflow-wrap:anywhere}
+.ijin-trail-path li.is-current{border:2px solid #9a8353;background:#f4ede0}
+.ijin-trail-path small{display:block;font-size:12px;margin-top:4px}
+.ijin-trail-steps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ijin-trail-steps button{flex:1 1 125px;min-height:48px;text-align:center}

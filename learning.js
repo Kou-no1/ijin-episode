@@ -1703,7 +1703,7 @@ function renderNav(){
  '<button type="button" class="ijin-link-entry" data-action="links"><strong>時代をつなぐ人物相関図</strong><small>分野別の探究コース・つながりマップ・発見のリレー</small></button>'+
  '<button type="button" class="ijin-birth-entry" data-action="source"><strong>資料探偵ミッション</strong><small>根拠を見つける・二人を読み比べる</small></button>'+
  (missionAPI?'<button type="button" class="ijin-mission-entry" data-action="mission"><strong>人生の転機を読み解く</strong><small>発見の理由を選び、出来事を並べる｜'+missionAPI.missions.filter(m=>state.missions[m.id]?.completed&&state.missions[m.id]?.timelineDone).length+'/'+missionAPI.missions.length+' 完了</small></button>':'')+'<div class="ijin-recs">'+content+'</div>'+
- '<details class="ijin-adults"><summary>先生・保護者の方／授業教材・学習記録の管理</summary><a class="ijin-worksheet-link" href="teacher-hub.html" target="_blank" rel="noopener noreferrer">先生・保護者の教材室（45分授業・学習プリント・探究カード）</a><p>人物の挑戦・工夫・協力者を読み比べ、根拠のある感想をまとめます。既存の本文・人物像には出典の確認が必要な内容もあります。調べ学習では一次資料と照合してください。</p><p>音声：VOICEVOX:四国めたん（ノーマル）。準備済み音声だけを再生します。</p><p id="ijin-save-status">'+(storageOK?'学習記録はこの端末だけに保存します。':'端末に保存できません。')+'</p><div class="ijin-adult-actions"><button type="button" data-action="export">記録を保存する（JSON）</button><button type="button" data-action="reset">この端末の記録を消す</button></div></details>';
+ '<details class="ijin-adults"><summary>先生・保護者の方／授業教材・学習記録の管理</summary><a class="ijin-worksheet-link" href="teacher-hub.html" target="_blank" rel="noopener noreferrer">先生・保護者の教材室（45分授業・学習プリント・探究カード）</a><p>人物の挑戦・工夫・協力者を読み比べ、根拠のある感想をまとめます。既存の本文・人物像には出典の確認が必要な内容もあります。調べ学習では一次資料と照合してください。</p><p>音声：VOICEVOX:四国めたん（ノーマル）。試聴承認済みの音声だけを再生します。</p><p id="ijin-save-status">'+(storageOK?'学習記録はこの端末だけに保存します。':'端末に保存できません。')+'</p><div class="ijin-adult-actions"><button type="button" data-action="export">記録を保存する（JSON）</button><button type="button" data-action="reset">この端末の記録を消す</button></div></details>';
  if(view==='scenes')nav.querySelectorAll('img[data-scene-thumb]').forEach(img=>{const fallback=()=>{img.hidden=true;const note=img.nextElementSibling;if(note)note.hidden=false;};img.addEventListener('error',fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback();});
 }
 function scrollToList(){listStart.scrollIntoView({block:'start',behavior:'auto'});const input=document.getElementById('search-input');input?.focus({preventScroll:true});}
@@ -1827,7 +1827,13 @@ function printNoteHtml(html){
  document.body.append(node);document.body.classList.add('ijin-printing-note');window.addEventListener('afterprint',clean,{once:true});
  try{window.print();}catch(error){clean();throw error;}
 }
-function trackFor(ep){const m=window.IJIN_VOICEVOX_AUDIO?.[ep.id];if(!m||m.voice!=='VOICEVOX:四国めたん'||m.style!=='ノーマル'||typeof m.hash!=='string'||!/^[a-f0-9]{64}$/.test(m.hash))return null;return m.file==='audio/'+ep.id+'-'+m.hash.slice(0,12)+'.mp3'?m:null;}
+function trackFor(ep){
+ const registry=window.IJIN_VOICEVOX_AUDIO;
+ if(!ep||typeof ep.id!=='string'||!/^(?:\d{3}|[A-Z]\d{2})-\d{2}$/.test(ep.id)||!registry||!Object.hasOwn(registry,ep.id))return null;
+ const m=registry[ep.id];
+ if(!m||m.voice!=='VOICEVOX:四国めたん'||m.style!=='ノーマル'||m.review!=='approved'||typeof m.reviewedAt!=='string'||!Number.isFinite(Date.parse(m.reviewedAt))||typeof m.hash!=='string'||!/^[a-f0-9]{64}$/.test(m.hash)||typeof m.audioSha256!=='string'||!/^[a-f0-9]{64}$/.test(m.audioSha256)||!Number.isInteger(m.bytes)||m.bytes<=1000)return null;
+ return m.file==='audio/'+ep.id+'-'+m.hash.slice(0,12)+'.mp3'?m:null;
+}
 /* 2026-12-10 v2.6: source literacy, hints and transfer; no storage schema change. */
 const SOURCE_LAB_CASES = {
   "032": {

@@ -298,3 +298,31 @@
 .ijin-detail-events{display:grid;gap:10px;margin-top:10px}.ijin-detail-event{display:grid;gap:7px;padding:11px;border:1px solid #cdbd9e;background:#fffdf8;border-radius:10px;color:#24344d;min-width:0;overflow-wrap:anywhere}.ijin-detail-date{font-size:17px;font-weight:bold;color:#70521e}.ijin-detail-event>strong{font-size:16px;line-height:1.55}.ijin-detail-event>small{font-size:13px}.ijin-detail-event details summary{min-height:44px}.ijin-detail-event a{overflow-wrap:anywhere}
 @media(max-width:540px){.ijin-detail-tiles{grid-template-columns:1fr}.ijin-detail-explore{padding:10px}.ijin-detail-tile{min-height:64px}}
 @media print{.ijin-detail-explore{display:none!important}.ijin-detail-event>button{display:none!important}}
+
+
+/* Portrait-forward catalog and combined material filters. */
+.ijin-gallery-controls{margin:14px 0;padding:12px;border:1px solid #cdbd9e;border-radius:14px;background:#fffdf8;color:#24344d}
+.ijin-gallery-heading{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}.ijin-gallery-heading h2{font-size:21px;margin:0}.ijin-gallery-result{font-size:14px;font-weight:bold;color:#45556b}
+.ijin-gallery-modes,.ijin-gallery-filters{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.ijin-gallery-controls button{font:inherit;min-height:48px;padding:7px 11px;border:1px solid #9a8353;border-radius:9px;color:#24344d;background:#fffdf8;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.ijin-gallery-controls button[aria-pressed=true]{background:#24344d;color:white;border-color:#24344d}
+.ijin-gallery-controls button:focus-visible{outline:3px solid #946400;outline-offset:2px}
+.ijin-gallery-modes button{flex:1 1 124px;font-weight:bold}.ijin-gallery-filters button{flex:1 1 94px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;font-size:13px}.ijin-gallery-filters button small{font-size:12px}.ijin-gallery-controls p{margin:6px 0 0}
+#grid[data-gallery-mode=portrait]{grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));gap:10px}
+#grid[data-gallery-mode=compact]{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}
+#grid .ijin-visual-person{min-width:0;width:100%;overflow:hidden;align-items:stretch;padding:9px;gap:8px;text-align:left}
+.ijin-gallery-portrait{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;aspect-ratio:4/4.3;padding:7px;background:#eee6d4;border-radius:9px}
+.ijin-gallery-portrait>.portrait-art{width:min(100%,136px);height:auto;max-height:100%;object-fit:contain;border-radius:10px}
+.ijin-gallery-portrait .portrait-shell{width:min(100%,var(--portrait-size));max-height:100%}
+.ijin-gallery-likeness{font-size:10px;line-height:1.35;color:#4b453b;text-align:center;overflow-wrap:anywhere}
+.ijin-gallery-initial{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:1px solid #b6a27d;background:#fffdf8;font-size:32px;font-weight:bold}
+.ijin-visual-person .person-card-info{min-width:0;width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:5px;flex:1;overflow-wrap:anywhere}
+.ijin-visual-person .person-card-name{font-size:16px;line-height:1.65;color:#24344d}.ijin-visual-person .person-card-sub{font-size:13px;line-height:1.4}.ijin-gallery-years{font-size:12px;margin:0;color:#45556b}
+.ijin-gallery-stats{display:flex;flex-wrap:wrap;gap:4px;font-size:11px;line-height:1.45}.ijin-gallery-stats>span{padding:3px 5px;border:1px solid #cdbd9e;border-radius:5px;color:#24344d;background:#faf5e9}.ijin-gallery-stats>.ijin-gallery-reviewed{background:#e3f3ed;border-color:#719487;color:#285d4c}
+.ijin-gallery-open{align-self:flex-end;margin-top:auto;font-size:13px;font-weight:bold;color:#59431a}
+#grid[data-gallery-mode=compact] .ijin-visual-person{display:grid;grid-template-columns:76px minmax(0,1fr);gap:9px;min-height:110px}
+#grid[data-gallery-mode=compact] .ijin-gallery-portrait{aspect-ratio:auto;justify-content:flex-start;padding:4px}
+#grid[data-gallery-mode=compact] .ijin-gallery-portrait>.portrait-art{width:min(100%,64px)}
+@media(max-width:540px){#grid[data-gallery-mode=portrait]{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#grid[data-gallery-mode=compact]{grid-template-columns:1fr}.ijin-visual-person .person-card-name{font-size:15px}.ijin-gallery-portrait{aspect-ratio:4/4.4}}
+@media(max-width:340px){#grid .ijin-visual-person{padding:6px}.ijin-gallery-portrait{padding:4px}.ijin-visual-person .person-card-name{font-size:14px}.ijin-gallery-controls{padding:9px}}
+@media print{.ijin-gallery-controls{display:none!important}}

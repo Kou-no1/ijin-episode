@@ -233,6 +233,33 @@ async function main(){
   await page.locator('#close-detail-btn').click();
 
 
+  // Main visual catalog: existing list filters and actual material metadata.
+  const g=page.locator('#grid'),controls=page.locator('.ijin-gallery-controls'),scope=id=>controls.locator('[data-gallery-scope="'+id+'"]');
+  check(await g.locator('.person-card').count()===232,'visual catalog retains 232 people');
+  check(await g.getAttribute('data-gallery-mode')==='portrait','portrait view is default');
+  check(await g.locator('.ijin-gallery-likeness').count()===232,'all portraits have illustration labels');
+  const prior=await page.evaluate(key=>localStorage.getItem(key),KEY);
+  for(const w of [320,390,768,1440]){
+   await page.setViewportSize({width:w,height:900});await controls.scrollIntoViewIfNeeded();await noOverflow(page,'visual catalog '+w+'px');await shot(page,'visual-catalog-'+w);
+  }
+  await page.setViewportSize({width:390,height:844});
+  await scope('scene').click();
+  check(await g.locator('.person-card').count()===11,'only 11 existing observation topics represented');
+  check(await g.locator('[data-id="032"]').count()===1,'Ino present in scene filter');
+  await page.locator('#search-input').fill('伊能忠敬');
+  check(await g.locator('.person-card').count()===1,'scene filter combines with existing search');
+  await page.locator('#region-tabs [data-region="foreign"]').click();
+  check(await g.locator('.person-card').count()===0,'region, search, material filters combine');
+  check(await page.locator('#random-btn').isDisabled(),'random cannot bypass empty material filter');
+  await page.locator('#region-tabs [data-region="all"]').click();await page.locator('#search-input').fill('');
+  await scope('saved').click();check(await g.locator('.person-card').count()===1,'saved filter uses existing record');
+  await controls.locator('[data-gallery-mode="compact"]').click();check(await g.getAttribute('data-gallery-mode')==='compact','compact mode available');
+  await scope('all').click();check(await g.locator('.person-card').count()===232,'all restores original catalog');
+  check(await page.evaluate(key=>localStorage.getItem(key),KEY)===prior,'gallery filters and display mode never write learning data');
+  await g.locator('[data-id="032"]').click();check(await controls.isHidden(),'gallery controls hidden in person detail');
+  await page.locator('#close-detail-btn').click();
+  check(await page.evaluate(()=>document.activeElement.dataset.id==='032'),'return focuses same visual card');
+  await controls.locator('[data-gallery-mode="portrait"]').click();
   check(errors.length===0,'no uncaught page errors '+errors.join('; '));
   console.log('TOTAL CHECKS: '+checks);
   fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify({checks,errors,viewportWidths:[320,390,768,1440]},null,2));

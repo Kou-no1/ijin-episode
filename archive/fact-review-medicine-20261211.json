@@ -1,0 +1,128 @@
+{
+  "base": "8e391bd854a3b0f76d7f3c00726272bcda882bd1",
+  "reviewedAt": "2026-12-11",
+  "scope": "公開資料・医学史論文要旨との照合。専門家監修を意味しない。",
+  "people": [],
+  "episodes": [
+    {
+      "before": {
+        "id": "001-01",
+        "personId": "001",
+        "title": "やけどを乗り越えて医師になった少年",
+        "tags": [
+          "努力",
+          "医学",
+          "国際貢献"
+        ],
+        "body": "野口英世は、1歳のときに囲炉裏に落ちて左手にひどいやけどを負い、指がくっつくほどの大けがをしました。家はとても貧しく、十分な治療を受けられませんでしたが、母のシカは「勉強だけはさせてやりたい」と英世を学校に通わせ続けました。友達にからかわれても、英世は負けずに勉強にはげみます。やがて担任の先生や同級生がお金を出し合い、手術を受けられることになりました。手術で左手が少しずつ動くようになったことがきっかけで、彼は医学の道を志すようになります。医師の資格を取った後はアメリカへ渡って細菌の研究に打ち込み、世界中を飛び回って黄熱病などの感染症を調べ続けました。そして研究のためおとずれたアフリカのガーナで自らも黄熱病にかかり、51歳でその生涯を閉じます。貧しさと体の不自由さという大きな壁を乗り越え、努力を積み重ねた英世の生き方は、今も多くの人に勇気を与え続けています。",
+        "bodyHtml": "<ruby>野口英世<rt>のぐちひでよ</rt></ruby>は、<ruby>1歳<rt>いっさい</rt></ruby>のときに<ruby>囲炉裏<rt>いろり</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちて<ruby>左手<rt>ひだりて</rt></ruby>にひどいやけどを<ruby>負<rt>お</rt></ruby>い、<ruby>指<rt>ゆび</rt></ruby>がくっつくほどの<ruby>大<rt>おお</rt></ruby>けがをしました。<ruby>家<rt>いえ</rt></ruby>はとても<ruby>貧<rt>まず</rt></ruby>しく、<ruby>十分<rt>じゅうぶん</rt></ruby>な<ruby>治療<rt>ちりょう</rt></ruby>を<ruby>受<rt>う</rt></ruby>けられませんでしたが、<ruby>母<rt>はは</rt></ruby>のシカは「<ruby>勉強<rt>べんきょう</rt></ruby>だけはさせてやりたい」と<ruby>英世<rt>ひでよ</rt></ruby>を<ruby>学校<rt>がっこう</rt></ruby>に<ruby>通<rt>かよ</rt></ruby>わせ<ruby>続<rt>つづ</rt></ruby>けました。<ruby>友達<rt>ともだち</rt></ruby>にからかわれても、<ruby>英世<rt>ひでよ</rt></ruby>は<ruby>負<rt>ま</rt></ruby>けずに<ruby>勉強<rt>べんきょう</rt></ruby>にはげみます。やがて<ruby>担任<rt>たんにん</rt></ruby>の<ruby>先生<rt>せんせい</rt></ruby>や<ruby>同級生<rt>どうきゅうせい</rt></ruby>がお<ruby>金<rt>かね</rt></ruby>を<ruby>出<rt>だ</rt></ruby>し<ruby>合<rt>あ</rt></ruby>い、<ruby>手術<rt>しゅじゅつ</rt></ruby>を<ruby>受<rt>う</rt></ruby>けられることになりました。<ruby>手術<rt>しゅじゅつ</rt></ruby>で<ruby>左手<rt>ひだりて</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>動<rt>うご</rt></ruby>くようになったことがきっかけで、<ruby>彼<rt>かれ</rt></ruby>は<ruby>医学<rt>いがく</rt></ruby>の<ruby>道<rt>みち</rt></ruby>を<ruby>志<rt>こころざ</rt></ruby>すようになります。<ruby>医師<rt>いし</rt></ruby>の<ruby>資格<rt>しかく</rt></ruby>を<ruby>取<rt>と</rt></ruby>った<ruby>後<rt>あと</rt></ruby>はアメリカへ<ruby>渡<rt>わた</rt></ruby>って<ruby>細菌<rt>さいきん</rt></ruby>の<ruby>研究<rt>けんきゅう</rt></ruby>に<ruby>打<rt>う</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>み、<ruby>世界中<rt>せかいじゅう</rt></ruby>を<ruby>飛<rt>と</rt></ruby>び<ruby>回<rt>まわ</rt></ruby>って<ruby>黄熱病<rt>おうねつびょう</rt></ruby>などの<ruby>感染症<rt>かんせんしょう</rt></ruby>を<ruby>調<rt>しら</rt></ruby>べ<ruby>続<rt>つづ</rt></ruby>けました。そして<ruby>研究<rt>けんきゅう</rt></ruby>のためおとずれたアフリカのガーナで<ruby>自<rt>みずか</rt></ruby>らも<ruby>黄熱病<rt>おうねつびょう</rt></ruby>にかかり、<ruby>51歳<rt>ごじゅういっさい</rt></ruby>でその<ruby>生涯<rt>しょうがい</rt></ruby>を<ruby>閉<rt>と</rt></ruby>じます。<ruby>貧<rt>まず</rt></ruby>しさと<ruby>体<rt>からだ</rt></ruby>の<ruby>不自由<rt>ふじゆう</rt></ruby>さという<ruby>大<rt>おお</rt></ruby>きな<ruby>壁<rt>かべ</rt></ruby>を<ruby>乗<rt>の</rt></ruby>り<ruby>越<rt>こ</rt></ruby>え、<ruby>努力<rt>どりょく</rt></ruby>を<ruby>積<rt>つ</rt></ruby>み<ruby>重<rt>かさ</rt></ruby>ねた<ruby>英世<rt>ひでよ</rt></ruby>の<ruby>生<rt>い</rt></ruby>き<ruby>方<rt>かた</rt></ruby>は、<ruby>今<rt>いま</rt></ruby>も<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>に<ruby>勇気<rt>ゆうき</rt></ruby>を<ruby>与<rt>あた</rt></ruby>え<ruby>続<rt>つづ</rt></ruby>けています。",
+        "titleHtml": "やけどを<ruby>乗<rt>の</rt></ruby>り<ruby>越<rt>こ</rt></ruby>えて<ruby>医師<rt>いし</rt></ruby>になった<ruby>少年<rt>しょうねん</rt></ruby>"
+      },
+      "reason": "年譜に基づく学びの経過と周囲の支援。未確認発言を除外。",
+      "sources": [
+        {
+          "name": "内閣府：野口英世 生涯年表",
+          "url": "https://www.cao.go.jp/noguchisho/about/chronological.html"
+        },
+        {
+          "name": "野口英世記念会：野口英世の生涯",
+          "url": "https://www.noguchihideyo.or.jp/sp/person/history.html"
+        },
+        {
+          "name": "国立国会図書館：野口英世",
+          "url": "https://www.ndl.go.jp/portrait/datas/312"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "001-02",
+        "personId": "001",
+        "title": "もうひとつのエピソード",
+        "tags": [
+          "医学"
+        ],
+        "body": "野口英世は1歳の時に囲炉裏に落ち、左手にひどいやけどを負った。指がくっついて自由に動かせなくなった手を、周りの子どもたちは「てんぼう」とからかった。悔しさをばねに勉強に打ち込んだ英世は、少年時代に手術を受けて指を動かせるようになったことに感動し、医学の道を志す。貧しさゆえに何度も苦学を強いられながらも、アメリカへ渡って研究者としての道を切り開き、蛇毒や黄熱病など、当時の医学では手に負えなかった病の研究に生涯を捧げた。故郷の母シカが拙い文字で「はやくきてくたされ」と綴った手紙は、今も多くの人の胸を打つ逸話として知られている。最後はアフリカのガーナで自らも黄熱病に感染し、51歳で志半ばで命を落としたが、その情熱は今も多くの人を励まし続けている。帰国前は北里柴三郎の伝染病研究所でも学び、渡米後はロックフェラー医学研究所で確かな地位を築いた。功績を讃え、2004年発行の千円紙幣の肖像にも選ばれている。",
+        "bodyHtml": "<ruby>野口英世<rt>のぐちひでよ</rt></ruby>は<ruby>1歳<rt>いっさい</rt></ruby>の<ruby>時<rt>とき</rt></ruby>に<ruby>囲炉裏<rt>いろり</rt></ruby>に<ruby>落<rt>お</rt></ruby>ち、<ruby>左手<rt>ひだりて</rt></ruby>にひどいやけどを<ruby>負<rt>お</rt></ruby>った。<ruby>指<rt>ゆび</rt></ruby>がくっついて<ruby>自由<rt>じゆう</rt></ruby>に<ruby>動<rt>うご</rt></ruby>かせなくなった<ruby>手<rt>て</rt></ruby>を、<ruby>周<rt>まわ</rt></ruby>りの<ruby>子<rt>こ</rt></ruby>どもたちは「てんぼう」とからかった。<ruby>悔<rt>くや</rt></ruby>しさをばねに<ruby>勉強<rt>べんきょう</rt></ruby>に<ruby>打<rt>う</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>んだ<ruby>英世<rt>ひでよ</rt></ruby>は、<ruby>少年<rt>しょうねん</rt></ruby><ruby>時代<rt>じだい</rt></ruby>に<ruby>手術<rt>しゅじゅつ</rt></ruby>を<ruby>受<rt>う</rt></ruby>けて<ruby>指<rt>ゆび</rt></ruby>を<ruby>動<rt>うご</rt></ruby>かせるようになったことに<ruby>感動<rt>かんどう</rt></ruby>し、<ruby>医学<rt>いがく</rt></ruby>の<ruby>道<rt>みち</rt></ruby>を<ruby>志<rt>こころざ</rt></ruby>す。<ruby>貧<rt>まず</rt></ruby>しさゆえに<ruby>何度<rt>なんど</rt></ruby>も<ruby>苦学<rt>くがく</rt></ruby>を<ruby>強<rt>し</rt></ruby>いられながらも、アメリカへ<ruby>渡<rt>わた</rt></ruby>って<ruby>研究者<rt>けんきゅうしゃ</rt></ruby>としての<ruby>道<rt>みち</rt></ruby>を<ruby>切<rt>き</rt></ruby>り<ruby>開<rt>ひら</rt></ruby>き、<ruby>蛇毒<rt>じゃどく</rt></ruby>や<ruby>黄熱病<rt>おうねつびょう</rt></ruby>など、<ruby>当時<rt>とうじ</rt></ruby>の<ruby>医学<rt>いがく</rt></ruby>では<ruby>手<rt>て</rt></ruby>に<ruby>負<rt>お</rt></ruby>えなかった<ruby>病<rt>やまい</rt></ruby>の<ruby>研究<rt>けんきゅう</rt></ruby>に<ruby>生涯<rt>しょうがい</rt></ruby>を<ruby>捧<rt>ささ</rt></ruby>げた。<ruby>故郷<rt>こきょう</rt></ruby>の<ruby>母<rt>はは</rt></ruby>シカが<ruby>拙<rt>つたな</rt></ruby>い<ruby>文字<rt>もじ</rt></ruby>で「はやくきてくたされ」と<ruby>綴<rt>つづ</rt></ruby>った<ruby>手紙<rt>てがみ</rt></ruby>は、<ruby>今<rt>いま</rt></ruby>も<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>の<ruby>胸<rt>むね</rt></ruby>を<ruby>打<rt>う</rt></ruby>つ<ruby>逸話<rt>いつわ</rt></ruby>として<ruby>知<rt>し</rt></ruby>られている。<ruby>最後<rt>さいご</rt></ruby>はアフリカのガーナで<ruby>自<rt>みずか</rt></ruby>らも<ruby>黄熱病<rt>おうねつびょう</rt></ruby>に<ruby>感染<rt>かんせん</rt></ruby>し、<ruby>51歳<rt>ごじゅういっさい</rt></ruby>で<ruby>志半<rt>こころざしなか</rt></ruby>ばで<ruby>命<rt>いのち</rt></ruby>を<ruby>落<rt>お</rt></ruby>としたが、その<ruby>情熱<rt>じょうねつ</rt></ruby>は<ruby>今<rt>いま</rt></ruby>も<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>を<ruby>励<rt>はげ</rt></ruby>まし<ruby>続<rt>つづ</rt></ruby>けている。<ruby>帰国<rt>きこく</rt></ruby><ruby>前<rt>まえ</rt></ruby>は<ruby>北里柴三郎<rt>きたさとしばさぶろう</rt></ruby>の<ruby>伝染病<rt>でんせんびょう</rt></ruby><ruby>研究所<rt>けんきゅうしょ</rt></ruby>でも<ruby>学<rt>まな</rt></ruby>び、<ruby>渡米<rt>とべい</rt></ruby><ruby>後<rt>ご</rt></ruby>はロックフェラー<ruby>医学<rt>いがく</rt></ruby><ruby>研究所<rt>けんきゅうしょ</rt></ruby>で<ruby>確<rt>たし</rt></ruby>かな<ruby>地位<rt>ちい</rt></ruby>を<ruby>築<rt>きず</rt></ruby>いた。<ruby>功績<rt>こうせき</rt></ruby>を<ruby>讃<rt>たた</rt></ruby>え、<ruby>2004年<rt>にせんよねん</rt></ruby><ruby>発行<rt>はっこう</rt></ruby>の<ruby>千<rt>せん</rt></ruby><ruby>円<rt>えん</rt></ruby><ruby>紙幣<rt>しへい</rt></ruby>の<ruby>肖像<rt>しょうぞう</rt></ruby>にも<ruby>選<rt>えら</rt></ruby>ばれている。",
+        "titleHtml": "もうひとつのエピソード",
+        "source": "legacy",
+        "sourceId": "001"
+      },
+      "reason": "黄熱の仮説と現在の医学的知見を区別。",
+      "sources": [
+        {
+          "name": "内閣府：野口英世 生涯年表",
+          "url": "https://www.cao.go.jp/noguchisho/about/chronological.html"
+        },
+        {
+          "name": "ロックフェラー・アーカイブ・センター：Noguchi, Hideyo",
+          "url": "https://digitalcommons.rockefeller.edu/faculty-members/54/"
+        },
+        {
+          "name": "野口英世記念会：母シカの手紙",
+          "url": "https://www.noguchihideyo.or.jp/about/exhi05.html"
+        },
+        {
+          "name": "医学史論文（1989年）：野口英世の黄熱研究（要旨）",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2671469/"
+        },
+        {
+          "name": "厚生労働省：黄熱",
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000124572.html"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "003-01",
+        "personId": "003",
+        "title": "赤痢菌を発見した細菌学者",
+        "tags": [
+          "努力",
+          "医学",
+          "忍耐"
+        ],
+        "body": "志賀潔は、仙台に生まれ、帝国大学を卒業したのち、北里柴三郎が所長を務める伝染病研究所に入りました。当時、赤痢という感染症は原因がわからず、多くの人の命を奪っていました。志賀は入院患者から採取した検体を根気強く調べ続け、1897年、ついに赤痢を引き起こす細菌を発見します。この細菌は、発見者にちなんで「志賀赤痢菌」と名づけられました。この研究所では、のちに黄熱病の研究で知られる野口英世とも机を並べて学んでいます。その後ドイツに渡り、免疫学者エールリヒのもとでさらに研究を重ねました。「なにごとも、まじめに、しんぼう強く、元気よくやりとおせば、きっとりっぱな仕事をなしとげることができる」という言葉を、故郷の子どもたちに書き残しています。",
+        "bodyHtml": "<ruby>志賀潔<rt>しがきよし</rt></ruby>は、<ruby>仙台<rt>せんだい</rt></ruby>に<ruby>生<rt>う</rt></ruby>まれ、<ruby>帝国大学<rt>ていこくだいがく</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>したのち、<ruby>北里柴三郎<rt>きたさとしばさぶろう</rt></ruby>が<ruby>所長<rt>しょちょう</rt></ruby>を<ruby>務<rt>つと</rt></ruby>める<ruby>伝染病<rt>でんせんびょう</rt></ruby><ruby>研究所<rt>けんきゅうしょ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>りました。<ruby>当時<rt>とうじ</rt></ruby>、<ruby>赤痢<rt>せきり</rt></ruby>という<ruby>感染症<rt>かんせんしょう</rt></ruby>は<ruby>原因<rt>げんいん</rt></ruby>がわからず、<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>の<ruby>命<rt>いのち</rt></ruby>を<ruby>奪<rt>うば</rt></ruby>っていました。<ruby>志賀<rt>しが</rt></ruby>は<ruby>入院<rt>にゅういん</rt></ruby><ruby>患者<rt>かんじゃ</rt></ruby>から<ruby>採取<rt>さいしゅ</rt></ruby>した<ruby>検体<rt>けんたい</rt></ruby>を<ruby>根気<rt>こんき</rt></ruby><ruby>強<rt>つよ</rt></ruby>く<ruby>調<rt>しら</rt></ruby>べ<ruby>続<rt>つづ</rt></ruby>け、<ruby>1897年<rt>せんはっぴゃくきゅうじゅうななねん</rt></ruby>、ついに<ruby>赤痢<rt>せきり</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>き<ruby>起<rt>お</rt></ruby>こす<ruby>細菌<rt>さいきん</rt></ruby>を<ruby>発見<rt>はっけん</rt></ruby>します。この<ruby>細菌<rt>さいきん</rt></ruby>は、<ruby>発見者<rt>はっけんしゃ</rt></ruby>にちなんで「<ruby>志賀<rt>しが</rt></ruby><ruby>赤痢菌<rt>せきりきん</rt></ruby>」と<ruby>名<rt>な</rt></ruby>づけられました。この<ruby>研究所<rt>けんきゅうしょ</rt></ruby>では、のちに<ruby>黄熱病<rt>おうねつびょう</rt></ruby>の<ruby>研究<rt>けんきゅう</rt></ruby>で<ruby>知<rt>し</rt></ruby>られる<ruby>野口英世<rt>のぐちひでよ</rt></ruby>とも<ruby>机<rt>つくえ</rt></ruby>を<ruby>並<rt>なら</rt></ruby>べて<ruby>学<rt>まな</rt></ruby>んでいます。その<ruby>後<rt>ご</rt></ruby>ドイツに<ruby>渡<rt>わた</rt></ruby>り、<ruby>免疫学者<rt>めんえきがくしゃ</rt></ruby>エールリヒのもとでさらに<ruby>研究<rt>けんきゅう</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねました。「なにごとも、まじめに、しんぼう<ruby>強<rt>つよ</rt></ruby>く、<ruby>元気<rt>げんき</rt></ruby>よくやりとおせば、きっとりっぱな<ruby>仕事<rt>しごと</rt></ruby>をなしとげることができる」という<ruby>言葉<rt>ことば</rt></ruby>を、<ruby>故郷<rt>こきょう</rt></ruby>の<ruby>子<rt>こ</rt></ruby>どもたちに<ruby>書<rt>か</rt></ruby>き<ruby>残<rt>のこ</rt></ruby>しています。",
+        "titleHtml": "<ruby>赤痢菌<rt>せきりきん</rt></ruby>を<ruby>発見<rt>はっけん</rt></ruby>した<ruby>細菌学<rt>さいきんがく</rt></ruby><ruby>者<rt>しゃ</rt></ruby>"
+      },
+      "reason": "現行暦の生年と1897年の最初の報告を明記。",
+      "sources": [
+        {
+          "name": "山元町歴史民俗資料館：志賀潔博士の功績と年譜",
+          "url": "https://www.town.yamamoto.miyagi.jp/site/museum/163.html"
+        },
+        {
+          "name": "国立国会図書館：志賀潔",
+          "url": "https://www.ndl.go.jp/portrait/datas/6049"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "003-02",
+        "personId": "003",
+        "title": "もうひとつのエピソード",
+        "tags": [
+          "医学"
+        ],
+        "body": "仙台藩出身の志賀潔は、北里柴三郎が設立した伝染病研究所で学び、当時多くの子どもや大人の命を奪っていた赤痢という感染症の研究に打ち込んだ。患者から採取した便を丹念に調べ続けた末、1897年、赤痢の原因となる細菌をついに発見する。この功績を称え、この菌には彼の名にちなんで「Shigella（シゲラ）」という学名がつけられ、現在も世界中の医学の教科書で使われている。留学先のドイツでは北里の師でもあるコッホから直接指導を受け、さらに免疫学者エールリヒのもとで梅毒の治療薬サルバルサンの研究にも携わった。帰国後は京城帝国大学の総長を務めるなど教育者としても活躍し、感染症研究に生涯を捧げ、多くの命を救う礎を築いた研究者として知られている。赤痢はかつて日本国内だけで年間数万人もの死者を出す恐ろしい感染症であり、この発見は公衆衛生に大きく貢献した。",
+        "bodyHtml": "<ruby>仙台<rt>せんだい</rt></ruby><ruby>藩<rt>はん</rt></ruby><ruby>出身<rt>しゅっしん</rt></ruby>の<ruby>志賀潔<rt>しがきよし</rt></ruby>は、<ruby>北里柴三郎<rt>きたさとしばさぶろう</rt></ruby>が<ruby>設立<rt>せつりつ</rt></ruby>した<ruby>伝染病<rt>でんせんびょう</rt></ruby><ruby>研究所<rt>けんきゅうしょ</rt></ruby>で<ruby>学<rt>まな</rt></ruby>び、<ruby>当時<rt>とうじ</rt></ruby><ruby>多<rt>おお</rt></ruby>くの<ruby>子<rt>こ</rt></ruby>どもや<ruby>大人<rt>おとな</rt></ruby>の<ruby>命<rt>いのち</rt></ruby>を<ruby>奪<rt>うば</rt></ruby>っていた<ruby>赤痢<rt>せきり</rt></ruby>という<ruby>感染症<rt>かんせんしょう</rt></ruby>の<ruby>研究<rt>けんきゅう</rt></ruby>に<ruby>打<rt>う</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>んだ。<ruby>患者<rt>かんじゃ</rt></ruby>から<ruby>採取<rt>さいしゅ</rt></ruby>した<ruby>便<rt>べん</rt></ruby>を<ruby>丹念<rt>たんねん</rt></ruby>に<ruby>調<rt>しら</rt></ruby>べ<ruby>続<rt>つづ</rt></ruby>けた<ruby>末<rt>すえ</rt></ruby>、<ruby>1897年<rt>せんはっぴゃくきゅうじゅうななねん</rt></ruby>、<ruby>赤痢<rt>せきり</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>となる<ruby>細菌<rt>さいきん</rt></ruby>をついに<ruby>発見<rt>はっけん</rt></ruby>する。この<ruby>功績<rt>こうせき</rt></ruby>を<ruby>称<rt>たた</rt></ruby>え、この<ruby>菌<rt>きん</rt></ruby>には<ruby>彼<rt>かれ</rt></ruby>の<ruby>名<rt>な</rt></ruby>にちなんで「Shigella（シゲラ）」という<ruby>学名<rt>がくめい</rt></ruby>がつけられ、<ruby>現在<rt>げんざい</rt></ruby>も<ruby>世界中<rt>せかいじゅう</rt></ruby>の<ruby>医学<rt>いがく</rt></ruby>の<ruby>教科書<rt>きょうかしょ</rt></ruby>で<ruby>使<rt>つか</rt></ruby>われている。<ruby>留学先<rt>りゅうがくさき</rt></ruby>のドイツでは<ruby>北里<rt>きたさと</rt></ruby>の<ruby>師<rt>し</rt></ruby>でもあるコッホから<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>指導<rt>しどう</rt></ruby>を<ruby>受<rt>う</rt></ruby>け、さらに<ruby>免疫学者<rt>めんえきがくしゃ</rt></ruby>エールリヒのもとで<ruby>梅毒<rt>ばいどく</rt></ruby>の<ruby>治療薬<rt>ちりょうやく</rt></ruby>サルバルサンの<ruby>研究<rt>けんきゅう</rt></ruby>にも<ruby>携<rt>たずさ</rt></ruby>わった。<ruby>帰国後<rt>きこくご</rt></ruby>は<ruby>京城帝国大学<rt>けいじょうていこくだいがく</rt></ruby>の<ruby>総長<rt>そうちょう</rt></ruby>を<ruby>務<rt>つと</rt></ruby>めるなど<ruby>教育者<rt>きょういくしゃ</rt></ruby>としても<ruby>活躍<rt>かつやく</rt></ruby>し、<ruby>感染症<rt>かんせんしょう</rt></ruby><ruby>研究<rt>けんきゅう</rt></ruby>に<ruby>生涯<rt>しょうがい</rt></ruby>を<ruby>捧<rt>ささ</rt></ruby>げ、<ruby>多<rt>おお</rt></ruby>くの<ruby>命<rt>いのち</rt></ruby>を<ruby>救<rt>すく</rt></ruby>う<ruby>礎<rt>いしずえ</rt></ruby>を<ruby>築<rt>きず</rt></ruby>いた<ruby>研究者<rt>けんきゅうしゃ</rt></ruby>として<ruby>知<rt>し</rt></ruby>られている。<ruby>赤痢<rt>せきり</rt></ruby>はかつて<ruby>日本<rt>にっぽん</rt></ruby><ruby>国<rt>こく</rt></ruby><ruby>内<rt>ない</rt></ruby>だけで<ruby>年間<rt>ねんかん</rt></ruby><ruby>数<rt>すう</rt></ruby><ruby>万<rt>まん</rt></ruby><ruby>人<rt>にん</rt></ruby>もの<ruby>死者<rt>ししゃ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す<ruby>恐<rt>おそ</rt></ruby>ろしい<ruby>感染症<rt>かんせんしょう</rt></ruby>であり、この<ruby>発見<rt>はっけん</rt></ruby>は<ruby>公衆衛生<rt>こうしゅうえいせい</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きく<ruby>貢献<rt>こうけん</rt></ruby>した。",
+        "titleHtml": "もうひとつのエピソード",
+        "source": "legacy",
+        "sourceId": "003"
+      },
+      "reason": "1904年の共同研究対象を訂正。教育職と当時の統治背景を明示。",
+      "sources": [
+        {
+          "name": "山元町歴史民俗資料館：志賀潔博士の功績と年譜",
+          "url": "https://www.town.yamamoto.miyagi.jp/site/museum/163.html"
+        },
+        {
+          "name": "国立国会図書館：志賀潔",
+          "url": "https://www.ndl.go.jp/portrait/datas/6049"
+        }
+      ]
+    }
+  ]
+}

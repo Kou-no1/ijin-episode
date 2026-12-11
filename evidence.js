@@ -715,5 +715,67 @@ window.IJIN_EVIDENCE = {
       "033-02"
     ],
     "reviewedAt": "2026-12-11"
+  },
+  "001": {
+    "title": "当時の考えと今の医学を読み比べる",
+    "summary": "野口英世は黄熱病を研究したが、細菌を原因とする仮説は否定された。現在は黄熱ウイルスが原因と確認されている。",
+    "question": "新しい証拠が自分の考えと合わなかったら、どうすればいいかな？",
+    "answer": "記録を見直し、ほかの資料や研究と比べ、必要なら考えを修正する。",
+    "sources": [
+      {
+        "name": "内閣府：野口英世 生涯年表",
+        "url": "https://www.cao.go.jp/noguchisho/about/chronological.html"
+      },
+      {
+        "name": "野口英世記念会：野口英世の生涯",
+        "url": "https://www.noguchihideyo.or.jp/sp/person/history.html"
+      },
+      {
+        "name": "国立国会図書館：野口英世",
+        "url": "https://www.ndl.go.jp/portrait/datas/312"
+      },
+      {
+        "name": "ロックフェラー・アーカイブ・センター：Noguchi, Hideyo",
+        "url": "https://digitalcommons.rockefeller.edu/faculty-members/54/"
+      },
+      {
+        "name": "野口英世記念会：母シカの手紙",
+        "url": "https://www.noguchihideyo.or.jp/about/exhi05.html"
+      },
+      {
+        "name": "医学史論文（1989年）：野口英世の黄熱研究（要旨）",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2671469/"
+      },
+      {
+        "name": "厚生労働省：黄熱",
+        "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000124572.html"
+      }
+    ],
+    "reviewed": [
+      "001-01",
+      "001-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "003": {
+    "title": "赤痢菌の発見と治療研究を調べる",
+    "summary": "1897年の赤痢菌の報告、1901年のドイツ留学、1904年の共同報告。現行暦の生年は1871年。",
+    "question": "病気の原因を調べる研究と、治療法を探す研究はどう違うかな？",
+    "answer": "前者は病気を起こすものを確かめ、後者は治療方法を検証する。",
+    "sources": [
+      {
+        "name": "山元町歴史民俗資料館：志賀潔博士の功績と年譜",
+        "url": "https://www.town.yamamoto.miyagi.jp/site/museum/163.html"
+      },
+      {
+        "name": "国立国会図書館：志賀潔",
+        "url": "https://www.ndl.go.jp/portrait/datas/6049"
+      }
+    ],
+    "reviewed": [
+      "003-01",
+      "003-02"
+    ],
+    "reviewedAt": "2026-12-11"
   }
 };

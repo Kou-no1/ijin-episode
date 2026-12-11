@@ -9,6 +9,9 @@ on:
       - 'lesson-pack.test.cjs'
       - 'teacher-hub.html'
       - 'evidence.js'
+      - 'learning.js'
+      - 'learning.css'
+      - 'network.test.cjs'
       - '.github/workflows/lesson-resource-checks.yml'
   workflow_dispatch:
 permissions:
@@ -24,3 +27,5 @@ jobs:
           node-version: '22'
       - run: node --check lesson-pack.js
       - run: node --test lesson-pack.test.cjs
+      - run: node --check learning.js
+      - run: node --test network.test.cjs

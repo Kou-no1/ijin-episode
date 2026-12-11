@@ -117,7 +117,13 @@ if(require.main===module){
   if(args.some(x=>!['--strict','--write-report'].includes(x)))throw Error('Usage: release-audit.cjs [--strict] [--write-report]');
   const r=collect(),md=markdown(r);
   console.log(md);
-  if(args.includes('--write-report')){const dir=path.join(root,'qa-release-output');fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'release-audit.json'),JSON.stringify(r,null,2)+'\n');fs.writeFileSync(path.join(dir,'release-audit.md'),md);}
+  if(args.includes('--write-report')){const dir=path.join(root,'qa-release-output');fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'release-audit.json'),JSON.stringify(r,null,2)+'\n');fs.writeFileSync(path.join(dir,'release-audit.md'),md);
+   const queue=require('./source-review-queue.cjs'),html=read('index.html');
+   const rows=queue.buildQueue(loadArray(html,'PEOPLE'),loadArray(html,'EPISODES'),manifest('evidence.js','IJIN_EVIDENCE'),r.content.unreviewedIds);
+   if(rows.length!==r.content.unreviewedIds.length)throw Error('Review queue count mismatch');
+   fs.writeFileSync(path.join(dir,'source-review-queue.csv'),queue.csv(rows));
+   fs.writeFileSync(path.join(dir,'source-review-queue.json'),JSON.stringify(rows,null,2)+'\n');
+   fs.writeFileSync(path.join(dir,'source-review-queue.md'),queue.summary(rows));}
   if(r.integrityErrors.length||(args.includes('--strict')&&!r.automatedCompleteness))process.exitCode=1;
  }catch(e){console.error(e.message);process.exitCode=1;}
 }

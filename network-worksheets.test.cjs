@@ -32,7 +32,7 @@ test('invalid state, duplicate relations and missing catalog IDs handled',()=>{
  assert.equal(api.makeModel({...data,rows:[...data.rows,data.rows[0],{...data.rows[0],id:'no-person',to:'MISSING'}]},catalog).rows.length,16);
  assert.equal(api.render(null,'both'),'');
 });
-test('navigation and original integration exist',()=>{new vm.Script(learning);assert(learning.includes('network-worksheets.html?person='));assert(hub.includes('href="network-worksheets.html"'));assert(hub.includes('目的別の5種類'));});
+test('navigation and original integration exist',()=>{new vm.Script(learning);assert(learning.includes('network-worksheets.html?person='));assert(hub.includes('href="network-worksheets.html"'));assert.equal(Number(hub.match(/目的別の(\d+)種類/)[1]),(hub.match(/class="support"/g)||[]).length);});
 
 test('patronage and comparison print distinct symbols and correct labels',()=>{
  const p=api.focusModel(model,'J22'),a=api.render(p,'answer');

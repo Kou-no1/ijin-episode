@@ -32,7 +32,7 @@ function clueCards(r,answer,hasImage){
 }
 function quiz(r,answer){
  const q=r.question,l=r.limit;
- return '<section class="question"><h3>資料をもとに考えよう</h3><p>'+esc(q.prompt)+'</p>'+(answer?'<p class="solution"><b>解答：</b>'+esc(q.options[q.correct])+'</p><p>'+esc(q.explanation)+'</p>':'<div class="options">'+q.options.map((x,i)=>'<div>□ '+(i+1)+'　'+esc(x)+'</div>').join('')+'</div>')+'</section><section class="question"><h3>資料と想像を区別しよう</h3><p>'+esc(l.statement)+'</p>'+(answer?'<p class="solution"><b>'+(l.supported?'資料からいえる':'この資料だけではいえない')+'：</b>'+esc(l.why)+'</p>':'<p>□ 資料からいえる　　□ この資料だけではいえない</p><p>理由：'+lines(1)+'</p>')+'</section>';
+ return '<section class="question"><h3>資料をもとに考えよう</h3><p>'+esc(q.prompt)+'</p>'+(answer?'<p class="solution"><b>解答：</b>'+esc(q.options[q.correct])+'</p><p>'+esc(q.explanation)+'</p>':'<div class="options">'+q.options.map((x,i)=>'<div>□ '+(i+1)+'　'+esc(x)+'</div>').join('')+'</div>')+'</section><section class="question"><h3>資料と想像を区別しよう</h3><p>'+esc(l.statement)+'</p>'+(answer?'<p class="solution"><b>'+(l.supported?'資料からいえる':'この資料だけではいえない')+'：</b>'+esc(l.why)+'</p>':'<p>□ 資料からいえる　　□ この資料だけではいえない</p><div>理由：'+lines(1)+'</div>')+'</section>';
 }
 function sources(r){return '<ul class="sources">'+r.sources.map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.name)+'</a></li>').join('')+'</ul>';}
 function render(r,mode,registry,api,forceText=false){

@@ -12,6 +12,11 @@ on:
       - 'learning.js'
       - 'learning.css'
       - 'network.test.cjs'
+      - 'network-worksheets.html'
+      - 'network-worksheets.js'
+      - 'network-worksheet-data.js'
+      - 'network-worksheets.test.cjs'
+      - 'print-card-catalog.js'
       - '.github/workflows/lesson-resource-checks.yml'
   workflow_dispatch:
 permissions:
@@ -29,3 +34,4 @@ jobs:
       - run: node --test lesson-pack.test.cjs
       - run: node --check learning.js
       - run: node --test network.test.cjs
+      - run: node --test network-worksheets.test.cjs

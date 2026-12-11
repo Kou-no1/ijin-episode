@@ -1,0 +1,206 @@
+{
+  "base": "29c29934fa84bd7741b65a102214a7c48fb394dd",
+  "reviewedAt": "2026-12-11",
+  "scope": "既存4話と久坂玄瑞の生年を資料照合・改訂。旧本文・旧人物情報を保存。出典は公開解説・書誌を参照したもので全史料原文の通読や専門家監修を意味しない。",
+  "people": [
+    {
+      "before": {
+        "id": "J69",
+        "name": "久坂玄瑞",
+        "nameHtml": "<ruby>久坂<rt>くさか</rt></ruby><ruby>玄瑞<rt>げんずい</rt></ruby>",
+        "reading": "くさかげんずい",
+        "years": "1838〜1864年",
+        "country": "日本",
+        "field": "幕末の志士",
+        "photo": null,
+        "quotes": [],
+        "legacyId": "J69",
+        "legacyQuotes": [
+          "長州の未来のために、この命を捧げる。",
+          "たとえ若くして倒れようとも、志は後の者が継いでくれよう。",
+          "攘夷か開国かではなく、この国をどう守るかが肝要だ。"
+        ],
+        "legacyReading": "ひさかげんずい",
+        "legacyNameHtml": "<ruby>久坂<rt>ひさか</rt></ruby><ruby>玄瑞<rt>げんずい</rt></ruby>"
+      },
+      "afterYears": "1840〜1864年",
+      "reason": "山口県立山口図書館と国立国会図書館の典拠の両方が1840年生まれとする。文化遺産オンラインの萩博物館所蔵書簡にも一致。",
+      "sources": [
+        {
+          "name": "山口県立山口図書館：久坂玄瑞（明治維新人物調べ方案内）",
+          "url": "https://library.pref.yamaguchi.lg.jp/how_to_investigate/kusaka_genzui/"
+        },
+        {
+          "name": "国立国会図書館典拠：久坂玄瑞（1840–1864）",
+          "url": "https://id.ndl.go.jp/auth/ndlna/00270671"
+        },
+        {
+          "name": "文化遺産オンライン：久坂玄瑞書簡（萩博物館所蔵）",
+          "url": "https://api.online.bunka.go.jp/heritages/detail/76122"
+        }
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "before": {
+        "id": "033-01",
+        "personId": "033",
+        "title": "松下村塾で多くの志士を育てた教育者",
+        "tags": [
+          "教育",
+          "志",
+          "幕末"
+        ],
+        "body": "吉田松陰は、長州藩（今の山口県）の武士の家に生まれ、幼いころから兵学や学問に優れた才能を見せました。ペリーが率いるアメリカの黒船が来航すると、西洋の進んだ技術や知識を学ぶ必要があると考え、密航してでも海外に渡ろうとしましたが失敗し、投獄されてしまいます。その後、故郷の小さな私塾「松下村塾」で、身分にとらわれず多くの若者に学問と志を教えました。松陰の教えを受けた門下生からは、高杉晋作や伊藤博文など、のちの明治維新や日本の近代化を担う多くの人材が育っていきます。しかし松陰自身は、幕府の政治を批判したことから「安政の大獄」で処罰され、1859年、29歳の若さで処刑されました。",
+        "bodyHtml": "<ruby>吉田松陰<rt>よしだしょういん</rt></ruby>は、<ruby>長州藩<rt>ちょうしゅうはん</rt></ruby>（<ruby>今<rt>いま</rt></ruby>の<ruby>山口県<rt>やまぐちけん</rt></ruby>）の<ruby>武士<rt>ぶし</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>に<ruby>生<rt>う</rt></ruby>まれ、<ruby>幼<rt>おさな</rt></ruby>いころから<ruby>兵学<rt>へいがく</rt></ruby>や<ruby>学問<rt>がくもん</rt></ruby>に<ruby>優<rt>すぐ</rt></ruby>れた<ruby>才能<rt>さいのう</rt></ruby>を<ruby>見<rt>み</rt></ruby>せました。ペリーが<ruby>率<rt>ひき</rt></ruby>いるアメリカの<ruby>黒船<rt>くろふね</rt></ruby>が<ruby>来航<rt>らいこう</rt></ruby>すると、<ruby>西洋<rt>せいよう</rt></ruby>の<ruby>進<rt>すす</rt></ruby>んだ<ruby>技術<rt>ぎじゅつ</rt></ruby>や<ruby>知識<rt>ちしき</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶ<ruby>必要<rt>ひつよう</rt></ruby>があると<ruby>考<rt>かんが</rt></ruby>え、<ruby>密航<rt>みっこう</rt></ruby>してでも<ruby>海外<rt>かいがい</rt></ruby>に<ruby>渡<rt>わた</rt></ruby>ろうとしましたが<ruby>失敗<rt>しっぱい</rt></ruby>し、<ruby>投獄<rt>とうごく</rt></ruby>されてしまいます。その<ruby>後<rt>ご</rt></ruby>、<ruby>故郷<rt>こきょう</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さな<ruby>私塾<rt>しじゅく</rt></ruby>「<ruby>松下村塾<rt>しょうかそんじゅく</rt></ruby>」で、<ruby>身分<rt>みぶん</rt></ruby>にとらわれず<ruby>多<rt>おお</rt></ruby>くの<ruby>若者<rt>わかもの</rt></ruby>に<ruby>学問<rt>がくもん</rt></ruby>と<ruby>志<rt>こころざし</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えました。<ruby>松陰<rt>しょういん</rt></ruby>の<ruby>教<rt>おし</rt></ruby>えを<ruby>受<rt>う</rt></ruby>けた<ruby>門下生<rt>もんかせい</rt></ruby>からは、<ruby>高杉晋作<rt>たかすぎしんさく</rt></ruby>や<ruby>伊藤博文<rt>いとうひろぶみ</rt></ruby>など、のちの<ruby>明治<rt>めいじ</rt></ruby><ruby>維新<rt>いしん</rt></ruby>や<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>近代化<rt>きんだいか</rt></ruby>を<ruby>担<rt>にな</rt></ruby>う<ruby>多<rt>おお</rt></ruby>くの<ruby>人材<rt>じんざい</rt></ruby>が<ruby>育<rt>そだ</rt></ruby>っていきます。しかし<ruby>松陰<rt>しょういん</rt></ruby><ruby>自身<rt>じしん</rt></ruby>は、<ruby>幕府<rt>ばくふ</rt></ruby>の<ruby>政治<rt>せいじ</rt></ruby>を<ruby>批判<rt>ひはん</rt></ruby>したことから「<ruby>安政の大獄<rt>あんせいのたいごく</rt></ruby>」で<ruby>処罰<rt>しょばつ</rt></ruby>され、<ruby>1859年<rt>せんはっぴゃくごじゅうきゅうねん</rt></ruby>、<ruby>29歳<rt>にじゅうきゅうさい</rt></ruby>の<ruby>若<rt>わか</rt></ruby>さで<ruby>処刑<rt>しょけい</rt></ruby>されました。",
+        "titleHtml": "<ruby>松下村塾<rt>しょうかそんじゅく</rt></ruby>で<ruby>多<rt>おお</rt></ruby>くの<ruby>志士<rt>しし</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てた<ruby>教育者<rt>きょういくしゃ</rt></ruby>"
+      },
+      "reason": "創設者と継承者を区別。自宅講義・塾舎の年代を明記し、教育活動と当時の政治思想を区別する。",
+      "sources": [
+        {
+          "name": "萩市：文とゆかりの地 松下村塾",
+          "url": "https://www.city.hagi.lg.jp/soshiki/5/h9339.html"
+        },
+        {
+          "name": "松陰神社：松下村塾の変遷",
+          "url": "https://showin-jinja.or.jp/about/syokasonjuku/"
+        },
+        {
+          "name": "萩市：野山獄・岩倉獄跡",
+          "url": "https://www.city.hagi.lg.jp/soshiki/5/h9352.html"
+        },
+        {
+          "name": "文化遺産オンライン：太華山県先生に与へて講孟箚記の評を乞ふ書（萩博物館所蔵）",
+          "url": "https://online.bunka.go.jp/heritages/detail/140924"
+        },
+        {
+          "name": "国立国会図書館サーチ：講孟余話（旧名 講孟箚記）",
+          "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000663250"
+        },
+        {
+          "name": "県立長野図書館：松下村塾についての調査（国立国会図書館レファレンス協同データベース）",
+          "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000025454&page=ref_view"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "033-02",
+        "personId": "033",
+        "title": "もうひとつのエピソード",
+        "tags": [
+          "教育"
+        ],
+        "body": "長州藩の吉田松陰は、幼い頃から兵学の才を発揮し、日本の将来を憂えるあまり、1854年、下田に停泊していた黒船に乗り込んでアメリカへ密航しようとするなど、命を顧みない行動力で知られていた。この密航は失敗に終わり投獄されるが、そこでも学びをやめず、萩に開いた私塾「松下村塾」では、わずか2年余りの間、身分の上下に関係なく若者たちを熱心に指導した。高杉晋作、伊藤博文、山県有朋など、後に明治維新を成し遂げる多くの人材がこの短い期間にこの塾から巣立っている。しかし幕府の政策を批判したことが原因で、大老井伊直弼による安政の大獄によって捕らえられ、1859年、29歳という若さで処刑された。その志は弟子たちに受け継がれ、時代を動かす原動力となった。「至誠にして動かざる者は未だこれ有らざるなり」という言葉を残し、誠実さこそが人を動かす力になると説き続けた。",
+        "bodyHtml": "<ruby>長州藩<rt>ちょうしゅうはん</rt></ruby>の<ruby>吉田松陰<rt>よしだしょういん</rt></ruby>は、<ruby>幼<rt>おさな</rt></ruby>い<ruby>頃<rt>ころ</rt></ruby>から<ruby>兵学<rt>へいがく</rt></ruby>の<ruby>才<rt>さい</rt></ruby>を<ruby>発揮<rt>はっき</rt></ruby>し、<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>将来<rt>しょうらい</rt></ruby>を<ruby>憂<rt>うれ</rt></ruby>えるあまり、<ruby>1854年<rt>せんはっぴゃくごじゅうよねん</rt></ruby>、<ruby>下田<rt>しもだ</rt></ruby>に<ruby>停泊<rt>ていはく</rt></ruby>していた<ruby>黒船<rt>くろふね</rt></ruby>に<ruby>乗<rt>の</rt></ruby>り<ruby>込<rt>こ</rt></ruby>んでアメリカへ<ruby>密航<rt>みっこう</rt></ruby>しようとするなど、<ruby>命<rt>いのち</rt></ruby>を<ruby>顧<rt>かえり</rt></ruby>みない<ruby>行動力<rt>こうどうりょく</rt></ruby>で<ruby>知<rt>し</rt></ruby>られていた。この<ruby>密航<rt>みっこう</rt></ruby>は<ruby>失敗<rt>しっぱい</rt></ruby>に<ruby>終<rt>お</rt></ruby>わり<ruby>投獄<rt>とうごく</rt></ruby>されるが、そこでも<ruby>学<rt>まな</rt></ruby>びをやめず、<ruby>萩<rt>はぎ</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>いた<ruby>私塾<rt>しじゅく</rt></ruby>「<ruby>松下村塾<rt>しょうかそんじゅく</rt></ruby>」では、わずか<ruby>2年<rt>にねん</rt></ruby><ruby>余<rt>あま</rt></ruby>りの<ruby>間<rt>あいだ</rt></ruby>、<ruby>身分<rt>みぶん</rt></ruby>の<ruby>上下<rt>じょうげ</rt></ruby>に<ruby>関係<rt>かんけい</rt></ruby>なく<ruby>若者<rt>わかもの</rt></ruby>たちを<ruby>熱心<rt>ねっしん</rt></ruby>に<ruby>指導<rt>しどう</rt></ruby>した。<ruby>高杉晋作<rt>たかすぎしんさく</rt></ruby>、<ruby>伊藤博文<rt>いとうひろぶみ</rt></ruby>、<ruby>山県有朋<rt>やまがたありとも</rt></ruby>など、<ruby>後<rt>あと</rt></ruby>に<ruby>明治<rt>めいじ</rt></ruby><ruby>維新<rt>いしん</rt></ruby>を<ruby>成<rt>な</rt></ruby>し<ruby>遂<rt>と</rt></ruby>げる<ruby>多<rt>おお</rt></ruby>くの<ruby>人材<rt>じんざい</rt></ruby>がこの<ruby>短<rt>みじか</rt></ruby>い<ruby>期間<rt>きかん</rt></ruby>にこの<ruby>塾<rt>じゅく</rt></ruby>から<ruby>巣立<rt>すだ</rt></ruby>っている。しかし<ruby>幕府<rt>ばくふ</rt></ruby>の<ruby>政策<rt>せいさく</rt></ruby>を<ruby>批判<rt>ひはん</rt></ruby>したことが<ruby>原因<rt>げんいん</rt></ruby>で、<ruby>大老<rt>たいろう</rt></ruby><ruby>井伊<rt>いい</rt></ruby><ruby>直弼<rt>なおすけ</rt></ruby>による<ruby>安政<rt>あんせい</rt></ruby>の<ruby>大獄<rt>たいごく</rt></ruby>によって<ruby>捕<rt>と</rt></ruby>らえられ、<ruby>1859年<rt>せんはっぴゃくごじゅうきゅうねん</rt></ruby>、<ruby>29歳<rt>にじゅうきゅうさい</rt></ruby>という<ruby>若<rt>わか</rt></ruby>さで<ruby>処刑<rt>しょけい</rt></ruby>された。その<ruby>志<rt>こころざし</rt></ruby>は<ruby>弟子<rt>でし</rt></ruby>たちに<ruby>受<rt>う</rt></ruby>け<ruby>継<rt>つ</rt></ruby>がれ、<ruby>時代<rt>じだい</rt></ruby>を<ruby>動<rt>うご</rt></ruby>かす<ruby>原動力<rt>げんどうりょく</rt></ruby>となった。「<ruby>至誠<rt>しせい</rt></ruby>にして<ruby>動<rt>うご</rt></ruby>かざる<ruby>者<rt>もの</rt></ruby>は<ruby>未<rt>いま</rt></ruby>だこれ<ruby>有<rt>あ</rt></ruby>らざるなり」という<ruby>言葉<rt>ことば</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>し、<ruby>誠実<rt>せいじつ</rt></ruby>さこそが<ruby>人<rt>ひと</rt></ruby>を<ruby>動<rt>うご</rt></ruby>かす<ruby>力<rt>ちから</rt></ruby>になると<ruby>説<rt>と</rt></ruby>き<ruby>続<rt>つづ</rt></ruby>けた。",
+        "titleHtml": "もうひとつのエピソード",
+        "source": "legacy",
+        "sourceId": "033"
+      },
+      "reason": "出典不明の発言を削除。野山獄での相互学習と1855年の現存書簡を核に、異なる政治的見解を学ぶ。",
+      "sources": [
+        {
+          "name": "萩市：文とゆかりの地 松下村塾",
+          "url": "https://www.city.hagi.lg.jp/soshiki/5/h9339.html"
+        },
+        {
+          "name": "松陰神社：松下村塾の変遷",
+          "url": "https://showin-jinja.or.jp/about/syokasonjuku/"
+        },
+        {
+          "name": "萩市：野山獄・岩倉獄跡",
+          "url": "https://www.city.hagi.lg.jp/soshiki/5/h9352.html"
+        },
+        {
+          "name": "文化遺産オンライン：太華山県先生に与へて講孟箚記の評を乞ふ書（萩博物館所蔵）",
+          "url": "https://online.bunka.go.jp/heritages/detail/140924"
+        },
+        {
+          "name": "国立国会図書館サーチ：講孟余話（旧名 講孟箚記）",
+          "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000663250"
+        },
+        {
+          "name": "県立長野図書館：松下村塾についての調査（国立国会図書館レファレンス協同データベース）",
+          "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000025454&page=ref_view"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "N31-01",
+        "personId": "N31",
+        "title": "この人の歩み",
+        "tags": [
+          "政治"
+        ],
+        "body": "長州藩士だった高杉晋作は、藩の危機に際し、武士だけでなく農民や町人からも志願者を集めて共に戦う「奇兵隊」を1863年に結成した。身分の上下にこだわらないこの部隊は、旧来の武士だけの軍とは異なる強さを発揮し、幕府による長州征討(四境戦争)などで大きな戦果をあげ、倒幕への流れを大きく動かす原動力となった。高杉は吉田松陰の松下村塾で学んだ門下生の一人であり、1862年には幕府の使節に随行して上海を訪れ、清国が欧米列強に半ば植民地化されている惨状を目の当たりにして強い危機感を抱いたという。奇抜な発想と大胆な行動力で知られ、時には藩論を覆すような決断を単独で下すこともあったという。しかし志半ばで結核を患い、「おもしろき こともなき世を おもしろく」という辞世の句を残して、明治維新をわずか一年後に控えた1867年、27歳という若さでこの世を去った。",
+        "bodyHtml": "<ruby>長州藩<rt>ちょうしゅうはん</rt></ruby><ruby>士<rt>し</rt></ruby>だった<ruby>高杉晋作<rt>たかすぎしんさく</rt></ruby>は、<ruby>藩<rt>はん</rt></ruby>の<ruby>危機<rt>きき</rt></ruby>に<ruby>際<rt>さい</rt></ruby>し、<ruby>武士<rt>ぶし</rt></ruby>だけでなく<ruby>農民<rt>のうみん</rt></ruby>や<ruby>町人<rt>ちょうにん</rt></ruby>からも<ruby>志願者<rt>しがんしゃ</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>めて<ruby>共<rt>とも</rt></ruby>に<ruby>戦<rt>たたか</rt></ruby>う「<ruby>奇兵隊<rt>きへいたい</rt></ruby>」を<ruby>1863年<rt>せんはっぴゃくろくじゅうさんねん</rt></ruby>に<ruby>結成<rt>けっせい</rt></ruby>した。<ruby>身分<rt>みぶん</rt></ruby>の<ruby>上下<rt>じょうげ</rt></ruby>にこだわらないこの<ruby>部隊<rt>ぶたい</rt></ruby>は、<ruby>旧来<rt>きゅうらい</rt></ruby>の<ruby>武士<rt>ぶし</rt></ruby>だけの<ruby>軍<rt>ぐん</rt></ruby>とは<ruby>異<rt>こと</rt></ruby>なる<ruby>強<rt>つよ</rt></ruby>さを<ruby>発揮<rt>はっき</rt></ruby>し、<ruby>幕府<rt>ばくふ</rt></ruby>による<ruby>長州<rt>ちょうしゅう</rt></ruby><ruby>征討<rt>せいとう</rt></ruby>(<ruby>四<rt>よん</rt></ruby><ruby>境<rt>さかい</rt></ruby><ruby>戦争<rt>せんそう</rt></ruby>)などで<ruby>大<rt>おお</rt></ruby>きな<ruby>戦果<rt>せんか</rt></ruby>をあげ、<ruby>倒幕<rt>とうばく</rt></ruby>への<ruby>流<rt>なが</rt></ruby>れを<ruby>大<rt>おお</rt></ruby>きく<ruby>動<rt>うご</rt></ruby>かす<ruby>原動力<rt>げんどうりょく</rt></ruby>となった。<ruby>高杉<rt>たかすぎ</rt></ruby>は<ruby>吉田松陰<rt>よしだしょういん</rt></ruby>の<ruby>松下村塾<rt>しょうかそんじゅく</rt></ruby>で<ruby>学<rt>まな</rt></ruby>んだ<ruby>門下生<rt>もんかせい</rt></ruby>の<ruby>一人<rt>ひとり</rt></ruby>であり、<ruby>1862年<rt>せんはっぴゃくろくじゅうにねん</rt></ruby>には<ruby>幕府<rt>ばくふ</rt></ruby>の<ruby>使節<rt>しせつ</rt></ruby>に<ruby>随行<rt>ずいこう</rt></ruby>して<ruby>上海<rt>しゃんはい</rt></ruby>を<ruby>訪<rt>おとず</rt></ruby>れ、<ruby>清国<rt>しんこく</rt></ruby>が<ruby>欧米<rt>おうべい</rt></ruby><ruby>列強<rt>れっきょう</rt></ruby>に<ruby>半<rt>なか</rt></ruby>ば<ruby>植民地<rt>しょくみんち</rt></ruby><ruby>化<rt>か</rt></ruby>されている<ruby>惨状<rt>さんじょう</rt></ruby>を<ruby>目<rt>ま</rt></ruby>の<ruby>当<rt>あ</rt></ruby>たりにして<ruby>強<rt>つよ</rt></ruby>い<ruby>危機感<rt>ききかん</rt></ruby>を<ruby>抱<rt>いだ</rt></ruby>いたという。<ruby>奇抜<rt>きばつ</rt></ruby>な<ruby>発想<rt>はっそう</rt></ruby>と<ruby>大胆<rt>だいたん</rt></ruby>な<ruby>行動力<rt>こうどうりょく</rt></ruby>で<ruby>知<rt>し</rt></ruby>られ、<ruby>時<rt>とき</rt></ruby>には<ruby>藩論<rt>はんろん</rt></ruby>を<ruby>覆<rt>くつがえ</rt></ruby>すような<ruby>決断<rt>けつだん</rt></ruby>を<ruby>単独<rt>たんどく</rt></ruby>で<ruby>下<rt>くだ</rt></ruby>すこともあったという。しかし<ruby>志半<rt>こころざしなか</rt></ruby>ばで<ruby>結核<rt>けっかく</rt></ruby>を<ruby>患<rt>わずら</rt></ruby>い、「おもしろき こともなき<ruby>世<rt>よ</rt></ruby>を おもしろく」という<ruby>辞世<rt>じせい</rt></ruby>の<ruby>句<rt>く</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>して、<ruby>明治<rt>めいじ</rt></ruby><ruby>維新<rt>いしん</rt></ruby>をわずか<ruby>一<rt>いち</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>後<rt>ご</rt></ruby>に<ruby>控<rt>ひか</rt></ruby>えた<ruby>1867年<rt>せんはっぴゃくろくじゅうななねん</rt></ruby>、<ruby>27歳<rt>にじゅうななさい</rt></ruby>という<ruby>若<rt>わか</rt></ruby>さでこの<ruby>世<rt>よ</rt></ruby>を<ruby>去<rt>さ</rt></ruby>った。",
+        "titleHtml": "この<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>み",
+        "source": "legacy",
+        "sourceId": "N31"
+      },
+      "reason": "奇兵隊の組織と講和・藩内対立を年代順に扱い、戦闘の美化、辞世の句や年齢の断定を避ける。",
+      "sources": [
+        {
+          "name": "国立国会図書館レファレンス協同データベース：高杉晋作の遊清五録（山梨県立図書館）",
+          "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000001216&page=ref_view"
+        },
+        {
+          "name": "萩市観光協会：高杉晋作",
+          "url": "https://www.hagishi.com/oidemase/greatman/takasugishinsaku"
+        },
+        {
+          "name": "山口県立山口図書館：高杉晋作（明治維新人物調べ方案内）",
+          "url": "https://library.pref.yamaguchi.lg.jp/how_to_investigate/takasugi_shinsaku/"
+        },
+        {
+          "name": "文化遺産データベース：高杉晋作肖像画（萩博物館所蔵）",
+          "url": "https://online.bunka.go.jp/db/heritages/detail/207953"
+        },
+        {
+          "name": "下関市公式観光サイト：高杉晋作略年表",
+          "url": "https://shimonoseki.travel/shimonosekistory/takasugi/"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "J69-01",
+        "personId": "J69",
+        "title": "この人の歩み",
+        "tags": [
+          "政治"
+        ],
+        "body": "久坂玄瑞は、長州藩士として吉田松陰の松下村塾に学び、高杉晋作と並んで「松陰門下の双璧」と称されるほどの俊才だった。師である松陰の妹・文と結婚し、松陰の刑死後は塾生たちの中心となって尊王攘夷運動を主導し、1863年にイギリス公使館の建設予定地であった御殿山の建物を高杉晋作らと焼き討ちするなど、過激な行動も辞さなかった。同年、下関で外国船を砲撃するなど攘夷の実行を主張する急進派として活動したが、その強硬な姿勢は長州藩を孤立させる一因ともなった。翌1864年、勢力挽回を目指して藩兵とともに京都御所へ迫った禁門の変で、会津・薩摩を中心とする幕府側の軍勢に敗れ、深手を負った玄瑞は寺島忠三郎とともに自刃し、24歳という若さでその短い生涯を閉じた。久坂と高杉晋作の二人が松陰門下の双璧と称された逸話は、松下村塾が輩出した人材の厚みを物語るものとして、今も長州の維新史を語るうえで欠かせない存在である。",
+        "bodyHtml": "<ruby>久坂玄瑞<rt>くさかげんずい</rt></ruby>は、<ruby>長州藩<rt>ちょうしゅうはん</rt></ruby><ruby>士<rt>し</rt></ruby>として<ruby>吉田松陰<rt>よしだしょういん</rt></ruby>の<ruby>松下村塾<rt>しょうかそんじゅく</rt></ruby>に<ruby>学<rt>まな</rt></ruby>び、<ruby>高杉晋作<rt>たかすぎしんさく</rt></ruby>と<ruby>並<rt>なら</rt></ruby>んで「<ruby>松陰<rt>しょういん</rt></ruby><ruby>門下<rt>もんか</rt></ruby>の<ruby>双璧<rt>そうへき</rt></ruby>」と<ruby>称<rt>しょう</rt></ruby>されるほどの<ruby>俊才<rt>しゅんさい</rt></ruby>だった。<ruby>師<rt>し</rt></ruby>である<ruby>松陰<rt>しょういん</rt></ruby>の<ruby>妹<rt>いもうと</rt></ruby>・<ruby>文<rt>ふみ</rt></ruby>と<ruby>結婚<rt>けっこん</rt></ruby>し、<ruby>松陰<rt>しょういん</rt></ruby>の<ruby>刑死<rt>けいし</rt></ruby><ruby>後<rt>ご</rt></ruby>は<ruby>塾生<rt>じゅくせい</rt></ruby>たちの<ruby>中心<rt>ちゅうしん</rt></ruby>となって<ruby>尊王攘夷<rt>そんのうじょうい</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>を<ruby>主導<rt>しゅどう</rt></ruby>し、<ruby>1863年<rt>せんはっぴゃくろくじゅうさんねん</rt></ruby>にイギリス<ruby>公使館<rt>こうしかん</rt></ruby>の<ruby>建設<rt>けんせつ</rt></ruby><ruby>予定<rt>よてい</rt></ruby><ruby>地<rt>ち</rt></ruby>であった<ruby>御殿山<rt>ごてんやま</rt></ruby>の<ruby>建物<rt>たてもの</rt></ruby>を<ruby>高杉晋作<rt>たかすぎしんさく</rt></ruby>らと<ruby>焼<rt>や</rt></ruby>き<ruby>討<rt>う</rt></ruby>ちするなど、<ruby>過激<rt>かげき</rt></ruby>な<ruby>行動<rt>こうどう</rt></ruby>も<ruby>辞<rt>じ</rt></ruby>さなかった。<ruby>同年<rt>どうねん</rt></ruby>、<ruby>下関<rt>しものせき</rt></ruby>で<ruby>外国<rt>がいこく</rt></ruby><ruby>船<rt>せん</rt></ruby>を<ruby>砲撃<rt>ほうげき</rt></ruby>するなど<ruby>攘夷<rt>じょうい</rt></ruby>の<ruby>実行<rt>じっこう</rt></ruby>を<ruby>主張<rt>しゅちょう</rt></ruby>する<ruby>急進<rt>きゅうしん</rt></ruby><ruby>派<rt>は</rt></ruby>として<ruby>活動<rt>かつどう</rt></ruby>したが、その<ruby>強硬<rt>きょうこう</rt></ruby>な<ruby>姿勢<rt>しせい</rt></ruby>は<ruby>長州藩<rt>ちょうしゅうはん</rt></ruby>を<ruby>孤立<rt>こりつ</rt></ruby>させる<ruby>一因<rt>いちいん</rt></ruby>ともなった。<ruby>翌<rt>よく</rt></ruby><ruby>1864年<rt>せんはっぴゃくろくじゅうよねん</rt></ruby>、<ruby>勢力<rt>せいりょく</rt></ruby><ruby>挽回<rt>ばんかい</rt></ruby>を<ruby>目指<rt>めざ</rt></ruby>して<ruby>藩兵<rt>はんぺい</rt></ruby>とともに<ruby>京都<rt>きょうと</rt></ruby><ruby>御所<rt>ごしょ</rt></ruby>へ<ruby>迫<rt>せま</rt></ruby>った<ruby>禁門<rt>きんもん</rt></ruby>の<ruby>変<rt>へん</rt></ruby>で、<ruby>会津<rt>あいづ</rt></ruby>・<ruby>薩摩<rt>さつま</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby>とする<ruby>幕府<rt>ばくふ</rt></ruby><ruby>側<rt>がわ</rt></ruby>の<ruby>軍勢<rt>ぐんぜい</rt></ruby>に<ruby>敗<rt>やぶ</rt></ruby>れ、<ruby>深手<rt>ふかで</rt></ruby>を<ruby>負<rt>お</rt></ruby>った<ruby>玄瑞<rt>げんずい</rt></ruby>は<ruby>寺島<rt>てらしま</rt></ruby><ruby>忠三郎<rt>ちゅうざぶろう</rt></ruby>とともに<ruby>自刃<rt>じじん</rt></ruby>し、<ruby>24歳<rt>にじゅうよんさい</rt></ruby>という<ruby>若<rt>わか</rt></ruby>さでその<ruby>短<rt>みじか</rt></ruby>い<ruby>生涯<rt>しょうがい</rt></ruby>を<ruby>閉<rt>と</rt></ruby>じた。<ruby>久坂<rt>くさか</rt></ruby>と<ruby>高杉晋作<rt>たかすぎしんさく</rt></ruby>の<ruby>二人<rt>ふたり</rt></ruby>が<ruby>松陰<rt>しょういん</rt></ruby><ruby>門下<rt>もんか</rt></ruby>の<ruby>双璧<rt>そうへき</rt></ruby>と<ruby>称<rt>しょう</rt></ruby>された<ruby>逸話<rt>いつわ</rt></ruby>は、<ruby>松下村塾<rt>しょうかそんじゅく</rt></ruby>が<ruby>輩出<rt>はいしゅつ</rt></ruby>した<ruby>人材<rt>じんざい</rt></ruby>の<ruby>厚<rt>あつ</rt></ruby>みを<ruby>物語<rt>ものがた</rt></ruby>るものとして、<ruby>今<rt>いま</rt></ruby>も<ruby>長州<rt>ちょうしゅう</rt></ruby>の<ruby>維新<rt>いしん</rt></ruby><ruby>史<rt>し</rt></ruby>を<ruby>語<rt>かた</rt></ruby>るうえで<ruby>欠<rt>か</rt></ruby>かせない<ruby>存在<rt>そんざい</rt></ruby>である。",
+        "titleHtml": "この<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>み",
+        "source": "legacy",
+        "sourceId": "J69"
+      },
+      "reason": "生年を1840年へ訂正。政治運動の背景と現存文書を中心にし、暴力や死の英雄化・詳細な死の描写を避ける。",
+      "sources": [
+        {
+          "name": "文化遺産オンライン：久坂玄瑞書簡（萩博物館所蔵）",
+          "url": "https://api.online.bunka.go.jp/heritages/detail/76122"
+        },
+        {
+          "name": "幕末維新関係資料等データベース：久坂玄瑞書簡",
+          "url": "https://isinsi.jp/database/items/item_detail/12262/"
+        },
+        {
+          "name": "山口県立山口図書館：久坂玄瑞（明治維新人物調べ方案内）",
+          "url": "https://library.pref.yamaguchi.lg.jp/how_to_investigate/kusaka_genzui/"
+        },
+        {
+          "name": "国立国会図書館典拠：久坂玄瑞（1840–1864）",
+          "url": "https://id.ndl.go.jp/auth/ndlna/00270671"
+        },
+        {
+          "name": "国立国会図書館サーチ：久坂玄瑞全集",
+          "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001368808"
+        }
+      ]
+    }
+  ]
+}

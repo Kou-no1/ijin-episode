@@ -395,10 +395,23 @@ window.IJIN_EVIDENCE = {
       {
         "name": "萩市観光協会：高杉晋作",
         "url": "https://www.hagishi.com/oidemase/greatman/takasugishinsaku"
+      },
+      {
+        "name": "山口県立山口図書館：高杉晋作（明治維新人物調べ方案内）",
+        "url": "https://library.pref.yamaguchi.lg.jp/how_to_investigate/takasugi_shinsaku/"
+      },
+      {
+        "name": "文化遺産データベース：高杉晋作肖像画（萩博物館所蔵）",
+        "url": "https://online.bunka.go.jp/db/heritages/detail/207953"
+      },
+      {
+        "name": "下関市公式観光サイト：高杉晋作略年表",
+        "url": "https://shimonoseki.travel/shimonosekistory/takasugi/"
       }
     ],
     "reviewed": [
-      "N31-02"
+      "N31-02",
+      "N31-01"
     ],
     "reviewedAt": "2026-12-11"
   },
@@ -415,10 +428,23 @@ window.IJIN_EVIDENCE = {
       {
         "name": "幕末維新関係資料等データベース：久坂玄瑞書簡",
         "url": "https://isinsi.jp/database/items/item_detail/12262/"
+      },
+      {
+        "name": "山口県立山口図書館：久坂玄瑞（明治維新人物調べ方案内）",
+        "url": "https://library.pref.yamaguchi.lg.jp/how_to_investigate/kusaka_genzui/"
+      },
+      {
+        "name": "国立国会図書館典拠：久坂玄瑞（1840–1864）",
+        "url": "https://id.ndl.go.jp/auth/ndlna/00270671"
+      },
+      {
+        "name": "国立国会図書館サーチ：久坂玄瑞全集",
+        "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001368808"
       }
     ],
     "reviewed": [
-      "J69-02"
+      "J69-02",
+      "J69-01"
     ],
     "reviewedAt": "2026-12-11"
   },
@@ -576,6 +602,43 @@ window.IJIN_EVIDENCE = {
     ],
     "reviewed": [
       "J22-01"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "033": {
+    "title": "松下村塾と残された書簡を調べる",
+    "summary": "叔父の玉木文之進が1842年に塾を創設し、松陰は1856年に近隣の若者への講義を始め、1857年に塾舎を整えた。1855年に自著への批評を山県太華に求めた書が残る。",
+    "question": "同じ学問を学んだ人でも、意見が異なるのはなぜだろう？",
+    "answer": "立場や根拠、当時の社会への見方が異なるため。塾の歴史と書簡の資料を使い、教えた内容と相手の反論を区別しよう。",
+    "sources": [
+      {
+        "name": "萩市：文とゆかりの地 松下村塾",
+        "url": "https://www.city.hagi.lg.jp/soshiki/5/h9339.html"
+      },
+      {
+        "name": "松陰神社：松下村塾の変遷",
+        "url": "https://showin-jinja.or.jp/about/syokasonjuku/"
+      },
+      {
+        "name": "萩市：野山獄・岩倉獄跡",
+        "url": "https://www.city.hagi.lg.jp/soshiki/5/h9352.html"
+      },
+      {
+        "name": "文化遺産オンライン：太華山県先生に与へて講孟箚記の評を乞ふ書（萩博物館所蔵）",
+        "url": "https://online.bunka.go.jp/heritages/detail/140924"
+      },
+      {
+        "name": "国立国会図書館サーチ：講孟余話（旧名 講孟箚記）",
+        "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000663250"
+      },
+      {
+        "name": "県立長野図書館：松下村塾についての調査（国立国会図書館レファレンス協同データベース）",
+        "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000025454&page=ref_view"
+      }
+    ],
+    "reviewed": [
+      "033-01",
+      "033-02"
     ],
     "reviewedAt": "2026-12-11"
   }

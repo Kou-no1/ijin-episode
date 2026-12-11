@@ -1542,7 +1542,7 @@ const people=[
     "name": "久坂玄瑞",
     "reading": "くさかげんずい",
     "field": "幕末の志士",
-    "years": "1838〜1864年",
+    "years": "1840〜1864年",
     "country": "日本"
   },
   {

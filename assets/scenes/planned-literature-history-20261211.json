@@ -83,7 +83,10 @@
       ],
       "caution": "特定の船や港湾設備を復元した史料ではない。国や民族のステレオタイプ、戦闘の美化を避ける。文字や地名はアプリ側で正確に付す。",
       "caption": "AIによる教育用想像図。史料写真や現存作品そのものではありません。",
-      "status": "planned_not_generated"
+      "status": "generated_review_pending",
+      "fixedPlan": "assets/scenes/scene-pack-v10.json",
+      "packageName": "ijin_scene_pack_v10.zip",
+      "repositoryAssetsPresent": false
     },
     {
       "episodeId": "J69-02",

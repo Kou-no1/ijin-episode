@@ -16,7 +16,7 @@ test('all fixed scene packs have valid draft metadata and no duplicate scene IDs
    for(const point of e.points){assert(api.pointBounds(e,point),e.sceneId+'/'+point.id);}
   }
  }
- assert.equal(ids.size,9);assert(ids.has('N27-02'));assert(ids.has('J23-02'));
+ assert.equal(ids.size,10);assert(ids.has('N27-02'));assert(ids.has('J23-02'));assert(ids.has('N31-02'));
 });
 test('all scene ZIP versions route through scene verifier and approval remains separate',()=>{
  const y=fs.readFileSync(path.join(__dirname,'.github/workflows/import-portrait-pack-v03.yml'),'utf8');

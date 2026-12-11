@@ -48,12 +48,12 @@ function render(f,mode,api,registry){
  const answer=mode==='answer',p=f.center;
  const cards=f.links.map((link,i)=>{
   const {r}=link;
-  return '<section class="relation-card" data-edge="'+esc(r.id)+'"><h3>関係 '+(i+1)+'｜'+esc(r.title)+'</h3>'+relationLine(link,p.id,answer)+'<p class="fact"><b>資料の要約：</b>'+esc(r.story)+'</p><p class="question"><b>考えよう：</b>'+esc(r.q)+'</p>'+(answer?'<p class="solution"><b>解答例：</b>'+esc(r.choices[r.correct])+'</p><p>'+esc(r.why)+'</p>':'<div class="options">'+r.choices.map((c,j)=>'<div><span>□ '+(j+1)+'</span><span>'+esc(c)+'</span></div>').join('')+'</div><p class="small">資料のどの言葉が根拠かな？</p>'+lines(1))+'</section>';
+  return '<section class="relation-card" data-edge="'+esc(r.id)+'"><h3>関係 '+(i+1)+'｜'+esc(r.title)+'</h3>'+relationLine(link,p.id,answer)+'<p class="fact"><b>資料の要約：</b>'+esc(r.story)+'</p><p class="question"><b>考えよう：</b>'+esc(r.q)+'</p>'+(answer?'<p class="solution"><b>解答例：</b>'+esc(r.choices[r.correct])+'</p><p>'+esc(r.why)+'</p><p class="small">資料確認：'+esc(r.reviewedAt||'2026-12-10')+'</p>':'<div class="options">'+r.choices.map((c,j)=>'<div><span>□ '+(j+1)+'</span><span>'+esc(c)+'</span></div>').join('')+'</div><p class="small">資料のどの言葉が根拠かな？</p>'+lines(1))+'</section>';
  }).join('');
  const top='<header><span>まなびたね｜偉人エピソード図鑑</span><span>'+ (answer?'解説用':'児童用')+'・'+(answer?'2':'1')+' / 2</span></header><h2>人物のつながりを調べよう</h2>'+(!answer?'<p class="name">日付＿＿＿＿＿＿　名前＿＿＿＿＿＿＿＿＿＿</p>':'')+'<div class="focus">'+identity(p,api,registry)+'<div><b>中心の人物</b><p>'+f.links.length+'件の関係を読み、資料を根拠に説明しよう。</p></div></div>';
- const legend='<div class="legend"><span><b>→</b> 学び・知識・研究成果の向き</span><span><b>↔</b> 家族・共同研究</span><span><b>┄</b> 学習上の比較（交流を示さない）</span></div>';
- const hint='<p class="small">関係の種類：師弟関係／本を通じた影響／共同研究／家族と文化／学習上の比較／研究成果の継承。矢印があっても、直接会ったとは限りません。</p>';
- return '<section class="sheet '+mode+'" data-mode="'+mode+'" data-person="'+esc(p.id)+'">'+top+legend+(answer?'':hint)+cards+(answer?'<h3>参考資料（既存の照合記録）</h3>'+sources(f.links)+'<p class="small">資料のリンク・本文の再照合や全人物の監修を意味しません。根拠が合う別の説明も認めます。</p>':'<section class="reflection"><h3>自分の学びにつなげよう</h3><p>'+esc(f.links[0].r.transfer)+'</p>'+lines(2)+'</section>')+'<footer>教材ID：ijin-network-'+esc(p.id)+'｜A4試作教材・既存資料の要約</footer></section>';
+ const legend='<div class="legend"><span><b>→</b> 学び・知識・研究成果・後援の向き</span><span><b>↔</b> 家族・共同研究</span><span><b>┄</b> 学習上の比較（交流を示さない）</span></div>';
+ const hint='<p class="small">関係の種類：師弟関係／本を通じた影響／共同研究／家族と文化／学習上の比較／研究成果の継承／文化・活動の後援。矢印があっても、直接会ったとは限りません。</p>';
+ return '<section class="sheet '+mode+'" data-mode="'+mode+'" data-person="'+esc(p.id)+'">'+top+legend+(answer?'':hint)+cards+(answer?'<h3>参考資料（既存の照合記録）</h3>'+sources(f.links)+'<p class="small">資料の確認日は関係ごとに異なります。全人物の本文の監修や、全リンクの一斉再照合を意味しません。根拠が合う別の説明も認めます。</p>':'<section class="reflection"><h3>自分の学びにつなげよう</h3><p>'+esc(f.links[0].r.transfer)+'</p>'+lines(2)+'</section>')+'<footer>教材ID：ijin-network-'+esc(p.id)+'｜A4試作教材・既存資料の要約</footer></section>';
 }
 const api={makeModel,focusModel,selected,query,render,relationLine,sources};
 if(typeof module==='object'&&module.exports){module.exports=api;return;}

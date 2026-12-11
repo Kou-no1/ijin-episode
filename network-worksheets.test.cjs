@@ -4,7 +4,7 @@ const model=api.makeModel(data,catalog),learning=fs.readFileSync(__dirname+'/lea
 test('worksheet relationship snapshot matches original rows exactly',()=>{
  const start=learning.indexOf('const LINK_KINDS = '),end=learning.indexOf(';\nfunction validConnections',start)+1;
  const ctx=vm.createContext({});vm.runInContext(learning.slice(start,end)+'\nthis.data={kinds:LINK_KINDS,rows:LINK_ROWS};',ctx);
- assert.deepEqual(data,JSON.parse(JSON.stringify(ctx.data)));assert.equal(model.rows.length,10);assert.equal(model.ids.length,17);
+ assert.deepEqual(data,JSON.parse(JSON.stringify(ctx.data)));assert.equal(model.rows.length,16);assert.equal(model.ids.length,27);
 });
 for(const id of model.ids)test(id+' / both printable modes, evidence and answer',()=>{
  const f=api.focusModel(model,id),student=api.render(f,'student'),answer=api.render(f,'answer'),both=api.render(f,'both');
@@ -29,7 +29,18 @@ test('unapproved illustrations are omitted; no fake portraits',()=>{
 });
 test('invalid state, duplicate relations and missing catalog IDs handled',()=>{
  assert.equal(api.focusModel(model,'__proto__'),null);assert.equal(api.selected(new URLSearchParams('person=no&mode=constructor'),model).mode,'both');
- assert.equal(api.makeModel({...data,rows:[...data.rows,data.rows[0],{...data.rows[0],id:'no-person',to:'MISSING'}]},catalog).rows.length,10);
+ assert.equal(api.makeModel({...data,rows:[...data.rows,data.rows[0],{...data.rows[0],id:'no-person',to:'MISSING'}]},catalog).rows.length,16);
  assert.equal(api.render(null,'both'),'');
 });
 test('navigation and original integration exist',()=>{new vm.Script(learning);assert(learning.includes('network-worksheets.html?person='));assert(hub.includes('href="network-worksheets.html"'));assert(hub.includes('目的別の5種類'));});
+
+test('patronage and comparison print distinct symbols and correct labels',()=>{
+ const p=api.focusModel(model,'J22'),a=api.render(p,'answer');
+ assert(a.includes('文化・活動の後援'));assert(a.includes('資料確認：2026-12-11'));
+ assert(api.relationLine(p.links[0],'J22',true).includes('→'));
+ for(const id of ['053','051']){const f=api.focusModel(model,id);assert(api.relationLine(f.links[0],id,true).includes('┄'));}
+});
+test('hub count matches data and maximum relations per printable person remains two',()=>{
+ assert(hub.includes(model.ids.length+'人・児童用／解説'));
+ assert(Math.max(...model.ids.map(id=>api.focusModel(model,id).links.length))<=2);
+});

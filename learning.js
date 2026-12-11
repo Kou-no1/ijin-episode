@@ -535,7 +535,7 @@ function historyCompareHtml(){
  const cells=records=>records.length?records.map(r=>'<button type="button" class="ijin-hc-event" data-history-event="'+esc(r.id)+'" aria-label="'+esc(byId.get(r.personId).name+' '+r.dateLabel+' '+r.label+'の話を読む')+'">'+esc(r.label)+'<small>本文・資料へ ›</small></button>').join(''):'<span class="ijin-hc-empty">—</span>';
  const table=model.years.length?'<h4>同じ年にどんなことがあった？</h4><div class="ijin-hc-table-wrap" tabindex="0" role="region" aria-label="年ごとの比較表"><table class="ijin-hc-table"><caption class="ijin-note">「—」はこの図鑑で未収録。何も起きなかったという意味ではありません。</caption><thead><tr><th scope="col">年</th>'+model.lanes.map(l=>'<th scope="col">'+esc(byId.get(l.personId).name)+'</th>').join('')+'</tr></thead><tbody>'+model.years.map(y=>'<tr><th scope="row">'+y+'年</th>'+model.lanes.map(l=>'<td>'+cells(l.exact.filter(r=>r.year===y))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'';
  const uncertain=model.lanes.some(l=>l.uncertain.length)?'<h4>年が特定できない記録</h4><div class="ijin-hc-uncertain"'+columns+'>'+model.lanes.map(l=>'<section><strong>'+esc(byId.get(l.personId).name)+'</strong>'+(l.uncertain.length?l.uncertain.map(r=>'<p><span class="ijin-note">'+esc(r.dateLabel)+'</span><br>'+esc(r.label)+'</p><button type="button" class="ijin-secondary" data-history-event="'+esc(r.id)+'">本文・資料へ</button>').join(''):'<p class="ijin-note">未収録</p>')+'</section>').join('')+'</div>':'';
- const connections='<h4>人物のつながりも調べよう</h4>'+(model.connections.length?model.connections.map(r=>'<button type="button" class="ijin-hc-connection" data-hc-link="'+esc(r.id)+'"><small>'+esc(LINK_KINDS[r.kind].label)+'</small><strong>'+esc(r.title)+'</strong><small>'+esc(byId.get(r.from).name)+' '+(LINK_KINDS[r.kind].direction?'→':'↔')+' '+esc(byId.get(r.to).name)+'</small></button>').join(''):'<p>この組合せの関係は相関図に登録されていません。</p>')+'<p class="ijin-note">年が近いだけでは、交流や因果関係があったとはいえません。「学習上の比較」は実際の交流とは別です。</p>';
+ const connections='<h4>人物のつながりも調べよう</h4>'+(model.connections.length?model.connections.map(r=>'<button type="button" class="ijin-hc-connection" data-hc-link="'+esc(r.id)+'"><small>'+esc(LINK_KINDS[r.kind].label)+'</small><strong>'+esc(r.title)+'</strong><small>'+esc(byId.get(r.from).name)+' '+(r.kind==='theme'?'┄':LINK_KINDS[r.kind].direction?'→':'↔')+' '+esc(byId.get(r.to).name)+'</small></button>').join(''):'<p>この組合せの関係は相関図に登録されていません。</p>')+'<p class="ijin-note">年が近いだけでは、交流や因果関係があったとはいえません。「学習上の比較」は実際の交流とは別です。</p>';
  return intro+'<div class="ijin-hc-labels"'+columns+'>'+labels+'</div>'+graph+table+uncertain+connections+'<a class="ijin-worksheet-link" href="compare-worksheets.html" target="_blank" rel="noopener noreferrer">固定4テーマの人物比較ワーク（A4）</a>';
 }
 
@@ -658,6 +658,11 @@ const LINK_KINDS = {
   "research": {
     "label": "研究成果の継承",
     "connector": "研究成果を受け継ぐ",
+    "direction": true
+  },
+  "support": {
+    "label": "文化・活動の後援",
+    "connector": "活動を支える",
     "direction": true
   }
 };
@@ -931,6 +936,178 @@ const LINK_ROWS = [
     "correct": 0,
     "why": "ケプラーが見いだした運動の規則を、ニュートンはさらに運動と重力の法則で説明しました。",
     "transfer": "観察して分かった規則と、その理由を説明することの違いを考えよう。"
+  },
+  {
+    "id": "basho-buson",
+    "kind": "book",
+    "from": "055",
+    "to": "N27",
+    "title": "旅の文章が、時代を越えて絵巻になる",
+    "story": "松尾芭蕉の『奥の細道』を、後の時代の俳人・画家である与謝蕪村が書き写し、旅の場面などを描いた絵を添えました。京都国立博物館には1778年の作品が残ります。二人は直接会ったのではなく、文章と作品を通じたつながりです。",
+    "sources": [
+      [
+        "京都国立博物館：奥之細道図",
+        "https://knmdb.kyohaku.go.jp/980.html"
+      ],
+      [
+        "逸翁美術館：奥の細道画巻",
+        "https://archives.hankyu-bunka.or.jp/digi-emaki/index.html"
+      ]
+    ],
+    "q": "蕪村は芭蕉の作品をどのように受け継いだ？",
+    "choices": [
+      "芭蕉と一緒に旅をした",
+      "文章を書き写し、自分の絵を添えた",
+      "芭蕉の作品をすべて絵だけにした"
+    ],
+    "correct": 1,
+    "why": "蕪村による絵巻では、芭蕉の文章と蕪村の挿絵を一緒に見ることができます。",
+    "transfer": "好きな文章を一つ選び、その場面を絵にするなら何を描く？",
+    "reviewedAt": "2026-12-11"
+  },
+  {
+    "id": "hokusai-hiroshige",
+    "kind": "theme",
+    "from": "050",
+    "to": "051",
+    "title": "二人の浮世絵から旅と風景を読み取る",
+    "story": "北斎の『冨嶽三十六景』は富士山を題材にし、広重の『東海道五十三次』は東海道の旅や暮らしを描いています。どちらも江戸時代の風景版画です。ここでは作品の題材と表現を比べ、二人が共同制作したとは考えません。",
+    "sources": [
+      [
+        "MOA美術館：冨嶽三十六景と東海道五十三次",
+        "https://www.moaart.or.jp/event/tennrannkai-2021-hokusai/"
+      ],
+      [
+        "国土交通省関東地方整備局：浮世絵",
+        "https://www.ktr.mlit.go.jp/chiiki/chiiki00000104.html"
+      ]
+    ],
+    "q": "二人の作品を比べるとき、資料から分かるのは？",
+    "choices": [
+      "同じ工房で全部の作品を共同制作した",
+      "すべて同じ場所から富士山を描いた",
+      "異なる題材や構図で江戸時代の風景を表した"
+    ],
+    "correct": 2,
+    "why": "二つのシリーズにはそれぞれ異なる題材や構図があります。共通の分野で活躍したことは、共同制作の証拠ではありません。",
+    "transfer": "二つの風景画を選び、人物の大きさや見る場所の違いを調べよう。",
+    "reviewedAt": "2026-12-11"
+  },
+  {
+    "id": "murasaki-sei",
+    "kind": "theme",
+    "from": "053",
+    "to": "054",
+    "title": "宮廷での経験が、異なる文学作品へ",
+    "story": "紫式部は一条天皇の中宮彰子に仕え、『紫式部日記』などを書きました。清少納言は同じ天皇の中宮定子に仕え、その生活を背景に『枕草子』を書きました。宮廷を題材とする作品を比べる学習であり、二人が直接会ったことを示す関係ではありません。",
+    "sources": [
+      [
+        "五島美術館：紫式部日記絵巻",
+        "https://www.gotoh-museum.or.jp/collection/shikibu/"
+      ],
+      [
+        "国文学研究資料館：枕草子",
+        "https://school.nijl.ac.jp/etenji/bungakushi/contents/detail/detail02-02_008.html"
+      ],
+      [
+        "国立国会図書館レファレンス協同データベース：二人の面会について",
+        "https://crd.ndl.go.jp/reference/entry/reference/show?id=1000346756&page=ref_view"
+      ]
+    ],
+    "q": "二人の関係を説明するなら、どれが適切？",
+    "choices": [
+      "別々の后に仕え、それぞれの作品に宮廷の生活を記した",
+      "同じ作品を二人で書いた",
+      "いつも同じ場所で働いていた"
+    ],
+    "correct": 0,
+    "why": "紫式部は彰子、清少納言は定子に仕えています。作品の共通点と、直接の交流が確認できるかは別の問題です。",
+    "transfer": "日記と随筆にはどんな違いがあるか、文章を読んで比べよう。",
+    "reviewedAt": "2026-12-11"
+  },
+  {
+    "id": "shoin-takasugi",
+    "kind": "mentor",
+    "from": "033",
+    "to": "N31",
+    "title": "松下村塾で学んだ高杉晋作",
+    "story": "幕末、吉田松陰が指導した松下村塾に高杉晋作が入門しました。塾では多くの若者が学び、後にそれぞれ異なる活動をしました。松陰が塾生の学びを支えたことと、塾生が後に行ったすべての行動を師が決めたということは別です。",
+    "sources": [
+      [
+        "国立国会図書館：吉田松陰",
+        "https://www.ndl.go.jp/portrait/datas/217"
+      ],
+      [
+        "萩市観光協会：高杉晋作",
+        "https://www.hagishi.com/oidemase/greatman/takasugishinsaku"
+      ]
+    ],
+    "q": "松陰と高杉の関係を資料から説明すると？",
+    "choices": [
+      "同じ時代の絵師だった",
+      "松陰が指導する塾で高杉が学んだ",
+      "高杉が松陰の師だった"
+    ],
+    "correct": 1,
+    "why": "松下村塾での師弟関係が資料から確認できます。後の政治や社会への関わり方は、個別の資料を調べましょう。",
+    "transfer": "人から学んだことを自分の考えに生かすには、何が大切だろう？",
+    "reviewedAt": "2026-12-11"
+  },
+  {
+    "id": "shoin-kusaka",
+    "kind": "mentor",
+    "from": "033",
+    "to": "J69",
+    "title": "小さな学びの場から、多くの門弟へ",
+    "story": "久坂玄瑞は吉田松陰が教えた松下村塾の門弟の一人です。山口県の文化財資料は、高杉晋作や久坂玄瑞などがこの塾で学んだことと、当時の塾の建物が保存されていることを紹介しています。学んだ場所と人物の関係を史料で調べる手がかりになります。",
+    "sources": [
+      [
+        "山口県文化財：松下村塾",
+        "https://bunkazai.pref.yamaguchi.lg.jp/sp/bunkazai/summary.asp?mid=10001"
+      ],
+      [
+        "国立国会図書館：吉田松陰",
+        "https://www.ndl.go.jp/portrait/datas/217"
+      ]
+    ],
+    "q": "松下村塾の建物や資料を調べると、何を考える手がかりになる？",
+    "choices": [
+      "門弟のすべての考えを断定できる",
+      "建物だけで全員の会話が分かる",
+      "誰が学んだかや、学びの場の様子を考えられる"
+    ],
+    "correct": 2,
+    "why": "残された建物と人物に関する記録を合わせると、学びの場を調べられます。ただし、すべての会話や心情が分かるわけではありません。",
+    "transfer": "学校の学びの様子を後の人に伝えるには、どんな記録を残す？",
+    "reviewedAt": "2026-12-11"
+  },
+  {
+    "id": "yoshimitsu-noh",
+    "kind": "support",
+    "from": "J22",
+    "to": "J23",
+    "title": "舞台芸術を支えた将軍と能の担い手",
+    "story": "室町幕府の将軍足利義満は、観阿弥と世阿弥の父子の猿楽能を見た後、二人の活動を後援しました。世阿弥はさまざまな芸能の表現を取り入れ、能の芸術性を高めました。後援した人物と、作品や芸能を作り上げた人物の役割は異なります。",
+    "sources": [
+      [
+        "日本芸術文化振興会：能の大成・世阿弥の登場",
+        "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc12/rekishi/taisei/index.html"
+      ],
+      [
+        "日本芸術文化振興会：能の大成の詳細",
+        "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc12/rekishi/taisei/r_taisei_detail.html"
+      ]
+    ],
+    "q": "足利義満と観阿弥・世阿弥の役割はどう違う？",
+    "choices": [
+      "義満は活動を後援し、観阿弥・世阿弥は能を発展させた",
+      "義満がすべての能を一人で作った",
+      "観阿弥・世阿弥が将軍として義満を任命した"
+    ],
+    "correct": 0,
+    "why": "資料では義満による後援と、観阿弥・世阿弥の芸能の活動が区別されています。文化の発展には表現者と支える人が関わります。",
+    "transfer": "学校の発表会なら、発表する人と支える人にはどんな役割がある？",
+    "reviewedAt": "2026-12-11"
   }
 ];
 function validConnections(rows,kinds,people){
@@ -944,10 +1121,10 @@ function validConnections(rows,kinds,people){
 function connectionsHtml(rows,kinds,people,group,active,answers,esc,portrait){
  const detail=rows.find(r=>r.id===active);
  if(!detail){const filters=[["all","すべて"],...Object.entries(kinds).map(([id,k])=>[id,k.label])];const filtered=rows.filter(r=>group==="all"||r.kind===group);
- return '<h3>時代をつなぐ人物相関図</h3><p>人はどう学び、協力し、知識を次の世代へつないだのかな？</p><p class="ijin-note">矢印は師弟・著作・研究成果の継承を示します。共通テーマは実際の交流を意味しません。</p><div class="ijin-scene-filters" role="group" aria-label="つながりの種類">'+filters.map(([id,label])=>'<button type="button" data-link-group="'+esc(id)+'" aria-pressed="'+(id===group)+'">'+esc(label)+'</button>').join('')+'</div><p>このページで確認した問題 '+rows.filter(r=>answers.get(r.id)===r.correct).length+' / '+rows.length+'</p><div class="ijin-link-list">'+(filtered.map(r=>'<button type="button" class="ijin-link-card" data-link-open="'+esc(r.id)+'"><span class="ijin-link-kind">'+esc(kinds[r.kind].label)+'</span><span class="ijin-link-names">'+esc(people.get(r.from).name)+' '+(kinds[r.kind].direction?'→':'↔')+' '+esc(people.get(r.to).name)+'</span><strong>'+esc(r.title)+'</strong><small>'+(answers.get(r.id)===r.correct?'✓ 問題を確認済み':'つながりを調べる')+'</small></button>').join('')||'<p>この種類のつながりは準備中です。</p>')+'</div><p class="ijin-note">回答はページを開いている間だけ保持します。</p>';}
+ return '<h3>時代をつなぐ人物相関図</h3><p>人はどう学び、協力し、知識を次の世代へつないだのかな？</p><p class="ijin-note">矢印は学び・著作・研究成果・後援の向きを示します。点線の共通テーマは実際の交流を意味しません。</p><div class="ijin-scene-filters" role="group" aria-label="つながりの種類">'+filters.map(([id,label])=>'<button type="button" data-link-group="'+esc(id)+'" aria-pressed="'+(id===group)+'">'+esc(label)+'</button>').join('')+'</div><p>このページで確認した問題 '+rows.filter(r=>answers.get(r.id)===r.correct).length+' / '+rows.length+'</p><div class="ijin-link-list">'+(filtered.map(r=>'<button type="button" class="ijin-link-card" data-link-open="'+esc(r.id)+'"><span class="ijin-link-kind">'+esc(kinds[r.kind].label)+'</span><span class="ijin-link-names">'+esc(people.get(r.from).name)+' '+(r.kind==='theme'?'┄':kinds[r.kind].direction?'→':'↔')+' '+esc(people.get(r.to).name)+'</span><strong>'+esc(r.title)+'</strong><small>'+(answers.get(r.id)===r.correct?'✓ 問題を確認済み':'つながりを調べる')+'</small></button>').join('')||'<p>この種類のつながりは準備中です。</p>')+'</div><p class="ijin-note">回答はページを開いている間だけ保持します。</p>';}
  const r=detail,k=kinds[r.kind],selected=answers.get(r.id);
  const pCard=id=>{const p=people.get(id);return '<div class="ijin-link-person">'+portrait(p,100,true,'card')+'<strong>'+esc(p.name)+'</strong><small>'+esc(p.years||'')+'</small><button type="button" data-link-person="'+esc(id)+'">人物を読む</button></div>';};
- return '<button type="button" class="ijin-secondary" data-action="link-list">← 人物相関図に戻る</button><h3>'+esc(r.title)+'</h3><div class="ijin-link-diagram">'+pCard(r.from)+'<div class="ijin-link-connector"><strong>'+esc(k.connector)+'</strong><span aria-hidden="true">'+(k.direction?'→':'↔')+'</span><small>'+esc(k.label)+'</small></div>'+pCard(r.to)+'</div><p>'+esc(r.story)+'</p>'+(historyCompareSelection([r.from,r.to],currentHistoryRows()).length===2?'<button type="button" class="ijin-history-entry" data-hc-from-link="'+esc(r.id)+'"><strong>2人の出来事を同じ年表で比べる</strong><small>実際の年の間隔を見てみよう</small></button>':'')+'<details class="ijin-link-sources"><summary>根拠となる資料</summary><ul>'+r.sources.map(([name,url])=>'<li><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a></li>').join('')+'</ul><p class="ijin-note">資料確認：2026-12-10。人物の全エピソードの確認を意味しません。</p></details><div class="ijin-mission-panel"><h4>つながりを確かめよう</h4><p>'+esc(r.q)+'</p><div class="ijin-mission-choices">'+r.choices.map((c,i)=>'<button type="button" data-link-answer="'+i+'" aria-pressed="'+(selected===i)+'">'+esc(c)+'</button>').join('')+'</div><p role="status" class="ijin-feedback">'+(selected===r.correct?'✓ 正解！ '+esc(r.why):selected!==undefined?'もう一度、関係の説明を読んで考えてみよう。':'答えを選んでね。')+'</p></div><div class="ijin-mission-panel"><h4>自分の学びにつなげよう</h4><p>'+esc(r.transfer)+'</p><p class="ijin-note">答えは一つではありません。</p></div>';
+ return '<button type="button" class="ijin-secondary" data-action="link-list">← 人物相関図に戻る</button><h3>'+esc(r.title)+'</h3><div class="ijin-link-diagram">'+pCard(r.from)+'<div class="ijin-link-connector"><strong>'+esc(k.connector)+'</strong><span aria-hidden="true">'+(r.kind==='theme'?'┄':k.direction?'→':'↔')+'</span><small>'+esc(k.label)+'</small></div>'+pCard(r.to)+'</div><p>'+esc(r.story)+'</p>'+(historyCompareSelection([r.from,r.to],currentHistoryRows()).length===2?'<button type="button" class="ijin-history-entry" data-hc-from-link="'+esc(r.id)+'"><strong>2人の出来事を同じ年表で比べる</strong><small>実際の年の間隔を見てみよう</small></button>':'')+'<details class="ijin-link-sources"><summary>根拠となる資料</summary><ul>'+r.sources.map(([name,url])=>'<li><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a></li>').join('')+'</ul><p class="ijin-note">資料確認：'+esc(r.reviewedAt||'2026-12-10')+'。人物の全エピソードの確認を意味しません。</p></details><div class="ijin-mission-panel"><h4>つながりを確かめよう</h4><p>'+esc(r.q)+'</p><div class="ijin-mission-choices">'+r.choices.map((c,i)=>'<button type="button" data-link-answer="'+i+'" aria-pressed="'+(selected===i)+'">'+esc(c)+'</button>').join('')+'</div><p role="status" class="ijin-feedback">'+(selected===r.correct?'✓ 正解！ '+esc(r.why):selected!==undefined?'もう一度、関係の説明を読んで考えてみよう。':'答えを選んでね。')+'</p></div><div class="ijin-mission-panel"><h4>自分の学びにつなげよう</h4><p>'+esc(r.transfer)+'</p><p class="ijin-note">答えは一つではありません。</p></div>';
 }
 
 /* Focused relationship map. Only explicit, validated LINK_ROWS are traversable.
@@ -957,12 +1134,12 @@ function networkModel(rows,kinds,people,requested){
  const degree=id=>rows.filter(r=>r.from===id||r.to===id).length;
  ids.sort((a,b)=>degree(b)-degree(a)||a.localeCompare(b));
  const focus=ids.includes(requested)?requested:ids[0]||'';
- const lanes={incoming:[],outgoing:[],shared:[],theme:[]};
+ const lanes={incoming:[],outgoing:[],supportIn:[],supportOut:[],shared:[],theme:[]};
  for(const r of rows){
   if(r.from!==focus&&r.to!==focus)continue;
   const other=r.from===focus?r.to:r.from,k=kinds[r.kind];
   if(!k||!people.has(other))continue;
-  const lane=r.kind==='theme'?'theme':!k.direction?'shared':r.to===focus?'incoming':'outgoing';
+  const lane=r.kind==='theme'?'theme':r.kind==='support'?(r.to===focus?'supportIn':'supportOut'):!k.direction?'shared':r.to===focus?'incoming':'outgoing';
   lanes[lane].push({edge:r,other,lane});
  }
  return {ids,focus,lanes,degree};
@@ -974,14 +1151,14 @@ function networkHtml(rows,kinds,people,requested,esc,portrait){
  const p=people.get(m.focus),count=m.degree(m.focus);
  const picker='<details class="ijin-network-picker"><summary>中心の人物を選ぶ（'+m.ids.length+'人）</summary><div class="ijin-network-choices" role="group" aria-label="中心の人物">'+m.ids.map(id=>'<button type="button" data-network-focus="'+esc(id)+'" aria-pressed="'+(id===m.focus)+'">'+esc(people.get(id).name)+'<small>'+m.degree(id)+'件</small></button>').join('')+'</div></details>';
  const center='<div class="ijin-network-center">'+portrait(p,100,true,'card')+'<div><small>いま見ている人物</small><strong>'+esc(p.name)+'</strong><span>'+esc(p.years||'')+'</span><button type="button" data-network-read="'+esc(p.id)+'">人物の話を読む</button></div></div>';
- const labels={incoming:'この人が受け継いだ学び・研究',outgoing:'この人から受け継がれた学び・研究',shared:'家族・共同研究など',theme:'似たテーマを比べる（交流を示さない）'};
- const arrows={incoming:'→ 中心',outgoing:'中心 →',shared:'中心 ↔',theme:'中心 ┄ 比較'};
+ const labels={incoming:'この人が受け継いだ学び・研究',outgoing:'この人から受け継がれた学び・研究',supportIn:'この人の活動を支えた人物',supportOut:'この人が活動を支えた人物',shared:'家族・共同研究など',theme:'似たテーマを比べる（交流を示さない）'};
+ const arrows={incoming:'→ 中心',outgoing:'中心 →',supportIn:'→ 中心',supportOut:'中心 →',shared:'中心 ↔',theme:'中心 ┄ 比較'};
  const sections=Object.entries(m.lanes).filter(([,list])=>list.length).map(([lane,list])=>'<section class="ijin-network-lane" data-network-lane="'+lane+'"><h4>'+esc(labels[lane])+'</h4>'+list.map(({edge:r,other})=>{
   const otherPerson=people.get(other),k=kinds[r.kind];
   const pair=esc(people.get(r.from).name)+(k.direction?' → ':r.kind==='theme'?' ┄ ':' ↔ ')+esc(people.get(r.to).name);
   return '<article class="ijin-network-edge"><div class="ijin-network-line"><span>'+esc(arrows[lane])+'</span><b>'+esc(k.label)+'</b></div><div class="ijin-network-node">'+portrait(otherPerson,68,true,'card')+'<div><strong>'+esc(otherPerson.name)+'</strong><small>'+pair+'</small><span>'+esc(r.title)+'</span></div></div><div class="ijin-network-actions"><button type="button" data-network-edge="'+esc(r.id)+'">関係の根拠を見る</button><button type="button" data-network-focus="'+esc(other)+'">この人を中心に</button></div></article>';
  }).join('')+'</section>').join('');
- return back+'<h3>人物のつながりマップ</h3><p>人物を中心にして、学びや研究がどの方向に伝わったのかをたどろう。</p><p class="ijin-note">既存の資料確認記録から '+m.ids.length+'人・'+rows.length+'件のつながりを表示。すべての人物の関係を網羅するものではありません。</p>'+picker+center+'<a class="ijin-worksheet-link" href="network-worksheets.html?person='+encodeURIComponent(m.focus)+'" target="_blank" rel="noopener noreferrer">この人物の関係図ワークを印刷する</a><p role="status" class="ijin-note">'+esc(p.name)+'とつながる記録：'+count+'件</p><div class="ijin-network-lanes">'+sections+'</div><p class="ijin-note">→ は学び・著作・研究成果の向き、↔ は家族や共同研究、┄ は学習上の比較です。矢印があっても直接会ったとは限りません。選択は学習記録に保存しません。</p>';
+ return back+'<h3>人物のつながりマップ</h3><p>人物を中心に、学びや研究、文化を支えた人のつながりをたどろう。</p><p class="ijin-note">既存の資料確認記録から '+m.ids.length+'人・'+rows.length+'件のつながりを表示。すべての人物の関係を網羅するものではありません。</p>'+picker+center+'<a class="ijin-worksheet-link" href="network-worksheets.html?person='+encodeURIComponent(m.focus)+'" target="_blank" rel="noopener noreferrer">この人物の関係図ワークを印刷する</a><p role="status" class="ijin-note">'+esc(p.name)+'とつながる記録：'+count+'件</p><div class="ijin-network-lanes">'+sections+'</div><p class="ijin-note">→ は学び・著作・研究成果・後援の向き、↔ は家族や共同研究、┄ は学習上の比較です。矢印があっても直接会ったとは限りません。選択は学習記録に保存しません。</p>';
 }
 
 function setConnectionAnswer(rows,id,value,answers){const row=rows.find(r=>r.id===id);if(!row||!/^[012]$/.test(value))return false;answers.set(id,Number(value));return true;}

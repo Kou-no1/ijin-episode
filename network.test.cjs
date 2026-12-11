@@ -16,9 +16,9 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const portrait=()=>'<span class="test-portrait"></span>';
 const asIds=list=>Array.from(list,x=>x.edge.id);
 test('all explicit reviewed rows, no invented or transitive links',()=>{
- assert.equal(rows.length,10);
+ assert.equal(rows.length,16);
  const m=networkModel(rows,kinds,people,'W07');
- assert.equal(m.ids.length,17);
+ assert.equal(m.ids.length,27);
  assert.equal(m.focus,'W07');
  assert.deepEqual(asIds(m.lanes.incoming),['davy-faraday']);
  assert.deepEqual(asIds(m.lanes.outgoing),['candle']);
@@ -55,7 +55,7 @@ test('missing and invalid focus; duplicate and unknown rows filtered before rend
  assert(m.ids.includes(m.focus));assert.equal(m.degree(m.focus),2);
  assert.equal(networkModel([],kinds,people,'W07').focus,'');
  assert(networkHtml([],kinds,people,'W07',esc,portrait).includes('準備中'));
- assert.equal(validConnections([...raw,raw[0],{...raw[0],id:'unknown',to:'MISSING'}],kinds,people).length,10);
+ assert.equal(validConnections([...raw,raw[0],{...raw[0],id:'unknown',to:'MISSING'}],kinds,people).length,16);
 });
 test('integration does not introduce persisted network state',()=>{
  new vm.Script(source);
@@ -64,4 +64,25 @@ test('integration does not introduce persisted network state',()=>{
  assert(source.includes('data-detail-network'));
  const clean=source.slice(source.indexOf('function clean(raw)'),source.indexOf('let state;'));
  assert(!clean.includes('networkFocus'));
+});
+
+test('new literary and art comparisons do not assert direct contact',()=>{
+ for(const [person,id] of [['053','murasaki-sei'],['054','murasaki-sei'],['050','hokusai-hiroshige'],['051','hokusai-hiroshige']]){
+  const m=networkModel(rows,kinds,people,person);assert(asIds(m.lanes.theme).includes(id));
+ }
+ const p=networkModel(rows,kinds,people,'055');assert.deepEqual(asIds(p.lanes.outgoing),['basho-buson']);
+});
+test('cultural patronage has a separate direction, not mentorship or research inheritance',()=>{
+ const from=networkModel(rows,kinds,people,'J22'),to=networkModel(rows,kinds,people,'J23');
+ assert.deepEqual(asIds(from.lanes.supportOut),['yoshimitsu-noh']);assert.deepEqual(asIds(to.lanes.supportIn),['yoshimitsu-noh']);
+ assert.equal(from.lanes.outgoing.length,0);assert.equal(to.lanes.incoming.length,0);
+ assert(networkHtml(rows,kinds,people,'J22',esc,portrait).includes('この人が活動を支えた人物'));
+});
+test('two Shoka Sonjuku students share a teacher without invented peer connection',()=>{
+ const m=networkModel(rows,kinds,people,'033');assert.deepEqual(asIds(m.lanes.outgoing),['shoin-takasugi','shoin-kusaka']);
+ assert(!rows.some(r=>[r.from,r.to].includes('N31')&&[r.from,r.to].includes('J69')));
+});
+test('new relationship records carry specific source dates and correct labels',()=>{
+ const added=rows.filter(r=>r.reviewedAt==='2026-12-11');assert.equal(added.length,6);assert(added.every(r=>r.sources.length>=2));
+ assert(source.includes("r.reviewedAt||'2026-12-10'"));
 });

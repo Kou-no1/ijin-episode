@@ -62,16 +62,36 @@ window.IJIN_EVIDENCE = {
   },
   "002": {
     "title": "研究者を育てた仕事を調べる",
-    "summary": "北里柴三郎は破傷風の研究に取り組み、研究所の設立後は多くの研究者を育てた。",
+    "summary": "1889年の破傷風菌純粋培養、1890年の抗毒素研究。1892年と1914年には異なる研究所を設立した。",
     "question": "研究をする人を育てることには、どんな意味があるかな？",
     "answer": "知識や技術が次の人に受け継がれ、新しい発見や研究につながる。",
     "sources": [
       {
         "name": "北里大学：学祖 北里柴三郎",
         "url": "https://www.kitasato-u.ac.jp/pharm/faculty/kitasato/"
+      },
+      {
+        "name": "北里柴三郎記念博物館：北里柴三郎の生涯",
+        "url": "https://www.kitasato.ac.jp/jp/kinen-shitsu/shibasaburo/lifetime.html"
+      },
+      {
+        "name": "北里柴三郎記念博物館：所蔵資料のご紹介（1889年の草稿、1890年の共著論文）",
+        "url": "https://www.kitasato.ac.jp/jp/kinen-shitsu/about/collections.html"
+      },
+      {
+        "name": "学校法人北里研究所：年譜",
+        "url": "https://www.kitasato.ac.jp/kitasato/nenpu/index.html"
+      },
+      {
+        "name": "日本銀行：新しい日本銀行券の発行開始",
+        "url": "https://www.boj.or.jp/about/press/koen_2024/ko240703a.htm"
       }
     ],
-    "reviewed": []
+    "reviewed": [
+      "002-01",
+      "002-02"
+    ],
+    "reviewedAt": "2026-12-11"
   },
   "030": {
     "title": "会社と社会事業の両方を調べる",
@@ -133,7 +153,7 @@ window.IJIN_EVIDENCE = {
   },
   "W07": {
     "title": "資料と本文を読み比べる",
-    "summary": "1831年、コイルを使った電磁誘導の実験。発電機の原理へ。",
+    "summary": "1821年の電磁回転と1831年の電磁誘導は別の発見。電気を運動へ、運動を電気へ変える技術につながった。",
     "question": "電流が流れた瞬間を観察することには、どんな意味がある？",
     "answer": "何を変えたときに現象が起きるかを調べ、原因を考える手がかりになる。",
     "sources": [
@@ -144,26 +164,42 @@ window.IJIN_EVIDENCE = {
       {
         "name": "英国王立研究所：Faraday's generator",
         "url": "https://www.rigb.org/explore-science/explore/collection/michael-faradays-generator"
+      },
+      {
+        "name": "英国王立研究所：Michael Faraday (1791–1867)",
+        "url": "https://www.rigb.org/explore-science/explore/person/michael-faraday-1791-1867"
+      },
+      {
+        "name": "英国王立研究所：History of the Christmas Lectures",
+        "url": "https://www.rigb.org/christmas-lectures/history-christmas-lecturesr"
       }
     ],
     "reviewed": [
-      "W07-02"
-    ]
+      "W07-02",
+      "W07-01"
+    ],
+    "reviewedAt": "2026-12-11"
   },
   "W14": {
     "title": "資料と本文を読み比べる",
-    "summary": "元素の規則性から未発見の元素を予想し、表に空欄を残した。",
+    "summary": "1869年の周期表。元素の重さと性質を比べ、未発見元素を予想した。現代の配列は原子番号が基準。",
     "question": "分からないマスを空けておくことは、なぜ科学的なのかな？",
     "answer": "未確認のことを事実と混同せず、後から確かめられる予想として残せるため。",
     "sources": [
       {
         "name": "英国王立化学会：Development of the periodic table",
         "url": "https://periodic-table.rsc.org/history/about"
+      },
+      {
+        "name": "科学史研究所：Julius Lothar Meyer and Dmitri Ivanovich Mendeleev",
+        "url": "https://www.sciencehistory.org/education/scientific-biographies/julius-lothar-meyer-and-dmitri-ivanovich-mendeleev/"
       }
     ],
     "reviewed": [
-      "W14-02"
-    ]
+      "W14-02",
+      "W14-01"
+    ],
+    "reviewedAt": "2026-12-11"
   },
   "N29": {
     "title": "資料と本文を読み比べる",

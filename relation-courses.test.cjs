@@ -10,9 +10,9 @@ const people=new Map(catalog.map(p=>[p.id,p])),rows=validConnections(raw,kinds,p
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const portrait=()=>'<span></span>';
 const models=(a=empty)=>relationCourseModels(courses,rows,people,a);
-test('five routes cover all sixteen existing records exactly once, no new claims',()=>{
+test('five routes cover all seventeen explicit records exactly once',()=>{
  const m=models();assert.equal(m.length,5);
- const ids=m.flatMap(c=>Array.from(c.edges));assert.equal(ids.length,16);assert.equal(new Set(ids).size,16);
+ const ids=m.flatMap(c=>Array.from(c.edges));assert.equal(ids.length,17);assert.equal(new Set(ids).size,17);
  assert.deepEqual(Array.from(ids).sort(),Array.from(rows,r=>r.id).sort());
  assert(m.every(c=>c.ids.length>=3&&c.cases.length>=2&&c.correct===0&&!c.complete));
 });
@@ -55,4 +55,8 @@ test('state remains ephemeral; history comparison returns to themed course',()=>
  assert(source.includes("view==='relation-courses'?'relation-courses':'links'"));
  assert(source.includes("activeRelationCourse='';historyGroup"));
  assert(!source.slice(source.indexOf('function clean(raw)'),source.indexOf('let state;')).includes('activeRelationCourse'));
+});
+
+test('medical route includes evidence-based comparison',()=>{
+ const m=models().find(c=>c.id==='medicine-nature');assert.equal(m.cases.length,4);assert(m.ids.includes('001'));assert(m.cases.some(r=>r.id==='shiga-noguchi'&&r.kind==='theme'));
 });

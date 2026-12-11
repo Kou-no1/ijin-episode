@@ -1447,6 +1447,38 @@ const LINK_ROWS = [
     "why": "資料では義満による後援と、観阿弥・世阿弥の芸能の活動が区別されています。文化の発展には表現者と支える人が関わります。",
     "transfer": "学校の発表会なら、発表する人と支える人にはどんな役割がある？",
     "reviewedAt": "2026-12-11"
+  },
+  {
+    "id": "shiga-noguchi",
+    "kind": "theme",
+    "from": "003",
+    "to": "001",
+    "title": "病気の原因を調べる二つの研究",
+    "story": "志賀潔は赤痢菌の発見を報告し、野口英世は黄熱病の原因を調べました。野口の黄熱病を細菌が起こすという仮説は後に否定されました。現在の医学では黄熱はウイルスによる病気とされています。二人の研究を比べる学習上のつながりであり、共同研究をしたという意味ではありません。",
+    "sources": [
+      [
+        "山元町歴史民俗資料館：志賀潔博士の功績と年譜",
+        "https://www.town.yamamoto.miyagi.jp/site/museum/163.html"
+      ],
+      [
+        "医学史論文（1989年）：野口英世の黄熱研究（要旨）",
+        "https://pubmed.ncbi.nlm.nih.gov/2671469/"
+      ],
+      [
+        "厚生労働省：黄熱",
+        "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000124572.html"
+      ]
+    ],
+    "q": "新しい証拠が予想と合わなかったとき、研究では何が大切？",
+    "choices": [
+      "予想に合わない証拠を無視する",
+      "結果や資料を比べ、必要なら考えを改める",
+      "有名な人の考えなら必ず正しいとする"
+    ],
+    "correct": 1,
+    "why": "研究者の努力や知名度と、考えが証拠によって確かめられているかは別のことです。",
+    "transfer": "理科の実験で予想と違う結果が出たとき、次に何を確かめるか考えよう。",
+    "reviewedAt": "2026-12-11"
   }
 ];
 function validConnections(rows,kinds,people){
@@ -1517,10 +1549,11 @@ const RELATION_COURSES = [
     "id": "medicine-nature",
     "title": "医学・自然",
     "prompt": "研究する人は、どう学び合うのだろう？",
-    "description": "細菌学と江戸時代の本草学の事例から、学ぶ人と教える人の関係を読み取る。",
+    "description": "細菌学と本草学の師弟関係、病気の原因を調べた二つの研究から、学びと証拠を考える。",
     "edges": [
       "koch-kitasato",
       "kitasato-shiga",
+      "shiga-noguchi",
       "ransui-genai"
     ],
     "reflection": "自分が学んだことを、誰かに伝えるならどんな記録や説明を使う？"

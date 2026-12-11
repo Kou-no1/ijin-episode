@@ -4,7 +4,7 @@ const model=api.makeModel(data,catalog),learning=fs.readFileSync(__dirname+'/lea
 test('worksheet relationship snapshot matches original rows exactly',()=>{
  const start=learning.indexOf('const LINK_KINDS = '),end=learning.indexOf(';\nfunction validConnections',start)+1;
  const ctx=vm.createContext({});vm.runInContext(learning.slice(start,end)+'\nthis.data={kinds:LINK_KINDS,rows:LINK_ROWS};',ctx);
- assert.deepEqual(data,JSON.parse(JSON.stringify(ctx.data)));assert.equal(model.rows.length,16);assert.equal(model.ids.length,27);
+ assert.deepEqual(data,JSON.parse(JSON.stringify(ctx.data)));assert.equal(model.rows.length,17);assert.equal(model.ids.length,28);
 });
 for(const id of model.ids)test(id+' / both printable modes, evidence and answer',()=>{
  const f=api.focusModel(model,id),student=api.render(f,'student'),answer=api.render(f,'answer'),both=api.render(f,'both');
@@ -29,7 +29,7 @@ test('unapproved illustrations are omitted; no fake portraits',()=>{
 });
 test('invalid state, duplicate relations and missing catalog IDs handled',()=>{
  assert.equal(api.focusModel(model,'__proto__'),null);assert.equal(api.selected(new URLSearchParams('person=no&mode=constructor'),model).mode,'both');
- assert.equal(api.makeModel({...data,rows:[...data.rows,data.rows[0],{...data.rows[0],id:'no-person',to:'MISSING'}]},catalog).rows.length,16);
+ assert.equal(api.makeModel({...data,rows:[...data.rows,data.rows[0],{...data.rows[0],id:'no-person',to:'MISSING'}]},catalog).rows.length,17);
  assert.equal(api.render(null,'both'),'');
 });
 test('navigation and original integration exist',()=>{new vm.Script(learning);assert(learning.includes('network-worksheets.html?person='));assert(hub.includes('href="network-worksheets.html"'));assert.equal(Number(hub.match(/目的別の(\d+)種類/)[1]),(hub.match(/class="support"/g)||[]).length);});

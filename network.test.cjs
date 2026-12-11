@@ -16,9 +16,9 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const portrait=()=>'<span class="test-portrait"></span>';
 const asIds=list=>Array.from(list,x=>x.edge.id);
 test('all explicit reviewed rows, no invented or transitive links',()=>{
- assert.equal(rows.length,16);
+ assert.equal(rows.length,17);
  const m=networkModel(rows,kinds,people,'W07');
- assert.equal(m.ids.length,27);
+ assert.equal(m.ids.length,28);
  assert.equal(m.focus,'W07');
  assert.deepEqual(asIds(m.lanes.incoming),['davy-faraday']);
  assert.deepEqual(asIds(m.lanes.outgoing),['candle']);
@@ -55,7 +55,7 @@ test('missing and invalid focus; duplicate and unknown rows filtered before rend
  assert(m.ids.includes(m.focus));assert.equal(m.degree(m.focus),2);
  assert.equal(networkModel([],kinds,people,'W07').focus,'');
  assert(networkHtml([],kinds,people,'W07',esc,portrait).includes('準備中'));
- assert.equal(validConnections([...raw,raw[0],{...raw[0],id:'unknown',to:'MISSING'}],kinds,people).length,16);
+ assert.equal(validConnections([...raw,raw[0],{...raw[0],id:'unknown',to:'MISSING'}],kinds,people).length,17);
 });
 test('integration does not introduce persisted network state',()=>{
  new vm.Script(source);
@@ -83,6 +83,11 @@ test('two Shoka Sonjuku students share a teacher without invented peer connectio
  assert(!rows.some(r=>[r.from,r.to].includes('N31')&&[r.from,r.to].includes('J69')));
 });
 test('new relationship records carry specific source dates and correct labels',()=>{
- const added=rows.filter(r=>r.reviewedAt==='2026-12-11');assert.equal(added.length,6);assert(added.every(r=>r.sources.length>=2));
+ const added=rows.filter(r=>r.reviewedAt==='2026-12-11');assert.equal(added.length,7);assert(added.every(r=>r.sources.length>=2));
  assert(source.includes("r.reviewedAt||'2026-12-10'"));
+});
+
+test('medical comparison is not mentorship or a claim of joint work',()=>{
+ for(const id of ['001','003']){const m=networkModel(rows,kinds,people,id);assert(asIds(m.lanes.theme).includes('shiga-noguchi'));assert(networkHtml(rows,kinds,people,id,esc,portrait).includes('交流を示さない'));}
+ assert.equal(rows.find(r=>r.id==='shiga-noguchi').kind,'theme');
 });

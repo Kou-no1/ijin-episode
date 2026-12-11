@@ -28,11 +28,11 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.51.1
           google-chrome --version
-          command -v pdfinfo
-          if ! fc-list :lang=ja | grep -q 'Noto'; then
+          if ! command -v pdfinfo >/dev/null || ! fc-list :lang=ja | grep -q 'Noto'; then
             sudo apt-get update -qq
-            sudo apt-get install -y fonts-noto-cjk
+            sudo apt-get install -y poppler-utils fonts-noto-cjk
           fi
+          command -v pdfinfo
       - name: Run actual Chromium interaction and PDF checks
         run: node scripts/browser-qa.cjs
       - name: Retain synthetic QA screenshots and PDFs

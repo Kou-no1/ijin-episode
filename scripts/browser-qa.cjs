@@ -169,6 +169,38 @@ async function main(){
   check(!(await rec.locator('.ijin-journey-axis').textContent()).includes('室町時代'),'uncertain record not plotted');
   for(const w of [320,390,768,1440]){await page.setViewportSize({width:w,height:900});await rec.locator('h3').first().scrollIntoViewIfNeeded();await noOverflow(page,'history journey '+w+'px');}
   await shot(page,'history-journey-culture');
+  // New visual route entry: direct launch, five choices, real quiz progress, no saved record mutation.
+  const storageBefore=await page.evaluate(key=>localStorage.getItem(key),KEY);
+  await rootAction('relation-courses').click();
+  check(await rec.locator('.ijin-course-tile').count()===5,'five visual inquiry cards');
+  check(await rec.locator('.ijin-course-sign').count()===5,'five decorative theme signs');
+  check(await rec.locator('[data-case-state="pending"]').count()===17,'all seventeen quiz markers initially pending');
+  for(const w of [320,390,768,1440]){
+   await page.setViewportSize({width:w,height:900});
+   await rec.locator('h3').first().scrollIntoViewIfNeeded();
+   await noOverflow(page,'visual inquiry cards '+w+'px');
+   const heights=await rec.locator('.ijin-course-tile').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().height));
+   check(heights.every(h=>h>=48),'large course touch targets '+w+'px');
+   await shot(page,'relation-courses-'+w);
+  }
+  await page.setViewportSize({width:390,height:844});
+  await rec.locator('[data-relation-course="medicine-nature"]').click();
+  check(await rec.locator('.ijin-course-case').count()===4,'medical course four cases');
+  await rec.locator('.ijin-course-case [data-course-edge="shiga-noguchi"]').click();
+  await rec.locator('[data-link-answer="0"]').click();
+  check((await rec.locator('.ijin-feedback').textContent()).includes('もう一度'),'incorrect choice does not complete case');
+  await rec.locator('[data-link-answer="1"]').click();
+  check((await rec.locator('.ijin-feedback').textContent()).includes('正解'),'medical comparison answer feedback');
+  await action('course-detail-back').click();
+  check((await rec.locator('.ijin-course-progress').textContent()).includes('1 / 4'),'course progress after correct answer');
+  await action('courses-list').click();
+  check(await rec.locator('[data-course-theme="medicine-nature"] [data-case-state="done"]').count()===1,'visual marker reflects actual answer');
+  check(await rec.locator('[data-course-theme="electricity"] [data-case-state="done"]').count()===0,'unrelated courses remain unchanged');
+  check(await page.evaluate(key=>localStorage.getItem(key),KEY)===storageBefore,'visual course actions leave existing stored learning record unchanged');
+  await page.reload({waitUntil:'load'});
+  await rootAction('relation-courses').click();
+  check(await rec.locator('[data-case-state="done"]').count()===0,'course progress remains page-only after reload');
+
   check(errors.length===0,'no uncaught page errors '+errors.join('; '));
   console.log('TOTAL CHECKS: '+checks);
   fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify({checks,errors,viewportWidths:[320,390,768,1440]},null,2));

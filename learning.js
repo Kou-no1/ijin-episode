@@ -1607,13 +1607,36 @@ function relationCourseModels(courses,rows,people,answers){
   return {...c,cases,ids,correct,next:cases.find(r=>answers.get(r.id)!==r.correct)?.id||'',complete:correct===cases.length};
  });
 }
+/* Theme signs are navigation symbols, not historical illustrations. */
+const RELATION_COURSE_SIGNS=[
+ ['electricity','⚡',['W07','N16','N10']],
+ ['medicine-nature','🔬',['002','003','001']],
+ ['astronomy','🔭',['W33','W34','008']],
+ ['literature-art','🎨',['055','053','050']],
+ ['history-society','📜',['033','J23','032']]
+];
+function relationCourseSign(model,people){
+ const sign=RELATION_COURSE_SIGNS.find(x=>x[0]===model.id);
+ const ids=[...new Set([...(sign?.[2]||[]),...model.ids])].filter(id=>model.ids.includes(id)&&people.has(id)).slice(0,3);
+ return {icon:sign?.[1]||'📚',names:ids.map(id=>people.get(id).name)};
+}
+function relationCourseMarks(model,answers){
+ return model.cases.map((r,i)=>'<span aria-hidden="true" class="ijin-course-mark" data-case-state="'+(answers.get(r.id)===r.correct?'done':'pending')+'">'+(answers.get(r.id)===r.correct?'✓':i+1)+'</span>').join('');
+}
+function relationCourseTiles(models,people,answers,esc){
+ return models.map(m=>{
+  const sign=relationCourseSign(m,people),label=m.correct+' / '+m.cases.length+' 問';
+  return '<button type="button" class="ijin-course-card ijin-course-tile" data-relation-course="'+esc(m.id)+'" data-course-theme="'+esc(m.id)+'"><span class="ijin-course-sign" aria-hidden="true">'+esc(sign.icon)+'</span><span class="ijin-course-tile-main"><strong>'+esc(m.title)+'</strong><span class="ijin-course-prompt">'+esc(m.prompt)+'</span><span class="ijin-course-names">'+esc(sign.names.join('・'))+'</span><span class="ijin-course-tile-foot"><span class="ijin-course-marks" aria-hidden="true">'+relationCourseMarks(m,answers)+'</span><span class="ijin-course-count">'+label+(m.complete?'　完了':'')+'</span><span class="ijin-course-chevron" aria-hidden="true">›</span></span></span></button>';
+ }).join('');
+}
 function relationCourseCards(models,kinds,people,active,answers,esc,portrait){
  const c=models.find(x=>x.id===active);
  const back='<button type="button" class="ijin-secondary" data-action="courses-back">← 人物相関図に戻る</button>';
  if(!c){
   const done=models.filter(x=>x.complete).length;
-  return back+'<h3>分野別・偉人探究コース</h3><p>興味のあるテーマから選び、人物の話と関係の根拠を調べよう。</p><p class="ijin-note" role="status">このページで '+done+' / '+models.length+' コースの問題を確認済み。回答は画面を閉じると消えます。</p><div class="ijin-course-grid">'+models.map(m=>'<button type="button" class="ijin-course-card" data-relation-course="'+esc(m.id)+'"><span class="ijin-course-tag">'+esc(m.title)+'</span><strong>'+esc(m.prompt)+'</strong><small>'+esc(m.description)+'</small><span class="ijin-course-count">'+m.ids.length+'人・'+m.cases.length+'事例｜'+m.correct+' / '+m.cases.length+' 問'+(m.complete?' 確認済み':'')+'</span></button>').join('')+'</div><p class="ijin-note">各コースは学習上のテーマ別の集まりです。全員が直接交流したことを示しません。必修の学年配当でもありません。</p>';
+  return back+'<h3>分野別・偉人探究コース</h3><p>気になる世界をえらぼう！</p><p class="ijin-note" role="status">このページで '+done+' / '+models.length+' コースの問題を確認済み。回答は画面を閉じると消えます。</p><div class="ijin-course-grid">'+relationCourseTiles(models,people,answers,esc)+'</div><p class="ijin-note">各コースは学習上のテーマ別の集まりです。全員が直接交流したことを示しません。必修の学年配当でもありません。</p>';
  }
+
  const caseCards=c.cases.map((r,i)=>{
   const k=kinds[r.kind],checked=answers.get(r.id)===r.correct;
   const arrow=r.kind==='theme'?'┄':k.direction?'→':'↔';
@@ -1733,7 +1756,7 @@ function renderNav(){
  (birthAPI?'<button type="button" class="ijin-birth-entry" data-action="birth"><strong>時代別肖像ギャラリー</strong><small>同じ頃に生まれた人を見つける</small></button>':'')+
  (missionAPI?'<button type="button" class="ijin-history-entry" data-action="history"><strong>時代を旅するビジュアル年表</strong><small>出来事を年代で比べる・先に起きたのはどっち？</small></button>':'')+
  '<button type="button" class="ijin-scene-entry" data-action="scenes"><strong>歴史の現場を探検する</strong><small>研究室・発明・美術を場面から学ぶ</small></button>'+
- '<button type="button" class="ijin-link-entry" data-action="links"><strong>時代をつなぐ人物相関図</strong><small>分野別の探究コース・つながりマップ・発見のリレー</small></button>'+
+ '<button type="button" class="ijin-course-entry" data-action="relation-courses"><span aria-hidden="true">🧭</span><strong>偉人探究コース</strong><small>テーマからえらぶ</small></button><button type="button" class="ijin-course-entry" data-action="links"><span aria-hidden="true">↔</span><strong>人物相関図</strong><small>つながりをたどる</small></button>'+
  '<button type="button" class="ijin-birth-entry" data-action="source"><strong>資料探偵ミッション</strong><small>根拠を見つける・二人を読み比べる</small></button>'+
  (missionAPI?'<button type="button" class="ijin-mission-entry" data-action="mission"><strong>人生の転機を読み解く</strong><small>発見の理由を選び、出来事を並べる｜'+missionAPI.missions.filter(m=>state.missions[m.id]?.completed&&state.missions[m.id]?.timelineDone).length+'/'+missionAPI.missions.length+' 完了</small></button>':'')+'<div class="ijin-recs">'+content+'</div>'+
  '<details class="ijin-adults"><summary>先生・保護者の方／授業教材・学習記録の管理</summary><a class="ijin-worksheet-link" href="teacher-hub.html" target="_blank" rel="noopener noreferrer">先生・保護者の教材室（45分授業・学習プリント・探究カード）</a><p>人物の挑戦・工夫・協力者を読み比べ、根拠のある感想をまとめます。既存の本文・人物像には出典の確認が必要な内容もあります。調べ学習では一次資料と照合してください。</p><p>音声：VOICEVOX:四国めたん（ノーマル）。試聴承認済みの音声だけを再生します。</p><p id="ijin-save-status">'+(storageOK?'学習記録はこの端末だけに保存します。':'端末に保存できません。')+'</p><div class="ijin-adult-actions"><button type="button" data-action="export">記録を保存する（JSON）</button><button type="button" data-action="reset">この端末の記録を消す</button></div></details>';

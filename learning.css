@@ -256,3 +256,28 @@
 /* Time-travel journeys: scaled year axis, textual dates, distinct uncertain records. */
 .ijin-journey-axis,.ijin-journey-event,.ijin-journey-relation{background:#fffdf8;color:#24344d;border:1px solid #cdbd9e;border-radius:12px;padding:12px;min-width:0;margin:9px 0;overflow-wrap:anywhere}.ijin-journey-endpoints{display:flex;justify-content:space-between;font-size:13px;font-weight:700}.ijin-journey-track{position:relative;height:36px;margin:12px 14px 6px;background:linear-gradient(transparent 17px,#9e8c65 17px,#9e8c65 19px,transparent 19px)}.ijin-journey-dot{position:absolute;top:18px;transform:translate(-50%,-50%);width:16px;height:16px;border:2px solid #66512c;border-radius:50%;background:#fffdf8}.ijin-journey-dot span{position:absolute;left:50%;bottom:19px;transform:translateX(-50%);font-size:10px;font-weight:bold;background:#fffdf8;padding:0 2px}.ijin-journey-dates{display:flex;flex-wrap:wrap;gap:6px 26px;padding-left:22px;margin:10px 0;font-size:13px}.ijin-journey-events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}.ijin-journey-event{display:flex;flex-direction:column;gap:6px;margin:0}.ijin-journey-person{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;align-items:center}.ijin-journey-person>div:last-child{display:flex;flex-direction:column;gap:3px}.ijin-journey-person small{font-size:12px}.ijin-journey-person .portrait-shell,.ijin-journey-person img{max-width:100%;height:auto}.ijin-journey-event p,.ijin-journey-relation p{font-size:14px}.ijin-journey-event>button{width:100%;margin-top:auto}.ijin-journey-event details summary,.ijin-journey-relation summary{cursor:pointer;padding:9px 0;min-height:44px;font-size:13px}.ijin-journey-event li,.ijin-journey-relation li{font-size:12px;overflow-wrap:anywhere}.ijin-journey-relation strong,.ijin-journey-relation small{display:block}.ijin-journey-relation small{font-size:12px;color:#6b5127}
 @media(max-width:450px){.ijin-journey-events{grid-template-columns:1fr}.ijin-journey-dates{display:block}.ijin-journey-dates li{margin:4px 0}}
+
+
+/* Visual entry points and course cards. All meanings are repeated in text. */
+.ijin-learning .ijin-course-entry{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;width:100%;margin:10px 0;min-height:70px;background:#f4ede0;border-color:#9a8353;padding:10px 14px}
+.ijin-course-entry>span{grid-row:1/3;display:grid;place-items:center;font-size:30px;line-height:1;min-height:48px;border:1px solid #b6a27d;border-radius:12px;background:#fffdf8}
+.ijin-course-entry>strong{font-size:18px;line-height:1.3}.ijin-course-entry>small{margin:0!important}
+.ijin-learning .ijin-course-tile{--course-tint:#f1ede3;--course-edge:#9a8353;display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px;padding:12px!important;min-height:124px;border:1px solid var(--course-edge)!important}
+.ijin-course-tile[data-course-theme="electricity"]{--course-tint:#fff0d4;--course-edge:#a67228}
+.ijin-course-tile[data-course-theme="medicine-nature"]{--course-tint:#e3f3ed;--course-edge:#4c8573}
+.ijin-course-tile[data-course-theme="astronomy"]{--course-tint:#e7edf9;--course-edge:#637ea8}
+.ijin-course-tile[data-course-theme="literature-art"]{--course-tint:#f4e7ee;--course-edge:#a46d86}
+.ijin-course-tile[data-course-theme="history-society"]{--course-tint:#eee7d8;--course-edge:#91734e}
+.ijin-course-sign{display:grid;place-items:center;font-size:34px;line-height:1;min-height:64px;aspect-ratio:1/1;border-radius:12px;background:var(--course-tint);border:1px solid var(--course-edge)}
+.ijin-course-tile-main{display:flex;flex-direction:column;gap:4px;min-width:0;align-self:stretch;justify-content:center}
+.ijin-course-tile-main>strong{font-size:19px;line-height:1.3;color:#24344d}
+.ijin-course-prompt{font-size:14px;font-weight:600;line-height:1.45}
+.ijin-course-names{font-size:13px;color:#45556b;line-height:1.5;overflow-wrap:anywhere}
+.ijin-course-tile-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;min-width:0}
+.ijin-course-marks{display:inline-flex;gap:4px;align-items:center}
+.ijin-course-mark{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;border:1px solid #9b8c73;background:#f8f5ee;color:#43536b;font-size:12px;font-weight:bold;line-height:1}
+.ijin-course-mark[data-case-state="done"]{background:#285d4c;border-color:#285d4c;color:white}
+.ijin-course-tile .ijin-course-count{margin:0;font-size:13px}
+.ijin-course-chevron{margin-left:auto;font-size:26px;line-height:1;font-weight:700;color:#43536b}
+@media(max-width:450px){.ijin-learning .ijin-course-tile{grid-template-columns:54px minmax(0,1fr);gap:10px;padding:10px!important;min-height:112px}.ijin-course-sign{font-size:29px;min-height:54px}.ijin-course-tile-main>strong{font-size:18px}}
+@media(max-width:340px){.ijin-learning .ijin-course-tile{grid-template-columns:44px minmax(0,1fr);gap:8px}.ijin-course-sign{font-size:25px;min-height:44px}.ijin-course-tile .ijin-course-count{font-size:12px}.ijin-course-mark{width:19px;height:19px}}

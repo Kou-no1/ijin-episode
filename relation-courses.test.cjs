@@ -60,3 +60,15 @@ test('state remains ephemeral; history comparison returns to themed course',()=>
 test('medical route includes evidence-based comparison',()=>{
  const m=models().find(c=>c.id==='medicine-nature');assert.equal(m.cases.length,4);assert(m.ids.includes('001'));assert(m.cases.some(r=>r.id==='shiga-noguchi'&&r.kind==='theme'));
 });
+
+test('visual theme cards show only course members, actual answer progress and accessible text',()=>{
+ const m=models(),medical=m.find(c=>c.id==='medicine-nature');
+ const a=new Map([[medical.cases[0].id,medical.cases[0].correct],[medical.cases[1].id,(medical.cases[1].correct+1)%3]]);
+ const overview=relationCourseCards(models(a),kinds,people,'',a,esc,portrait);
+ assert.equal((overview.match(/class="ijin-course-card ijin-course-tile"/g)||[]).length,5);
+ assert.equal((overview.match(/data-case-state="done"/g)||[]).length,1);
+ assert.equal((overview.match(/data-case-state="pending"/g)||[]).length,16);
+ for(const c of m){const card=overview.split('data-relation-course="'+c.id+'"')[1].split('</button>')[0];assert(card.includes(c.title));assert(card.includes(c.prompt));assert(card.includes('class="ijin-course-sign" aria-hidden="true"'));assert(!card.includes(c.description));const names=card.match(/class="ijin-course-names">([^<]*)</)[1].split('・');assert(names.length<=3);for(const n of names)assert(c.ids.some(id=>people.get(id).name===n));}
+ assert(overview.includes('北里柴三郎・志賀潔・野口英世'));
+ assert(source.includes('class="ijin-course-entry" data-action="relation-courses"'));
+});

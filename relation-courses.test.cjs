@@ -13,7 +13,7 @@ const models=(a=empty)=>relationCourseModels(courses,rows,people,a);
 test('five routes cover all sixteen existing records exactly once, no new claims',()=>{
  const m=models();assert.equal(m.length,5);
  const ids=m.flatMap(c=>Array.from(c.edges));assert.equal(ids.length,16);assert.equal(new Set(ids).size,16);
- assert.deepEqual(ids.slice().sort(),Array.from(rows,r=>r.id).sort());
+ assert.deepEqual(Array.from(ids).sort(),Array.from(rows,r=>r.id).sort());
  assert(m.every(c=>c.ids.length>=3&&c.cases.length>=2&&c.correct===0&&!c.complete));
 });
 test('progress uses correct answers only, is shared with existing relationship quizzes',()=>{

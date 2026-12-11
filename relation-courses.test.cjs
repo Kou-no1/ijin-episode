@@ -1,0 +1,58 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const source=fs.readFileSync(__dirname+'/learning.js','utf8');
+const catalog=require('./print-card-catalog.js');
+const start=source.indexOf('const LINK_KINDS = '),end=source.indexOf('function setConnectionAnswer',start);
+assert(start>=0&&end>start);
+const ctx=vm.createContext({});
+vm.runInContext(source.slice(start,end)+'\nthis.api={LINK_KINDS,LINK_ROWS,RELATION_COURSES,validConnections,relationCourseModels,relationCourseCards,relationCourseView};',ctx);
+const {LINK_KINDS:kinds,LINK_ROWS:raw,RELATION_COURSES:courses,validConnections,relationCourseModels,relationCourseCards,relationCourseView}=ctx.api;
+const people=new Map(catalog.map(p=>[p.id,p])),rows=validConnections(raw,kinds,people),empty=new Map();
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const portrait=()=>'<span></span>';
+const models=(a=empty)=>relationCourseModels(courses,rows,people,a);
+test('five routes cover all sixteen existing records exactly once, no new claims',()=>{
+ const m=models();assert.equal(m.length,5);
+ const ids=m.flatMap(c=>Array.from(c.edges));assert.equal(ids.length,16);assert.equal(new Set(ids).size,16);
+ assert.deepEqual(ids.slice().sort(),Array.from(rows,r=>r.id).sort());
+ assert(m.every(c=>c.ids.length>=3&&c.cases.length>=2&&c.correct===0&&!c.complete));
+});
+test('progress uses correct answers only, is shared with existing relationship quizzes',()=>{
+ const first=models()[0],a=new Map([[first.cases[0].id,first.cases[0].correct],[first.cases[1].id,(first.cases[1].correct+1)%3]]);
+ const p=models(a)[0];assert.equal(p.correct,1);assert.equal(p.next,p.cases[1].id);assert(!p.complete);
+ for(const r of first.cases)a.set(r.id,r.correct);
+ const done=models(a)[0];assert.equal(done.correct,3);assert.equal(done.next,'');assert(done.complete);
+ const html=relationCourseCards(models(a),kinds,people,done.id,a,esc,portrait);assert(html.includes('全事例の問題を確認しました'));assert(!html.includes('次の未確認の事例へ'));
+});
+test('every course and case has direct button, print links and actual relation labels',()=>{
+ const m=models(),overview=relationCourseCards(m,kinds,people,'',empty,esc,portrait);
+ assert(overview.includes('全員が直接交流したことを示しません'));
+ for(const c of m){
+  assert(overview.includes('data-relation-course="'+c.id+'"'));
+  const page=relationCourseCards(m,kinds,people,c.id,empty,esc,portrait);
+  assert(page.includes(c.prompt));assert(page.includes(c.reflection));assert(page.includes('次の未確認の事例へ'));
+  for(const r of c.cases){assert(page.includes('data-course-edge="'+r.id+'"'));assert(page.includes(kinds[r.kind].label));}
+  for(const id of c.ids)assert(page.includes('network-worksheets.html?person='+id));
+ }
+});
+test('actual edge detail has scoped back/next and does not imply linear historical connections',()=>{
+ const m=models(),fake=(_rows,_k,_p,_group,id)=>'<button type="button" class="ijin-secondary" data-action="link-list">← 人物相関図に戻る</button><h3>'+id+'</h3>';
+ for(const c of m)for(const [i,r] of c.cases.entries()){
+  const html=relationCourseView(m,c.id,r.id,rows,kinds,people,empty,esc,portrait,fake);
+  assert(html.includes('data-action="course-detail-back"'));assert(!html.includes('data-action="link-list"'));assert(html.includes('<h3>'+r.id+'</h3>'));
+  if(i<c.cases.length-1)assert(html.includes('data-course-edge="'+c.edges[i+1]+'"'));
+ }
+ const invalid=relationCourseView(m,m[0].id,'records',rows,kinds,people,empty,esc,portrait,fake);
+ assert(!invalid.includes('<h3>records</h3>'));assert(invalid.includes(m[0].prompt));
+});
+test('missing, duplicate and malformed routes are filtered safely',()=>{
+ const c=courses[0];
+ assert.equal(relationCourseModels([...courses,c,{...c,id:'missing',edges:['no','other']},{...c,id:'repeat',edges:['candle','candle']}],rows,people,empty).length,5);
+ assert.equal(relationCourseModels(courses,[],people,empty).length,0);
+});
+test('state remains ephemeral; history comparison returns to themed course',()=>{
+ new vm.Script(source);assert(source.includes("else if(view==='relation-courses')"));
+ assert(source.includes("historyCompareOrigin==='relation-courses'?'relation-courses'"));
+ assert(source.includes("view==='relation-courses'?'relation-courses':'links'"));
+ assert(source.includes("activeRelationCourse='';historyGroup"));
+ assert(!source.slice(source.indexOf('function clean(raw)'),source.indexOf('let state;')).includes('activeRelationCourse'));
+});

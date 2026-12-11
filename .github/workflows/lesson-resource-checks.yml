@@ -12,6 +12,7 @@ on:
       - 'learning.js'
       - 'learning.css'
       - 'network.test.cjs'
+      - 'relation-courses.test.cjs'
       - 'network-worksheets.html'
       - 'network-worksheets.js'
       - 'network-worksheet-data.js'
@@ -34,4 +35,5 @@ jobs:
       - run: node --test lesson-pack.test.cjs
       - run: node --check learning.js
       - run: node --test network.test.cjs
+      - run: node --test relation-courses.test.cjs
       - run: node --test network-worksheets.test.cjs

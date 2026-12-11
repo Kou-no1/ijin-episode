@@ -192,13 +192,108 @@ EPISODES.forEach(e=>{if(!epByPerson.has(e.personId))epByPerson.set(e.personId,[]
 const validEpisode=new Set(EPISODES.map(e=>e.id));
 const missionAPI=window.IJIN_MISSIONS;
 const birthAPI=window.IJIN_BIRTH_GALLERY;
+/* Comparison notebook: additive, local-only, independent from single-person notes. */
+const COMPARISON_NOTE_LIMIT=30;
+const COMPARISON_SUMMARY=[
+ ['common','共通点','二人・三人の取り組みや工夫で、似ていることは？'],
+ ['difference','違い','時代・目的・方法など、何が違う？'],
+ ['transfer','自分の学び','自分の生活や学校で、何を生かせそう？']
+];
+function comparisonNoteIds(ids,people){
+ if(!Array.isArray(ids))return [];
+ const clean=[...new Set(ids.filter(id=>typeof id==='string'&&/^(?:\d{3}|[A-Z]\d{2})$/.test(id)&&people.has(id)))].sort();
+ return clean.length>=2&&clean.length<=3?clean:[];
+}
+function comparisonNoteKey(ids,people){return comparisonNoteIds(ids,people).join('|');}
+function comparisonText(v,max){return typeof v==='string'?v.slice(0,max):'';}
+function comparisonNote(raw,ids,people,episodes){
+ const valid=comparisonNoteIds(ids,people);
+ if(!valid.length)return null;
+ const o=raw&&typeof raw==='object'?raw:{},entries={};
+ for(const id of valid){
+  const x=o.entries&&Object.hasOwn(o.entries,id)&&o.entries[id]&&typeof o.entries[id]==='object'?o.entries[id]:{};
+  const ep=(episodes.get(id)||[]).find(e=>e.id===x.episodeId);
+  entries[id]={episodeId:ep?.id||'',fact:comparisonText(x.fact,180),evidence:comparisonText(x.evidence,180)};
+ }
+ return {ids:valid,entries,common:comparisonText(o.common,240),difference:comparisonText(o.difference,240),transfer:comparisonText(o.transfer,240)};
+}
+function normalizeComparisonNotes(raw,people,episodes){
+ const out={};
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return out;
+ for(const [key,value] of Object.entries(raw)){
+  if(Object.keys(out).length>=COMPARISON_NOTE_LIMIT)break;
+  const ids=comparisonNoteIds(value?.ids,people);
+  if(ids.length&&ids.join('|')===key)out[key]=comparisonNote(value,ids,people,episodes);
+ }
+ return out;
+}
+function comparisonNoteUpdate(note,id,field,value,people,episodes){
+ if(!note)return null;
+ const next=comparisonNote(note,note.ids,people,episodes);
+ if(!next)return null;
+ if(id){
+  if(!next.ids.includes(id)||!['fact','evidence','episodeId'].includes(field))return null;
+  if(field==='episodeId'){
+   if(!(episodes.get(id)||[]).some(e=>e.id===value))return null;
+   next.entries[id].episodeId=value;
+  }else next.entries[id][field]=comparisonText(value,180);
+ }else{
+  if(!COMPARISON_SUMMARY.some(x=>x[0]===field))return null;
+  next[field]=comparisonText(value,240);
+ }
+ return next;
+}
+function comparisonNoteSources(id,entry,evidence){
+ const x=evidence&&Object.hasOwn(evidence,id)?evidence[id]:null;
+ const reviewed=Boolean(entry?.episodeId&&Array.isArray(x?.reviewed)&&x.reviewed.includes(entry.episodeId));
+ const sources=reviewed&&Array.isArray(x.sources)?x.sources.filter(s=>s&&typeof s.name==='string'&&typeof s.url==='string'&&/^https:\/\/[^/\s]+(?:\/|$)/.test(s.url)):[];
+ return {reviewed,sources};
+}
+function comparisonNoteEqual(a,b){return Boolean(a&&b&&JSON.stringify(a)===JSON.stringify(b));}
+function comparisonNotebookList(saved,drafts,compare,people,esc){
+ const keys=[...new Set([...drafts.keys(),...Object.keys(saved)])].filter(k=>comparisonNoteKey(k.split('|'),people)===k);
+ const items=keys.map(k=>{
+  const d=drafts.get(k),s=saved[k],dirty=d&&!comparisonNoteEqual(d,s);
+  return '<button type="button" class="ijin-notebook-list-card" data-notebook-open="'+esc(k)+'"><strong>'+k.split('|').map(id=>esc(people.get(id).name)).join(' × ')+'</strong><small>'+(dirty?'未保存の下書き':s?'端末に保存済み':'下書き')+'</small></button>';
+ }).join('');
+ const canStart=Boolean(comparisonNoteKey(compare,people));
+ return '<h3>わたしの偉人探究ノート</h3><p>2〜3人の話を読み、事実と根拠、共通点・違い、自分の学びを一つのノートにまとめよう。</p><div class="ijin-notebook-guide"><span>① 読む</span><span>② 根拠を集める</span><span>③ 比べる</span><span>④ 自分の学び</span></div>'+
+ (canStart?'<button type="button" class="ijin-network-entry" data-action="notebook-current"><strong>読み比べ中の人物でノートを開く</strong><small>'+compare.map(id=>esc(people.get(id).name)).join(' × ')+'</small></button>':'<button type="button" class="ijin-network-entry" data-action="compare"><strong>読み比べる人物を選ぶ</strong><small>人物のページから2〜3人を読み比べに追加</small></button>')+
+ '<h4>保存済みのノート・下書き</h4><p class="ijin-note">保存 '+Object.keys(saved).length+' / '+COMPARISON_NOTE_LIMIT+'組。未保存の下書きはページを閉じると消えます。</p>'+(items||'<p>まだノートはありません。</p>')+'<p class="ijin-note">氏名などの個人情報は書かないでね。ノートは外部に送信しません。</p>';
+}
+function comparisonNotebookHtml(note,people,episodes,evidence,esc,portrait,status,saved){
+ const key=note.ids.join('|');
+ const field=(id,field,label,value,max)=>'<label>'+esc(label)+'<textarea rows="3" maxlength="'+max+'" data-notebook-field="'+field+'"'+(id?' data-notebook-person="'+esc(id)+'"':'')+'>'+esc(value)+'</textarea></label>';
+ const cards=note.ids.map((id,i)=>{
+  const p=people.get(id),entry=note.entries[id],eps=episodes.get(id)||[];
+  const src=comparisonNoteSources(id,entry,evidence),selected=eps.find(e=>e.id===entry.episodeId);
+  const options=eps.map(e=>'<button type="button" class="ijin-notebook-episode" data-notebook-episode="'+esc(e.id)+'" data-notebook-person="'+esc(id)+'" aria-pressed="'+(entry.episodeId===e.id)+'">'+esc(e.title)+(comparisonNoteSources(id,{episodeId:e.id},evidence).reviewed?'［資料確認］':'')+'</button>').join('');
+  return '<article class="ijin-notebook-person"><div class="ijin-notebook-identity">'+portrait(p,68,true,'card')+'<div><small>人物 '+(i+1)+'</small><strong>'+esc(p.name)+'</strong><span>'+esc(p.years||'')+'</span></div></div><h4>参考にする話を選ぶ</h4><div class="ijin-notebook-episodes" role="group" aria-label="'+esc(p.name)+'の話">'+(options||'<p>本文準備中</p>')+'</div>'+
+  (selected?'<button type="button" data-notebook-read="'+esc(id)+'" data-notebook-read-episode="'+esc(selected.id)+'">選んだ話を読む</button><p class="ijin-note">'+(src.reviewed?'この話には既存の資料照合記録があります。':'この話は出典の追加確認が必要です。')+'</p>':'<p class="ijin-note">話を選ぶと、その本文に移動できます。</p>')+
+  (src.sources.length?'<details><summary>参考資料</summary><ul>'+src.sources.map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.name)+'</a></li>').join('')+'</ul></details>':'')+
+  field(id,'fact','何に取り組んだ？（事実）',entry.fact,180)+field(id,'evidence','どの記述・資料が根拠？',entry.evidence,180)+'</article>';
+ }).join('');
+ return '<button type="button" class="ijin-secondary" data-action="notebook">← ノート一覧へ</button><h3>人物を読み比べる探究ノート</h3><p>'+note.ids.map(id=>esc(people.get(id).name)).join(' × ')+'</p><div class="ijin-notebook-guide"><span>① 話を読む</span><span>② 根拠を集める</span><span>③ 比べる</span><span>④ 自分の学び</span></div><h4>人物ごとの事実と根拠</h4><div class="ijin-notebook-grid">'+cards+'</div><h4>比べて考えよう</h4><div class="ijin-notebook-summary">'+COMPARISON_SUMMARY.map(([id,label,hint])=>'<section><h4>'+esc(label)+'</h4>'+field('',id,hint,note[id],240)+'</section>').join('')+'</div><p class="ijin-note">事実と自分の考えを区別しよう。似たテーマ・年代は交流の証拠ではありません。氏名などの個人情報は書かないでね。</p><div class="ijin-adult-actions"><button type="button" data-action="notebook-save">この端末に保存</button><button type="button" data-action="notebook-print">A4に印刷</button>'+(saved?'<button type="button" data-action="notebook-delete">このノートを削除</button>':'')+'</div><p class="ijin-note" role="status" data-notebook-status>'+esc(status||'保存を押すと端末に記録します。未保存でも印刷できます。')+'</p><span hidden data-notebook-key="'+esc(key)+'"></span>';
+}
+function comparisonNotebookPrint(note,people,episodes,evidence,esc){
+ const write=(v,n)=>v.trim()?'<p class="ijin-print-response">'+esc(v)+'</p>':'<div class="ijin-print-lines">'+('<span></span>'.repeat(n))+'</div>';
+ const head='<div class="ijin-print-header">まなびたね｜偉人エピソード図鑑　比較探究ノート</div>';
+ const names=note.ids.map(id=>esc(people.get(id).name)).join(' × ');
+ const columns=note.ids.map((id,i)=>{
+  const p=people.get(id),e=note.entries[id],ep=(episodes.get(id)||[]).find(x=>x.id===e.episodeId),s=comparisonNoteSources(id,e,evidence);
+  return '<article class="ijin-notebook-paper-person"><h2>人物 '+(i+1)+'｜'+esc(p.name)+'</h2><p>'+esc(p.years||'')+'</p><p><b>参考にした話：</b>'+esc(ep?.title||'＿＿＿＿')+(ep?'（'+esc(ep.id)+'）':'')+'</p><p class="ijin-notebook-paper-source">'+(s.reviewed?'既存資料照合記録あり':'出典の追加確認が必要')+'</p>'+(s.sources.length?'<p class="ijin-notebook-paper-source">参考資料：'+s.sources.map(x=>esc(x.name)).join('／')+'</p>':'')+'<h3>取り組み（事実）</h3>'+write(e.fact,4)+'<h3>記述・資料の根拠</h3>'+write(e.evidence,4)+'</article>';
+ }).join('');
+ return '<section class="ijin-notebook-paper">'+head+'<h1>事実と根拠を比べよう</h1><p>'+names+'</p><div class="ijin-print-flow"><span>話を読む</span><b>→</b><span>根拠を集める</span><b>→</b><span>比べる</span></div><div class="ijin-notebook-paper-grid" style="--note-cols:'+note.ids.length+'">'+columns+'</div><p class="ijin-print-footer">記録した事実を、本文や参考資料と照らし合わせよう。</p></section><section class="ijin-notebook-paper">'+head+'<h1>自分の考えをまとめよう</h1><p>'+names+'</p>'+COMPARISON_SUMMARY.map(([id,label,hint])=>'<section class="ijin-print-box"><h2>'+esc(label)+'</h2><p>'+esc(hint)+'</p>'+write(note[id],4)+'</section>').join('')+'<p class="ijin-print-footer">答えは一つではありません。事実と自分の考えを区別しよう。</p></section>';
+}
+/* End comparison notebook model. */
+
 function clean(raw){
  const o=raw&&typeof raw==='object'?raw:{};
  const c=IJIN_COURSES.find(x=>x.id===o.grade);
  const u=c?.units.find(x=>x.id===o.unit);
  const ids=(list,valid)=>Array.isArray(list)?[...new Set(list.filter(x=>typeof x==='string'&&valid.has(x)))]:[];
  const notes={}; if(o.notes&&typeof o.notes==='object') for(const [id,n] of Object.entries(o.notes)){if(byId.has(id)&&Array.isArray(n))notes[id]=n.slice(0,3).map(x=>typeof x==='string'?x.slice(0,500):'');}
- return {grade:c?.id||'',unit:u?.id||'',last:byId.has(o.last)?o.last:'',read:ids(o.read,validEpisode),saved:ids(o.saved,byId),compare:ids(o.compare,byId).slice(0,3),missions:missionAPI?.normalize(o.missions)||{},notes};
+ return {grade:c?.id||'',unit:u?.id||'',last:byId.has(o.last)?o.last:'',read:ids(o.read,validEpisode),saved:ids(o.saved,byId),compare:ids(o.compare,byId).slice(0,3),missions:missionAPI?.normalize(o.missions)||{},notes,comparisonNotes:normalizeComparisonNotes(o.comparisonNotes,byId,epByPerson)};
 }
 let state;try{state=clean(JSON.parse(localStorage.getItem(KEY)||'null'));}catch{state=clean(null);}
 let storageOK=true,view='course',lastFocus=null,lastY=0;
@@ -210,6 +305,7 @@ let birthPeriod='',birthRegion='all',birthPage=1;
 let historyGroup='all',historyCentury='all',historyDecade='all',historyQuizIndex=0,historyQuizChoice='';
 let historyCompareIds=[],historyCompareOrigin='history';
 let collectionStatus='all',collectionRegion='all',collectionPageNumber=1,collectionQuery='';
+let notebookKey='',notebookStatus='';const notebookDrafts=new Map();
 const birthPageSize=18;
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}catch{storageOK=false;} const s=document.getElementById('ijin-save-status');if(s)s.textContent=storageOK?'学習記録はこの端末だけに保存します。':'端末に保存できません。記録はこの画面を閉じると消えることがあります。';}
 const nav=document.createElement('section');nav.id='ijin-learning';nav.className='ijin-learning';nav.setAttribute('aria-label','学年と目的から学ぶ');
@@ -539,9 +635,47 @@ function historyCompareHtml(){
  return intro+'<div class="ijin-hc-labels"'+columns+'>'+labels+'</div>'+graph+table+uncertain+connections+'<a class="ijin-worksheet-link" href="compare-worksheets.html" target="_blank" rel="noopener noreferrer">固定4テーマの人物比較ワーク（A4）</a>';
 }
 
+
+function currentNotebook(){
+ if(!notebookKey)return null;
+ const ids=notebookKey.split('|');
+ return notebookDrafts.get(notebookKey)||state.comparisonNotes[notebookKey]||comparisonNote(null,ids,byId,epByPerson);
+}
+function openComparisonNotebook(key){
+ if(!key||comparisonNoteKey(key.split('|'),byId)!==key)return;
+ notebookKey=key;notebookStatus='';view='notebook';renderNav();focusSourceHeading();
+}
+function notebookHtml(){
+ const note=currentNotebook();
+ return note?comparisonNotebookHtml(note,byId,epByPerson,window.IJIN_EVIDENCE||{},esc,renderPersonPortrait,notebookStatus,Boolean(state.comparisonNotes[notebookKey])):comparisonNotebookList(state.comparisonNotes,notebookDrafts,state.compare,byId,esc);
+}
+function updateNotebook(id,field,value){
+ const next=comparisonNoteUpdate(currentNotebook(),id,field,value,byId,epByPerson);
+ if(!next)return false;
+ notebookDrafts.set(notebookKey,next);notebookStatus=comparisonNoteEqual(next,state.comparisonNotes[notebookKey])?'端末に保存済み':'未保存の下書きです。保存を押してください。';
+ const target=nav.querySelector('[data-notebook-status]');if(target)target.textContent=notebookStatus;return true;
+}
+function saveNotebook(){
+ const n=currentNotebook();if(!n)return;
+ if(!state.comparisonNotes[notebookKey]&&Object.keys(state.comparisonNotes).length>=COMPARISON_NOTE_LIMIT){notebookStatus='保存できる組数は30組です。不要な保存済みノートを削除してから保存してください。';}
+ else{
+  const previous=state.comparisonNotes;
+  state.comparisonNotes={...previous,[notebookKey]:n};persist();
+  if(storageOK){notebookDrafts.delete(notebookKey);notebookStatus='この端末に保存しました。';}
+  else{state.comparisonNotes=previous;notebookDrafts.set(notebookKey,n);notebookStatus='端末に保存できませんでした。印刷するか、ページを閉じる前に内容を控えてください。';}
+ }
+ renderNav();nav.querySelector('[data-action="notebook-save"]')?.focus({preventScroll:true});
+}
+function deleteNotebook(){
+ if(!state.comparisonNotes[notebookKey]||!window.confirm('この組み合わせの探究ノートと下書きを削除しますか？'))return;
+ const previous=state.comparisonNotes,next={...previous};delete next[notebookKey];state.comparisonNotes=next;persist();
+ if(!storageOK){state.comparisonNotes=previous;notebookStatus='端末から削除できませんでした。';renderNav();return;}
+ notebookDrafts.delete(notebookKey);notebookKey='';notebookStatus='';renderNav();focusSourceHeading();
+}
+
 function compareHtml(){
  const pp=state.compare.map(id=>byId.get(id)).filter(Boolean);
- const printLink='<button type="button" class="ijin-history-entry" data-action="hc-from-compare"><strong>選んだ人物を同じ年表で比べる</strong><small>年表に記録がある人物を比較できます</small></button><a class="ijin-worksheet-link" href="compare-worksheets.html" target="_blank" rel="noopener noreferrer">2人の資料を読み比べる 学習プリント（4テーマ・児童用／解答用）</a>';
+ const printLink=(pp.length>=2?'<button type="button" class="ijin-network-entry" data-action="notebook-current"><strong>この人物たちで探究ノートを作る</strong><small>事実・根拠・共通点・自分の学びをまとめる</small></button>':'')+'<button type="button" class="ijin-history-entry" data-action="hc-from-compare"><strong>選んだ人物を同じ年表で比べる</strong><small>年表に記録がある人物を比較できます</small></button><a class="ijin-worksheet-link" href="compare-worksheets.html" target="_blank" rel="noopener noreferrer">2人の資料を読み比べる 学習プリント（4テーマ・児童用／解答用）</a>';
  if(!pp.length)return '<h3>人物を読み比べる</h3><p>人物のページで「読み比べに追加」を押すと、3人まで並べられます。</p>'+printLink;
  return '<h3>人物を読み比べる（'+pp.length+'/3）</h3><p>時代、分野、話の題名を見比べて、共通点や違いを考えよう。生没年は既存資料の表記です。</p>'+printLink+'<div class="ijin-compare-grid">'+pp.map(p=>'<article class="ijin-compare-card">'+personButton(p.id,'card')+'<dl><dt>生きた時代</dt><dd>'+esc(p.years)+'</dd><dt>国・地域</dt><dd>'+esc(p.country)+'</dd><dt>分野</dt><dd>'+esc(p.field)+'</dd><dt>キーワード</dt><dd>'+esc(personTopics(p.id).slice(0,8).join('・'))+'</dd><dt>読める話</dt><dd>'+epByPerson.get(p.id).map(ep=>'<span class="ijin-compare-episode">'+esc(ep.title)+'</span>').join('')+'</dd></dl><button type="button" data-compare-remove="'+esc(p.id)+'">読み比べから外す</button></article>').join('')+'</div><p>考えるヒント：何を変えようとした？ どんな人と協力した？ 時代が違うと何が変わる？</p>';
 }
@@ -1343,6 +1477,7 @@ function renderNav(){
  else if(view==='history-compare'){content=historyCompareHtml();}
  else if(view==='mission'){content=missionHtml();}
  else if(view==='compare'){content=compareHtml();}
+ else if(view==='notebook'){content=notebookHtml();}
  else if(view==='saved'){content='<h3>気になる人物</h3>'+(state.saved.length?state.saved.map(id=>personButton(id)).join(''):'<p>まだありません。人物のページで気になるボタンを押してね。</p>');}
  else if(view==='collection'){content=collectionHtml();}
  else if(view==='read'){const ids=[...new Set(EPISODES.filter(e=>state.read.includes(e.id)).map(e=>e.personId))];content='<h3>読んだ人物</h3>'+(ids.length?ids.map(id=>personButton(id)).join(''):'<p>読んだ話に「読んだよ」をつけてみよう。</p>');}
@@ -1352,7 +1487,7 @@ function renderNav(){
  '<div class="ijin-actions"><button type="button" data-action="free"><strong>自由に人物をさがす</strong><small>'+PEOPLE.length+'人の図鑑へ</small></button><button type="button" data-action="today"><strong>今日の人物を読む</strong><small>新しい出会い</small></button>'+
  (state.last?'<button type="button" data-open="'+esc(state.last)+'"><strong>つづきから</strong><small>'+esc(byId.get(state.last).name)+'</small></button>':'')+
  '<button type="button" data-action="saved"><strong>気になる人物</strong><small>'+state.saved.length+'人</small></button><button type="button" data-action="read"><strong>読んだ話</strong><small>'+state.read.length+' / '+EPISODES.length+'話</small></button><button type="button" data-action="compare"><strong>人物を読み比べる</strong><small>'+state.compare.length+' / 3人</small></button></div>'+
- '<button type="button" class="ijin-album-entry" data-action="collection"><strong>わたしの偉人カード帳</strong><small>読んだ人物 '+collectionCounts(currentCollection()).collected+' / '+PEOPLE.length+'人｜人物を集めて読み返す</small></button>'+
+ '<button type="button" class="ijin-network-entry" data-action="notebook"><strong>わたしの偉人探究ノート</strong><small>人物を読み比べて、根拠から考えをまとめる</small></button><button type="button" class="ijin-album-entry" data-action="collection"><strong>わたしの偉人カード帳</strong><small>読んだ人物 '+collectionCounts(currentCollection()).collected+' / '+PEOPLE.length+'人｜人物を集めて読み返す</small></button>'+
  '<h3>何年生？</h3><div class="ijin-grades">'+IJIN_COURSES.map(x=>'<button type="button" data-grade="'+x.id+'" aria-pressed="'+(c?.id===x.id&&view==='course')+'">'+esc(x.label)+'</button>').join('')+'</div>'+
  '<p class="ijin-note">学年別のおすすめです。学校の必修単元や学習順序を示すものではありません。</p>'+
  '<button type="button" data-action="unknown" class="ijin-secondary">何から学べばいい？</button>'+
@@ -1367,8 +1502,12 @@ function renderNav(){
 }
 function scrollToList(){listStart.scrollIntoView({block:'start',behavior:'auto'});const input=document.getElementById('search-input');input?.focus({preventScroll:true});}
 nav.addEventListener('submit',e=>{const form=e.target.closest('[data-card-search]');if(!form||view!=='collection')return;e.preventDefault();const input=form.querySelector('input[name="query"]');collectionQuery=String(input?.value||'').trim().slice(0,80);collectionPageNumber=1;renderNav();nav.querySelector('#ijin-card-query')?.focus({preventScroll:true});});
+nav.addEventListener('input',e=>{const t=e.target.closest('textarea[data-notebook-field]');if(view==='notebook'&&t&&nav.contains(t))updateNotebook(t.dataset.notebookPerson||'',t.dataset.notebookField,t.value);});
 nav.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||!nav.contains(b))return;
+ if(b.dataset.notebookOpen){if(view==='notebook'&&(state.comparisonNotes[b.dataset.notebookOpen]||notebookDrafts.has(b.dataset.notebookOpen)))openComparisonNotebook(b.dataset.notebookOpen);return;}
+ if(b.dataset.notebookEpisode){if(view==='notebook'&&updateNotebook(b.dataset.notebookPerson,'episodeId',b.dataset.notebookEpisode)){renderNav();[...nav.querySelectorAll('[data-notebook-episode]')].find(x=>x.dataset.notebookEpisode===b.dataset.notebookEpisode)?.focus({preventScroll:true});}return;}
+ if(b.dataset.notebookRead){const n=currentNotebook(),id=b.dataset.notebookRead,ep=b.dataset.notebookReadEpisode;if(view==='notebook'&&n?.entries[id]?.episodeId===ep&&epByPerson.get(id)?.some(x=>x.id===ep))openDetail(id,ep);return;}
  if(b.dataset.relationCourse){const c=currentRelationCourses().find(x=>x.id===b.dataset.relationCourse);if(view!=='relation-courses'||!c)return;activeRelationCourse=c.id;activeLink='';activeTrail='';renderNav();focusSourceHeading();return;}
  if(b.dataset.courseEdge){const c=currentRelationCourses().find(x=>x.id===activeRelationCourse);if(view!=='relation-courses'||!c?.edges.includes(b.dataset.courseEdge))return;activeLink=b.dataset.courseEdge;activeTrail='';renderNav();focusSourceHeading();return;}
  if(b.dataset.networkFocus){const id=b.dataset.networkFocus;if(!networkModel(currentLinks(),LINK_KINDS,byId,id).ids.includes(id))return;networkFocus=id;networkReturn=false;activeLink='';activeTrail='';view='network';renderNav();focusSourceHeading();return;}
@@ -1431,6 +1570,11 @@ nav.addEventListener('click',e=>{
  case 'timeline-check':{const next=missionAPI?.finishTimeline(state.missions,activeMission,timelineOrder);if(next){state.missions=next;persist();timelineFeedback='✓ 古い順に並びました！';}else timelineFeedback='順番がまだ違います。本文や資料を見直してみよう。';renderNav();nav.querySelector('[data-action="timeline-check"]')?.focus({preventScroll:true});break;}
  case 'mission-next':{const list=missionAPI?.missions||[],i=list.findIndex(m=>m.id===activeMission);if(i>=0&&list.length)startMission(list[(i+1)%list.length].id);break;}
  case 'today':{const unseen=PEOPLE.filter(p=>(epByPerson.get(p.id)||[]).some(ep=>!state.read.includes(ep.id)));const pool=unseen.length?unseen:PEOPLE;openDetail(pool[Math.floor(Math.random()*pool.length)].id);break;}
+ case 'notebook':notebookKey='';notebookStatus='';view='notebook';renderNav();focusSourceHeading();break;
+ case 'notebook-current':openComparisonNotebook(comparisonNoteKey(state.compare,byId));break;
+ case 'notebook-save':if(view==='notebook')saveNotebook();break;
+ case 'notebook-delete':if(view==='notebook')deleteNotebook();break;
+ case 'notebook-print':{const n=currentNotebook();if(view==='notebook'&&n)printNoteHtml(comparisonNotebookPrint(n,byId,epByPerson,window.IJIN_EVIDENCE||{},esc));break;}
  case 'compare':view='compare';renderNav();nav.querySelector('[data-action="compare"]')?.focus();break;
  case 'saved':view='saved';renderNav();nav.querySelector('[data-action="saved"]')?.focus();break;
  case 'card-clear-search':collectionQuery='';collectionPageNumber=1;renderNav();nav.querySelector('#ijin-card-query')?.focus();break;
@@ -1438,7 +1582,7 @@ nav.addEventListener('click',e=>{
  case 'read':view='read';renderNav();nav.querySelector('[data-action="read"]')?.focus();break;
  case 'unknown':{if(!state.grade)state.grade='g12';state.unit='';view='course';persist();renderNav();nav.querySelector('.ijin-recs')?.scrollIntoView({block:'nearest'});nav.querySelector('[data-unit]')?.focus({preventScroll:true});break;}
  case 'export':{const blob=new Blob([JSON.stringify({version:1,...state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='ijin-learning.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break;}
- case 'reset':if(window.confirm('この端末の学年・読んだ話・気になる人物・メモを消しますか？')){state=clean(null);sourcePairAnswers.clear();activeSourcePair='';linkAnswers.clear();activeLink='';activeTrail='';linkGroup='all';networkFocus='';networkReturn=false;activeRelationCourse='';historyGroup='all';historyCentury='all';historyDecade='all';historyQuizIndex=0;historyQuizChoice='';historyCompareIds=[];historyCompareOrigin='history';collectionStatus='all';collectionRegion='all';collectionPageNumber=1;collectionQuery='';view='course';persist();renderNav();renderGrid();}break;
+ case 'reset':if(window.confirm('この端末の学年・読んだ話・気になる人物・メモを消しますか？')){state=clean(null);notebookDrafts.clear();notebookKey='';notebookStatus='';sourcePairAnswers.clear();activeSourcePair='';linkAnswers.clear();activeLink='';activeTrail='';linkGroup='all';networkFocus='';networkReturn=false;activeRelationCourse='';historyGroup='all';historyCentury='all';historyDecade='all';historyQuizIndex=0;historyQuizChoice='';historyCompareIds=[];historyCompareOrigin='history';collectionStatus='all';collectionRegion='all';collectionPageNumber=1;collectionQuery='';view='course';persist();renderNav();renderGrid();}break;
  }
 });
 const oldRenderCard=renderCard;
@@ -1458,14 +1602,15 @@ openDetail=function(id,episodeId){
  oldOpen(id);
  const ep=epByPerson.get(id)?.find(e=>e.id===episodeId);const target=ep?detailSection.querySelector('[data-episode-id="'+ep.id+'"]')?.previousElementSibling:detailSection.querySelector('h2');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});if(ep)target.scrollIntoView({block:'start',behavior:'auto'});}
 };
-closeDetail=function(){oldClose();nav.hidden=false;listing.forEach(e=>e.hidden=false);renderNav();renderGrid();window.scrollTo({top:lastY,behavior:'auto'});if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else if(view==='collection'){const key=lastFocus?.dataset?.cardReviewed?'cardReviewed':'cardOpen',id=lastFocus?.dataset?.[key];const target=[...nav.querySelectorAll(key==='cardReviewed'?'[data-card-reviewed]':'[data-card-open]')].find(x=>x.dataset[key]===id);(target||nav.querySelector('[data-action="collection"]'))?.focus({preventScroll:true});}else if(view==='history'||view==='history-compare'){const id=lastFocus?.dataset?.historyEvent;const target=[...nav.querySelectorAll('[data-history-event]')].find(x=>x.dataset.historyEvent===id);(target||nav.querySelector('[data-action="history"]'))?.focus({preventScroll:true});}else if(view==='links'||view==='relation-courses'){const id=lastFocus?.dataset?.linkPerson;const target=id&&byId.has(id)?nav.querySelector('[data-link-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="links"]'))?.focus({preventScroll:true});}else if(view==='scenes'){const id=lastFocus?.dataset?.sceneEpisode;const target=currentSceneRows().some(x=>x.id===id)?nav.querySelector('[data-scene-episode="'+id+'"]'):null;(target||nav.querySelector('[data-action="scenes"]'))?.focus({preventScroll:true});}else if(view==='source'){const id=lastFocus?.dataset?.sourcePerson;const target=id&&byId.has(id)?nav.querySelector('[data-source-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="source"]'))?.focus({preventScroll:true});}else nav.querySelector('[data-action="free"]')?.focus({preventScroll:true});};
+closeDetail=function(){oldClose();nav.hidden=false;listing.forEach(e=>e.hidden=false);renderNav();renderGrid();window.scrollTo({top:lastY,behavior:'auto'});if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else if(view==='collection'){const key=lastFocus?.dataset?.cardReviewed?'cardReviewed':'cardOpen',id=lastFocus?.dataset?.[key];const target=[...nav.querySelectorAll(key==='cardReviewed'?'[data-card-reviewed]':'[data-card-open]')].find(x=>x.dataset[key]===id);(target||nav.querySelector('[data-action="collection"]'))?.focus({preventScroll:true});}else if(view==='history'||view==='history-compare'){const id=lastFocus?.dataset?.historyEvent;const target=[...nav.querySelectorAll('[data-history-event]')].find(x=>x.dataset.historyEvent===id);(target||nav.querySelector('[data-action="history"]'))?.focus({preventScroll:true});}else if(view==='notebook'){const id=lastFocus?.dataset?.notebookRead;const target=[...nav.querySelectorAll('[data-notebook-read]')].find(x=>x.dataset.notebookRead===id);(target||nav.querySelector('[data-action="notebook"]'))?.focus({preventScroll:true});}else if(view==='links'||view==='relation-courses'){const id=lastFocus?.dataset?.linkPerson;const target=id&&byId.has(id)?nav.querySelector('[data-link-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="links"]'))?.focus({preventScroll:true});}else if(view==='scenes'){const id=lastFocus?.dataset?.sceneEpisode;const target=currentSceneRows().some(x=>x.id===id)?nav.querySelector('[data-scene-episode="'+id+'"]'):null;(target||nav.querySelector('[data-action="scenes"]'))?.focus({preventScroll:true});}else if(view==='source'){const id=lastFocus?.dataset?.sourcePerson;const target=id&&byId.has(id)?nav.querySelector('[data-source-person="'+esc(id)+'"]'):null;(target||nav.querySelector('[data-action="source"]'))?.focus({preventScroll:true});}else nav.querySelector('[data-action="free"]')?.focus({preventScroll:true});};
 function notePrintHtml(person,values,esc){
  const titles=['① 取り組んだこと','② くふう・協力・根拠','③ 自分の生活や社会とのつながり'];
  return '<div class="ijin-print-header">まなびたね｜偉人エピソード図鑑　探究メモ・v2.7</div><h1>'+esc(person.name)+'</h1><p>'+esc(person.years||'')+'　'+esc(person.country||'')+'</p><p>めあて：本文の事実をもとに、人物の工夫と自分の学びをつなげる。</p><div class="ijin-print-flow"><span>取り組み</span><b aria-hidden="true">→</b><span>工夫・根拠</span><b aria-hidden="true">→</b><span>自分の学び</span></div>'+titles.map((title,i)=>'<section class="ijin-print-box"><h2>'+title+'</h2>'+(typeof values[i]==='string'&&values[i].trim()?'<p class="ijin-print-response">'+esc(values[i])+'</p>':'<div class="ijin-print-lines">'+('<span></span>'.repeat(5))+'</div>')+'</section>').join('')+'<p class="ijin-print-footer">アプリの人物ページで本文・参考資料を確認しよう。氏名などの個人情報を入力する必要はありません。</p>';
 }
-function printInquiry(person,values){
+function printInquiry(person,values){printNoteHtml(notePrintHtml(person,values,esc));}
+function printNoteHtml(html){
  const id='ijin-print-note';const previous=document.getElementById(id);if(previous){previous.remove();document.body.classList.remove('ijin-printing-note');}
- const node=document.createElement('div');node.id=id;node.innerHTML=notePrintHtml(person,values,esc);
+ const node=document.createElement('div');node.id=id;node.innerHTML=html;
  const clean=()=>{document.body.classList.remove('ijin-printing-note');node.remove();window.removeEventListener('afterprint',clean);};
  document.body.append(node);document.body.classList.add('ijin-printing-note');window.addEventListener('afterprint',clean,{once:true});
  try{window.print();}catch(error){clean();throw error;}

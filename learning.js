@@ -781,7 +781,7 @@ function sceneCatalogHtml(rows,group,esc,portrait){
   const label=r.label||r.ep.title||r.person.name;
   const approved=!!r.scene;
   const thumb=approved?'<div class="ijin-scene-card-thumb"><img data-scene-thumb src="'+esc(r.scene.main.path)+'" alt="'+esc(r.scene.alt)+'" width="'+r.scene.main.width+'" height="'+r.scene.main.height+'" loading="lazy" decoding="async"><p hidden class="ijin-note ijin-scene-missing">画像を読み込めません。本文は読めます。</p></div>':'<div class="ijin-scene-card-preview">'+portrait(r.person,100,true,'card')+'<span>場面イラスト準備中</span></div>';
-  return '<article class="ijin-compare-card ijin-scene-catalog-card">'+thumb+'<p class="ijin-scene-card-label">'+(approved?'AI再構成画・観察教材':'本文・資料')+'</p><h4>'+esc(r.person.name)+'</h4><p>'+esc(label)+'</p><button type="button" data-scene-episode="'+esc(r.id)+'" class="ijin-secondary">'+(approved?'場面を観察する':'エピソードを読む')+'</button></article>';
+  return '<article class="ijin-compare-card ijin-scene-catalog-card">'+thumb+'<p class="ijin-scene-card-label">'+(approved?'AI再構成画・観察教材':'本文・資料')+'</p><h4>'+esc(r.person.name)+'</h4><p>'+esc(label)+'</p><button type="button" data-scene-episode="'+esc(r.id)+'" class="ijin-secondary">'+(approved?'場面を観察する':'エピソードを読む')+'</button><a class="ijin-worksheet-link" href="scene-worksheets.html?scene='+encodeURIComponent(r.id)+'" target="_blank" rel="noopener noreferrer">観察ワークを印刷する</a></article>';
  }).join('');
  return '<h3>歴史の現場を探検する</h3><p>研究、発明、美術などの場面から、人々の工夫を見つけよう。</p><p class="ijin-note">公開できる観察イラスト '+approved+'件／学べる場面 '+rows.length+'件。イラストは史料写真ではありません。画像が準備中でも本文や資料を読めます。</p><div class="ijin-scene-filters" role="group" aria-label="場面のテーマ">'+filterHtml+'</div><div class="ijin-compare-grid ijin-scene-catalog-grid">'+(cards||'<p>このテーマの教材は準備中です。</p>')+'</div>';
 }

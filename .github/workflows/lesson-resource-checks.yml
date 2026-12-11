@@ -24,6 +24,10 @@ on:
       - 'network.test.cjs'
       - 'relation-courses.test.cjs'
       - 'comparison-notebook.test.cjs'
+      - 'scene-worksheets.html'
+      - 'scene-worksheets.js'
+      - 'scene-worksheet-data.js'
+      - 'scene-worksheets.test.cjs'
       - 'network-worksheets.html'
       - 'network-worksheets.js'
       - 'network-worksheet-data.js'
@@ -51,3 +55,4 @@ jobs:
       - run: node --test relation-courses.test.cjs
       - run: node --test comparison-notebook.test.cjs
       - run: node --test network-worksheets.test.cjs
+      - run: node --test scene-worksheets.test.cjs

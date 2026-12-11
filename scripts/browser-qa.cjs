@@ -126,6 +126,26 @@ async function main(){
   check(await page.locator('body').getAttribute('data-mono')==='true','network worksheet monochrome state');
   await noOverflow(page,'network worksheet 390px');
   await pdf(page,'network-faraday-both',2);
+  await page.goto(base+'/teacher-hub.html',{waitUntil:'load'});
+  await page.locator('a[href="scene-worksheets.html"]').click();
+  check(await page.locator('#topics button').count()===11,'eleven scene worksheet topics');
+  await page.locator('[data-group="art"]').click();
+  check(await page.locator('#topics button').count()===3,'scene subject filter');
+  const rows=require('../scene-worksheet-data.js');
+  for(const r of rows){
+   await page.goto(base+'/scene-worksheets.html?scene='+r.id+'&mode=both&mono=1&text=1',{waitUntil:'load'});
+   check(await page.locator('#sheets .sheet').count()===2,'scene '+r.id+' both sheets');
+   check(await page.locator('#sheets .student .clue').count()===4,'scene '+r.id+' four clues');
+   check(await page.locator('#sheets img').count()===0,'scene '+r.id+' no unapproved picture');
+   await noOverflow(page,'scene '+r.id+' 390px');
+   await pdf(page,'scene-'+r.id+'-both',2);
+  }
+  await page.goto(base+'/scene-worksheets.html?scene=J69-02&mode=student',{waitUntil:'load'});
+  for(const w of [320,768,1440]){await page.setViewportSize({width:w,height:900});await noOverflow(page,'scene worksheet '+w+'px');}
+  await page.locator('#sheets .sheet').scrollIntoViewIfNeeded();await shot(page,'scene-kusaka-student');
+  await page.locator('#mono').click();check(await page.locator('body').getAttribute('data-mono')==='true','scene monochrome toggle');
+  await page.locator('[data-mode="answer"]').click();check(await page.locator('#sheets .answer').count()===1,'scene answer only');
+  await page.reload({waitUntil:'load'});check(await page.locator('#sheets .answer').count()===1,'scene selection survives reload');
   check(errors.length===0,'no uncaught page errors '+errors.join('; '));
   console.log('TOTAL CHECKS: '+checks);
   fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify({checks,errors,viewportWidths:[320,390,768,1440]},null,2));

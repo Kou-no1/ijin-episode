@@ -341,10 +341,23 @@ window.IJIN_EVIDENCE = {
       {
         "name": "e国宝：奥の細道図",
         "url": "https://emuseum.nich.go.jp/detail?content_base_id=100981"
+      },
+      {
+        "name": "大阪市都島区：与謝蕪村",
+        "url": "https://www.city.osaka.lg.jp/miyakojima/page/0000083259.html"
+      },
+      {
+        "name": "国立国会図書館典拠：蕪村 1716–1784",
+        "url": "https://id.ndl.go.jp/auth/ndlna/00272141"
+      },
+      {
+        "name": "京都国立博物館：呉春筆 与謝蕪村像",
+        "url": "https://knmdb.kyohaku.go.jp/20928.html"
       }
     ],
     "reviewed": [
-      "N27-02"
+      "N27-02",
+      "N27-01"
     ],
     "reviewedAt": "2026-12-11"
   },
@@ -364,7 +377,8 @@ window.IJIN_EVIDENCE = {
       }
     ],
     "reviewed": [
-      "J23-02"
+      "J23-02",
+      "J23-01"
     ],
     "reviewedAt": "2026-12-11"
   },
@@ -505,6 +519,63 @@ window.IJIN_EVIDENCE = {
     "reviewed": [
       "054-01",
       "054-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "055": {
+    "title": "旅の記録と俳句を調べる",
+    "summary": "1689年に曾良と旅をし、『おくのほそ道』と曾良の日記には違いがある。1686年の古池の句には現存短冊がある。",
+    "question": "文学作品と旅の日記を比べるとき、どんなことを確かめる？",
+    "answer": "日付・場所・書かれた出来事の違いを調べ、作品としての表現と事実の記録を区別する。",
+    "sources": [
+      {
+        "name": "芭蕉翁顕彰会：おくのほそ道の行程と句",
+        "url": "https://www.basho-bp.jp/?page_id=28"
+      },
+      {
+        "name": "岩手県立図書館：芭蕉・曾良と平泉",
+        "url": "https://www.library.pref.iwate.jp/ex/hiraizumi/alacarte02.html"
+      },
+      {
+        "name": "出光美術館：ふる池や発句短冊",
+        "url": "https://idemitsu-museum.or.jp/collection/calligraphy/basho/02.php"
+      },
+      {
+        "name": "福井県立図書館・レファレンス協同データベース：古池の句の表記",
+        "url": "https://crd.ndl.go.jp/reference/detail?page=ref_view&id=1000087707"
+      }
+    ],
+    "reviewed": [
+      "055-01",
+      "055-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "J22": {
+    "title": "北山文化を建物と芸能から調べる",
+    "summary": "1397年に北山殿を営み、能の担い手を後援した。現在の金閣は1955年に再建された建物。",
+    "question": "現在の金閣を見るとき、どんな歴史を区別するとよい？",
+    "answer": "義満の時代の建築と後の再建を区別する。建物の様式や文化を支えた人々を資料で調べる。",
+    "sources": [
+      {
+        "name": "文化庁・世界遺産推薦書：鹿苑寺の成り立ちと建築",
+        "url": "https://online.bunka.go.jp/suisensyo/kyoto/MAINTEXT/3b-M-j.html"
+      },
+      {
+        "name": "京都府：世界遺産 鹿苑寺（金閣寺）",
+        "url": "https://www.pref.kyoto.jp/isan/kinkaku.html"
+      },
+      {
+        "name": "富田林市史：南北両朝の合一",
+        "url": "https://adeac.jp/tondabayashi-city/texthtml/d000020/cp000002/ht000074"
+      },
+      {
+        "name": "日本芸術文化振興会：能楽の大成と発展",
+        "url": "https://www2.ntj.jac.go.jp/unesco/noh/jp/history/history2.html"
+      }
+    ],
+    "reviewed": [
+      "J22-01"
     ],
     "reviewedAt": "2026-12-11"
   }

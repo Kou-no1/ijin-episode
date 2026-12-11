@@ -798,7 +798,7 @@ const people=[
     "name": "与謝蕪村",
     "reading": "よさぶそん",
     "field": "俳人・画家",
-    "years": "1716〜1783年",
+    "years": "1716〜1784年",
     "country": "日本"
   },
   {

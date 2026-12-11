@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "pack": "scene-pack-v09",
+  "packageName": "ijin_scene_pack_v09.zip",
+  "entries": [
+    {
+      "version": 1,
+      "sceneId": "J23-02",
+      "episodeId": "J23-02",
+      "personId": "J23",
+      "title": "舞台のくふうを、書物に残す",
+      "generator": "GPT Images",
+      "generationId": "08b4f320-d6a8-44b4-8451-e03a7e69dd6c",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "kind": "historical_reconstruction",
+      "caption": "AIによる教育用想像図。室町時代の稽古と伝書をイメージした場面で、世阿弥本人の容貌、当時の舞台・型・衣装・執筆場所を正確に復元した史料ではありません。",
+      "alt": "木造の部屋の左で扇を持つ演者が練習し、右で若者が見学する。手前の人物は筆で書き物をしており、机に書物と硯がある。",
+      "original": {
+        "path": "assets/scenes/J23-02/original.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 3160481,
+        "sha256": "92356071f8517c3173aaf10bc4fa60919ec10d62f5332a4a610f23da0eb4c030"
+      },
+      "main": {
+        "path": "assets/scenes/J23-02/scene-main.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 548578,
+        "sha256": "fc1ce5e8d4f9dab21bdc725884306f35c3cf0fe5ac67672a63f47e0f3a5f968f"
+      },
+      "points": [
+        {
+          "id": "movement",
+          "title": "演者の動き",
+          "short": "体の動きに注目",
+          "description": "『花鏡（かきょう）』には体の使い方や演技についての考え方が記されています。絵の演者の姿勢や扇に注目してみよう。描かれた動きは実際の型や室町時代の衣装を正確に復元したものではありません。",
+          "cropBox": [
+            60,
+            12,
+            605,
+            720
+          ],
+          "asset": {
+            "path": "assets/scenes/J23-02/crop-movement.webp",
+            "width": 545,
+            "height": 708,
+            "bytes": 121466,
+            "sha256": "e0f6844101cd31e9c2a41fc49200e911965656b52602e425daa76e92ec508886"
+          }
+        },
+        {
+          "id": "observe",
+          "title": "稽古（けいこ）を見る人",
+          "short": "見る人に注目",
+          "description": "世阿弥は自分の舞う姿を客観的にとらえる考え方を『花鏡』で説きました。ここでは演者と見る人の立場の違いを考えます。画中の見学者は特定の弟子を表していません。",
+          "cropBox": [
+            1230,
+            185,
+            1536,
+            725
+          ],
+          "asset": {
+            "path": "assets/scenes/J23-02/crop-observe.webp",
+            "width": 306,
+            "height": 540,
+            "bytes": 46858,
+            "sha256": "a5d38f0e6b2cbfe3315e0624d57f202289d858e320bfa2905109e4c7f9928e5a"
+          }
+        },
+        {
+          "id": "record",
+          "title": "筆で心得を記録する",
+          "short": "書く道具を見よう",
+          "description": "世阿弥は演技や稽古について学んだことを文章に残しました。実演だけでは伝えにくい心得も、文章なら後から読み返せます。画中の紙・筆・書く姿は想像による描写です。",
+          "cropBox": [
+            235,
+            600,
+            1000,
+            1015
+          ],
+          "asset": {
+            "path": "assets/scenes/J23-02/crop-record.webp",
+            "width": 765,
+            "height": 415,
+            "bytes": 122292,
+            "sha256": "469c720773eacc057a1411d7c9afb6aabc116a54274f35b3c884c28ee9c189f0"
+          }
+        },
+        {
+          "id": "books",
+          "title": "受け継がれる伝書（でんしょ）",
+          "short": "書物に注目",
+          "description": "『風姿花伝』には年齢に応じた稽古の考え方などがあり、『花鏡』は芸の心得をまとめ、息子の元雅（もとまさ）に伝えられました。絵の本は現存する伝書そのものではありません。",
+          "cropBox": [
+            860,
+            805,
+            1320,
+            1024
+          ],
+          "asset": {
+            "path": "assets/scenes/J23-02/crop-books.webp",
+            "width": 460,
+            "height": 219,
+            "bytes": 40582,
+            "sha256": "5c34cc0c88de32156eae0f9c99686a6d982ea371489a5b04f681d8cec055996c"
+          }
+        }
+      ],
+      "question": {
+        "prompt": "世阿弥が舞台のくふうを伝書に残したことから、どんなことが分かるでしょう？",
+        "options": [
+          "実演をする必要がなくなった",
+          "書物は後の人が芸の心得を読み返す手がかりになる",
+          "書物を読めば昔の舞台のすべてが分かる"
+        ],
+        "correct": 1,
+        "explanation": "『風姿花伝』や『花鏡』には演技や稽古の考え方が残されています。実演と書物の両方が学びを伝える手がかりになります。"
+      },
+      "references": [
+        {
+          "name": "日本芸術文化振興会：能楽の大成と発展",
+          "url": "https://www2.ntj.jac.go.jp/unesco/noh/jp/history/history2.html"
+        },
+        {
+          "name": "文化デジタルライブラリー：花伝（風姿花伝）",
+          "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc9/zeami/gyouseki/kaden01.html"
+        },
+        {
+          "name": "文化デジタルライブラリー：花鏡",
+          "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc9/zeami/gyouseki/kakyou01.html"
+        }
+      ],
+      "reviewNotes": "2026-12-11、日本芸術文化振興会の能楽史と伝書の解説で、世阿弥の演技・稽古論と書物の継承を確認。画中の髪型・衣装・扇・舞の型・建物・書物の装丁・人物の容貌・執筆姿勢・人物同士の同席は未照合。特定の出来事や現存史料の再現とみなさない。正式な史実・権利審査は未実施。"
+    }
+  ]
+}

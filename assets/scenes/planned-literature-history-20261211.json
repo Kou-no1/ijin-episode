@@ -55,7 +55,10 @@
       ],
       "caution": "現代の能舞台の様式を室町時代と同一視しない。具体的な伝書の文字や衣装、面、建物は史料と別途照合する。容貌は断定しない。",
       "caption": "AIによる教育用想像図。史料写真や現存作品そのものではありません。",
-      "status": "planned_not_generated"
+      "status": "generated_review_pending",
+      "fixedPlan": "assets/scenes/scene-pack-v09.json",
+      "packageName": "ijin_scene_pack_v09.zip",
+      "repositoryAssetsPresent": false
     },
     {
       "episodeId": "N31-02",

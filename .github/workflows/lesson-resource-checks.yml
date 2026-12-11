@@ -23,6 +23,7 @@ on:
       - 'learning.css'
       - 'network.test.cjs'
       - 'relation-courses.test.cjs'
+      - 'history-journeys.test.cjs'
       - 'comparison-notebook.test.cjs'
       - 'scene-worksheets.html'
       - 'scene-worksheets.js'
@@ -53,6 +54,7 @@ jobs:
       - run: node --check learning.js
       - run: node --test network.test.cjs
       - run: node --test relation-courses.test.cjs
+      - run: node --test history-journeys.test.cjs
       - run: node --test comparison-notebook.test.cjs
       - run: node --test network-worksheets.test.cjs
       - run: node --test scene-worksheets.test.cjs

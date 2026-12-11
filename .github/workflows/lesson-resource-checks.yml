@@ -4,36 +4,12 @@ on:
     branches:
       - 'rebuild/learning-metan-20261209'
     paths:
-      - 'index.html'
-      - 'check.py'
-      - 'learning.test.cjs'
-      - 'speech.test.cjs'
-      - 'episode-expansion-20261211.test.cjs'
-      - 'scene-gallery.test.cjs'
-      - 'scene-gallery.js'
-      - 'assets/scenes/scene-pack-v*.json'
-      - '.github/workflows/import-portrait-pack-v03.yml'
-      - 'assets/scenes/planned-literature-history-20261211.json'
-      - 'lesson-pack.js'
-      - 'lesson-pack.html'
-      - 'lesson-pack.test.cjs'
-      - 'teacher-hub.html'
-      - 'evidence.js'
-      - 'learning.js'
-      - 'learning.css'
-      - 'network.test.cjs'
-      - 'relation-courses.test.cjs'
-      - 'history-journeys.test.cjs'
-      - 'comparison-notebook.test.cjs'
-      - 'scene-worksheets.html'
-      - 'scene-worksheets.js'
-      - 'scene-worksheet-data.js'
-      - 'scene-worksheets.test.cjs'
-      - 'network-worksheets.html'
-      - 'network-worksheets.js'
-      - 'network-worksheet-data.js'
-      - 'network-worksheets.test.cjs'
-      - 'print-card-catalog.js'
+      - '**.html'
+      - '**.js'
+      - '**.cjs'
+      - '**.py'
+      - 'assets/**'
+      - 'audio/**'
       - '.github/workflows/lesson-resource-checks.yml'
   workflow_dispatch:
 permissions:
@@ -41,20 +17,22 @@ permissions:
 jobs:
   lesson-resource-checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check lesson-pack.js
-      - run: node --test lesson-pack.test.cjs
       - run: python3 check.py index.html
-      - run: node --test learning.test.cjs speech.test.cjs episode-expansion-20261211.test.cjs scene-gallery.test.cjs
-      - run: node --check learning.js
-      - run: node --test network.test.cjs
-      - run: node --test relation-courses.test.cjs
-      - run: node --test history-journeys.test.cjs
-      - run: node --test comparison-notebook.test.cjs
-      - run: node --test network-worksheets.test.cjs
-      - run: node --test scene-worksheets.test.cjs
+      - run: node scripts/generate-print-card-catalog.cjs --check
+      - run: node --test *.test.cjs
+      - name: Audit release readiness without deploying
+        run: node scripts/release-audit.cjs --write-report
+      - name: Retain release-readiness report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-readiness
+          path: qa-release-output/
+          if-no-files-found: ignore
+          retention-days: 7

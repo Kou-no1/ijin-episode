@@ -4,6 +4,12 @@ on:
     branches:
       - 'rebuild/learning-metan-20261209'
     paths:
+      - 'index.html'
+      - 'check.py'
+      - 'learning.test.cjs'
+      - 'speech.test.cjs'
+      - 'episode-expansion-20261211.test.cjs'
+      - 'assets/scenes/planned-literature-history-20261211.json'
       - 'lesson-pack.js'
       - 'lesson-pack.html'
       - 'lesson-pack.test.cjs'
@@ -34,6 +40,8 @@ jobs:
           node-version: '22'
       - run: node --check lesson-pack.js
       - run: node --test lesson-pack.test.cjs
+      - run: python3 check.py index.html
+      - run: node --test learning.test.cjs speech.test.cjs episode-expansion-20261211.test.cjs
       - run: node --check learning.js
       - run: node --test network.test.cjs
       - run: node --test relation-courses.test.cjs

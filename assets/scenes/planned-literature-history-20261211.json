@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "status": "planned_not_generated",
+  "createdAt": "2026-12-11",
+  "policy": "GPT Imagesによる単独原画制作。既存7件の画像台帳とは分離。生成前に資料を確認し、生成後に実画素寸法・ハッシュ・観察位置を記録。未承認画像は公開manifestに登録しない。",
+  "entries": [
+    {
+      "episodeId": "N27-02",
+      "personId": "N27",
+      "title": "文章と絵で旅を伝える",
+      "sourceLinks": [
+        {
+          "name": "京都国立博物館：奥之細道図",
+          "url": "https://knmdb.kyohaku.go.jp/980.html"
+        },
+        {
+          "name": "e国宝：奥の細道図",
+          "url": "https://emuseum.nich.go.jp/detail?content_base_id=100981"
+        }
+      ],
+      "subject": "江戸中期の絵師が旅の紀行文を読み、絵巻に文章と挿絵を配置する制作場面",
+      "observe": [
+        "巻物の構造",
+        "筆と紙",
+        "文字と挿絵の配置",
+        "描いた旅と実際の旅の区別"
+      ],
+      "caution": "芭蕉と蕪村を同じ場に登場させない。現存作品の模写や判読可能な架空の文字を生成しない。作品そのものは所蔵館の資料をリンクで確認する。",
+      "caption": "AIによる教育用想像図。史料写真や現存作品そのものではありません。",
+      "status": "planned_not_generated"
+    },
+    {
+      "episodeId": "J23-02",
+      "personId": "J23",
+      "title": "舞台と伝書に残る芸",
+      "sourceLinks": [
+        {
+          "name": "日本芸術文化振興会：大成と発展",
+          "url": "https://www2.ntj.jac.go.jp/unesco/noh/jp/history/history2.html"
+        },
+        {
+          "name": "文化デジタルライブラリー：世阿弥と能作者たち",
+          "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc9/zeami/auther/index.html"
+        }
+      ],
+      "subject": "室町時代の能の担い手が稽古のあとに芸の心得を紙へ記録する教育用の想像場面",
+      "observe": [
+        "演者の動き",
+        "稽古の記録",
+        "伝書と実演",
+        "受け継ぐ人"
+      ],
+      "caution": "現代の能舞台の様式を室町時代と同一視しない。具体的な伝書の文字や衣装、面、建物は史料と別途照合する。容貌は断定しない。",
+      "caption": "AIによる教育用想像図。史料写真や現存作品そのものではありません。",
+      "status": "planned_not_generated"
+    },
+    {
+      "episodeId": "N31-02",
+      "personId": "N31",
+      "title": "海外視察の記録を読む",
+      "sourceLinks": [
+        {
+          "name": "国立国会図書館レファレンス協同データベース：高杉晋作の遊清五録（山梨県立図書館）",
+          "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000001216&page=ref_view"
+        },
+        {
+          "name": "萩市観光協会：高杉晋作",
+          "url": "https://www.hagishi.com/oidemase/greatman/takasugishinsaku"
+        }
+      ],
+      "subject": "幕末の海外視察を学ぶための港と旅の記録の教育用想像場面",
+      "observe": [
+        "旅先の風景",
+        "観察する人",
+        "日付や場所を記録する道具",
+        "記録と想像図の違い"
+      ],
+      "caution": "特定の船や港湾設備を復元した史料ではない。国や民族のステレオタイプ、戦闘の美化を避ける。文字や地名はアプリ側で正確に付す。",
+      "caption": "AIによる教育用想像図。史料写真や現存作品そのものではありません。",
+      "status": "planned_not_generated"
+    },
+    {
+      "episodeId": "J69-02",
+      "personId": "J69",
+      "title": "手紙から学びの旅を調べる",
+      "sourceLinks": [
+        {
+          "name": "文化遺産オンライン：久坂玄瑞書簡（萩博物館所蔵）",
+          "url": "https://api.online.bunka.go.jp/heritages/detail/76122"
+        },
+        {
+          "name": "幕末維新関係資料等データベース：久坂玄瑞書簡",
+          "url": "https://isinsi.jp/database/items/item_detail/12262/"
+        }
+      ],
+      "subject": "旅の途中の若者が宿で師へ手紙を書く、幕末をイメージした教育用想像場面",
+      "observe": [
+        "筆と紙",
+        "手紙の差出人と宛先",
+        "旅の記録",
+        "史料と想像場面の区別"
+      ],
+      "caution": "1858年の手紙の執筆場所や姿勢は未確認のため断定しない。現存書簡の筆跡を生成しない。暴力的な政治活動ではなく記録の読み方を学ぶ。",
+      "caption": "AIによる教育用想像図。史料写真や現存作品そのものではありません。",
+      "status": "planned_not_generated"
+    }
+  ]
+}

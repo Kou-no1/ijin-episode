@@ -731,6 +731,30 @@ const SCENE_TOPICS = [
     "personId": "N16",
     "group": "science",
     "label": "電池の発明を支える工夫"
+  },
+  {
+    "id": "N27-02",
+    "personId": "N27",
+    "group": "art",
+    "label": "文章と絵で旅を伝える"
+  },
+  {
+    "id": "J23-02",
+    "personId": "J23",
+    "group": "art",
+    "label": "舞台と伝書に残る芸"
+  },
+  {
+    "id": "N31-02",
+    "personId": "N31",
+    "group": "history",
+    "label": "海外視察の記録を読む"
+  },
+  {
+    "id": "J69-02",
+    "personId": "J69",
+    "group": "history",
+    "label": "手紙から学びの旅を調べる"
   }
 ];
 function sceneCatalog(topics,people,episodes,registry,api){
@@ -1872,7 +1896,7 @@ function bindMetanControls(person,episodes){
  if(contemporaries.length){const section=document.createElement('section');section.className='ijin-related ijin-birth-related';section.innerHTML='<h3>近い年代に生まれた人物</h3><p>生年の近さを手がかりに選んでいます。会ったことや交流があることを示すものではありません。</p>'+contemporaries.map(p=>personButton(p.id)).join('');section.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openDetail(b.dataset.open);});detailSection.append(section);}
  const related=similarPeople(person);
  if(related.length){const sec=document.createElement('section');sec.className='ijin-related';sec.innerHTML='<h3>似たテーマの人物へ</h3><p>分野やキーワードの共通点から選んだ人物です。直接の交流を示すものではありません。</p>'+related.map(x=>personButton(x.p.id)+(x.shared.length?'<p class="ijin-note">共通のテーマ：'+esc(x.shared.join('・'))+'</p>':'')).join('');sec.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openDetail(b.dataset.open);});detailSection.append(sec);}
- if(evidence){const section=document.createElement('section');section.className='ijin-evidence';section.innerHTML='<h3>資料からたしかめよう</h3><h4>'+esc(evidence.title)+'</h4><p>'+esc(evidence.summary)+'</p><p><strong>考えてみよう：</strong>'+esc(evidence.question)+'</p><details><summary>考え方のヒントを見る</summary><p>'+esc(evidence.answer)+'</p></details><h4>調べるための資料</h4><ul>'+evidence.sources.map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.name)+'</a></li>').join('')+'</ul><p class="ijin-note">資料の確認日：2026-12-09。人物の全エピソードの史実確認を完了したという意味ではありません。</p>';detailSection.append(section);}
+ if(evidence){const section=document.createElement('section');section.className='ijin-evidence';section.innerHTML='<h3>資料からたしかめよう</h3><h4>'+esc(evidence.title)+'</h4><p>'+esc(evidence.summary)+'</p><p><strong>考えてみよう：</strong>'+esc(evidence.question)+'</p><details><summary>考え方のヒントを見る</summary><p>'+esc(evidence.answer)+'</p></details><h4>調べるための資料</h4><ul>'+evidence.sources.map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.name)+'</a></li>').join('')+'</ul><p class="ijin-note">資料の確認日：'+esc(evidence.reviewedAt||'2026-12-09')+'。人物の全エピソードの史実確認を完了したという意味ではありません。</p>';detailSection.append(section);}
  const sourceLab=createSourceLab(person.id,document,SOURCE_LAB_CASES);if(sourceLab)detailSection.append(sourceLab);
  const connected=currentLinks().filter(r=>r.from===person.id||r.to===person.id);
  if(connected.length){const section=document.createElement('section');section.className='ijin-related';section.innerHTML='<h3>この人物からつながる学び</h3><p>資料に基づく関係と学習上の比較を区別しています。</p><button type="button" class="ijin-network-entry" data-detail-network="'+esc(person.id)+'"><strong>この人物を中心に探す</strong><small>人物のつながりマップへ</small></button><div class="ijin-link-list">'+connected.map(r=>'<button type="button" class="ijin-secondary" data-detail-link="'+esc(r.id)+'">'+esc(LINK_KINDS[r.kind].label)+'｜'+esc(byId.get(r.from===person.id?r.to:r.from).name)+'<small> '+esc(r.title)+'</small></button>').join('')+'</div>';section.addEventListener('click',e=>{const graphButton=e.target.closest('[data-detail-network]');if(graphButton&&graphButton.dataset.detailNetwork===person.id){networkFocus=person.id;networkReturn=false;activeLink='';activeTrail='';view='network';closeDetail();focusSourceHeading();return;}const b=e.target.closest('[data-detail-link]');if(!b||!connected.some(r=>r.id===b.dataset.detailLink))return;networkReturn=false;linkGroup='all';activeTrail='';activeLink=b.dataset.detailLink;view='links';closeDetail();focusSourceHeading();});detailSection.append(section);}

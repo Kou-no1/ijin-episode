@@ -327,5 +327,85 @@ window.IJIN_EVIDENCE = {
       "066-02"
     ],
     "reviewedAt": "2026-12-09"
+  },
+  "N27": {
+    "title": "絵巻の資料から学ぶ",
+    "summary": "京都国立博物館所蔵の1778年の奥之細道図は、芭蕉の文章を蕪村が書写し、挿絵を添えた二巻の作品。",
+    "question": "文章と絵を組み合わせると、旅の様子についてどんなことを考えられる？",
+    "answer": "文章で伝わる言葉や出来事と、絵で表された人物や風景を比べられる。絵が実際の旅の写真ではないことにも注意しよう。",
+    "sources": [
+      {
+        "name": "京都国立博物館：奥之細道図",
+        "url": "https://knmdb.kyohaku.go.jp/980.html"
+      },
+      {
+        "name": "e国宝：奥の細道図",
+        "url": "https://emuseum.nich.go.jp/detail?content_base_id=100981"
+      }
+    ],
+    "reviewed": [
+      "N27-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "J23": {
+    "title": "能の歴史と伝書",
+    "summary": "世阿弥は観阿弥らの芸を学び、多くの作品と伝書を残した。足利義満は父子の芸能活動を後援した。",
+    "question": "舞台で見せることと、書物に残すことにはどんな違いがある？",
+    "answer": "舞台は演技や音をその場で伝え、書物は後の人が読み返して学ぶ手がかりになる。文化は表現者や後継者、支える人の活動によって伝わる。",
+    "sources": [
+      {
+        "name": "日本芸術文化振興会：大成と発展",
+        "url": "https://www2.ntj.jac.go.jp/unesco/noh/jp/history/history2.html"
+      },
+      {
+        "name": "文化デジタルライブラリー：世阿弥と能作者たち",
+        "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc9/zeami/auther/index.html"
+      }
+    ],
+    "reviewed": [
+      "J23-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "N31": {
+    "title": "旅の記録を調べる",
+    "summary": "1862年の上海視察の体験は『遊清五録』に記録され、『東行先生遺文』に収録されている。",
+    "question": "昔の旅の日記だけで、その土地のすべてが分かるかな？",
+    "answer": "日記は書き手の観察や考えを知る手がかりになるが、別の立場の記録や地図とも比べる必要がある。",
+    "sources": [
+      {
+        "name": "国立国会図書館レファレンス協同データベース：高杉晋作の遊清五録（山梨県立図書館）",
+        "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000001216&page=ref_view"
+      },
+      {
+        "name": "萩市観光協会：高杉晋作",
+        "url": "https://www.hagishi.com/oidemase/greatman/takasugishinsaku"
+      }
+    ],
+    "reviewed": [
+      "N31-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "J69": {
+    "title": "残された手紙を調べる",
+    "summary": "萩博物館の1858年2月24日付の久坂玄瑞書簡は、江戸への遊学の途中に吉田松陰へ送った手紙。",
+    "question": "手紙のどんな情報を見れば、人の移動やつながりを調べられる？",
+    "answer": "差出人、宛先、日付、地名、書かれた出来事が手がかりになる。一通で全生涯を説明できるわけではない。",
+    "sources": [
+      {
+        "name": "文化遺産オンライン：久坂玄瑞書簡（萩博物館所蔵）",
+        "url": "https://api.online.bunka.go.jp/heritages/detail/76122"
+      },
+      {
+        "name": "幕末維新関係資料等データベース：久坂玄瑞書簡",
+        "url": "https://isinsi.jp/database/items/item_detail/12262/"
+      }
+    ],
+    "reviewed": [
+      "J69-02"
+    ],
+    "reviewedAt": "2026-12-11"
   }
 };

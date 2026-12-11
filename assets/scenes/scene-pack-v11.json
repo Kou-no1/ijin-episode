@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "pack": "scene-pack-v11",
+  "packageName": "ijin_scene_pack_v11.zip",
+  "entries": [
+    {
+      "version": 1,
+      "sceneId": "J69-02",
+      "episodeId": "J69-02",
+      "personId": "J69",
+      "title": "師に送った手紙から、旅を読み解く",
+      "generator": "GPT Images",
+      "generationId": "f6f78c40-182a-4513-8ce5-8315c60a9485",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "kind": "historical_reconstruction",
+      "caption": "AIによる教育用想像図。久坂玄瑞の手紙を題材とした架空の執筆場面で、本人の容貌・旅装・道具・場所・筆跡を史料から復元したものではありません。",
+      "alt": "旅装の若者が木の机で筆を持ち、手紙を書いている。左に笠と荷物、手前に硯、右に紙と道の風景が描かれている。",
+      "original": {
+        "path": "assets/scenes/J69-02/original.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 3147792,
+        "sha256": "95f428ec9eb887469ed781a731867379e0a5c4fc1d1dcc33b8ffb0a4c52d10d6"
+      },
+      "main": {
+        "path": "assets/scenes/J69-02/scene-main.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 521572,
+        "sha256": "8fb6c9b85893c84b7709122a25dd1444bd483186fda6ab79fb769eea967c4717"
+      },
+      "points": [
+        {
+          "id": "travel",
+          "title": "旅の支度",
+          "short": "旅の道具を見よう",
+          "description": "久坂玄瑞は江戸へ学びに行く途中で、師の吉田松陰へ手紙を送りました。絵の笠や荷物は旅を表すための想像による小物です。本人が持っていた道具と確認したものではありません。",
+          "cropBox": [
+            0,
+            470,
+            555,
+            1024
+          ],
+          "asset": {
+            "path": "assets/scenes/J69-02/crop-travel.webp",
+            "width": 555,
+            "height": 554,
+            "bytes": 126248,
+            "sha256": "6ec48f60b6deb2f834889928b5ed0917ea408422f0e884bba0ce09e7e8c6bbb6"
+          }
+        },
+        {
+          "id": "road",
+          "title": "旅先の風景",
+          "short": "どこを通ったか考えよう",
+          "description": "萩博物館の書簡の解説によると、この日、玄瑞は阿月を出て遠崎の妙円寺を訪ね、岩国へ向かう予定を記していました。いずれも今の山口県にある地名です。この絵の道や建物は実際の場所の復元ではありません。",
+          "cropBox": [
+            1050,
+            42,
+            1465,
+            600
+          ],
+          "asset": {
+            "path": "assets/scenes/J69-02/crop-road.webp",
+            "width": 415,
+            "height": 558,
+            "bytes": 79784,
+            "sha256": "b197e8c0ec7c60b38d27d12d1041f42a814d38adb2825578300de8398877fd79"
+          }
+        },
+        {
+          "id": "tools",
+          "title": "筆と硯（すずり）",
+          "short": "書く道具を探そう",
+          "description": "現存する書簡は紙に墨で書かれた資料です。筆や硯に注目して、手紙を残すためにどんな道具が必要だったか考えよう。絵に描かれた道具は玄瑞本人の実物ではありません。",
+          "cropBox": [
+            540,
+            485,
+            1050,
+            949
+          ],
+          "asset": {
+            "path": "assets/scenes/J69-02/crop-tools.webp",
+            "width": 510,
+            "height": 464,
+            "bytes": 77204,
+            "sha256": "d14a498ce8514a75271d14daae5625dcaa08e09e6ba74a1e6dda173e853af037"
+          }
+        },
+        {
+          "id": "letter",
+          "title": "手紙の記録",
+          "short": "差出人と宛先を調べよう",
+          "description": "この手紙は安政5年2月24日（当時の暦、1858年）付とされています。書いた人は久坂玄瑞、宛先は吉田松陰です。旅先の出来事や次の行き先を知る手がかりになります。絵の文字は架空の描写で、実際の筆跡や文章ではありません。",
+          "cropBox": [
+            815,
+            624,
+            1260,
+            808
+          ],
+          "asset": {
+            "path": "assets/scenes/J69-02/crop-letter.webp",
+            "width": 445,
+            "height": 184,
+            "bytes": 28376,
+            "sha256": "2fb7480705136a2fcce5a579aafce82063f0f4009237e9f4b470dfd1ee1f2fa3"
+          }
+        }
+      ],
+      "question": {
+        "prompt": "残された手紙を調べるとき、どんなことを手がかりにするとよいでしょう？",
+        "options": [
+          "想像図の文字を本物の手紙として読む",
+          "差出人・宛先・日付・書かれた出来事を資料で確かめる",
+          "一通の手紙だけでその人の人生のすべてが分かる"
+        ],
+        "correct": 1,
+        "explanation": "手紙は書いた人や受け取る人、旅の出来事を知る手がかりになります。ほかの資料とも比べ、分かることと分からないことを区別しましょう。"
+      },
+      "references": [
+        {
+          "name": "文化遺産オンライン：久坂玄瑞書簡（萩博物館所蔵）",
+          "url": "https://api.online.bunka.go.jp/heritages/detail/76122"
+        },
+        {
+          "name": "幕末維新関係資料等データベース：久坂玄瑞書簡",
+          "url": "https://isinsi.jp/database/items/item_detail/12262/"
+        }
+      ],
+      "reviewNotes": "2026-12-11、萩博物館所蔵の書簡について文化遺産オンラインおよび幕末維新関係資料等データベースの目録・解説を確認。安政5年2月24日は当時の暦の表記で、西暦1858年の2月24日と同一視しない。原文全体の翻刻との照合は未実施。画像の容貌・旅装・筆跡・道具・建物・景色・執筆場所や姿勢は想像による描写。正式な史実・権利審査は未実施。"
+    }
+  ]
+}

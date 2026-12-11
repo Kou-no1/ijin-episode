@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "partially_generated_review_pending",
+  "status": "all_generated_review_pending",
   "createdAt": "2026-12-11",
   "policy": "GPT Imagesによる単独原画制作。既存7件の画像台帳とは分離。生成前に資料を確認し、生成後に実画素寸法・ハッシュ・観察位置を記録。未承認画像は公開manifestに登録しない。",
   "entries": [
@@ -111,7 +111,10 @@
       ],
       "caution": "1858年の手紙の執筆場所や姿勢は未確認のため断定しない。現存書簡の筆跡を生成しない。暴力的な政治活動ではなく記録の読み方を学ぶ。",
       "caption": "AIによる教育用想像図。史料写真や現存作品そのものではありません。",
-      "status": "planned_not_generated"
+      "status": "generated_review_pending",
+      "fixedPlan": "assets/scenes/scene-pack-v11.json",
+      "packageName": "ijin_scene_pack_v11.zip",
+      "repositoryAssetsPresent": false
     }
   ]
 }

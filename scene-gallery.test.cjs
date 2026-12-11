@@ -16,7 +16,7 @@ test('all fixed scene packs have valid draft metadata and no duplicate scene IDs
    for(const point of e.points){assert(api.pointBounds(e,point),e.sceneId+'/'+point.id);}
   }
  }
- assert.equal(ids.size,10);assert(ids.has('N27-02'));assert(ids.has('J23-02'));assert(ids.has('N31-02'));
+ assert.equal(ids.size,11);assert(ids.has('N27-02'));assert(ids.has('J23-02'));assert(ids.has('N31-02'));assert(ids.has('J69-02'));
 });
 test('all scene ZIP versions route through scene verifier and approval remains separate',()=>{
  const y=fs.readFileSync(path.join(__dirname,'.github/workflows/import-portrait-pack-v03.yml'),'utf8');
@@ -26,4 +26,10 @@ test('all scene ZIP versions route through scene verifier and approval remains s
  assert(y.includes('python scripts/import-scene-pack.py "$pack" --import'));
  assert(!y.includes('--approve'));
  assert(y.includes('refs/heads/rebuild/learning-metan-20261209'));
+});
+
+test('all four literature and history draft scenes have fixed plans without approval',()=>{
+ const b=require('./assets/scenes/planned-literature-history-20261211.json');
+ assert.equal(b.status,'all_generated_review_pending');assert.equal(b.entries.length,4);
+ for(const e of b.entries){assert.equal(e.status,'generated_review_pending');assert.equal(e.repositoryAssetsPresent,false);const p=require('./'+e.fixedPlan);assert.equal(p.packageName,e.packageName);assert(p.entries.some(x=>x.sceneId===e.episodeId&&x.status==='review_pending'&&x.rightsStatus==='pending_review'));}
 });

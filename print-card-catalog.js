@@ -662,7 +662,7 @@ const people=[
     "name": "赤崎勇",
     "reading": "あかさきいさむ",
     "field": "物理学者",
-    "years": "1930〜",
+    "years": "1929〜2021年",
     "country": "日本"
   },
   {
@@ -710,7 +710,7 @@ const people=[
     "name": "吉野彰",
     "reading": "よしのあきら",
     "field": "化学者",
-    "years": "1947〜",
+    "years": "1948〜",
     "country": "日本"
   },
   {

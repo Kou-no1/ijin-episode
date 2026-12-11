@@ -1,0 +1,135 @@
+{
+  "base": "eb515e43e6591cc5577eb2199614b1c5c116a2c0",
+  "reviewedAt": "2026-12-11",
+  "scope": "既存3話と2名の生没年を公開資料で照合・改訂。専門家監修を意味しない。",
+  "people": [
+    {
+      "id": "N10",
+      "beforeYears": "1930〜",
+      "afterYears": "1929〜2021年",
+      "beforeRaw": "{ id:\"N10\", name:\"赤崎勇\", nameHtml:\"\\u003cruby>赤崎\\u003crt>あかさき\\u003c/rt>\\u003c/ruby>\\u003cruby>勇\\u003crt>いさむ\\u003c/rt>\\u003c/ruby>\", reading:\"あかさきいさむ\", years:\"1930〜\", country:\"日本\", field:\"物理学者\", photo:null, quotes:[], legacyId:\"N10\", legacyQuotes:[\"あきらめなければ、必ず道は開ける。\",\"二十年間、誰もが不可能だと言い続けた。それでも私は信じていた。\",\"若い研究者には、人と違う道を選ぶ勇気を持ってほしい。\"] }",
+      "sources": [
+        {
+          "name": "名城大学：赤﨑勇教授のご逝去について",
+          "url": "https://www.meijo-u.ac.jp/news/detail_24555.html"
+        },
+        {
+          "name": "日本物理学会：名誉会員の赤﨑勇氏逝去",
+          "url": "https://www.jps.or.jp/information/2021/04/post_112.php"
+        }
+      ]
+    },
+    {
+      "id": "N16",
+      "beforeYears": "1947〜",
+      "afterYears": "1948〜",
+      "beforeRaw": "{ id:\"N16\", name:\"吉野彰\", nameHtml:\"\\u003cruby>吉野\\u003crt>よしの\\u003c/rt>\\u003c/ruby>\\u003cruby>彰\\u003crt>あきら\\u003c/rt>\\u003c/ruby>\", reading:\"よしのあきら\", years:\"1947〜\", country:\"日本\", field:\"化学者\", photo:null, quotes:[], legacyId:\"N16\", legacyQuotes:[\"リチウムイオン電池は、多くの人の失敗と挑戦の上に生まれた。\",\"好奇心を持ち続けることが、研究者にとって何より大切だ。\",\"小さな技術が、世界を大きく変えることがある。\"] }",
+      "sources": [
+        {
+          "name": "名城大学：吉野彰 プロフィル・略歴",
+          "url": "https://www.meijo-u.ac.jp/sp/meijoresearch/researcher/lib/profile.html"
+        },
+        {
+          "name": "国際科学技術財団：2018年日本国際賞 授賞理由",
+          "url": "https://www.japanprize.jp/prize_past_2018_prize01.html"
+        }
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "before": {
+        "id": "N07-01",
+        "personId": "N07",
+        "title": "この人の歩み",
+        "tags": [
+          "医学"
+        ],
+        "body": "山中伸弥は整形外科医から研究者に転じ、皮膚などのふつうの細胞に、たった4つの遺伝子──のちに「山中因子」と呼ばれる──を導入するだけで、体のあらゆる細胞に変化できる能力を持つ「人工多能性幹細胞(iPS細胞)」を作り出すことに2006年に成功した。何百通りもの組み合わせを気の遠くなるほど試し続けた末にたどり着いた発見であり、患者自身の細胞から目的の細胞を作れるこの技術は、倫理的な問題を避けながら再生医療や病気の研究を大きく前進させた。もともとは臨床医を目指していたが、手術の腕前で苦労した経験から基礎研究の道に進んだという意外な経歴を持つ。iPS細胞を用いた再生医療の研究は現在、目の病気や脊髄損傷など様々な病気の治療を目指して世界中で進められており、「若い人に夢を与えたい」と語り続ける山中は、この功績により、同じく細胞の初期化を示したジョン・ガードンとともに2012年にノーベル生理学・医学賞を受賞した。",
+        "bodyHtml": "<ruby>山中伸弥<rt>やまなかしんや</rt></ruby>は<ruby>整形<rt>せいけい</rt></ruby><ruby>外科医<rt>げかい</rt></ruby>から<ruby>研究者<rt>けんきゅうしゃ</rt></ruby>に<ruby>転<rt>てん</rt></ruby>じ、<ruby>皮膚<rt>ひふ</rt></ruby>などのふつうの<ruby>細胞<rt>さいぼう</rt></ruby>に、たった4つの<ruby>遺伝子<rt>いでんし</rt></ruby>──のちに「<ruby>山中<rt>やまなか</rt></ruby><ruby>因子<rt>いんし</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ばれる──を<ruby>導入<rt>どうにゅう</rt></ruby>するだけで、<ruby>体<rt>からだ</rt></ruby>のあらゆる<ruby>細胞<rt>さいぼう</rt></ruby>に<ruby>変化<rt>へんか</rt></ruby>できる<ruby>能力<rt>のうりょく</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ「<ruby>人工<rt>じんこう</rt></ruby><ruby>多能<rt>たのう</rt></ruby><ruby>性<rt>せい</rt></ruby><ruby>幹細胞<rt>かんさいぼう</rt></ruby>(<ruby>iPS細胞<rt>あいぴーえすさいぼう</rt></ruby>)」を<ruby>作<rt>つく</rt></ruby>り<ruby>出<rt>だ</rt></ruby>すことに<ruby>2006年<rt>にせんろくねん</rt></ruby>に<ruby>成功<rt>せいこう</rt></ruby>した。<ruby>何百<rt>なんびゃく</rt></ruby><ruby>通<rt>とお</rt></ruby>りもの<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせを<ruby>気<rt>き</rt></ruby>の<ruby>遠<rt>とお</rt></ruby>くなるほど<ruby>試<rt>ため</rt></ruby>し<ruby>続<rt>つづ</rt></ruby>けた<ruby>末<rt>すえ</rt></ruby>にたどり<ruby>着<rt>つ</rt></ruby>いた<ruby>発見<rt>はっけん</rt></ruby>であり、<ruby>患者<rt>かんじゃ</rt></ruby><ruby>自身<rt>じしん</rt></ruby>の<ruby>細胞<rt>さいぼう</rt></ruby>から<ruby>目的<rt>もくてき</rt></ruby>の<ruby>細胞<rt>さいぼう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>れるこの<ruby>技術<rt>ぎじゅつ</rt></ruby>は、<ruby>倫理的<rt>りんりてき</rt></ruby>な<ruby>問題<rt>もんだい</rt></ruby>を<ruby>避<rt>さ</rt></ruby>けながら<ruby>再生<rt>さいせい</rt></ruby><ruby>医療<rt>いりょう</rt></ruby>や<ruby>病気<rt>びょうき</rt></ruby>の<ruby>研究<rt>けんきゅう</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく<ruby>前進<rt>ぜんしん</rt></ruby>させた。もともとは<ruby>臨床医<rt>りんしょうい</rt></ruby>を<ruby>目指<rt>めざ</rt></ruby>していたが、<ruby>手術<rt>しゅじゅつ</rt></ruby>の<ruby>腕前<rt>うでまえ</rt></ruby>で<ruby>苦労<rt>くろう</rt></ruby>した<ruby>経験<rt>けいけん</rt></ruby>から<ruby>基礎<rt>きそ</rt></ruby><ruby>研究<rt>けんきゅう</rt></ruby>の<ruby>道<rt>みち</rt></ruby>に<ruby>進<rt>すす</rt></ruby>んだという<ruby>意外<rt>いがい</rt></ruby>な<ruby>経歴<rt>けいれき</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ。<ruby>iPS細胞<rt>あいぴーえすさいぼう</rt></ruby>を<ruby>用<rt>もち</rt></ruby>いた<ruby>再生<rt>さいせい</rt></ruby><ruby>医療<rt>いりょう</rt></ruby>の<ruby>研究<rt>けんきゅう</rt></ruby>は<ruby>現在<rt>げんざい</rt></ruby>、<ruby>目<rt>め</rt></ruby>の<ruby>病気<rt>びょうき</rt></ruby>や<ruby>脊髄<rt>せきずい</rt></ruby><ruby>損傷<rt>そんしょう</rt></ruby>など<ruby>様々<rt>さまざま</rt></ruby>な<ruby>病気<rt>びょうき</rt></ruby>の<ruby>治療<rt>ちりょう</rt></ruby>を<ruby>目指<rt>めざ</rt></ruby>して<ruby>世界中<rt>せかいじゅう</rt></ruby>で<ruby>進<rt>すす</rt></ruby>められており、「<ruby>若<rt>わか</rt></ruby>い<ruby>人<rt>ひと</rt></ruby>に<ruby>夢<rt>ゆめ</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えたい」と<ruby>語<rt>かた</rt></ruby>り<ruby>続<rt>つづ</rt></ruby>ける<ruby>山中<rt>やまなか</rt></ruby>は、この<ruby>功績<rt>こうせき</rt></ruby>により、<ruby>同<rt>おな</rt></ruby>じく<ruby>細胞<rt>さいぼう</rt></ruby>の<ruby>初期化<rt>しょきか</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>したジョン・ガードンとともに<ruby>2012年<rt>にせんじゅうにねん</rt></ruby>にノーベル<ruby>生理学<rt>せいりがく</rt></ruby>・<ruby>医学<rt>いがく</rt></ruby><ruby>賞<rt>しょう</rt></ruby>を<ruby>受賞<rt>じゅしょう</rt></ruby>した。",
+        "titleHtml": "この<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>み",
+        "source": "legacy",
+        "sourceId": "N07"
+      },
+      "reason": "マウスとヒトの発表を区別し、臨床応用の安全性・効果とガードンの先行研究を明記。未確認の試行回数・心情を削除。",
+      "sources": [
+        {
+          "name": "京都大学iPS細胞研究所：山中伸弥 研究概要",
+          "url": "https://www.cira.kyoto-u.ac.jp/j/research/yamanaka_summary.html"
+        },
+        {
+          "name": "京都大学：山中伸弥教授",
+          "url": "https://www.kyoto-u.ac.jp/ja/about/history/honor/award-b/nobel/2015/yamanaka"
+        },
+        {
+          "name": "京都大学iPS細胞研究所：2012年ノーベル賞受賞",
+          "url": "https://www.cira.kyoto-u.ac.jp/j/pressrelease/other/121008-183500.html"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "N10-01",
+        "personId": "N10",
+        "title": "この人の歩み",
+        "tags": [
+          "科学"
+        ],
+        "body": "赤崎勇は、名古屋大学で教え子の天野浩とともに、20年以上にわたって世界中の研究者が「不可能」とあきらめかけていた青色発光ダイオード(青色LED)の開発に挑み続けた。窒化ガリウムという材料の質の良い結晶を作ることが難しく、周囲からは無理だと言われることも多かったが、あきらめずに実験を重ね、1980年代半ばに低温で薄い緩衝層を作るという工夫によって、高品質な結晶を育てることについに成功した。それまで赤色と緑色しかなかった発光ダイオードに青色が加わったことで光の三原色がそろい、白色LED照明の実現につながった。赤崎は「石の上にも三十年」を地で行くように若い頃からの信念を曲げずに研究を貫き通したことから「青色LEDの父」とも呼ばれ、受賞後も名城大学で研究を続けた。この功績により、天野浩・中村修二とともに2014年にノーベル物理学賞を受賞した。",
+        "bodyHtml": "<ruby>赤崎勇<rt>あかさきいさむ</rt></ruby>は、<ruby>名古屋大学<rt>なごやだいがく</rt></ruby>で<ruby>教<rt>おし</rt></ruby>え<ruby>子<rt>ご</rt></ruby>の<ruby>天野浩<rt>あまのひろし</rt></ruby>とともに、<ruby>20年<rt>にじゅうねん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>にわたって<ruby>世界中<rt>せかいじゅう</rt></ruby>の<ruby>研究者<rt>けんきゅうしゃ</rt></ruby>が「<ruby>不可能<rt>ふかのう</rt></ruby>」とあきらめかけていた<ruby>青色発光<rt>あおいろはっこう</rt></ruby>ダイオード(<ruby>青色<rt>あおいろ</rt></ruby>LED)の<ruby>開発<rt>かいはつ</rt></ruby>に<ruby>挑<rt>いど</rt></ruby>み<ruby>続<rt>つづ</rt></ruby>けた。<ruby>窒化<rt>ちっか</rt></ruby>ガリウムという<ruby>材料<rt>ざいりょう</rt></ruby>の<ruby>質<rt>しつ</rt></ruby>の<ruby>良<rt>よ</rt></ruby>い<ruby>結晶<rt>けっしょう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ることが<ruby>難<rt>むずか</rt></ruby>しく、<ruby>周囲<rt>しゅうい</rt></ruby>からは<ruby>無理<rt>むり</rt></ruby>だと<ruby>言<rt>い</rt></ruby>われることも<ruby>多<rt>おお</rt></ruby>かったが、あきらめずに<ruby>実験<rt>じっけん</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ね、<ruby>1980年<rt>せんきゅうひゃくはちじゅうねん</rt></ruby><ruby>代<rt>だい</rt></ruby><ruby>半<rt>なか</rt></ruby>ばに<ruby>低温<rt>ていおん</rt></ruby>で<ruby>薄<rt>うす</rt></ruby>い<ruby>緩衝<rt>かんしょう</rt></ruby><ruby>層<rt>そう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るという<ruby>工夫<rt>くふう</rt></ruby>によって、<ruby>高品質<rt>こうひんしつ</rt></ruby>な<ruby>結晶<rt>けっしょう</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てることについに<ruby>成功<rt>せいこう</rt></ruby>した。それまで<ruby>赤色<rt>あかいろ</rt></ruby>と<ruby>緑色<rt>みどりいろ</rt></ruby>しかなかった<ruby>発光<rt>はっこう</rt></ruby>ダイオードに<ruby>青色<rt>あおいろ</rt></ruby>が<ruby>加<rt>くわ</rt></ruby>わったことで<ruby>光<rt>ひかり</rt></ruby>の<ruby>三原色<rt>さんげんしょく</rt></ruby>がそろい、<ruby>白色<rt>はくしょく</rt></ruby>LED<ruby>照明<rt>しょうめい</rt></ruby>の<ruby>実現<rt>じつげん</rt></ruby>につながった。<ruby>赤崎<rt>あかさき</rt></ruby>は「<ruby>石<rt>いし</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>にも<ruby>三十<rt>さんじゅう</rt></ruby><ruby>年<rt>ねん</rt></ruby>」を<ruby>地<rt>ち</rt></ruby>で<ruby>行<rt>い</rt></ruby>くように<ruby>若<rt>わか</rt></ruby>い<ruby>頃<rt>ころ</rt></ruby>からの<ruby>信念<rt>しんねん</rt></ruby>を<ruby>曲<rt>ま</rt></ruby>げずに<ruby>研究<rt>けんきゅう</rt></ruby>を<ruby>貫<rt>つらぬ</rt></ruby>き<ruby>通<rt>とお</rt></ruby>したことから「<ruby>青色<rt>あおいろ</rt></ruby>LEDの<ruby>父<rt>ちち</rt></ruby>」とも<ruby>呼<rt>よ</rt></ruby>ばれ、<ruby>受賞<rt>じゅしょう</rt></ruby><ruby>後<rt>ご</rt></ruby>も<ruby>名城大学<rt>めいじょうだいがく</rt></ruby>で<ruby>研究<rt>けんきゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けた。この<ruby>功績<rt>こうせき</rt></ruby>により、<ruby>天野浩<rt>あまのひろし</rt></ruby>・<ruby>中村修二<rt>なかむらしゅうじ</rt></ruby>とともに<ruby>2014年<rt>にせんじゅうよねん</rt></ruby>にノーベル<ruby>物理学<rt>ぶつりがく</rt></ruby><ruby>賞<rt>しょう</rt></ruby>を<ruby>受賞<rt>じゅしょう</rt></ruby>した。",
+        "titleHtml": "この<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>み",
+        "source": "legacy",
+        "sourceId": "N10"
+      },
+      "reason": "生没年を1929〜2021年に訂正。結晶作製と1989年の青色LED、2014年共同受賞を区別。青色LED以前の発光色を限定しない。結晶作製年に資料間の表記差があるため特定年は本文で断定しない。",
+      "sources": [
+        {
+          "name": "名城大学：赤﨑勇教授のご逝去について",
+          "url": "https://www.meijo-u.ac.jp/news/detail_24555.html"
+        },
+        {
+          "name": "名古屋大学：青色LEDがIEEE Milestoneに認定",
+          "url": "https://www.nagoya-u.ac.jp/info/press/ledieee_milestone.html"
+        },
+        {
+          "name": "日本物理学会：名誉会員の赤﨑勇氏逝去",
+          "url": "https://www.jps.or.jp/information/2021/04/post_112.php"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "N16-01",
+        "personId": "N16",
+        "title": "この人の歩み",
+        "tags": [
+          "科学"
+        ],
+        "body": "旭化成の研究者だった吉野彰は、繰り返し充電しても劣化しにくく、軽くて大きなエネルギーを蓄えられる電池の開発を目指した。グッドイナフが見つけていた正極の材料と、炭素材料を使った新しい負極を組み合わせるという発想により、1985年に「リチウムイオン電池」の基本構造を完成させた。金属のリチウムをそのまま使うと発火の危険があったため、安全性を高めるために炭素材料を負極に使うという工夫を重ね、実用に耐える電池を作り上げた。この電池は1991年に実用化されると、スマートフォンやノートパソコンをはじめ、現在では電気自動車まで、私たちの暮らしを支える電源として世界中で使われるようになった。吉野は子どもの頃に読んだファラデーの伝記に触発されて化学の道を志したといい、長らく注目されにくい地道な研究であったが社会を大きく変えるほどの発明となり、この功績により、グッドイナフ、ウィッティンガムとともに2019年にノーベル化学賞を受賞した。",
+        "bodyHtml": "<ruby>旭化成<rt>あさひかせい</rt></ruby>の<ruby>研究者<rt>けんきゅうしゃ</rt></ruby>だった<ruby>吉野彰<rt>よしのあきら</rt></ruby>は、<ruby>繰<rt>く</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>し<ruby>充電<rt>じゅうでん</rt></ruby>しても<ruby>劣化<rt>れっか</rt></ruby>しにくく、<ruby>軽<rt>かる</rt></ruby>くて<ruby>大<rt>おお</rt></ruby>きなエネルギーを<ruby>蓄<rt>たくわ</rt></ruby>えられる<ruby>電池<rt>でんち</rt></ruby>の<ruby>開発<rt>かいはつ</rt></ruby>を<ruby>目指<rt>めざ</rt></ruby>した。グッドイナフが<ruby>見<rt>み</rt></ruby>つけていた<ruby>正極<rt>せいきょく</rt></ruby>の<ruby>材料<rt>ざいりょう</rt></ruby>と、<ruby>炭素<rt>たんそ</rt></ruby><ruby>材料<rt>ざいりょう</rt></ruby>を<ruby>使<rt>つか</rt></ruby>った<ruby>新<rt>あたら</rt></ruby>しい<ruby>負極<rt>ふきょく</rt></ruby>を<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせるという<ruby>発想<rt>はっそう</rt></ruby>により、<ruby>1985年<rt>せんきゅうひゃくはちじゅうごねん</rt></ruby>に「リチウムイオン<ruby>電池<rt>でんち</rt></ruby>」の<ruby>基本<rt>きほん</rt></ruby><ruby>構造<rt>こうぞう</rt></ruby>を<ruby>完成<rt>かんせい</rt></ruby>させた。<ruby>金属<rt>きんぞく</rt></ruby>のリチウムをそのまま<ruby>使<rt>つか</rt></ruby>うと<ruby>発火<rt>はっか</rt></ruby>の<ruby>危険<rt>きけん</rt></ruby>があったため、<ruby>安全性<rt>あんぜんせい</rt></ruby>を<ruby>高<rt>たか</rt></ruby>めるために<ruby>炭素<rt>たんそ</rt></ruby><ruby>材料<rt>ざいりょう</rt></ruby>を<ruby>負極<rt>ふきょく</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うという<ruby>工夫<rt>くふう</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ね、<ruby>実用<rt>じつよう</rt></ruby>に<ruby>耐<rt>た</rt></ruby>える<ruby>電池<rt>でんち</rt></ruby>を<ruby>作<rt>つく</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げた。この<ruby>電池<rt>でんち</rt></ruby>は<ruby>1991年<rt>せんきゅうひゃくきゅうじゅういちねん</rt></ruby>に<ruby>実用化<rt>じつようか</rt></ruby>されると、スマートフォンやノートパソコンをはじめ、<ruby>現在<rt>げんざい</rt></ruby>では<ruby>電気<rt>でんき</rt></ruby><ruby>自動車<rt>じどうしゃ</rt></ruby>まで、<ruby>私<rt>わたし</rt></ruby>たちの<ruby>暮<rt>く</rt></ruby>らしを<ruby>支<rt>ささ</rt></ruby>える<ruby>電源<rt>でんげん</rt></ruby>として<ruby>世界中<rt>せかいじゅう</rt></ruby>で<ruby>使<rt>つか</rt></ruby>われるようになった。<ruby>吉野<rt>よしの</rt></ruby>は<ruby>子<rt>こ</rt></ruby>どもの<ruby>頃<rt>ころ</rt></ruby>に<ruby>読<rt>よ</rt></ruby>んだファラデーの<ruby>伝記<rt>でんき</rt></ruby>に<ruby>触発<rt>しょくはつ</rt></ruby>されて<ruby>化学<rt>かがく</rt></ruby>の<ruby>道<rt>みち</rt></ruby>を<ruby>志<rt>こころざ</rt></ruby>したといい、<ruby>長<rt>なが</rt></ruby>らく<ruby>注目<rt>ちゅうもく</rt></ruby>されにくい<ruby>地道<rt>じみち</rt></ruby>な<ruby>研究<rt>けんきゅう</rt></ruby>であったが<ruby>社会<rt>しゃかい</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく<ruby>変<rt>か</rt></ruby>えるほどの<ruby>発明<rt>はつめい</rt></ruby>となり、この<ruby>功績<rt>こうせき</rt></ruby>により、グッドイナフ、ウィッティンガムとともに<ruby>2019年<rt>にせんじゅうきゅうねん</rt></ruby>にノーベル<ruby>化学賞<rt>かがくしょう</rt></ruby>を<ruby>受賞<rt>じゅしょう</rt></ruby>した。",
+        "titleHtml": "この<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>み",
+        "source": "legacy",
+        "sourceId": "N16"
+      },
+      "reason": "1948年出生を確認。先行材料研究、1985年原型、1991年以降の商品化と共同受賞を区別。",
+      "sources": [
+        {
+          "name": "名城大学：吉野彰 プロフィル・略歴",
+          "url": "https://www.meijo-u.ac.jp/sp/meijoresearch/researcher/lib/profile.html"
+        },
+        {
+          "name": "旭化成：吉野彰 研究成果",
+          "url": "https://www.asahi-kasei.com/jp/asahikasei-brands/yoshino"
+        },
+        {
+          "name": "科学技術振興機構：吉野彰氏の講演",
+          "url": "https://scienceportal.jst.go.jp/stories/20191101_01/"
+        },
+        {
+          "name": "国際科学技術財団：2018年日本国際賞 授賞理由",
+          "url": "https://www.japanprize.jp/prize_past_2018_prize01.html"
+        }
+      ]
+    }
+  ]
+}

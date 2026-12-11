@@ -108,48 +108,86 @@ window.IJIN_EVIDENCE = {
   },
   "N07": {
     "title": "資料と本文を読み比べる",
-    "summary": "2006年のマウスiPS細胞と2007年のヒトiPS細胞の報告。",
+    "summary": "2006年のマウスiPS細胞、2007年のヒトiPS細胞、2012年のガードンとの共同受賞。",
     "question": "発見した技術を人の治療に使う前に、なぜ確認が必要なのかな？",
     "answer": "安全性や効果を研究し、どのように使えるかを確かめる必要があるから。",
     "sources": [
       {
         "name": "京都大学iPS細胞研究所：iPS細胞とは",
         "url": "https://www.cira.kyoto-u.ac.jp/j/faq/faq_ips.html"
+      },
+      {
+        "name": "京都大学iPS細胞研究所：山中伸弥 研究概要",
+        "url": "https://www.cira.kyoto-u.ac.jp/j/research/yamanaka_summary.html"
+      },
+      {
+        "name": "京都大学：山中伸弥教授",
+        "url": "https://www.kyoto-u.ac.jp/ja/about/history/honor/award-b/nobel/2015/yamanaka"
+      },
+      {
+        "name": "京都大学iPS細胞研究所：2012年ノーベル賞受賞",
+        "url": "https://www.cira.kyoto-u.ac.jp/j/pressrelease/other/121008-183500.html"
       }
     ],
     "reviewed": [
-      "N07-02"
-    ]
+      "N07-02",
+      "N07-01"
+    ],
+    "reviewedAt": "2026-12-11"
   },
   "N16": {
     "title": "資料と本文を読み比べる",
-    "summary": "他の研究者の材料研究を受けて1985年にリチウムイオン電池の原型を完成。",
+    "summary": "1948年出生。先行材料研究を基に1985年に電池の原型を完成し、1991年以降に商品化が進んだ。",
     "question": "発明に先立つ研究や、製品化を担う技術者はなぜ重要？",
     "answer": "既存の発見を組み合わせ、実際に安全に使える製品へ改良するため。",
     "sources": [
       {
         "name": "科学技術振興機構：吉野彰氏の講演",
         "url": "https://scienceportal.jst.go.jp/stories/20191101_01/"
+      },
+      {
+        "name": "名城大学：吉野彰 プロフィル・略歴",
+        "url": "https://www.meijo-u.ac.jp/sp/meijoresearch/researcher/lib/profile.html"
+      },
+      {
+        "name": "旭化成：吉野彰 研究成果",
+        "url": "https://www.asahi-kasei.com/jp/asahikasei-brands/yoshino"
+      },
+      {
+        "name": "国際科学技術財団：2018年日本国際賞 授賞理由",
+        "url": "https://www.japanprize.jp/prize_past_2018_prize01.html"
       }
     ],
     "reviewed": [
-      "N16-02"
-    ]
+      "N16-02",
+      "N16-01"
+    ],
+    "reviewedAt": "2026-12-11"
   },
   "N10": {
     "title": "資料と本文を読み比べる",
-    "summary": "窒化ガリウムの結晶と電気的性質に関する研究が高効率青色LEDにつながった。",
+    "summary": "窒化ガリウムの結晶と電気的性質の研究から1989年の青色LED、2014年の共同受賞へ。赤崎勇は1929〜2021年。",
     "question": "完成した道具だけでなく、材料を研究することにどんな価値がある？",
     "answer": "従来は難しかった性能や新しい用途を実現する土台になる。",
     "sources": [
       {
         "name": "名古屋大学：青色LEDのIEEE Milestone認定",
         "url": "https://www.nagoya-u.ac.jp/info/press/ledieee_milestone.html"
+      },
+      {
+        "name": "名城大学：赤﨑勇教授のご逝去について",
+        "url": "https://www.meijo-u.ac.jp/news/detail_24555.html"
+      },
+      {
+        "name": "日本物理学会：名誉会員の赤﨑勇氏逝去",
+        "url": "https://www.jps.or.jp/information/2021/04/post_112.php"
       }
     ],
     "reviewed": [
-      "N10-02"
-    ]
+      "N10-02",
+      "N10-01"
+    ],
+    "reviewedAt": "2026-12-11"
   },
   "W07": {
     "title": "資料と本文を読み比べる",

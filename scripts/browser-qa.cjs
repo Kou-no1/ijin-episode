@@ -1,0 +1,135 @@
+/* Real Chromium integration tests; local HTTP only, synthetic learning records. */
+'use strict';
+const {chromium}=require('playwright-core');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const http=require('node:http');
+const {execFileSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'qa-browser-output');
+fs.mkdirSync(out,{recursive:true});
+const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.mp3':'audio/mpeg'};
+const server=http.createServer((req,res)=>{
+ try{
+  const url=new URL(req.url,'http://localhost'),rel=decodeURIComponent(url.pathname).replace(/^\/+/,'')||'index.html',file=path.resolve(root,rel);
+  if(!file.startsWith(root+path.sep)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
+  res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});
+  fs.createReadStream(file).pipe(res);
+ }catch{res.writeHead(404);res.end();}
+});
+const KEY='ijin-episode-learning-v1';
+let checks=0;
+function check(value,message){assert(value,message);checks++;console.log('PASS '+message);}
+async function noOverflow(page,label){
+ const dims=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+ check(dims.scroll<=dims.width+2,label+' horizontal layout '+dims.scroll+'/'+dims.width);
+}
+async function shot(page,name){
+ await page.screenshot({path:path.join(out,name+'.png'),fullPage:false,animations:'disabled'});
+}
+async function pdf(page,name,expected){
+ const file=path.join(out,name+'.pdf');
+ await page.pdf({path:file,preferCSSPageSize:true,printBackground:true});
+ const info=execFileSync('pdfinfo',[file],{encoding:'utf8'});
+ const n=Number(info.match(/^Pages:\s+(\d+)/m)?.[1]);
+ check(Number.isFinite(n)&&n===expected,name+' PDF page count '+n+' / '+expected);
+ check(/Page size:\s+59[45](?:\.\d+)?\s+x\s+84[12](?:\.\d+)?\s+pts/m.test(info),name+' A4 page dimensions');
+ return file;
+}
+async function main(){
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const base='http://127.0.0.1:'+server.address().port;
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+ const errors=[];
+ try{
+  const ctx=await browser.newContext({viewport:{width:390,height:844},locale:'ja-JP',reducedMotion:'reduce'});
+  await ctx.route('**/*',route=>route.request().url().startsWith(base)||route.request().url().startsWith('data:')?route.continue():route.abort());
+  await ctx.addInitScript(({KEY})=>{
+   window.print=()=>{window.__qaPrintCalls=(window.__qaPrintCalls||0)+1;};
+   if(!sessionStorage.getItem('ijin-qa-seeded')){
+    sessionStorage.setItem('ijin-qa-seeded','1');
+    localStorage.setItem(KEY,JSON.stringify({grade:'g12',unit:'invent',read:['032-01'],saved:['032'],compare:['032','064','N10'],notes:{'032':['既存メモ','','']},missions:{}}));
+   }
+  },{KEY});
+  const page=await ctx.newPage();
+  page.setDefaultTimeout(12000);
+  page.on('pageerror',e=>errors.push(String(e)));
+  await page.goto(base+'/index.html',{waitUntil:'load'});
+  const rec=page.locator('#ijin-learning .ijin-recs');
+  const action=id=>rec.locator('[data-action="'+id+'"]');
+  const rootAction=id=>page.locator('#ijin-learning > [data-action="'+id+'"]');
+  await rootAction('notebook').click();
+  await action('notebook-current').click();
+  check(await rec.locator('.ijin-notebook-person').count()===3,'open three-person notebook from legacy record');
+  for(const w of [320,390,768,1440]){
+   await page.setViewportSize({width:w,height:900});
+   await rec.locator('h3').scrollIntoViewIfNeeded();
+   await noOverflow(page,'notebook '+w+'px');await shot(page,'notebook-'+w);
+  }
+  await page.setViewportSize({width:390,height:844});
+  await action('notebook-print').click();
+  check(await page.locator('#ijin-print-note .ijin-notebook-paper').count()===2,'print mounts two notebook sections');
+  await pdf(page,'notebook-blank-three-person',2);
+  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+  check(await page.locator('#ijin-print-note').count()===0,'print cleanup');
+  const field=(person,name)=>rec.locator('textarea[data-notebook-field="'+name+'"]'+(person?'[data-notebook-person="'+person+'"]':''));
+  await field('032','fact').fill('測量した記録を地図にまとめた。');
+  await field('032','evidence').fill('資料に書かれた測量の記録。');
+  await rec.locator('[data-notebook-episode="032-01"]').click();
+  await rec.locator('[data-notebook-read="032"]').click();
+  await page.locator('#detail [data-episode-id="032-01"]').waitFor({state:'visible'});
+  await page.locator('#close-detail-btn').click();
+  check(await field('032','fact').inputValue()==='測量した記録を地図にまとめた。','draft survives episode navigation');
+  check((await rec.locator('[data-notebook-episode="032-01"]').getAttribute('aria-pressed'))==='true','episode selection survives navigation');
+  await field('','common').fill('記録を整理して伝えた。');
+  await field('','difference').fill('調べた目的が違う。');
+  await field('','transfer').fill('観察の記録を残す。');
+  await action('notebook-save').click();
+  check((await rec.locator('[data-notebook-status]').textContent()).includes('保存しました'),'save feedback');
+  const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),KEY);
+  check(saved.notes['032'][0]==='既存メモ'&&saved.read.includes('032-01')&&saved.saved.includes('032'),'legacy learning records preserved');
+  check(saved.comparisonNotes['032|064|N10'].entries['032'].episodeId==='032-01','persisted episode ID');
+  await page.reload({waitUntil:'load'});
+  await rootAction('notebook').click();
+  await rec.locator('[data-notebook-open="032|064|N10"]').click();
+  check(await field('','common').inputValue()==='記録を整理して伝えた。','saved notebook restored after reload');
+  check(await field('032','evidence').inputValue()==='資料に書かれた測量の記録。','saved evidence restored');
+  await action('notebook-print').click();
+  await pdf(page,'notebook-filled-three-person',2);
+  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+  // Storage failure must preserve draft and last stored copy.
+  await page.evaluate(key=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===key)throw new DOMException('synthetic quota','QuotaExceededError');return original.call(this,k,v);};window.__qaRestoreStorage=()=>{Storage.prototype.setItem=original;};},KEY);
+  await field('','common').fill('未保存の変更');
+  await action('notebook-save').click();
+  check((await rec.locator('[data-notebook-status]').textContent()).includes('保存できませんでした'),'storage failure is explicit');
+  check(await field('','common').inputValue()==='未保存の変更','draft survives failed write');
+  await page.evaluate(()=>window.__qaRestoreStorage());
+  await rootAction('notebook').click();
+  await rec.locator('[data-notebook-open="032|064|N10"]').click();
+  check(await field('','common').inputValue()==='未保存の変更','draft survives returning to list');
+  await action('notebook-save').click();
+  page.once('dialog',d=>d.dismiss());await action('notebook-delete').click();
+  check(await field('','common').inputValue()==='未保存の変更','cancel deletion preserves notebook');
+  page.once('dialog',d=>d.accept());await action('notebook-delete').click();
+  check(await rec.locator('[data-notebook-open="032|064|N10"]').count()===0,'confirmed deletion removes selected group');
+  const after=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),KEY);
+  check(after.notes['032'][0]==='既存メモ'&&after.compare.length===3,'deletion does not affect old notes or comparison');
+  await page.goto(base+'/teacher-hub.html',{waitUntil:'load'});
+  await noOverflow(page,'teacher hub 390px');
+  await page.locator('a[href="lesson-pack.html?lesson=visual-literacy&mode=student"]').click();
+  check(await page.locator('#sheets .sheet.student').count()===1,'teacher hub opens exact student sheet');
+  await page.locator('#mono').click();
+  check(await page.locator('body').getAttribute('data-mono')==='true','monochrome toggle');
+  await pdf(page,'lesson-visual-literacy-student',1);
+  await page.goto(base+'/network-worksheets.html?person=W07&mode=both&mono=1',{waitUntil:'load'});
+  check(await page.locator('#sheets .sheet').count()===2,'network worksheet direct link');
+  check(await page.locator('body').getAttribute('data-mono')==='true','network worksheet monochrome state');
+  await noOverflow(page,'network worksheet 390px');
+  await pdf(page,'network-faraday-both',2);
+  check(errors.length===0,'no uncaught page errors '+errors.join('; '));
+  console.log('TOTAL CHECKS: '+checks);
+  fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify({checks,errors,viewportWidths:[320,390,768,1440]},null,2));
+  await ctx.close();
+ }finally{await browser.close();}
+}
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

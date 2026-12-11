@@ -5,7 +5,7 @@ on:
       - rebuild/learning-metan-20261209
     paths:
       - 'ijin_portrait_pack_v*.zip'
-      - 'ijin_scene_pack_v01.zip'
+      - 'ijin_scene_pack_v*.zip'
 permissions:
   contents: write
 concurrency:
@@ -34,10 +34,10 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git branch --show-current)" = rebuild/learning-metan-20261209
-          git diff --name-only --diff-filter=AM -z "$BEFORE" "$AFTER" -- 'ijin_portrait_pack_v*.zip' 'ijin_scene_pack_v01.zip' > /tmp/ijin-packs
+          git diff --name-only --diff-filter=AM -z "$BEFORE" "$AFTER" -- 'ijin_portrait_pack_v*.zip' 'ijin_scene_pack_v*.zip' > /tmp/ijin-packs
           while IFS= read -r -d '' pack; do
             test -f "$pack"
-            if [[ "$pack" == ijin_scene_pack_v01.zip ]]; then
+            if [[ "$pack" == ijin_scene_pack_v*.zip ]]; then
               python scripts/import-scene-pack.py "$pack"
               python scripts/import-scene-pack.py "$pack" --import
             else

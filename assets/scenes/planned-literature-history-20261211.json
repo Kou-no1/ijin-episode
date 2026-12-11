@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "planned_not_generated",
+  "status": "partially_generated_review_pending",
   "createdAt": "2026-12-11",
   "policy": "GPT Imagesによる単独原画制作。既存7件の画像台帳とは分離。生成前に資料を確認し、生成後に実画素寸法・ハッシュ・観察位置を記録。未承認画像は公開manifestに登録しない。",
   "entries": [
@@ -27,7 +27,10 @@
       ],
       "caution": "芭蕉と蕪村を同じ場に登場させない。現存作品の模写や判読可能な架空の文字を生成しない。作品そのものは所蔵館の資料をリンクで確認する。",
       "caption": "AIによる教育用想像図。史料写真や現存作品そのものではありません。",
-      "status": "planned_not_generated"
+      "status": "generated_review_pending",
+      "fixedPlan": "assets/scenes/scene-pack-v08.json",
+      "packageName": "ijin_scene_pack_v08.zip",
+      "repositoryAssetsPresent": false
     },
     {
       "episodeId": "J23-02",

@@ -21,7 +21,7 @@ test('all new title and body ruby reproduce the original text',()=>{
 });
 test('scene gallery links to new stories without publishing planned illustrations',()=>{
  assert.equal(topics.length,11);assert.equal(brief.entries.length,4);
- for(const e of brief.entries){assert.equal(e.status,'planned_not_generated');assert(byId.has(e.episodeId));assert(topics.some(t=>t.id===e.episodeId&&t.personId===e.personId));assert(!Object.hasOwn(e,'original'));assert(!Object.hasOwn(e,'sha256'));}
+ for(const e of brief.entries){assert(['planned_not_generated','generated_review_pending'].includes(e.status));assert(byId.has(e.episodeId));assert(topics.some(t=>t.id===e.episodeId&&t.personId===e.personId));assert(!Object.hasOwn(e,'original'));assert(!Object.hasOwn(e,'sha256'));if(e.status==='generated_review_pending'){assert(e.fixedPlan);assert.equal(e.repositoryAssetsPresent,false);const plan=JSON.parse(fs.readFileSync(root+e.fixedPlan,'utf8'));assert(plan.entries.some(x=>x.sceneId===e.episodeId&&x.status==='review_pending'));}}
  const registry=vm.createContext({window:{}});vm.runInContext(fs.readFileSync(root+'assets/scenes/manifest.js','utf8'),registry);
  for(const id of ids)assert(!Object.hasOwn(registry.window.IJIN_SCENE_ASSETS||{},id));
  assert(js.includes("evidence.reviewedAt||'2026-12-09'"));

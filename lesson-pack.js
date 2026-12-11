@@ -558,7 +558,7 @@ function timeline(l){
  return '<div class="timeline" role="list" aria-label="出来事の順序">'+l.timeline.map(e=>'<div role="listitem"><strong>'+esc(e.year)+'</strong><span>'+esc(l.people.find(p=>p.id===e.personId).name)+'</span><p>'+esc(e.label)+'</p></div>').join('')+'</div><p class="small">出来事を古い順に示す図です。間隔は年数の縮尺どおりではありません。</p>';}
 function cards(l){return '<div class="two">'+l.people.map((p,j)=>'<section class="fact"><h3>資料 '+(j?'B':'A')+'｜'+esc(p.name)+'</h3><p>'+esc(j?l.bFact:l.aFact)+'</p><span class="small">対応話：'+esc(p.episodeId)+'</span></section>').join('')+'</div>';}
 function linkList(list){return '<ul class="refs">'+list.map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.name)+'</a><span class="domain">（'+esc(s.url.replace(/^https:\/\//,'').split('/')[0])+'）</span></li>').join('')+'</ul>';}
-function teacher(l){return '<section class="sheet teacher" data-lesson="'+esc(l.id)+'" data-mode="teacher">'+top(l,'先生・保護者用指導案',1)+'<p class="small">対象の目安：小学校5・6年生〜中学生｜45分｜総合・社会・理科等の横断探究の提案（正式な学年・単元配当ではありません）</p><div class="goal"><h3>ねらい</h3><p>'+esc(l.goal)+'</p></div><h3>導入の問い</h3><p>'+esc(l.opening)+'</p><p class="small">'+esc(l.context)+'</p><h3>45分の展開</h3><table class="schedule"><thead><tr><th scope="col">時間</th><th scope="col">学習活動</th><th scope="col">指導・支援</th></tr></thead><tbody>'+steps.map(s=>'<tr><th scope="row">'+s.min+'分<br>'+esc(s.phase)+'</th><td>'+esc(s.task)+'</td><td>'+esc(s.teacher)+'</td></tr>').join('')+'</tbody></table><h3>準備物と図鑑で開く場所</h3><p>児童用1枚、筆記用具、必要に応じて端末。図鑑の人物名を検索して下記の話を開きます。年表・カード帳は補助教材です。</p>'+l.people.map(p=>'<p class="small">'+esc(p.name)+'｜'+esc(p.episodeTitle)+'（'+esc(p.episodeId)+'）</p>').join('')+'<h3>支援と発展</h3><div class="two"><div class="box"><b>支援</b><p>'+esc(l.support)+'</p></div><div class="box"><b>発展</b><p>'+esc(l.extension)+'</p></div></div>'+(l.safeguard?'<div class="box safeguard"><b>学習への配慮</b><p>'+esc(l.safeguard)+'</p></div>':'')+'<h3>見取りの観点</h3><p>①両方の資料から根拠を見つける。②共通点・違いを説明する。③分かったことと推測を区別する。記述量や速さだけで評価しない。</p>'+footer(l)+'</section>';}
+function teacher(l){return '<section class="sheet teacher" data-lesson="'+esc(l.id)+'" data-mode="teacher">'+top(l,'先生・保護者用指導案',1)+'<p class="small">対象の目安：小学校5・6年生〜中学生｜45分｜総合・社会・理科等の横断探究の提案（正式な学年・単元配当ではありません）</p><div class="goal"><h3>ねらい</h3><p>'+esc(l.goal)+'</p></div><h3>導入の問い</h3><p>'+esc(l.opening)+'</p><p class="small">'+esc(l.context)+'</p><h3>45分の展開</h3><table class="schedule"><thead><tr><th scope="col">時間</th><th scope="col">学習活動</th><th scope="col">指導・支援</th></tr></thead><tbody>'+steps.map(s=>'<tr><th scope="row">'+s.min+'分<br>'+esc(s.phase)+'</th><td>'+esc(l.visual&&s.phase==='ペアで比較'?'資料の手がかりを示す図と二つの記述を見て、共通点・違い・分からないことを話す。':s.task)+'</td><td>'+esc(s.teacher)+'</td></tr>').join('')+'</tbody></table><h3>準備物と図鑑で開く場所</h3><p>児童用1枚、筆記用具、必要に応じて端末。図鑑の人物名を検索して下記の話を開きます。年表・資料の読み取り図・カード帳は補助教材です。</p>'+l.people.map(p=>'<p class="small">'+esc(p.name)+'｜'+esc(p.episodeTitle)+'（'+esc(p.episodeId)+'）</p>').join('')+'<h3>支援と発展</h3><div class="two"><div class="box"><b>支援</b><p>'+esc(l.support)+'</p></div><div class="box"><b>発展</b><p>'+esc(l.extension)+'</p></div></div>'+(l.safeguard?'<div class="box safeguard"><b>学習への配慮</b><p>'+esc(l.safeguard)+'</p></div>':'')+'<h3>見取りの観点</h3><p>①両方の資料から根拠を見つける。②共通点・違いを説明する。③分かったことと推測を区別する。記述量や速さだけで評価しない。</p>'+footer(l)+'</section>';}
 function evidenceMatrix(l,solution=false){
  const row=(label,a,b)=>'<tr><th scope="row">'+label+'</th><td>'+(solution?'<p>'+esc(a)+'</p>':lines(2))+'</td><td>'+(solution?'<p>'+esc(b)+'</p>':lines(2))+'</td></tr>';
  return '<table class="evidence-matrix"><thead><tr><th scope="col">比べる視点</th><th scope="col">A｜'+esc(l.people[0].name)+'</th><th scope="col">B｜'+esc(l.people[1].name)+'</th></tr></thead><tbody>'+row('工夫・根拠',l.aAnswer,l.bAnswer)+'</tbody></table><div class="two compare-write"><div class="box"><b>二人の共通点</b>'+(solution?'<p>'+esc(l.common)+'</p>':lines(2))+'</div><div class="box"><b>二人の違い</b>'+(solution?'<p>'+esc(l.difference)+'</p>':lines(2))+'</div></div>';
@@ -570,28 +570,39 @@ function claimBox(l,solution=false){
 function student(l){return '<section class="sheet student" data-lesson="'+esc(l.id)+'" data-mode="student">'+top(l,'児童用ワーク',2)+'<p class="name">日付＿＿＿＿＿＿　名前＿＿＿＿＿＿＿＿＿＿</p><h3>1　問いを考えよう</h3><p>'+esc(l.opening)+'</p>'+(l.studentContext?'<p class="small historical-context">'+esc(l.studentContext)+'</p>':'')+cards(l)+'<h3>2　'+(l.visual?'資料の手がかりを比べよう':'出来事を比べよう')+'</h3>'+timeline(l)+(l.relation?'<div class="box relation"><b>'+esc(l.relationLabel)+'</b><p>'+esc(l.relation.story)+'</p></div>':'<p class="small">'+esc(l.relationLabel)+'。年の前後だけでは因果関係を決められません。</p>')+'<h3>3　資料の言葉を根拠に整理しよう</h3>'+evidenceMatrix(l)+claimBox(l)+'<h3>4　自分の学びにつなげよう</h3><p>'+esc(l.transfer)+'</p>'+lines(2)+'<p class="small">さらに知りたいこと：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p>'+footer(l)+'</section>';}
 function answer(l){return '<section class="sheet answer" data-lesson="'+esc(l.id)+'" data-mode="answer">'+top(l,'解説・指導用',3)+'<p class="small">記入例は一つの考え方です。根拠が合う別の説明も認めます。</p><h3>資料の整理・比較の記入例</h3>'+evidenceMatrix(l,true)+timeline(l)+claimBox(l,true)+'<div class="box relation"><b>関係の確認・つまずき</b><p>'+esc(l.misconception)+'</p></div><h3>応用の記入例</h3><p>'+esc(l.example)+'</p><h3>参考資料（既存の照合記録）</h3><div class="two refs-grid">'+l.people.map(p=>'<div><b>'+esc(p.name)+'</b>'+linkList(p.sources)+'</div>').join('')+'</div>'+(l.relation?'<div><b>人物の関係を確認する資料</b>'+linkList(sources(l.relation.sources))+'</div>':'')+'<p class="small">今回の教材制作では外部資料のリンクや本文を再照合していません。人物全体の監修や学習効果を保証するものではありません。</p>'+footer(l)+'</section>';}
 function render(l,mode){return (mode==='all'?['teacher','student','answer']:[mode]).map(m=>({teacher,student,answer}[m]?.(l)||'')).join('');}
-const api={LESSONS,steps,usableLessons,render,timeline,teacher,student,answer,evidenceMatrix,claimBox};
+const MODE_LABELS=Object.freeze({all:'3ページ全部',teacher:'指導案',student:'児童用',answer:'解説用'});
+function readSelection(params,list){
+ const raw=params.get('lesson'),aliases={observation:'observe',research:'discover'};
+ const requested=Object.hasOwn(aliases,raw)?aliases[raw]:raw;
+ const mode=params.get('mode');
+ return {lesson:list.some(l=>l.id===requested)?requested:(list[0]?.id||''),mode:Object.hasOwn(MODE_LABELS,mode)?mode:'all',mono:params.get('mono')==='1'};
+}
+function selectionQuery(s){return '?lesson='+encodeURIComponent(s.lesson)+'&mode='+encodeURIComponent(s.mode)+(s.mono?'&mono=1':'');}
+const api={LESSONS,steps,usableLessons,render,timeline,teacher,student,answer,evidenceMatrix,claimBox,MODE_LABELS,readSelection,selectionQuery};
 if(typeof module==='object'&&module.exports){module.exports=api;return;}
 if(!root.document)return;
 const doc=root.document,lessons=usableLessons(LESSONS,root.IJIN_EVIDENCE||{});
 const q=id=>doc.getElementById(id);
-let current=lessons[0]?.id||'',mode='all',mono=false;
-const requestedRaw=new URLSearchParams(root.location.search).get('lesson');
-const requested=({observation:'observe',research:'discover'})[requestedRaw]||requestedRaw;
-if(lessons.some(l=>l.id===requested))current=requested;
+const initial=readSelection(new URLSearchParams(root.location.search),lessons);
+let current=initial.lesson,mode=initial.mode,mono=initial.mono;
+function syncSelection(){
+ if(!current)return;
+ try{root.history.replaceState(root.history.state,'',selectionQuery({lesson:current,mode,mono})+root.location.hash);}catch(_){/* Local-file / restricted preview: selection still works. */}
+}
+
 function paint(){
  q('topics').innerHTML=lessons.map(l=>'<button type="button" data-lesson="'+esc(l.id)+'" aria-pressed="'+(l.id===current)+'"><strong>'+esc(l.title)+'</strong><small>'+l.people.map(p=>esc(p.name)).join(' × ')+'</small></button>').join('');
- doc.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ q('modes').querySelectorAll('button[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
  doc.body.dataset.mono=String(mono);q('mono').setAttribute('aria-pressed',String(mono));
  const l=lessons.find(l=>l.id===current);
  q('sheets').innerHTML=l?render(l,mode):'<p>資料を読み込めませんでした。</p>';
- q('status').textContent=l?'選択中：'+l.title+'｜'+(mode==='all'?3:1)+'ページ｜全'+lessons.length+'テーマ':'利用できる教材がありません。';
+ q('status').textContent=l?'選択中：'+l.title+'｜'+MODE_LABELS[mode]+'｜'+(mode==='all'?3:1)+'枚の教材｜'+(mono?'白黒コピー用':'カラー')+'｜全'+lessons.length+'テーマ':'利用できる教材がありません。';
  q('print').disabled=!l;
  q('resources').innerHTML=l?'<p><b>補助教材</b>（別タブ）</p><div class="controls">'+l.people.map(p=>'<a href="print-cards.html?person='+encodeURIComponent(p.id)+'" target="_blank" rel="noopener noreferrer">'+esc(p.name)+'の探究カード</a>').join('')+'<a href="compare-worksheets.html" target="_blank" rel="noopener noreferrer">人物比較ワーク一覧</a><a href="index.html" target="_blank" rel="noopener noreferrer">図鑑・年表を開く</a></div>':'';
 }
-q('topics').addEventListener('click',e=>{const b=e.target.closest('[data-lesson]');if(!b||!lessons.some(l=>l.id===b.dataset.lesson))return;current=b.dataset.lesson;paint();[...q('topics').querySelectorAll('button')].find(x=>x.dataset.lesson===current)?.focus({preventScroll:true});});
-q('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b||!['all','teacher','student','answer'].includes(b.dataset.mode))return;mode=b.dataset.mode;paint();});
-q('mono').addEventListener('click',()=>{mono=!mono;paint();});
+q('topics').addEventListener('click',e=>{const b=e.target.closest('[data-lesson]');if(!b||!lessons.some(l=>l.id===b.dataset.lesson))return;current=b.dataset.lesson;paint();syncSelection();[...q('topics').querySelectorAll('button')].find(x=>x.dataset.lesson===current)?.focus({preventScroll:true});});
+q('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b||!['all','teacher','student','answer'].includes(b.dataset.mode))return;mode=b.dataset.mode;paint();syncSelection();});
+q('mono').addEventListener('click',()=>{mono=!mono;paint();syncSelection();});
 q('print').addEventListener('click',()=>{if(lessons.some(l=>l.id===current))root.print();});
 paint();
 })(typeof window==='object'?window:globalThis);

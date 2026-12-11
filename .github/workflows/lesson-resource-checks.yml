@@ -1,0 +1,26 @@
+name: Lesson resource checks
+on:
+  push:
+    branches:
+      - 'rebuild/learning-metan-20261209'
+    paths:
+      - 'lesson-pack.js'
+      - 'lesson-pack.html'
+      - 'lesson-pack.test.cjs'
+      - 'teacher-hub.html'
+      - 'evidence.js'
+      - '.github/workflows/lesson-resource-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lesson-resource-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check lesson-pack.js
+      - run: node --test lesson-pack.test.cjs

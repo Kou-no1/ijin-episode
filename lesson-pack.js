@@ -69,6 +69,11 @@ const LESSONS=[
           "url": "https://www.stat.go.jp/naruhodo/15_episode/episode/nightingale.html"
         }
       ]
+    },
+    "claim": {
+      "text": "二人は同じ地図を作るために直接協力した。",
+      "supported": false,
+      "why": "資料が示すのは異なる仕事に共通する記録・伝達の工夫であり、共同作業を示していない。"
     }
   },
   {
@@ -131,7 +136,12 @@ const LESSONS=[
         "personId": "N14"
       }
     ],
-    "relation": null
+    "relation": null,
+    "claim": {
+      "text": "予想と違う観測結果も、新しいことを調べる手がかりになる。",
+      "supported": true,
+      "why": "梶田の事例では予想と違う観測結果を分析したことが発見につながっている。"
+    }
   },
   {
     "id": "candle",
@@ -199,6 +209,200 @@ const LESSONS=[
           "url": "https://www.kyoiku-shuppan.co.jp/educo/files/Educo53_forHP.pdf#page=2"
         }
       ]
+    },
+    "claim": {
+      "text": "ファラデーと吉野彰は同じ研究室で電池を作った。",
+      "supported": false,
+      "why": "著作を通じた影響であり、直接会ったわけではない。"
+    }
+  },
+  {
+    "id": "discover",
+    "title": "自然の中の発見が、次の研究にどう生かされる？",
+    "relationLabel": "異なる研究事例の学習上の比較",
+    "goal": "自然の中で見つかった物質の性質と、その後の研究・共同開発を区別して説明する。",
+    "opening": "自然の中で見つかったものは、どんな道のりを経て役立つのかな？",
+    "context": "光る目印の研究と微生物由来の薬の研究を比べます。",
+    "aFact": "下村のクラゲの発光研究で見つかったGFPは、別の研究者の工夫によって細胞の研究に役立つ光る目印として利用されるようになった。",
+    "bFact": "大村は土壌の微生物を研究した。菌が作る物質を調べ、製薬会社との共同研究によって薬の開発が進められた。",
+    "aAnswer": "クラゲの発光を研究し、GFPの性質が後の研究に利用された。",
+    "bAnswer": "土壌の菌が作る物質を調べ、共同研究で薬の開発につなげた。",
+    "common": "自然の中の物質の性質を調べ、他の研究者の工夫や協力で新しい用途につなげた。",
+    "difference": "下村の事例は細胞研究の目印、大村の事例は薬の開発につながった。",
+    "transfer": "観察したことを他の人が研究に使えるようにするには、どんな記録を残す？",
+    "example": "観察した日時、条件、対象、変化、分からなかったことを残し、ほかの人が確かめられるようにする。",
+    "misconception": "発見がすぐに実用化されたとは限らない。土をそのまま薬として使えるという意味でもない。",
+    "support": "「何を調べた」「何に役立った」の二つに線を引き、発見と利用を分けて書く。",
+    "extension": "自然の発見が別の研究へ生かされた例を調べ、どんな人が関わったかを確かめる。",
+    "people": [
+      {
+        "id": "N18",
+        "name": "下村脩",
+        "reading": "しもむらおさむ",
+        "episodeId": "N18-02",
+        "episodeTitle": "クラゲの光が細胞を見る道具に"
+      },
+      {
+        "id": "N13",
+        "name": "大村智",
+        "reading": "おおむらさとし",
+        "episodeId": "N13-02",
+        "episodeTitle": "土の中の微生物から薬の研究へ"
+      }
+    ],
+    "timeline": [
+      {
+        "id": "turning-N13/event-1",
+        "year": "1974年",
+        "label": "静岡県の土壌から放線菌を見つける",
+        "personId": "N13"
+      },
+      {
+        "id": "turning-N18/event-3",
+        "year": "2008年",
+        "label": "ノーベル化学賞を共同受賞",
+        "personId": "N18"
+      },
+      {
+        "id": "turning-N13/event-4",
+        "year": "2015年",
+        "label": "ノーベル生理学・医学賞を受賞",
+        "personId": "N13"
+      }
+    ],
+    "relation": null,
+    "claim": {
+      "text": "二人の研究成果は、他の研究者の工夫や共同研究にも支えられた。",
+      "supported": true,
+      "why": "資料Aは別の研究者による利用の工夫、資料Bは共同研究を示している。"
+    }
+  },
+  {
+    "id": "materials",
+    "title": "材料の性質を調べることは、発明にどう役立つ？",
+    "relationLabel": "材料研究の学習上の比較",
+    "goal": "材料の性質や条件を調べる研究と、技術の発展の関係を根拠から説明する。",
+    "opening": "道具を作る前に、材料を調べるのはなぜだろう？",
+    "context": "電気を通す高分子材料と青色LEDにつながる材料研究を比べます。",
+    "aFact": "白川らの研究では、特定の高分子材料の電気的性質を変えられることが明らかになった。",
+    "bFact": "赤崎・天野らの研究では窒化ガリウムの結晶や電気的性質を調べ、青色LEDの研究につながる材料技術を進めた。",
+    "aAnswer": "材料の種類や条件によって電気の通しやすさが変わることを調べた。",
+    "bAnswer": "青色LEDのために窒化ガリウムの結晶や電気的性質を研究した。",
+    "common": "材料の性質や条件に注目し、新しい技術や研究の可能性を広げた。",
+    "difference": "対象となる材料と研究目的が異なる。高分子の電気的性質と、青色LEDの材料技術を同じ発明と考えない。",
+    "transfer": "身近な道具の材料を一つ選び、どんな性質が必要か、どう確かめるかを考えよう。",
+    "example": "雨具の材料なら水を通しにくい性質に注目し、同じ量の水で比べる方法を考える。",
+    "misconception": "すべてのプラスチックが電気を通すわけではない。ノーベル賞の年は発見した年を示すものではない。",
+    "support": "材料名と調べた性質を色ではなく囲みや下線で分けて読む。",
+    "extension": "目的に合った材料を選ぶ理由を、性質と条件の両面から説明する。",
+    "people": [
+      {
+        "id": "N03",
+        "name": "白川英樹",
+        "reading": "しらかわひでき",
+        "episodeId": "N03-02",
+        "episodeTitle": "電気を通すプラスチックの可能性"
+      },
+      {
+        "id": "N10",
+        "name": "赤崎勇",
+        "reading": "あかさきいさむ",
+        "episodeId": "N10-02",
+        "episodeTitle": "青いLEDを生む材料づくり"
+      }
+    ],
+    "timeline": [
+      {
+        "id": "turning-N03/event-1",
+        "year": "1976年",
+        "label": "ペンシルベニア大学で研究",
+        "personId": "N03"
+      },
+      {
+        "id": "turning-N03/event-3",
+        "year": "2000年",
+        "label": "ノーベル化学賞を共同受賞",
+        "personId": "N03"
+      },
+      {
+        "id": "archive-N10/nobel",
+        "year": "2014年",
+        "label": "青色LEDの研究で赤崎勇・天野浩・中村修二がノーベル物理学賞を受賞",
+        "personId": "N10"
+      }
+    ],
+    "relation": null,
+    "claim": {
+      "text": "白川の研究で、すべてのプラスチックが電気を通すことが分かった。",
+      "supported": false,
+      "why": "資料Aの対象は特定の高分子材料であり、すべてのプラスチックについての説明ではない。"
+    }
+  },
+  {
+    "id": "documents",
+    "title": "残された記録から、歴史の何が分かる？",
+    "relationLabel": "異なる歴史資料の学習上の比較",
+    "goal": "日記と外交の書類では記録された内容・目的が異なることを理解し、資料から分かることと分からないことを区別する。",
+    "opening": "昔の出来事を知るとき、日記と公的な書類からは同じことが分かるのかな？",
+    "context": "迫害から逃れようとした人々に関する二つの異なる記録を扱います。人物の苦しみを体験させる活動や役割演技は行いません。",
+    "aFact": "アンネは日記を書き直しており、複数の原稿が残っている。原稿を比べると書き直しの手がかりが得られる。",
+    "bFact": "外交史料館の記録では、杉原が2000通以上の通過ビザを発給したことが示される。書類の通数と移動した人数は同じ意味ではない。",
+    "aAnswer": "日記の複数の原稿から、どんな表現を変えたかを調べられる。",
+    "bAnswer": "発給された書類の記録から行動の手がかりを得られるが、通数と人数は区別する。",
+    "common": "残った記録を根拠に、当時の出来事や行動について考えられる。",
+    "difference": "日記は個人の記述と書き直し、外交の書類は発給の記録。記録した目的や分かることは異なる。",
+    "transfer": "昔の学校の様子を調べるなら、日記と学校の記録のそれぞれから何を確かめたい？",
+    "example": "日記で書いた人の記述を読み、学校の記録で日付や行事などを確かめる。他の人も同じ経験だったとは決めつけない。",
+    "misconception": "日記だけで当時の全員の気持ちを断定したり、ビザの通数を移動した人数と同じだと考えたりしない。",
+    "support": "資料にある言葉と、そこから自分が考えたことを別々の枠に書く。",
+    "extension": "別の種類の資料を一つ探し、記録の目的や作られた時期を確かめる。",
+    "people": [
+      {
+        "id": "062",
+        "name": "アンネ・フランク",
+        "reading": "あんねふらんく",
+        "episodeId": "062-02",
+        "episodeTitle": "二つの日記が伝えるアンネの記録"
+      },
+      {
+        "id": "066",
+        "name": "杉原千畝",
+        "reading": "すぎはらちうね",
+        "episodeId": "066-02",
+        "episodeTitle": "外交の記録から通過ビザを考える"
+      }
+    ],
+    "timeline": [
+      {
+        "id": "turning-066/event-2",
+        "year": "1940年",
+        "label": "避難民へ通過ビザを発給",
+        "personId": "066"
+      },
+      {
+        "id": "turning-062/event-1",
+        "year": "1942年",
+        "label": "日記を書き始める",
+        "personId": "062"
+      },
+      {
+        "id": "turning-062/event-2",
+        "year": "1944年",
+        "label": "日記の書き直しに取り組む",
+        "personId": "062"
+      },
+      {
+        "id": "turning-062/event-3",
+        "year": "1947年",
+        "label": "父オットーがまとめた本が出版される",
+        "personId": "062"
+      }
+    ],
+    "relation": null,
+    "claim": {
+      "text": "ビザの発給通数から、移動した人の人数がそのまま分かる。",
+      "supported": false,
+      "why": "資料Bの通数と人数は別の量。人数を知るには別の資料を確かめる必要がある。"
     }
   }
 ];
@@ -219,15 +423,23 @@ function usableLessons(list,evidence){
 }
 function lines(n){return '<div class="write-lines" aria-hidden="true">'+'<div></div>'.repeat(n)+'</div>';}
 function top(l,type,num){return '<header class="sheet-head"><span>まなびたね｜偉人エピソード図鑑</span><span>'+esc(type)+'・'+num+' / 3</span></header><h2>'+esc(l.title)+'</h2>';}
-function footer(l){return '<footer>教材ID：ijin-lesson-'+esc(l.id)+'｜v1.0 試作・既存資料照合記録に基づく教材</footer>';}
+function footer(l){return '<footer>教材ID：ijin-lesson-'+esc(l.id)+'｜v1.1 試作・既存資料照合記録に基づく教材</footer>';}
 function timeline(l){return '<div class="timeline" role="list" aria-label="出来事の順序">'+l.timeline.map(e=>'<div role="listitem"><strong>'+esc(e.year)+'</strong><span>'+esc(l.people.find(p=>p.id===e.personId).name)+'</span><p>'+esc(e.label)+'</p></div>').join('')+'</div><p class="small">出来事を古い順に示す図です。間隔は年数の縮尺どおりではありません。</p>';}
 function cards(l){return '<div class="two">'+l.people.map((p,j)=>'<section class="fact"><h3>資料 '+(j?'B':'A')+'｜'+esc(p.name)+'</h3><p>'+esc(j?l.bFact:l.aFact)+'</p><span class="small">対応話：'+esc(p.episodeId)+'</span></section>').join('')+'</div>';}
 function linkList(list){return '<ul class="refs">'+list.map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.name)+'</a><span class="domain">（'+esc(s.url.replace(/^https:\/\//,'').split('/')[0])+'）</span></li>').join('')+'</ul>';}
-function teacher(l){return '<section class="sheet teacher" data-lesson="'+esc(l.id)+'" data-mode="teacher">'+top(l,'先生・保護者用指導案',1)+'<p class="small">対象の目安：小学校5・6年生〜中学生｜45分｜総合・社会・理科等の横断探究の提案（正式な学年・単元配当ではありません）</p><div class="goal"><h3>ねらい</h3><p>'+esc(l.goal)+'</p></div><h3>導入の問い</h3><p>'+esc(l.opening)+'</p><h3>45分の展開</h3><table class="schedule"><thead><tr><th scope="col">時間</th><th scope="col">学習活動</th><th scope="col">指導・支援</th></tr></thead><tbody>'+steps.map(s=>'<tr><th scope="row">'+s.min+'分<br>'+esc(s.phase)+'</th><td>'+esc(s.task)+'</td><td>'+esc(s.teacher)+'</td></tr>').join('')+'</tbody></table><h3>準備物と図鑑で開く場所</h3><p>児童用1枚、筆記用具、必要に応じて端末。図鑑の人物名を検索して下記の話を開きます。年表・カード帳は補助教材です。</p>'+l.people.map(p=>'<p class="small">'+esc(p.name)+'｜'+esc(p.episodeTitle)+'（'+esc(p.episodeId)+'）</p>').join('')+'<h3>支援と発展</h3><div class="two"><div class="box"><b>支援</b><p>'+esc(l.support)+'</p></div><div class="box"><b>発展</b><p>'+esc(l.extension)+'</p></div></div><h3>見取りの観点</h3><p>①両方の資料から根拠を見つける。②共通点・違いを説明する。③分かったことと推測を区別する。記述量や速さだけで評価しない。</p>'+footer(l)+'</section>';}
-function student(l){return '<section class="sheet student" data-lesson="'+esc(l.id)+'" data-mode="student">'+top(l,'児童用ワーク',2)+'<p class="name">日付＿＿＿＿＿＿　名前＿＿＿＿＿＿＿＿＿＿</p><h3>1　問いを考えよう</h3><p>'+esc(l.opening)+'</p>'+cards(l)+'<h3>2　出来事を比べよう</h3>'+timeline(l)+(l.relation?'<div class="box relation"><b>'+esc(l.relationLabel)+'</b><p>'+esc(l.relation.story)+'</p></div>':'<p class="small">'+esc(l.relationLabel)+'。年の前後だけでは因果関係を決められません。</p>')+'<h3>3　資料の言葉を根拠に整理しよう</h3><div class="two"><div class="box"><b>A の工夫・根拠</b>'+lines(2)+'</div><div class="box"><b>B の工夫・根拠</b>'+lines(2)+'</div></div><div class="two compare-write"><div class="box"><b>二人の共通点</b>'+lines(2)+'</div><div class="box"><b>二人の違い</b>'+lines(2)+'</div></div><h3>4　自分の学びにつなげよう</h3><p>'+esc(l.transfer)+'</p>'+lines(2)+'<p class="small">さらに知りたいこと：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p>'+footer(l)+'</section>';}
-function answer(l){return '<section class="sheet answer" data-lesson="'+esc(l.id)+'" data-mode="answer">'+top(l,'解説・指導用',3)+'<p class="small">記入例は一つの考え方です。根拠が合う別の説明も認めます。</p><h3>資料の整理</h3><div class="two"><div class="box"><b>A｜'+esc(l.people[0].name)+'</b><p>'+esc(l.aAnswer)+'</p></div><div class="box"><b>B｜'+esc(l.people[1].name)+'</b><p>'+esc(l.bAnswer)+'</p></div></div>'+timeline(l)+'<h3>比較の記入例</h3><div class="two"><div class="box"><b>共通点</b><p>'+esc(l.common)+'</p></div><div class="box"><b>違い</b><p>'+esc(l.difference)+'</p></div></div><div class="box relation"><b>関係の確認・つまずき</b><p>'+esc(l.misconception)+'</p></div><h3>応用の記入例</h3><p>'+esc(l.example)+'</p><h3>参考資料（既存の照合記録）</h3><div class="two refs-grid">'+l.people.map(p=>'<div><b>'+esc(p.name)+'</b>'+linkList(p.sources)+'</div>').join('')+'</div>'+(l.relation?'<div><b>人物の関係を確認する資料</b>'+linkList(sources(l.relation.sources))+'</div>':'')+'<p class="small">今回の教材制作では外部資料のリンクや本文を再照合していません。人物全体の監修や学習効果を保証するものではありません。</p>'+footer(l)+'</section>';}
+function teacher(l){return '<section class="sheet teacher" data-lesson="'+esc(l.id)+'" data-mode="teacher">'+top(l,'先生・保護者用指導案',1)+'<p class="small">対象の目安：小学校5・6年生〜中学生｜45分｜総合・社会・理科等の横断探究の提案（正式な学年・単元配当ではありません）</p><div class="goal"><h3>ねらい</h3><p>'+esc(l.goal)+'</p></div><h3>導入の問い</h3><p>'+esc(l.opening)+'</p><p class="small">'+esc(l.context)+'</p><h3>45分の展開</h3><table class="schedule"><thead><tr><th scope="col">時間</th><th scope="col">学習活動</th><th scope="col">指導・支援</th></tr></thead><tbody>'+steps.map(s=>'<tr><th scope="row">'+s.min+'分<br>'+esc(s.phase)+'</th><td>'+esc(s.task)+'</td><td>'+esc(s.teacher)+'</td></tr>').join('')+'</tbody></table><h3>準備物と図鑑で開く場所</h3><p>児童用1枚、筆記用具、必要に応じて端末。図鑑の人物名を検索して下記の話を開きます。年表・カード帳は補助教材です。</p>'+l.people.map(p=>'<p class="small">'+esc(p.name)+'｜'+esc(p.episodeTitle)+'（'+esc(p.episodeId)+'）</p>').join('')+'<h3>支援と発展</h3><div class="two"><div class="box"><b>支援</b><p>'+esc(l.support)+'</p></div><div class="box"><b>発展</b><p>'+esc(l.extension)+'</p></div></div><h3>見取りの観点</h3><p>①両方の資料から根拠を見つける。②共通点・違いを説明する。③分かったことと推測を区別する。記述量や速さだけで評価しない。</p>'+footer(l)+'</section>';}
+function evidenceMatrix(l,solution=false){
+ const row=(label,a,b)=>'<tr><th scope="row">'+label+'</th><td>'+(solution?'<p>'+esc(a)+'</p>':lines(2))+'</td><td>'+(solution?'<p>'+esc(b)+'</p>':lines(2))+'</td></tr>';
+ return '<table class="evidence-matrix"><thead><tr><th scope="col">比べる視点</th><th scope="col">A｜'+esc(l.people[0].name)+'</th><th scope="col">B｜'+esc(l.people[1].name)+'</th></tr></thead><tbody>'+row('工夫・根拠',l.aAnswer,l.bAnswer)+'</tbody></table><div class="two compare-write"><div class="box"><b>二人の共通点</b>'+(solution?'<p>'+esc(l.common)+'</p>':lines(2))+'</div><div class="box"><b>二人の違い</b>'+(solution?'<p>'+esc(l.difference)+'</p>':lines(2))+'</div></div>';
+}
+function claimBox(l,solution=false){
+ const c=l.claim;if(!c)return '';
+ return '<div class="claim-box"><b>資料から判断しよう</b><p>'+esc(c.text)+'</p>'+(solution?'<p><strong>'+(c.supported?'資料からいえる':'この資料だけではいえない')+'</strong>：'+esc(c.why)+'</p>':'<div class="claim-options"><span>□ 資料からいえる</span><span>□ この資料だけではいえない</span></div><div class="claim-line">根拠：</div>')+'</div>';
+}
+function student(l){return '<section class="sheet student" data-lesson="'+esc(l.id)+'" data-mode="student">'+top(l,'児童用ワーク',2)+'<p class="name">日付＿＿＿＿＿＿　名前＿＿＿＿＿＿＿＿＿＿</p><h3>1　問いを考えよう</h3><p>'+esc(l.opening)+'</p>'+cards(l)+'<h3>2　出来事を比べよう</h3>'+timeline(l)+(l.relation?'<div class="box relation"><b>'+esc(l.relationLabel)+'</b><p>'+esc(l.relation.story)+'</p></div>':'<p class="small">'+esc(l.relationLabel)+'。年の前後だけでは因果関係を決められません。</p>')+'<h3>3　資料の言葉を根拠に整理しよう</h3>'+evidenceMatrix(l)+claimBox(l)+'<h3>4　自分の学びにつなげよう</h3><p>'+esc(l.transfer)+'</p>'+lines(2)+'<p class="small">さらに知りたいこと：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p>'+footer(l)+'</section>';}
+function answer(l){return '<section class="sheet answer" data-lesson="'+esc(l.id)+'" data-mode="answer">'+top(l,'解説・指導用',3)+'<p class="small">記入例は一つの考え方です。根拠が合う別の説明も認めます。</p><h3>資料の整理・比較の記入例</h3>'+evidenceMatrix(l,true)+timeline(l)+claimBox(l,true)+'<div class="box relation"><b>関係の確認・つまずき</b><p>'+esc(l.misconception)+'</p></div><h3>応用の記入例</h3><p>'+esc(l.example)+'</p><h3>参考資料（既存の照合記録）</h3><div class="two refs-grid">'+l.people.map(p=>'<div><b>'+esc(p.name)+'</b>'+linkList(p.sources)+'</div>').join('')+'</div>'+(l.relation?'<div><b>人物の関係を確認する資料</b>'+linkList(sources(l.relation.sources))+'</div>':'')+'<p class="small">今回の教材制作では外部資料のリンクや本文を再照合していません。人物全体の監修や学習効果を保証するものではありません。</p>'+footer(l)+'</section>';}
 function render(l,mode){return (mode==='all'?['teacher','student','answer']:[mode]).map(m=>({teacher,student,answer}[m]?.(l)||'')).join('');}
-const api={LESSONS,steps,usableLessons,render,timeline,teacher,student,answer};
+const api={LESSONS,steps,usableLessons,render,timeline,teacher,student,answer,evidenceMatrix,claimBox};
 if(typeof module==='object'&&module.exports){module.exports=api;return;}
 if(!root.document)return;
 const doc=root.document,lessons=usableLessons(LESSONS,root.IJIN_EVIDENCE||{});

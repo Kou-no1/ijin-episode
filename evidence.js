@@ -407,5 +407,105 @@ window.IJIN_EVIDENCE = {
       "J69-02"
     ],
     "reviewedAt": "2026-12-11"
+  },
+  "050": {
+    "title": "作品と絵手本から学ぶ",
+    "summary": "北斎の『冨嶽三十六景』の代表作は70代の仕事。『北斎漫画』初編は1814年刊。",
+    "question": "北斎の絵手本や版画は、学びを広げるためにどう役立った？",
+    "answer": "離れた人も絵を学べる。版画では絵師・彫師・摺師の仕事を通じて作品が広がった。",
+    "sources": [
+      {
+        "name": "すみだ北斎美術館：北斎の生涯",
+        "url": "https://hokusai-museum.jp/modules/Page/pages/view/402"
+      },
+      {
+        "name": "すみだ北斎美術館：浮世絵と北斎・作品の見方",
+        "url": "https://hokusai-museum.jp/modules/Exhibition/exhibitions/view/4329"
+      },
+      {
+        "name": "すみだ北斎美術館：グレートウェーブ・インパクト",
+        "url": "https://hokusai-museum.jp/modules/Exhibition/exhibitions/view/3731?lang=ja"
+      }
+    ],
+    "reviewed": [
+      "050-01",
+      "050-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "051": {
+    "title": "風景版画を比較する",
+    "summary": "保永堂版『東海道五十三次』は53宿に両端の地を加えた55枚。広重の版画をゴッホが油絵にした。",
+    "question": "同じ題材の版画と油絵を見比べると何を考えられる？",
+    "answer": "構図・色・画材などの共通点と違いを調べられる。作品が時代を越えて伝わったことも分かる。",
+    "sources": [
+      {
+        "name": "MOA美術館：冨嶽三十六景と東海道五十三次",
+        "url": "https://www.moaart.or.jp/event/tennrannkai-2021-hokusai/"
+      },
+      {
+        "name": "ゴッホ美術館：歌川広重とゴッホの作品比較",
+        "url": "https://www.vangoghmuseum.nl/ja/japanese-prints/person/33202/utagawa-hiroshige"
+      }
+    ],
+    "reviewed": [
+      "051-01",
+      "051-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "053": {
+    "title": "物語と日記、絵巻を区別する",
+    "summary": "『源氏物語』は54巻の長編物語。『紫式部日記絵巻』は日記をもとに後の鎌倉時代に作られた。",
+    "question": "日記と絵巻は同じ時代に作られたのかな？",
+    "answer": "日記は平安時代の記録。絵巻は後の時代の表現なので、制作時期と資料の性質を区別する。",
+    "sources": [
+      {
+        "name": "国文学研究資料館：源氏物語",
+        "url": "https://school.nijl.ac.jp/etenji/bungakushi/contents/detail/detail02-02_010.html"
+      },
+      {
+        "name": "五島美術館：紫式部日記絵巻",
+        "url": "https://www.gotoh-museum.or.jp/collection/shikibu/"
+      },
+      {
+        "name": "宮城県図書館・国立国会図書館レファレンス協同データベース：紫式部と清少納言の面会",
+        "url": "https://crd.ndl.go.jp/reference/entry/reference/show?id=1000346756&page=ref_view"
+      }
+    ],
+    "reviewed": [
+      "053-01",
+      "053-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "054": {
+    "title": "随筆と記録から学ぶ",
+    "summary": "『枕草子』は定子に仕えた生活や身近なものへの考えを記した作品。二人の出仕時期はずれていたとする研究がある。",
+    "question": "二人の作者を比べるとき、どんなことに気をつける？",
+    "answer": "仕えた人・時期・作品の内容を比較する。批評があるだけでは直接会った証拠にはならない。",
+    "sources": [
+      {
+        "name": "国文学研究資料館：枕草子",
+        "url": "https://school.nijl.ac.jp/etenji/bungakushi/contents/detail/detail02-02_008.html"
+      },
+      {
+        "name": "三省堂：『枕草子』の3種の章段（赤間恵都子）",
+        "url": "https://dictionary.sanseido-publ.co.jp/column/makura05"
+      },
+      {
+        "name": "九州大学附属図書館：枕草子の諸本",
+        "url": "https://guides.lib.kyushu-u.ac.jp/c.php?g=774839&p=5560044"
+      },
+      {
+        "name": "宮城県図書館・国立国会図書館レファレンス協同データベース：紫式部と清少納言の面会",
+        "url": "https://crd.ndl.go.jp/reference/entry/reference/show?id=1000346756&page=ref_view"
+      }
+    ],
+    "reviewed": [
+      "054-01",
+      "054-02"
+    ],
+    "reviewedAt": "2026-12-11"
   }
 };

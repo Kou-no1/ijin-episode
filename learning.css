@@ -281,3 +281,20 @@
 .ijin-course-chevron{margin-left:auto;font-size:26px;line-height:1;font-weight:700;color:#43536b}
 @media(max-width:450px){.ijin-learning .ijin-course-tile{grid-template-columns:54px minmax(0,1fr);gap:10px;padding:10px!important;min-height:112px}.ijin-course-sign{font-size:29px;min-height:54px}.ijin-course-tile-main>strong{font-size:18px}}
 @media(max-width:340px){.ijin-learning .ijin-course-tile{grid-template-columns:44px minmax(0,1fr);gap:8px}.ijin-course-sign{font-size:25px;min-height:44px}.ijin-course-tile .ijin-course-count{font-size:12px}.ijin-course-mark{width:19px;height:19px}}
+
+
+/* Individual course members are not split on the punctuation in their names. */
+.ijin-course-names{display:flex;flex-wrap:wrap;gap:2px 6px}.ijin-course-names>span{max-width:100%;overflow-wrap:anywhere}.ijin-course-names>span+span:before{content:"・";margin-right:2px;color:#766951}
+/* Person explorer: real destinations, large targets, no unapproved illustrations. */
+.ijin-detail-explore{margin:16px 0 20px;padding:14px;border:1px solid #b6a27d;border-radius:14px;background:#faf5e9;color:#24344d}
+.ijin-detail-explore h3{margin:0 0 6px;font-size:20px}.ijin-detail-read-status{margin:0 0 10px;font-size:14px;color:#45556b}
+.ijin-detail-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ijin-detail-tile{font:inherit;display:grid;grid-template-columns:44px minmax(0,1fr) 12px;gap:8px;align-items:center;text-align:left;padding:10px;min-width:0;min-height:72px;border:1px solid #b6a27d;background:#fffdf8;color:#24344d;border-radius:10px;cursor:pointer}
+.ijin-detail-sign{display:grid;place-items:center;aspect-ratio:1/1;font-size:24px;background:#eee6d4;border-radius:10px;line-height:1}
+.ijin-detail-tile strong,.ijin-detail-tile small{display:block;overflow-wrap:anywhere;line-height:1.4}.ijin-detail-tile strong{font-size:16px}.ijin-detail-tile small{font-size:12px;color:#45556b;margin-top:3px}.ijin-detail-chevron{font-size:22px;color:#45556b}
+.ijin-detail-tile:focus-visible{outline:3px solid #946400;outline-offset:2px}
+.ijin-detail-toc-item{text-align:left!important;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;overflow-wrap:anywhere}.ijin-detail-toc-item strong{font-size:16px;line-height:1.45}
+.ijin-detail-toc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12px;color:#45556b}.ijin-detail-toc-meta>span{padding:3px 7px;border:1px solid #b6a27d;border-radius:5px}.ijin-detail-toc-item[data-read-state=done] .ijin-detail-toc-meta>span{background:#285d4c;color:white;border-color:#285d4c}
+.ijin-detail-events{display:grid;gap:10px;margin-top:10px}.ijin-detail-event{display:grid;gap:7px;padding:11px;border:1px solid #cdbd9e;background:#fffdf8;border-radius:10px;color:#24344d;min-width:0;overflow-wrap:anywhere}.ijin-detail-date{font-size:17px;font-weight:bold;color:#70521e}.ijin-detail-event>strong{font-size:16px;line-height:1.55}.ijin-detail-event>small{font-size:13px}.ijin-detail-event details summary{min-height:44px}.ijin-detail-event a{overflow-wrap:anywhere}
+@media(max-width:540px){.ijin-detail-tiles{grid-template-columns:1fr}.ijin-detail-explore{padding:10px}.ijin-detail-tile{min-height:64px}}
+@media print{.ijin-detail-explore{display:none!important}.ijin-detail-event>button{display:none!important}}

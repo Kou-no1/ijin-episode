@@ -68,7 +68,7 @@ test('visual theme cards show only course members, actual answer progress and ac
  assert.equal((overview.match(/class="ijin-course-card ijin-course-tile"/g)||[]).length,5);
  assert.equal((overview.match(/data-case-state="done"/g)||[]).length,1);
  assert.equal((overview.match(/data-case-state="pending"/g)||[]).length,16);
- for(const c of m){const card=overview.split('data-relation-course="'+c.id+'"')[1].split('</button>')[0];assert(card.includes(c.title));assert(card.includes(c.prompt));assert(card.includes('class="ijin-course-sign" aria-hidden="true"'));assert(!card.includes(c.description));const names=card.match(/class="ijin-course-names">([^<]*)</)[1].split('・');assert(names.length<=3);for(const n of names)assert(c.ids.some(id=>people.get(id).name===n));}
- assert(overview.includes('北里柴三郎・志賀潔・野口英世'));
+ for(const c of m){const card=overview.split('data-relation-course="'+c.id+'"')[1].split('</button>')[0];assert(card.includes(c.title));assert(card.includes(c.prompt));assert(card.includes('class="ijin-course-sign" aria-hidden="true"'));assert(!card.includes(c.description));const members=[...card.matchAll(/data-course-member="([^"]+)">([^<]*)<\/span>/g)];assert(members.length<=3&&members.length>0);for(const [,id,name] of members){assert(c.ids.includes(id));assert.equal(name,esc(people.get(id).name));}}
+ for(const id of ['002','003','001'])assert(overview.includes('data-course-member="'+id+'"'));
  assert(source.includes('class="ijin-course-entry" data-action="relation-courses"'));
 });

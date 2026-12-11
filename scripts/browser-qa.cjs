@@ -200,6 +200,38 @@ async function main(){
   await page.reload({waitUntil:'load'});
   await rootAction('relation-courses').click();
   check(await rec.locator('[data-case-state="done"]').count()===0,'course progress remains page-only after reload');
+  // Person explorer uses real cards and actual destinations, with the existing read record.
+  await page.locator('#grid .person-card[data-id="032"]').click();
+  const detail=page.locator('#detail'),tiles=detail.locator('.ijin-detail-explore'),jump=id=>tiles.locator('[data-detail-jump="'+id+'"]');
+  check(await tiles.count()===1,'person explorer appears once');
+  for(const id of ['read','timeline','scene','source','note'])check(await jump(id).count()===1,'Ino explorer has '+id);
+  for(const w of [320,390,768,1440]){
+   await page.setViewportSize({width:w,height:900});await tiles.scrollIntoViewIfNeeded();await noOverflow(page,'person explorer '+w+'px');
+   check((await tiles.locator('button').evaluateAll(nodes=>nodes.map(x=>x.getBoundingClientRect().height))).every(x=>x>=48),'person explorer touch targets '+w+'px');
+   await shot(page,'person-explorer-'+w);
+  }
+  await page.setViewportSize({width:390,height:844});await jump('timeline').click();
+  check(await detail.locator('.ijin-detail-timeline .ijin-detail-event').count()===3,'Ino three actual sourced timeline events');
+  check(await page.evaluate(()=>document.activeElement.textContent==='発見・出来事の年表'),'timeline heading receives focus');
+  await detail.locator('[data-detail-event-episode="032-01"]').first().click();
+  check(await page.evaluate(()=>document.activeElement.nextElementSibling?.dataset.episodeId==='032-01'),'timeline jumps to exact episode');
+  await jump('scene').click();
+  check(await detail.locator('.ijin-detail-scenes a[href="scene-worksheets.html?scene=032-02"]').count()===1,'scene worksheet link targets actual topic');
+  await jump('read').click();
+  const toc=detail.locator('[data-detail-toc="032-02"]');
+  check(await toc.getAttribute('data-read-state')==='pending','second Ino story initially unread');
+  await toc.click();check(await page.evaluate(()=>document.activeElement.nextElementSibling?.dataset.episodeId==='032-02'),'contents jumps to second episode');
+  const readButton=detail.locator('[data-episode-id="032-02"] + .ijin-source-status + .ijin-episode-actions button').last();
+  await readButton.click();check(await toc.getAttribute('data-read-state')==='done','read state updates without rebuilding detail');
+  check((await tiles.locator('[role="status"]').textContent()).includes('2 / 3'),'explorer count updates live');
+  await readButton.click();check(await toc.getAttribute('data-read-state')==='pending','undo read updates contents');
+  await jump('note').click();check(await detail.locator('.ijin-inquiry textarea').first().inputValue()==='既存メモ','existing note survives explorer');
+  await page.locator('#close-detail-btn').click();
+  await page.locator('#grid .person-card[data-id="004"]').click();
+  check(await detail.locator('.ijin-detail-explore [data-detail-jump="read"]').count()===1,'ordinary person keeps reading entry');
+  check(await detail.locator('.ijin-detail-explore [data-detail-jump="scene"]').count()===0,'no scene entry for unregistered person');
+  await page.locator('#close-detail-btn').click();
+
 
   check(errors.length===0,'no uncaught page errors '+errors.join('; '));
   console.log('TOTAL CHECKS: '+checks);

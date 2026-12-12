@@ -130,7 +130,7 @@ class PrivateReviewTests(unittest.TestCase):
             self.assertEqual((self.output / 'private-originals' / ident / 'original.png').read_bytes(),
                              self.zip_files[self.archive.stem + '/originals/' + ident + '-draft-v01.png'])
         self.assertEqual(json.loads((self.output / 'assets/scenes/W07-02/meta.json').read_text())['status'], 'review_pending')
-        for page in (*review.PAGES, 'START.html'):
+        for page in (*review.PAGES, 'START.html', 'REVIEW_NOTES.html'):
             text = (self.output / page).read_text()
             self.assertIn(review.NOTICE, text)
             self.assertIn('private-review-bootstrap.js', text)
@@ -142,6 +142,17 @@ class PrivateReviewTests(unittest.TestCase):
                 self.assertNotIn('ijin-episode-learning-v1', path.read_text())
         self.assertFalse((self.output / 'scripts').exists())
         self.assertFalse((self.output / '.git').exists())
+        self.assertEqual(report['visualReviewNotes']['entryCount'], 4)
+        self.assertEqual(report['visualReviewNotes']['approval'], 'not_performed')
+        from re import search
+        notes = (self.output / 'REVIEW_NOTES.html').read_text()
+        contract = json.loads(search(r'<script type="application/json" id="review-contract">(.*?)</script>', notes).group(1))
+        self.assertEqual(contract['buildId'], report['visualReviewNotes']['buildId'])
+        self.assertEqual({e['key'] for e in contract['entries']}, {'portrait:032', 'portrait:W07', 'portrait:W14', 'scene:W07-02'})
+        self.assertEqual(notes.count('data-review-key='), 4)
+        self.assertEqual(notes.count('data-check='), 20)
+        self.assertIn('確認メモあり', notes)
+        self.assertIn('REVIEW_NOTES.html', (self.output / 'START.html').read_text())
 
     def test_runtime_draft_resolution_never_reads_native_storage_or_approves(self):
         self.build()

@@ -407,6 +407,150 @@ def mark_page(text):
     return re.sub(r'(<body(?:\s[^>]*)?>)', lambda m: m[1] + BANNER, text, count=1, flags=re.I)
 
 
+
+REVIEW_NOTES_JS = r'''(function(){
+'use strict';
+const contract=JSON.parse(document.getElementById('review-contract').textContent);
+const fields=['appearance','historical_context','composition_and_crop','source_and_rights','educational_label'];
+const states=['not_reviewed','checked','needs_revision','blocked'];
+const expected=new Map(contract.entries.map(e=>[e.key,e]));
+const rows=new Map([...document.querySelectorAll('[data-review-key]')].map(e=>[e.dataset.reviewKey,e]));
+const message=document.getElementById('review-message'),summary=document.getElementById('review-summary');
+const filter=document.getElementById('review-filter'),kind=document.getElementById('review-kind'),reviewer=document.getElementById('reviewer');
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const object=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
+function exact(o,keys){return object(o)&&Object.keys(o).length===keys.length&&keys.every(k=>own(o,k));}
+function values(key){const row=rows.get(key);return Object.fromEntries(fields.map(f=>[f,row.querySelector('[data-check="'+f+'"]').value]));}
+function classify(checks){
+ const all=Object.values(checks);
+ if(all.includes('needs_revision')||all.includes('blocked'))return 'attention';
+ return all.every(x=>x==='checked')?'checked':'pending';
+}
+function refresh(){
+ let counts={pending:0,attention:0,checked:0};
+ for(const [key,row] of rows){
+  const state=classify(values(key));counts[state]++;row.dataset.reviewState=state;
+  row.querySelector('[data-row-status]').textContent={pending:'確認途中・未確認',attention:'修正・追加確認あり',checked:'5項目の確認メモあり（未承認）'}[state];
+  row.hidden=(filter.value!=='all'&&filter.value!==state)||(kind.value!=='all'&&kind.value!==expected.get(key).kind);
+ }
+ summary.textContent=expected.size+'件 ／ 確認途中・未確認 '+counts.pending+'件 ／ 修正・追加確認 '+counts.attention+'件 ／ 5項目確認メモあり '+counts.checked+'件';
+}
+function snapshot(){
+ return {schemaVersion:1,documentKind:'ijin-private-visual-review-notes',buildId:contract.buildId,approval:'not_performed',reviewer:reviewer.value,entries:contract.entries.map(e=>({key:e.key,fingerprint:e.fingerprint,checks:values(e.key),notes:rows.get(e.key).querySelector('[data-review-notes]').value}))};
+}
+function validate(o){
+ if(!exact(o,['schemaVersion','documentKind','buildId','approval','reviewer','entries'])||o.schemaVersion!==1||o.documentKind!=='ijin-private-visual-review-notes'||o.buildId!==contract.buildId||o.approval!=='not_performed'||typeof o.reviewer!=='string'||o.reviewer.length>80||!Array.isArray(o.entries)||o.entries.length!==expected.size)throw Error('このレビュー画面と一致する確認メモではありません。');
+ const seen=new Set();
+ for(const e of o.entries){
+  if(!exact(e,['key','fingerprint','checks','notes'])||typeof e.key!=='string'||!expected.has(e.key)||seen.has(e.key)||e.fingerprint!==expected.get(e.key).fingerprint||!exact(e.checks,fields)||!fields.every(f=>states.includes(e.checks[f]))||typeof e.notes!=='string'||e.notes.length>2000)throw Error('画像の版、項目または入力内容が一致しません。');
+  seen.add(e.key);
+ }
+ return o;
+}
+for(const row of rows.values())row.addEventListener('change',refresh);
+filter.addEventListener('change',refresh);kind.addEventListener('change',refresh);
+document.getElementById('review-export').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify(snapshot(),null,2)+'\n'],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='ijin-visual-review-notes-'+contract.buildId.slice(0,12)+'.json';document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ message.textContent='確認メモを書き出しました。ファイルを自分の端末に保存してください。公開承認にはなりません。';
+});
+document.getElementById('review-import').addEventListener('change',async event=>{
+ const f=event.target.files?.[0];event.target.value='';if(!f)return;
+ try{
+  if(f.size>1024*1024)throw Error('ファイルが大きすぎます。');
+  const candidate=validate(JSON.parse(await f.text()));
+  if(!window.confirm('現在の画面の確認メモを、このファイルの内容で置き換えますか？')){message.textContent='読み込みを取り消しました。';return;}
+  reviewer.value=candidate.reviewer;
+  for(const e of candidate.entries){const row=rows.get(e.key);for(const k of fields)row.querySelector('[data-check="'+k+'"]').value=e.checks[k];row.querySelector('[data-review-notes]').value=e.notes;}
+  refresh();message.textContent='同じ版の確認メモを読み込みました。公開承認は行っていません。';
+ }catch(error){message.textContent='読み込めません：'+String(error.message||error)+' 現在の確認メモは維持しました。';}
+});
+refresh();
+})();
+'''
+REVIEW_NOTES_CSS = '''
+.review-wrap{max-width:1100px;margin:auto;padding:20px 16px 40px;color:#24344d;font:16px/1.65 system-ui,sans-serif}.review-wrap *{box-sizing:border-box}.review-wrap h1{font-size:clamp(25px,5vw,36px);line-height:1.3}.review-wrap h2{font-size:20px;line-height:1.4}.review-wrap a{color:#244974;overflow-wrap:anywhere}.review-tools,.review-card{background:#fffdf8;border:1px solid #cdbd9e;border-radius:12px;padding:14px;margin:12px 0;min-width:0}.review-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.review-tools p{grid-column:1/-1;margin:0}.review-wrap label{display:block;font-weight:700;min-width:0}.review-wrap select,.review-wrap input,.review-wrap textarea,.review-wrap button{display:block;width:100%;min-height:48px;font:inherit;padding:8px;border:1px solid #9a8353;border-radius:7px;background:white;color:#24344d;min-width:0;max-width:100%}.review-wrap button{background:#24344d;color:white;font-weight:700;cursor:pointer}.review-wrap input[type=file]{font-size:14px}.review-wrap :focus-visible{outline:3px solid #815900;outline-offset:2px}.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.review-card{margin:0}.review-card h2{margin:3px 0}.review-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.review-media figure{margin:0;min-width:0}.review-media img{width:100%;height:180px;object-fit:contain;display:block;background:#eee8de;border-radius:7px}.review-media figcaption{font-size:13px}.review-status{font-size:14px;font-weight:700}.review-checks{display:grid;gap:10px;margin:12px 0}.review-checks select{margin-top:4px}.review-card textarea{margin-top:4px;min-height:90px}.review-links{display:flex;gap:6px 12px;flex-wrap:wrap;margin:8px 0}.review-links a{display:inline-flex;align-items:center;min-height:48px}.review-card[hidden]{display:none!important}.review-card[data-review-state=attention]{border:2px solid #a45a35}.review-card[data-review-state=checked]{border:2px solid #4d6b59}.review-wrap small{overflow-wrap:anywhere}.review-wrap details summary{min-height:48px;padding:10px 0;cursor:pointer}.review-note{font-size:14px;color:#526173}.review-notice{padding:12px;border:1px solid #96702b;border-radius:8px;background:#fff5dd}.review-wrap #review-message{min-height:2em;font-weight:700}@media(max-width:700px){.review-grid,.review-tools{grid-template-columns:1fr}.review-wrap{padding:12px}.review-media img{height:150px}}@media print{.review-tools,.review-links{display:none!important}.review-grid{display:block}.review-card{break-inside:avoid;margin:8px 0}.review-wrap{padding:0}.review-card[hidden]{display:none!important}}
+'''
+
+
+def review_notes_page(pilot, scenes, originals, people, source_hashes):
+    """Create only a manual-notes interface; none of the values is an approval."""
+    def e(value):
+        return escape(str(value), quote=True)
+
+    def link(url, label, external=False):
+        attrs = ' target="_blank" rel="noopener noreferrer"' if external else ''
+        return '<a href="' + e(url) + '"' + attrs + '>' + e(label) + '</a>'
+
+    def figure(asset, label):
+        return ('<figure><a href="' + e(asset['path']) + '"><img loading="lazy" decoding="async" src="' +
+                e(asset['path']) + '" alt="' + e(label) + '" width="' + str(asset['width']) + '" height="' +
+                str(asset['height']) + '"></a><figcaption>' + e(label) + '｜' +
+                str(asset['width']) + '×' + str(asset['height']) + 'px</figcaption></figure>')
+
+    def canonical(value):
+        return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+
+    entries, cards = [], []
+    labels = {'historical_photo': '史料写真を参考', 'modern_photo': '現代の写真を参考',
+              'portrait_after_death': '死後像を参考', 'uncertain_likeness': '容貌不詳・想像図'}
+    fields = [('appearance', '容貌・人物・物品の確認'), ('historical_context', '年代・衣装・背景の確認'),
+              ('composition_and_crop', '構図・切り出し・一覧や実画面の確認'),
+              ('source_and_rights', '参照資料・利用条件・商用・再配布の確認'),
+              ('educational_label', '史料と再構成画を区別する表示の確認')]
+    statuses = [('not_reviewed', '未確認'), ('checked', '確認メモあり'), ('needs_revision', '修正が必要'), ('blocked', '追加資料・判断が必要')]
+    options = ''.join('<option value="' + v + '">' + e(t) + '</option>' for v, t in statuses)
+    items = [('portrait', ident, row) for ident, row in {**pilot, **originals}.items()] + [
+        ('scene', ident, row) for ident, row in scenes.items()]
+    for kind, ident, row in items:
+        key = kind + ':' + ident
+        entries.append({'key': key, 'kind': kind, 'fingerprint': digest(canonical(row))})
+        if kind == 'portrait':
+            name = row['name']
+            description = labels[row['likeness']] + ('／原本のみ・派生なし' if row.get('originalOnly') else '／原本＋3派生')
+            media = figure(row['original'], '原本')
+            if row.get('derivatives'):
+                media += ''.join(figure(row['derivatives'][v], t) for v, t in [('main', '詳細'), ('thumb', '一覧'), ('card', '比較')])
+            links = link('index.html?person=' + ident, '図鑑の人物詳細')
+        else:
+            name = people[row['personId']]['name'] + '｜' + row['title']
+            description = '歴史的場面の再構成画・史料写真ではない'
+            media = figure(row['main'], '場面全体') + ''.join(figure(p['asset'], p['title']) for p in row['points'])
+            links = link('index.html?person=' + row['personId'] + '&scene=' + ident, '実画面で観察') + link('scene-worksheets.html?scene=' + ident + '&mode=both', '観察ワーク')
+        sources = ''.join('<li>' + link(r['url'], r['name'], True) + '</li>' for r in row['references'])
+        controls = ''.join('<label>' + e(t) + '<select data-check="' + f + '">' + options + '</select></label>' for f, t in fields)
+        cards.append('<article class="review-card" data-review-key="' + e(key) + '"><small>' + e(ident) +
+                     '｜未承認</small><h2>' + e(name) + '</h2><p class="review-note">' + e(description) +
+                     '</p><p class="review-status" data-row-status></p><div class="review-links">' + links +
+                     link(row['original']['path'], '原本を開く') + '</div><div class="review-media">' + media +
+                     '</div><details><summary>参考資料と原本情報</summary><ul>' + sources +
+                     '</ul><p class="review-note">資料リンクは使用許諾の証明ではありません。</p><small>原本SHA-256：' +
+                     e(row['original']['sha256']) + '</small></details><details class="review-check-detail"><summary>5項目を確認する</summary><div class="review-checks">' +
+                     controls + '</div><label>確認した事実・修正点・資料名・利用条件のメモ<textarea data-review-notes maxlength="2000" rows="4"></textarea></label></details></article>')
+    build_id = digest(canonical({'entries': entries, 'runtime': source_hashes}))
+    contract = {'buildId': build_id, 'entries': entries}
+    raw = json.dumps(contract, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
+    html = ('<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>偉人図鑑｜画像確認メモ</title><link rel="stylesheet" href="private-review-notes.css"></head><body><main class="review-wrap">'
+            '<a href="START.html">← 確認の入口</a><h1>画像確認メモ</h1><p class="review-notice">私用の未承認画像を確認する画面です。'
+            '「確認メモあり」は承認ではありません。実際に画像・参考資料・利用条件を確認してから記録してください。'
+            'このページは候補画像の確認専用です。従来表示を選んでも候補画像を確認できます。</p>'
+            '<p>保存先は自分で書き出すJSONファイルだけです。ページ移動・再読込で入力は消えます。'
+            '同じ版のメモだけを読み戻せます。別版・別画像のメモや承認データは受け付けません。</p>'
+            '<section class="review-tools" aria-label="確認メモの操作"><p id="review-summary" role="status"></p>'
+            '<label>確認する種類<select id="review-kind"><option value="all">すべて</option><option value="portrait">肖像画</option><option value="scene">場面画</option></select></label>'
+            '<label>確認状況<select id="review-filter"><option value="all">すべて</option><option value="pending">確認途中・未確認</option><option value="attention">修正・追加確認</option><option value="checked">5項目確認メモあり</option></select></label>'
+            '<label>確認者の識別名（任意）<input id="reviewer" maxlength="80" type="text" autocomplete="off"></label>'
+            '<label>確認メモを読み込む<input id="review-import" type="file" accept=".json,application/json"></label>'
+            '<button id="review-export" type="button">確認メモを書き出す（JSON）</button><p id="review-message" role="status"></p></section>'
+            '<div class="review-grid">' + ''.join(cards) + '</div><p class="review-note">確認対象の版：' + e(build_id) +
+            '。公開用manifest・画像・既存学習記録は変更しません。</p></main><script type="application/json" id="review-contract">' +
+            raw + '</script><script src="private-review-notes.js"></script></body></html>')
+    return html, contract
+
+
 def start_page(pilot, scenes, originals, people):
     def link(url, label):
         return '<a href="' + escape(url, quote=True) + '">' + escape(label) + '</a>'
@@ -433,7 +577,7 @@ def start_page(pilot, scenes, originals, people):
             '<p>候補画像と従来表示を上部で切り替えられます。画面を開くたびに一時記録から始まり、'
             '既存の学習記録は読み書きしません。音声は未生成のままです。外部資料はリンクから別に確認してください。</p>'
             '<div class="actions">' + link('index.html', '図鑑一覧から確認') +
-            link('index.html?compare=032,064,W07', '3人を読み比べる') + link('teacher-hub.html', '先生・保護者の教材室') + '</div>'
+            link('index.html?compare=032,064,W07', '3人を読み比べる') + link('teacher-hub.html', '先生・保護者の教材室') + link('REVIEW_NOTES.html', '画像確認メモをつける') + '</div>'
             '<h2>確認すること</h2><p>一覧→人物詳細→比較・カード帳→場面の観察→紙教材を続けて使い、'
             '顔の切れ、人物の識別、資料と想像の表示、観察箇所と問いの一致を確かめます。'
             '画面幅・キーボード・画像失敗時も確認してください。</p>'
@@ -481,10 +625,14 @@ def build_review(source, destination, draft_zip=None, root=ROOT):
     runtime['private-review-bootstrap.js'] = BOOTSTRAP.replace('__DATA__', data).encode()
     runtime['private-review.css'] = CSS.encode()
     runtime['START.html'] = start_page(pilot, scenes, originals, people).encode()
-    for name in (*PAGES, 'START.html'):
+    notes_page, notes_contract = review_notes_page(pilot, scenes, originals, people, source_hashes)
+    runtime['REVIEW_NOTES.html'] = notes_page.encode()
+    runtime['private-review-notes.js'] = REVIEW_NOTES_JS.encode()
+    runtime['private-review-notes.css'] = REVIEW_NOTES_CSS.encode()
+    for name in (*PAGES, 'START.html', 'REVIEW_NOTES.html'):
         runtime[name] = mark_page(runtime[name].decode()).encode()
     files = {**runtime, **image_files, **scene_files, **original_files}
-    for name in (*PAGES, 'START.html'):
+    for name in (*PAGES, 'START.html', 'REVIEW_NOTES.html'):
         links = Links()
         links.feed(files[name].decode())
         for ref in links.refs:
@@ -497,12 +645,14 @@ def build_review(source, destination, draft_zip=None, root=ROOT):
               'serviceWorker': False, 'portraitCount': len(pilot), 'originalOnlyPortraitCount': len(originals),
               'sceneCount': len(scenes), 'imageCount': sum(n.endswith(('.png', '.webp')) for n in files),
               'sceneWorksheetDraftPreview': True, 'otherPrintPortraitIntegration': False,
+              'visualReviewNotes': {'buildId': notes_contract['buildId'], 'entryCount': len(notes_contract['entries']), 'approval': 'not_performed'},
               'sourceRuntimeSha256': source_hashes,
               'publicManifestSha256': {n: digest(files[n]) for n in MANIFESTS},
               'assets': {n: digest(raw) for n, raw in {**image_files, **scene_files, **original_files}.items()}}
     files['PRIVATE_REVIEW_BUILD.json'] = (json.dumps(report, ensure_ascii=False, indent=2) + '\n').encode()
     files['README.txt'] = ('私用・未承認画像の実画面レビュー\nSTART.html をブラウザーで開いてください。\n'
                            'HTTPで確認する場合は、このフォルダで python -m http.server 0 --bind 127.0.0.1 を実行し、表示されたポートの /START.html を開いてください。\n'
+                           'REVIEW_NOTES.html で各画像の確認メモを記録し、JSONを書き出せます。確認メモは承認ではありません。\n'
                            '公開・承認・学習記録の移行を行う成果物ではありません。永続保存を無効にし、ページごとに一時記録を使用します。\n'
                            '元の公開manifestはバイト単位で維持し、draft台帳は別に保持します。原本・派生画像は加工していません。\n'
                            'プレビューで許可する変更箇所は生成器の固定anchorで管理します。元コードが変われば生成が停止する場合があります。\n').encode()

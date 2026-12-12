@@ -23,6 +23,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scripts/test-visual-recovery.py
       - run: python3 check.py index.html
       - run: node scripts/generate-print-card-catalog.cjs --check
       - run: node --test *.test.cjs

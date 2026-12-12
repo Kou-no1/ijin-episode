@@ -10,6 +10,7 @@ import importlib.util
 from html import escape
 import json
 import os
+import re
 import shutil
 import tempfile
 from pathlib import Path
@@ -18,11 +19,47 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PLAN = ROOT / 'assets' / 'portraits' / 'production-plan.json'
 
-def load_checker():
-    spec = importlib.util.spec_from_file_location('portrait_batch_checker', Path(__file__).with_name('check-portrait-batch.py'))
+def load_module(name, filename):
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(filename))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.check_batch
+    return module
+
+
+def load_checker():
+    return load_module('portrait_batch_checker', 'check-portrait-batch.py').check_batch
+
+
+def check_versioned_pack(archive, plan, root):
+    """Use the versioned importer's fixed plan, without installing any assets."""
+    importer = load_module('portrait_pack_importer', 'import-portrait-pack.py')
+    importer.ROOT = Path(root).resolve()
+    fixed = importer.load_plan(archive)
+    files = importer.verify(archive, fixed)
+    entries = plan['entries']
+    ids = [entry['personId'] for entry in entries]
+    require(ids and len(ids) == len(set(ids)), 'Invalid production plan IDs')
+    require(set(files) == set(ids), 'Verified ID set differs from production plan')
+    checker = load_module('portrait_batch_images', 'check-portrait-batch.py')
+    result = []
+    for entry in entries:
+        ident = entry['personId']
+        content = files[ident]
+        meta = json.loads(content['meta.json'])
+        # Keep the original batch's provenance and image checks in addition to
+        # the fixed pack manifest, hashes and paths checked by the importer.
+        require(meta.get('assetId') == entry['assetId'], 'Wrong asset identity: ' + ident)
+        require(meta.get('likeness') == entry['likeness'], 'Likeness type mismatch: ' + ident)
+        require(any(ref.get('url') == entry['reference']['url'] for ref in (meta.get('references') or [])), 'Missing planned reference: ' + ident)
+        original = content['original.png']
+        original_size = checker.read_image(original, 'PNG')
+        require(min(original_size) >= 480, 'Original too small: ' + ident)
+        require(checker.sha(original) == entry.get('draftOriginalSha256'), 'Original SHA-256 mismatch: ' + ident)
+        for variant, size in checker.VARIANTS.items():
+            actual = checker.read_image(content['portrait-' + variant + '.webp'], 'WEBP', size)
+            require(actual[0] <= original_size[0] and actual[1] <= original_size[1], 'Upscaled derivative: ' + ident)
+        result.append({'personId': ident, 'original': list(original_size), 'verifiedImages': 1 + len(checker.VARIANTS), 'status': 'review_pending'})
+    return result
 
 def require(condition, message):
     if not condition:
@@ -96,13 +133,18 @@ def stage_batch(archive, destination, plan, root=ROOT, checker=None):
     archive = Path(archive).expanduser().resolve(strict=True)
     require(archive.is_file(), 'Input must be a ZIP file')
     require(archive.stat().st_size <= 512 * 1024 * 1024, 'Oversized ZIP file')
-    checker = checker or load_checker()
     # Work on one private snapshot so that bytes checked are the bytes extracted.
     with tempfile.TemporaryDirectory(prefix='.ijin-review-', dir=target.parent) as temp:
         workspace = Path(temp)
-        snapshot = workspace / 'snapshot.zip'
+        # A versioned pack's basename identifies its trusted repository plan.
+        snapshot = workspace / archive.name
         shutil.copyfile(archive, snapshot)
-        verified = checker(snapshot, plan)
+        if checker is not None:
+            verified = checker(snapshot, plan)
+        elif re.fullmatch(r'ijin_portrait_pack_v[0-9]{2,4}\.zip', archive.name):
+            verified = check_versioned_pack(snapshot, plan, root)
+        else:
+            verified = load_checker()(snapshot, plan)
         entries = plan['entries']
         lookup = {r['personId']: r for r in verified}
         require(len(lookup) == len(entries) and set(lookup) == {e['personId'] for e in entries}, 'Verified ID set differs from plan')
@@ -121,6 +163,7 @@ def stage_batch(archive, destination, plan, root=ROOT, checker=None):
                     shutil.copyfileobj(source, sink)
         report = {
             'schemaVersion': 1,
+            'sourceArchive': archive.name,
             'verifiedPeople': len(verified),
             'verifiedImages': sum(r['verifiedImages'] for r in verified),
             'approval': 'not_performed',

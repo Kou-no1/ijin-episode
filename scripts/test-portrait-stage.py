@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import copy
 from pathlib import Path
 import tempfile
 import unittest
@@ -72,6 +73,27 @@ class StageTests(unittest.TestCase):
 
     def run_stage(self, target=None):
         return stage.stage_batch(self.archive, target or self.target, self.plan, root=self.repo)
+
+    def versioned_fixture(self):
+        self.archive = self.base / 'ijin_portrait_pack_v12.zip'
+        self.contents.pop('PORTRAIT_BATCH_01_MANIFEST.json')
+        self.contents.pop('PORTRAIT_BATCH_01_README.md')
+        self.contents['README.md'] = b'versioned fixture'
+        fixed = {'version': 1, 'pack': 'portrait-pack-v12', 'packageName': self.archive.name, 'status': 'review_pending', 'entries': []}
+        for entry in self.plan['entries']:
+            base = 'assets/portraits/' + entry['personId'] + '/'
+            meta = json.loads(self.contents[base + 'meta.json'])
+            for asset in [meta['original'], *meta['derivatives'].values()]:
+                asset['bytes'] = len(self.contents[asset['path']])
+            self.contents[base + 'meta.json'] = json.dumps(meta).encode()
+            fixed['entries'].append({key: meta[key] for key in ('personId', 'name', 'generator', 'status', 'rightsStatus', 'original', 'derivatives')})
+        self.fixed_path = self.repo / 'assets/portraits/pack-v12.json'
+        self.fixed_path.parent.mkdir(parents=True)
+        self.fixed_path.write_text(json.dumps(fixed))
+        self.contents['PORTRAIT_PACK_MANIFEST.json'] = self.fixed_path.read_bytes()
+        self.manifest = self.fixed_path.with_name('manifest.js')
+        self.manifest.write_text('window.IJIN_PORTRAIT_ASSETS = {};\n')
+        return fixed
 
     def test_verified_snapshot_and_report(self):
         self.zip()
@@ -159,6 +181,89 @@ class StageTests(unittest.TestCase):
         contents[key] = json.dumps(meta).encode()
         self.zip(contents)
         with self.assertRaises(ValueError):
+            self.run_stage()
+        self.assertFalse(self.target.exists())
+
+    def test_versioned_pack_preserves_bytes_and_repository(self):
+        self.versioned_fixture()
+        before = {p.relative_to(self.repo): p.read_bytes() for p in self.repo.rglob('*') if p.is_file()}
+        self.zip()
+        report = self.run_stage()
+        self.assertEqual((report['verifiedPeople'], report['verifiedImages']), (2, 8))
+        self.assertEqual(report['sourceArchive'], 'ijin_portrait_pack_v12.zip')
+        self.assertEqual(report['approval'], 'not_performed')
+        self.assertTrue(all(row['checks']['publication'] == 'not_approved' and row['reviewer'] is None for row in report['entries']))
+        for name, data in self.contents.items():
+            self.assertEqual((self.target / name).read_bytes(), data)
+        after = {p.relative_to(self.repo): p.read_bytes() for p in self.repo.rglob('*') if p.is_file()}
+        self.assertEqual(before, after)
+        self.assertEqual(json.loads((self.target / 'REVIEW_CHECKLIST.json').read_text()), report)
+
+    def test_versioned_pack_requires_trusted_plan(self):
+        self.versioned_fixture()
+        self.fixed_path.unlink()
+        self.zip()
+        with self.assertRaisesRegex(ValueError, 'No trusted repository plan'):
+            self.run_stage()
+        self.assertFalse(self.target.exists())
+
+    def test_versioned_pack_rejects_manifest_rebaseline(self):
+        fixed = self.versioned_fixture()
+        changed = copy.deepcopy(fixed)
+        changed['entries'][0]['name'] = 'Changed embedded manifest'
+        self.contents['PORTRAIT_PACK_MANIFEST.json'] = json.dumps(changed).encode()
+        self.zip()
+        with self.assertRaisesRegex(ValueError, 'Pack manifest differs'):
+            self.run_stage()
+        self.assertFalse(self.target.exists())
+
+    def test_versioned_pack_rejects_modified_image(self):
+        self.versioned_fixture()
+        key = 'assets/portraits/032/portrait-card.webp'
+        self.contents[key] = self.contents[key][:-1] + bytes([self.contents[key][-1] ^ 1])
+        self.zip()
+        with self.assertRaisesRegex(ValueError, 'hash or size mismatch'):
+            self.run_stage()
+        self.assertFalse(self.target.exists())
+
+    def test_versioned_pack_rejects_preapproved_asset(self):
+        self.versioned_fixture()
+        key = 'assets/portraits/032/meta.json'
+        meta = json.loads(self.contents[key])
+        meta.update(status='approved', rightsStatus='approved')
+        self.contents[key] = json.dumps(meta).encode()
+        self.zip()
+        with self.assertRaisesRegex(ValueError, 'Metadata mismatch'):
+            self.run_stage()
+        self.assertFalse(self.target.exists())
+
+    def test_versioned_pack_keeps_production_provenance_checks(self):
+        self.versioned_fixture()
+        key = 'assets/portraits/032/meta.json'
+        original_meta = json.loads(self.contents[key])
+        for field, value in [('assetId', 'different'), ('likeness', 'modern_photo'), ('references', [])]:
+            with self.subTest(field=field):
+                meta = dict(original_meta)
+                meta[field] = value
+                self.contents[key] = json.dumps(meta).encode()
+                self.zip()
+                with self.assertRaises(ValueError):
+                    self.run_stage()
+                self.assertFalse(self.target.exists())
+
+    def test_versioned_pack_keeps_production_original_hash_check(self):
+        self.versioned_fixture()
+        self.plan['entries'][0]['draftOriginalSha256'] = '0' * 64
+        self.zip()
+        with self.assertRaisesRegex(ValueError, 'Original SHA-256 mismatch'):
+            self.run_stage()
+        self.assertFalse(self.target.exists())
+
+    def test_versioned_pack_keeps_exact_production_id_set(self):
+        self.versioned_fixture()
+        self.plan['entries'].pop()
+        self.zip()
+        with self.assertRaisesRegex(ValueError, 'Verified ID set differs'):
             self.run_stage()
         self.assertFalse(self.target.exists())
 

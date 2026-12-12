@@ -1225,5 +1225,78 @@ window.IJIN_EVIDENCE = {
       "031-02"
     ],
     "reviewedAt": "2026-12-12"
+  },
+  "029": {
+    "title": "著者名・出版年・翻訳を資料から確かめる",
+    "summary": "1858年の蘭学塾、1868年の慶應義塾命名、1872年の『学問のすゝめ』初編を区別。初編は小幡篤次郎との共著で、1880年に全17編が合本された。",
+    "question": "本の著者名や出版年、翻訳された文章を調べると、学問が広まった過程について何が分かるかな？",
+    "answer": "一人の著作として知られる本にも共同の著者がいたことや、外国の知識が翻訳・出版・教育を通じて伝わったことが分かる。",
+    "sources": [
+      {
+        "name": "慶應義塾：創立者 福澤諭吉（年譜）",
+        "url": "https://www.keio.ac.jp/ja/about/philosophy/fukuzawa/"
+      },
+      {
+        "name": "慶應義塾大学メディアセンター：學問のすゝめ 初編",
+        "url": "https://dcollections.lib.keio.ac.jp/en/fukuzawa/a15/42"
+      },
+      {
+        "name": "慶應義塾：『学問のすゝめ』出版150年",
+        "url": "https://www.keio.ac.jp/ja/keiotimes/index-156/"
+      },
+      {
+        "name": "国立国会図書館：學問のすゝめ 初版再刻の書誌",
+        "url": "https://ndlsearch.ndl.go.jp/books/R100000039-I1084629"
+      },
+      {
+        "name": "福澤諭吉記念 慶應義塾史展示館：企画展解説",
+        "url": "https://history.keio.ac.jp/?page_id=674"
+      },
+      {
+        "name": "国立国会図書館：福沢諭吉の略歴",
+        "url": "https://www.ndl.go.jp/portrait/datas/185"
+      }
+    ],
+    "reviewed": [
+      "029-01",
+      "029-02"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "J71": {
+    "title": "憲法の草稿・内閣制度・韓国統監の記録",
+    "summary": "1882年の憲法調査、1885年の内閣制度、1889年の憲法発布を区別する。1905年の第二次日韓協約による韓国の外交権剥奪と1907年の統監権限の拡大も扱う。",
+    "question": "新しい政治制度の成立を調べるとき、国内と他国の人々の権利の両方に目を向けるのはなぜかな？",
+    "answer": "制度の内容や成立過程とともに、政策が異なる立場の人々にどのような影響を与えたかを考えるため。",
+    "sources": [
+      {
+        "name": "国立公文書館：内閣制度の創設",
+        "url": "https://www.archives.go.jp/ayumi/kobetsu/m18_1885_01.html"
+      },
+      {
+        "name": "国立公文書館：大日本帝国憲法をつくる",
+        "url": "https://www.archives.go.jp/hub/meiji/meiji01.html"
+      },
+      {
+        "name": "国立公文書館：大日本帝国憲法の発布",
+        "url": "https://www.archives.go.jp/exhibition/digital/modean_state/contents/constitutional-law/index.html"
+      },
+      {
+        "name": "国立国会図書館：伊藤博文関係文書",
+        "url": "https://ndlsearch.ndl.go.jp/rnavi/kensei/itouhirobumi1"
+      },
+      {
+        "name": "アジア歴史資料センター：統監府",
+        "url": "https://www.jacar.archives.go.jp/das/term/00002254"
+      },
+      {
+        "name": "アジア歴史資料センター：韓国統監",
+        "url": "https://www.jacar.archives.go.jp/das/term/00000070"
+      }
+    ],
+    "reviewed": [
+      "J71-01"
+    ],
+    "reviewedAt": "2026-12-12"
   }
 };

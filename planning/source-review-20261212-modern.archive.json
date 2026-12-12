@@ -1,0 +1,49 @@
+{
+  "sourceCommit": "762b6b007e6dd910af4a463f66668d200f4a9f1e",
+  "reviewedAt": "2026-12-12",
+  "episodes": [
+    {
+      "id": "029-01",
+      "personId": "029",
+      "title": "「学問のすゝめ」で平等と学びを説いた教育者",
+      "tags": [
+        "教育",
+        "平等",
+        "学問"
+      ],
+      "body": "福澤諭吉は、貧しい下級武士の家に生まれ、幼いころから儒学や蘭学を熱心に学びました。江戸幕府の使節としてアメリカやヨーロッパへ渡り、進んだ制度や考え方を目にしたことは、その後の人生に大きな影響をあたえます。帰国後、日本で初めての本格的な私立学校となる慶應義塾を開き、多くの若者に学問を教えました。代表作『学問のすゝめ』の中で「天は人の上に人を造らず、人の下に人を造らず」と書き、人はみな平等であるべきだという考えを示しました。また、人はみな平等だと述べる一方で「だからこそ学ばなければ差がついてしまう」とも説きました。この本は当時、日本人のおよそ10人に1人が読んだといわれるほどの大ベストセラーになりました。",
+      "bodyHtml": "<ruby>福澤諭吉<rt>ふくざわゆきち</rt></ruby>は、<ruby>貧<rt>まず</rt></ruby>しい<ruby>下級<rt>かきゅう</rt></ruby><ruby>武士<rt>ぶし</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>に<ruby>生<rt>う</rt></ruby>まれ、<ruby>幼<rt>おさな</rt></ruby>いころから<ruby>儒学<rt>じゅがく</rt></ruby>や<ruby>蘭学<rt>らんがく</rt></ruby>を<ruby>熱心<rt>ねっしん</rt></ruby>に<ruby>学<rt>まな</rt></ruby>びました。<ruby>江戸<rt>えど</rt></ruby><ruby>幕府<rt>ばくふ</rt></ruby>の<ruby>使節<rt>しせつ</rt></ruby>としてアメリカやヨーロッパへ<ruby>渡<rt>わた</rt></ruby>り、<ruby>進<rt>すす</rt></ruby>んだ<ruby>制度<rt>せいど</rt></ruby>や<ruby>考<rt>かんが</rt></ruby>え<ruby>方<rt>かた</rt></ruby>を<ruby>目<rt>め</rt></ruby>にしたことは、その<ruby>後<rt>あと</rt></ruby>の<ruby>人生<rt>じんせい</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>影響<rt>えいきょう</rt></ruby>をあたえます。<ruby>帰国後<rt>きこくご</rt></ruby>、<ruby>日本<rt>にっぽん</rt></ruby>で<ruby>初<rt>はじ</rt></ruby>めての<ruby>本格的<rt>ほんかくてき</rt></ruby>な<ruby>私立学校<rt>しりつがっこう</rt></ruby>となる<ruby>慶應義塾<rt>けいおうぎじゅく</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>き、<ruby>多<rt>おお</rt></ruby>くの<ruby>若者<rt>わかもの</rt></ruby>に<ruby>学問<rt>がくもん</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えました。<ruby>代表作<rt>だいひょうさく</rt></ruby>『<ruby>学問<rt>がくもん</rt></ruby>のすゝめ』の<ruby>中<rt>なか</rt></ruby>で「<ruby>天<rt>てん</rt></ruby>は<ruby>人<rt>ひと</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>人<rt>ひと</rt></ruby>を<ruby>造<rt>つく</rt></ruby>らず、<ruby>人<rt>ひと</rt></ruby>の<ruby>下<rt>した</rt></ruby>に<ruby>人<rt>ひと</rt></ruby>を<ruby>造<rt>つく</rt></ruby>らず」と<ruby>書<rt>か</rt></ruby>き、<ruby>人<rt>ひと</rt></ruby>はみな<ruby>平等<rt>びょうどう</rt></ruby>であるべきだという<ruby>考<rt>かんが</rt></ruby>えを<ruby>示<rt>しめ</rt></ruby>しました。また、<ruby>人<rt>ひと</rt></ruby>はみな<ruby>平等<rt>びょうどう</rt></ruby>だと<ruby>述<rt>の</rt></ruby>べる<ruby>一方<rt>いっぽう</rt></ruby>で「だからこそ<ruby>学<rt>まな</rt></ruby>ばなければ<ruby>差<rt>さ</rt></ruby>がついてしまう」とも<ruby>説<rt>と</rt></ruby>きました。この<ruby>本<rt>ほん</rt></ruby>は<ruby>当時<rt>とうじ</rt></ruby>、<ruby>日本人<rt>にほんじん</rt></ruby>のおよそ<ruby>10人<rt>じゅうにん</rt></ruby>に<ruby>1人<rt>ひとり</rt></ruby>が<ruby>読<rt>よ</rt></ruby>んだといわれるほどの<ruby>大<rt>だい</rt></ruby>ベストセラーになりました。",
+      "titleHtml": "「<ruby>学問<rt>がくもん</rt></ruby>のすゝめ」で<ruby>平等<rt>びょうどう</rt></ruby>と<ruby>学<rt>まな</rt></ruby>びを<ruby>説<rt>と</rt></ruby>いた<ruby>教育者<rt>きょういくしゃ</rt></ruby>"
+    },
+    {
+      "id": "029-02",
+      "personId": "029",
+      "title": "もうひとつのエピソード",
+      "tags": [
+        "教育"
+      ],
+      "body": "中津藩の下級武士の家に生まれた福澤諭吉は、若くして長崎や大坂の適塾で蘭学を学び、幕末には自力で英語を習得し、咸臨丸などでアメリカやヨーロッパへも渡航した。西洋の進んだ制度や考え方を目の当たりにした経験から、見聞録「西洋事情」や「学問のすゝめ」を著し、「天は人の上に人を造らず、人の下に人を造らずと言えり」の一節で、人はみな生まれながらに平等であり、学ぶことによって初めて差が生まれるのだと説いた。「一身独立して一国独立す」と唱え、一人ひとりの自立こそが国の独立の土台になると考えた。1858年に開いた蘭学塾は後の慶應義塾大学へと発展し、独立自尊の精神を重んじる教育者として、日本の近代化に大きな影響を与えた。また新聞「時事新報」を創刊して言論活動にも力を注ぎ、「独立自尊」の精神を説き続けた。晩年まで多くの著作を通じて日本の近代化を導いた思想家である。",
+      "bodyHtml": "<ruby>中津<rt>なかつ</rt></ruby><ruby>藩<rt>はん</rt></ruby>の<ruby>下級<rt>かきゅう</rt></ruby><ruby>武士<rt>ぶし</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>に<ruby>生<rt>う</rt></ruby>まれた<ruby>福澤諭吉<rt>ふくざわゆきち</rt></ruby>は、<ruby>若<rt>わか</rt></ruby>くして<ruby>長崎<rt>ながさき</rt></ruby>や<ruby>大坂<rt>おおさか</rt></ruby>の<ruby>適塾<rt>てきじゅく</rt></ruby>で<ruby>蘭学<rt>らんがく</rt></ruby>を<ruby>学<rt>まな</rt></ruby>び、<ruby>幕末<rt>ばくまつ</rt></ruby>には<ruby>自力<rt>じりき</rt></ruby>で<ruby>英語<rt>えいご</rt></ruby>を<ruby>習得<rt>しゅうとく</rt></ruby>し、<ruby>咸臨丸<rt>かんりんまる</rt></ruby>などでアメリカやヨーロッパへも<ruby>渡航<rt>とこう</rt></ruby>した。<ruby>西洋<rt>せいよう</rt></ruby>の<ruby>進<rt>すす</rt></ruby>んだ<ruby>制度<rt>せいど</rt></ruby>や<ruby>考<rt>かんが</rt></ruby>え<ruby>方<rt>かた</rt></ruby>を<ruby>目<rt>ま</rt></ruby>の<ruby>当<rt>あ</rt></ruby>たりにした<ruby>経験<rt>けいけん</rt></ruby>から、<ruby>見聞録<rt>けんぶんろく</rt></ruby>「<ruby>西洋<rt>せいよう</rt></ruby><ruby>事情<rt>じじょう</rt></ruby>」や「<ruby>学問<rt>がくもん</rt></ruby>のすゝめ」を<ruby>著<rt>あらわ</rt></ruby>し、「<ruby>天<rt>てん</rt></ruby>は<ruby>人<rt>ひと</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>人<rt>ひと</rt></ruby>を<ruby>造<rt>つく</rt></ruby>らず、<ruby>人<rt>ひと</rt></ruby>の<ruby>下<rt>した</rt></ruby>に<ruby>人<rt>ひと</rt></ruby>を<ruby>造<rt>つく</rt></ruby>らずと<ruby>言<rt>い</rt></ruby>えり」の<ruby>一節<rt>いっせつ</rt></ruby>で、<ruby>人<rt>ひと</rt></ruby>はみな<ruby>生<rt>う</rt></ruby>まれながらに<ruby>平等<rt>びょうどう</rt></ruby>であり、<ruby>学<rt>まな</rt></ruby>ぶことによって<ruby>初<rt>はじ</rt></ruby>めて<ruby>差<rt>さ</rt></ruby>が<ruby>生<rt>う</rt></ruby>まれるのだと<ruby>説<rt>と</rt></ruby>いた。「<ruby>一身<rt>いっしん</rt></ruby><ruby>独立<rt>どくりつ</rt></ruby>して<ruby>一国<rt>いっこく</rt></ruby><ruby>独立<rt>どくりつ</rt></ruby>す」と<ruby>唱<rt>とな</rt></ruby>え、<ruby>一人<rt>ひとり</rt></ruby>ひとりの<ruby>自立<rt>じりつ</rt></ruby>こそが<ruby>国<rt>くに</rt></ruby>の<ruby>独立<rt>どくりつ</rt></ruby>の<ruby>土台<rt>どだい</rt></ruby>になると<ruby>考<rt>かんが</rt></ruby>えた。<ruby>1858年<rt>せんはっぴゃくごじゅうはちねん</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>いた<ruby>蘭学<rt>らんがく</rt></ruby><ruby>塾<rt>じゅく</rt></ruby>は<ruby>後<rt>あと</rt></ruby>の<ruby>慶應義塾大学<rt>けいおうぎじゅくだいがく</rt></ruby>へと<ruby>発展<rt>はってん</rt></ruby>し、<ruby>独立<rt>どくりつ</rt></ruby><ruby>自尊<rt>じそん</rt></ruby>の<ruby>精神<rt>せいしん</rt></ruby>を<ruby>重<rt>おも</rt></ruby>んじる<ruby>教育者<rt>きょういくしゃ</rt></ruby>として、<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>近代化<rt>きんだいか</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>影響<rt>えいきょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えた。また<ruby>新聞<rt>しんぶん</rt></ruby>「<ruby>時事<rt>じじ</rt></ruby><ruby>新報<rt>しんぽう</rt></ruby>」を<ruby>創刊<rt>そうかん</rt></ruby>して<ruby>言論<rt>げんろん</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>にも<ruby>力<rt>ちから</rt></ruby>を<ruby>注<rt>そそ</rt></ruby>ぎ、「<ruby>独立<rt>どくりつ</rt></ruby><ruby>自尊<rt>じそん</rt></ruby>」の<ruby>精神<rt>せいしん</rt></ruby>を<ruby>説<rt>と</rt></ruby>き<ruby>続<rt>つづ</rt></ruby>けた。<ruby>晩年<rt>ばんねん</rt></ruby>まで<ruby>多<rt>おお</rt></ruby>くの<ruby>著作<rt>ちょさく</rt></ruby>を<ruby>通<rt>つう</rt></ruby>じて<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>近代化<rt>きんだいか</rt></ruby>を<ruby>導<rt>みちび</rt></ruby>いた<ruby>思想家<rt>しそうか</rt></ruby>である。",
+      "titleHtml": "もうひとつのエピソード",
+      "source": "legacy",
+      "sourceId": "029"
+    },
+    {
+      "id": "J71-01",
+      "personId": "J71",
+      "title": "この人の歩み",
+      "tags": [
+        "政治"
+      ],
+      "body": "伊藤博文は、吉田松陰の松下村塾で学んだのち、1863年に藩の命に背いて井上馨ら仲間4人とともにひそかにイギリスへ渡り、「長州五傑」と呼ばれた留学生の一人として、ロンドンで西洋の圧倒的な国力を目の当たりにした。攘夷を続ける長州藩を思いとどまらせようと急いで帰国したが説得は間に合わず、下関で列強四か国艦隊との戦闘を招く結果となった。維新後は明治政府の中心人物として活躍し、ヨーロッパでの憲法調査をもとに、1889年発布の大日本帝国憲法の起草に中心となって取り組み、1885年に整えた内閣制度のもと日本初の内閣総理大臣に就任した。その後も含め通算4度にわたり首相を務め、議会政治や内閣制度など近代国家の骨格づくりに大きく貢献したが、1909年、満州のハルビン駅で朝鮮の独立運動家・安重根に暗殺され、68歳でその生涯を閉じている。",
+      "bodyHtml": "<ruby>伊藤博文<rt>いとうひろぶみ</rt></ruby>は、<ruby>吉田松陰<rt>よしだしょういん</rt></ruby>の<ruby>松下村塾<rt>しょうかそんじゅく</rt></ruby>で<ruby>学<rt>まな</rt></ruby>んだのち、<ruby>1863年<rt>せんはっぴゃくろくじゅうさんねん</rt></ruby>に<ruby>藩<rt>はん</rt></ruby>の<ruby>命<rt>いのち</rt></ruby>に<ruby>背<rt>そむ</rt></ruby>いて<ruby>井上<rt>いのうえ</rt></ruby><ruby>馨<rt>かおる</rt></ruby>ら<ruby>仲間<rt>なかま</rt></ruby><ruby>4人<rt>よにん</rt></ruby>とともにひそかにイギリスへ<ruby>渡<rt>わた</rt></ruby>り、「<ruby>長州<rt>ちょうしゅう</rt></ruby><ruby>五<rt>ご</rt></ruby><ruby>傑<rt>けつ</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ばれた<ruby>留学生<rt>りゅうがくせい</rt></ruby>の<ruby>一人<rt>ひとり</rt></ruby>として、ロンドンで<ruby>西洋<rt>せいよう</rt></ruby>の<ruby>圧倒的<rt>あっとうてき</rt></ruby>な<ruby>国力<rt>こくりょく</rt></ruby>を<ruby>目<rt>ま</rt></ruby>の<ruby>当<rt>あ</rt></ruby>たりにした。<ruby>攘夷<rt>じょうい</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>ける<ruby>長州藩<rt>ちょうしゅうはん</rt></ruby>を<ruby>思<rt>おも</rt></ruby>いとどまらせようと<ruby>急<rt>いそ</rt></ruby>いで<ruby>帰国<rt>きこく</rt></ruby>したが<ruby>説得<rt>せっとく</rt></ruby>は<ruby>間<rt>ま</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わず、<ruby>下関<rt>しものせき</rt></ruby>で<ruby>列強<rt>れっきょう</rt></ruby><ruby>四<rt>よん</rt></ruby>か<ruby>国<rt>こく</rt></ruby><ruby>艦隊<rt>かんたい</rt></ruby>との<ruby>戦闘<rt>せんとう</rt></ruby>を<ruby>招<rt>まね</rt></ruby>く<ruby>結果<rt>けっか</rt></ruby>となった。<ruby>維新<rt>いしん</rt></ruby><ruby>後<rt>ご</rt></ruby>は<ruby>明治<rt>めいじ</rt></ruby><ruby>政府<rt>せいふ</rt></ruby>の<ruby>中心人物<rt>ちゅうしんじんぶつ</rt></ruby>として<ruby>活躍<rt>かつやく</rt></ruby>し、ヨーロッパでの<ruby>憲法<rt>けんぽう</rt></ruby><ruby>調査<rt>ちょうさ</rt></ruby>をもとに、<ruby>1889年<rt>せんはっぴゃくはちじゅうきゅうねん</rt></ruby><ruby>発布<rt>はっぷ</rt></ruby>の<ruby>大日本<rt>だいにほん</rt></ruby><ruby>帝国<rt>ていこく</rt></ruby><ruby>憲法<rt>けんぽう</rt></ruby>の<ruby>起草<rt>きそう</rt></ruby>に<ruby>中心<rt>ちゅうしん</rt></ruby>となって<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>み、<ruby>1885年<rt>せんはっぴゃくはちじゅうごねん</rt></ruby>に<ruby>整<rt>ととの</rt></ruby>えた<ruby>内閣<rt>ないかく</rt></ruby><ruby>制度<rt>せいど</rt></ruby>のもと<ruby>日本初<rt>にっぽんはつ</rt></ruby>の<ruby>内閣総理大臣<rt>ないかくそうりだいじん</rt></ruby>に<ruby>就任<rt>しゅうにん</rt></ruby>した。その<ruby>後<rt>あと</rt></ruby>も<ruby>含<rt>ふく</rt></ruby>め<ruby>通算<rt>つうさん</rt></ruby><ruby>4度<rt>よんど</rt></ruby>にわたり<ruby>首相<rt>しゅしょう</rt></ruby>を<ruby>務<rt>つと</rt></ruby>め、<ruby>議会<rt>ぎかい</rt></ruby><ruby>政治<rt>せいじ</rt></ruby>や<ruby>内閣<rt>ないかく</rt></ruby><ruby>制度<rt>せいど</rt></ruby>など<ruby>近代<rt>きんだい</rt></ruby><ruby>国家<rt>こっか</rt></ruby>の<ruby>骨格<rt>こっかく</rt></ruby>づくりに<ruby>大<rt>おお</rt></ruby>きく<ruby>貢献<rt>こうけん</rt></ruby>したが、<ruby>1909年<rt>せんきゅうひゃくきゅうねん</rt></ruby>、<ruby>満州<rt>まんしゅう</rt></ruby>のハルビン<ruby>駅<rt>えき</rt></ruby>で<ruby>朝鮮<rt>ちょうせん</rt></ruby>の<ruby>独立<rt>どくりつ</rt></ruby><ruby>運動家<rt>うんどうか</rt></ruby>・<ruby>安<rt>あん</rt></ruby><ruby>重根<rt>じゅうこん</rt></ruby>に<ruby>暗殺<rt>あんさつ</rt></ruby>され、<ruby>68歳<rt>ろくじゅうはっさい</rt></ruby>でその<ruby>生涯<rt>しょうがい</rt></ruby>を<ruby>閉<rt>と</rt></ruby>じている。",
+      "titleHtml": "この<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>み",
+      "source": "legacy",
+      "sourceId": "J71"
+    }
+  ],
+  "evidence": {
+    "029": null,
+    "J71": null
+  }
+}

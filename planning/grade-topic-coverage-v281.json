@@ -488,7 +488,10 @@
             "029-01",
             "029-02"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "029-01",
+            "029-02"
+          ]
         },
         {
           "personId": "030",
@@ -508,7 +511,9 @@
           "episodeIds": [
             "J71-01"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "J71-01"
+          ]
         },
         {
           "personId": "001",
@@ -523,8 +528,8 @@
           ]
         }
       ],
-      "reviewedCount": 4,
-      "pendingCount": 3,
+      "reviewedCount": 7,
+      "pendingCount": 0,
       "status": "available-with-reviewed-entry"
     },
     {
@@ -686,7 +691,10 @@
             "029-01",
             "029-02"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "029-01",
+            "029-02"
+          ]
         },
         {
           "personId": "062",
@@ -711,8 +719,8 @@
           ]
         }
       ],
-      "reviewedCount": 7,
-      "pendingCount": 6,
+      "reviewedCount": 9,
+      "pendingCount": 4,
       "status": "available-with-reviewed-entry"
     },
     {

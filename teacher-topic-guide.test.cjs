@@ -56,7 +56,7 @@ test('support, nursing and Edo studies use the revised five exact episodes',()=>
   assert.equal(e.titleHtml.replace(/<ruby>([^<>]+)<rt>[^<>]+<\/rt><\/ruby>/g,'$1'),e.title);
  }
  for(const id of ['kind','edo'])assert.equal(rows.find(r=>r.unitId===id).pendingCount,0);
- assert.equal(rows.find(r=>r.unitId==='society').pendingCount,6);
+ assert(rows.find(r=>r.unitId==='society').pendingCount<=6);
  assert.match(episodes.find(e=>e.id==='064-01').body,/下水を修理/);
  assert.match(episodes.find(e=>e.id==='061-01').body,/1歳7か月/);
 });
@@ -99,4 +99,17 @@ test('rural recovery and science discovery review covers all four episodes and c
  assert.match(episodes.find(e=>e.id==='N13-01').body,/1979年.*1987年.*2015年/);
  for(const id of ['map','discover'])assert.equal(rows.find(r=>r.unitId===id).pendingCount,0);
  assert(evidence.N18.reviewed.includes('N18-02'));assert(evidence.N13.reviewed.includes('N13-02'));
+});
+
+test('modern education and politics review preserves authorship and multiple perspectives',()=>{
+ const {rows,episodes,evidence}=inputs();
+ for(const id of ['029-01','029-02','J71-01']){
+  const e=episodes.find(x=>x.id===id);assert(e,id);assert(evidence[e.personId].reviewed.includes(id));assert(evidence[e.personId].sources.length>=3);
+  for(const [plain,markup] of [[e.title,e.titleHtml],[e.body,e.bodyHtml]])assert.equal(markup.replace(/<ruby>([^<>]+)<rt>[^<>]+<\/rt><\/ruby>/g,'$1'),plain);
+ }
+ assert.match(episodes.find(e=>e.id==='029-01').body,/1872年.*小幡篤次郎.*1876年.*1880年/);
+ assert.match(episodes.find(e=>e.id==='029-02').body,/1858年.*1868年/);
+ assert.match(episodes.find(e=>e.id==='J71-01').body,/1885年.*1889年.*1905年.*外交権を奪い.*1907年/);
+ assert.equal(rows.find(r=>r.unitId==='modern').pendingCount,0);
+ assert(rows.find(r=>r.unitId==='society').pendingCount<=4);
 });

@@ -1,6 +1,6 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
-const {toggle,plan,LIMIT}=require('./teacher-lesson-builder.js');
+const {toggle,plan,worksheetPages,LIMIT}=require('./teacher-lesson-builder.js');
 const allowed=new Set(['014-01','014-02','015-01','N33-01']);
 test('toggle accepts only reviewed IDs, deduplicates and caps three',()=>{
  assert.equal(LIMIT,3);
@@ -27,4 +27,24 @@ test('progressive enhancement is local and linked only from teacher guide',()=>{
  assert.match(html,/<link rel="stylesheet" href="teacher-lesson-builder\.css">/);
  assert(!/localStorage|sessionStorage|indexedDB|fetch\s*\(|XMLHttpRequest|sendBeacon/.test(js));
  assert(!fs.readFileSync('index.html','utf8').includes('teacher-lesson-builder.js'));
+});
+
+test('worksheet creates one story sheet for each eligible unique ID, plus synthesis only for multiple',()=>{
+ const data=new Map([
+  ['014-01',{name:'エジソン',title:'第一話',sources:['資料A','資料A','資料B','資料C']}],
+  ['014-02',{name:'エジソン',title:'第二話',sources:[]}],
+  ['015-01',{name:'別の人物',title:'第三話',sources:['資料D']}],
+  ['N33-01',{name:'別の人物',title:'第四話'}]
+ ]);
+ assert.deepEqual(worksheetPages(null,data),[]);
+ assert.deepEqual(worksheetPages(['bad','999-99'],data),[]);
+ const one=worksheetPages(['014-01','014-01'],data);
+ assert.equal(one.length,1);assert.deepEqual(one[0].sources,['資料A','資料B']);
+ const two=worksheetPages(['014-01','014-02'],data);
+ assert.deepEqual(two.map(x=>x.kind),['story','story','compare']);
+ assert.deepEqual(two[2].stories.map(x=>x.id),['014-01','014-02']);
+ const three=worksheetPages(['014-01','014-02','015-01','N33-01'],data);
+ assert.deepEqual(three.map(x=>x.kind),['story','story','story','compare']);
+ assert.deepEqual(three[3].stories.map(x=>x.id),['014-01','014-02','015-01']);
+ assert.equal(data.size,4);
 });

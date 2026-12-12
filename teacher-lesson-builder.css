@@ -1,7 +1,7 @@
 /* Scoped teacher-planner styles; the unenhanced guide stays usable. */
 .lesson-builder{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px;margin:20px 0;min-width:0}
 .lesson-builder h2{margin:0 0 10px}
-.lesson-builder button,.lesson-select{min-height:48px;max-width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:700 14px/1.5 inherit;font-family:inherit;font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.lesson-builder button,.lesson-select{min-height:48px;max-width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;font-size:14px;line-height:1.5;font-weight:700;cursor:pointer;overflow-wrap:anywhere}
 .lesson-builder button:focus-visible,.lesson-select:focus-visible{outline:3px solid #9b6b16;outline-offset:2px}
 .lesson-builder button:disabled,.lesson-select:disabled{opacity:.55;cursor:default}
 .lesson-builder button[aria-pressed="true"],.lesson-select[aria-pressed="true"],.lesson-builder .lesson-print{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -23,3 +23,42 @@
 .lesson-writing-line{height:28px;border-bottom:1px solid #c7bca8}
 @media(max-width:650px){.lesson-builder{padding:12px}.lesson-select{margin-left:0;display:block}}
 @media print{.lesson-builder,.lesson-select{display:none!important}body.lesson-builder-print main>:not(#lesson-builder){display:none!important}body.lesson-builder-print #lesson-builder{display:block!important;border:0;padding:0;margin:0}body.lesson-builder-print .lesson-builder-controls{display:none!important}body.lesson-builder-print .lesson-selected-story a{min-height:0;text-decoration:none}body.lesson-builder-print .lesson-question{background:none;border:1px solid #888}body.lesson-builder-print .lesson-caution{color:#000}body.lesson-builder-print .lesson-writing-line{border-color:#888}}
+
+/* Student print worksheet: one story per A4, one additional synthesis sheet. */
+.lesson-worksheet{margin:20px 0;border:1px solid var(--line);background:#fff;padding:16px;border-radius:12px;min-width:0;scroll-margin-top:12px}
+.lesson-worksheet[hidden]{display:none!important}
+.lesson-worksheet h2{margin:0 0 12px}
+.lesson-worksheet-help{font-size:14px;color:#526173}
+.lesson-worksheet-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.lesson-worksheet-actions button{min-height:48px;flex:1 1 160px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.lesson-worksheet-actions .lesson-print{background:var(--ink);color:white}
+.lesson-worksheet-actions button:focus-visible{outline:3px solid #9b6b16;outline-offset:2px}
+.lesson-paper{display:grid;gap:16px}
+.lesson-paper-sheet{width:100%;max-width:186mm;margin:auto;padding:8mm;background:#fff;color:#171717;border:1px solid #b9b7b0;overflow-wrap:anywhere;font-size:11pt;line-height:1.45}
+.lesson-paper-header{display:flex;justify-content:space-between;gap:8px;border-bottom:2px solid #444;font-size:9pt;padding-bottom:4px}
+.lesson-paper-sheet h3{margin:8px 0 4px;font-size:18pt;line-height:1.3}
+.lesson-paper-name{margin:4px 0 8px;text-align:right;font-size:10pt;white-space:normal}
+.lesson-paper-topic{border:1px solid #888;padding:5px 8px;margin:6px 0 10px;font-weight:700}
+.lesson-paper-topic small{display:block;font-size:9pt;font-weight:400;color:#333}
+.lesson-paper-writing{margin:8px 0;break-inside:avoid}
+.lesson-paper-writing h4{margin:0 0 2px;font-size:12pt;line-height:1.3}
+.lesson-paper-hint{margin:0 0 3px;font-size:10pt;line-height:1.3}
+.lesson-paper-line{height:7mm;border-bottom:1px solid #999}
+.lesson-paper-source{border:1px solid #999;padding:4px 7px;margin:6px 0;font-size:9pt;line-height:1.3;break-inside:avoid}
+.lesson-paper-source ul{margin:3px 0;padding-left:18px}
+.lesson-paper-source p{margin:3px 0}
+.lesson-paper-compare{margin:6px 0;padding-left:22px;font-size:10pt}
+.lesson-paper-compare li{padding:2px 0}
+.lesson-paper-footer{border-top:1px solid #777;margin-top:8px;padding-top:3px;font-size:9pt}
+@media(max-width:650px){.lesson-worksheet{padding:12px}.lesson-paper-sheet{padding:10px}.lesson-paper-sheet h3{font-size:16pt}}
+@page ijinStudentWorksheet{size:A4;margin:12mm}
+@media print{
+ .lesson-worksheet{display:none!important}
+ body.lesson-worksheet-print main>:not(#lesson-worksheet){display:none!important}
+ body.lesson-worksheet-print #lesson-worksheet{display:block!important;margin:0;padding:0;border:0;background:#fff}
+ body.lesson-worksheet-print #lesson-worksheet>:not(.lesson-paper){display:none!important}
+ body.lesson-worksheet-print .lesson-paper{display:block}
+ body.lesson-worksheet-print .lesson-paper-sheet{page:ijinStudentWorksheet;width:186mm;max-width:186mm;margin:0;padding:0;border:0;break-after:page;break-inside:avoid}
+ body.lesson-worksheet-print .lesson-paper-sheet:last-child{break-after:auto}
+ body.lesson-worksheet-print .lesson-paper-sheet a{color:#111;text-decoration:none}
+}

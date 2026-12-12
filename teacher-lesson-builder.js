@@ -20,6 +20,20 @@ function plan(duration,count){
  {title:'振り返り',minutes:minutes[3],prompt:'新しく分かったこと、さらに調べたいことを自分の言葉でまとめる。'}
  ];
 }
+/* Use only the already-reviewed story catalogue; one page per story, plus a comparison page for 2–3. */
+function worksheetPages(ids,stories){
+ if(!Array.isArray(ids)||!stories||typeof stories.has!=='function'||typeof stories.get!=='function')return [];
+ const clean=[...new Set(ids.filter(id=>typeof id==='string'&&EP.test(id)&&stories.has(id)))].slice(0,LIMIT);
+ const pages=[];
+ for(const id of clean){
+  const s=stories.get(id);
+  if(!s||typeof s.name!=='string'||!s.name.trim()||typeof s.title!=='string'||!s.title.trim())continue;
+  const sources=Array.isArray(s.sources)?[...new Set(s.sources.filter(x=>typeof x==='string'&&x.trim()))].slice(0,2):[];
+  pages.push({kind:'story',id,name:s.name,title:s.title,sources});
+ }
+ if(pages.length>1)pages.push({kind:'compare',stories:pages.map(({id,name,title})=>({id,name,title}))});
+ return pages;
+}
 function init(doc,win){
  const header=doc.querySelector('main > header');
  if(!header||doc.getElementById('lesson-builder'))return;
@@ -33,7 +47,7 @@ function init(doc,win){
   const source=row.querySelector('.sources a');
   if(!id||!EP.test(id)||!name||!title||!source)continue;
   if(stories.has(id)&&(stories.get(id).name!==name||stories.get(id).title!==title))continue;
-  stories.set(id,{name,title});
+  stories.set(id,{name,title,sources:[...row.querySelectorAll('.sources a')].map(a=>a.textContent.trim())});
   const b=btn('＋ 授業案に入れる','lesson-select');
   b.dataset.planSelect=id;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',name+'：'+title+'を授業案に入れる');
   row.querySelector('.story-link').after(b);
@@ -58,6 +72,7 @@ function init(doc,win){
  const actions=el('div',null,'lesson-actions lesson-builder-controls');
  const clear=btn('選択をすべて外す','lesson-action');clear.dataset.planClear='true';
  const print=btn('この授業案だけを印刷','lesson-print');print.dataset.planPrint='true';
+ const work=btn('児童用ワークを見る','lesson-action');work.dataset.planWorksheet='true';work.setAttribute('aria-controls','lesson-worksheet');work.setAttribute('aria-expanded','false');
  clear.addEventListener('click',()=>{selected=[];render();});
  print.addEventListener('click',()=>{
   if(!selected.length)return;
@@ -66,8 +81,75 @@ function init(doc,win){
   win.addEventListener('afterprint',restore,{once:true});
   try{win.print();}catch{restore();}
  });
- actions.append(clear,print);panel.append(title,intro,durationBox,status,list,question,steps,caution,notes,actions);header.after(panel);
- let selected=[],duration=45;
+ actions.append(clear,print,work);panel.append(title,intro,durationBox,status,list,question,steps,caution,notes,actions);header.after(panel);
+ const worksheet=el('section',null,'lesson-worksheet');worksheet.id='lesson-worksheet';worksheet.hidden=true;worksheet.setAttribute('aria-labelledby','lesson-worksheet-title');
+ const workTitle=el('h2','児童用・偉人調べ学習ワーク');workTitle.id='lesson-worksheet-title';workTitle.tabIndex=-1;
+ const workHelp=el('p',null,'lesson-worksheet-help');workHelp.setAttribute('role','status');
+ const workActions=el('div',null,'lesson-worksheet-actions');
+ const workPrint=btn('児童用ワークだけを印刷','lesson-print');workPrint.dataset.worksheetPrint='true';
+ const workClose=btn('授業案に戻る','lesson-action');workClose.dataset.worksheetClose='true';
+ const paper=el('div',null,'lesson-paper');
+ workActions.append(workPrint,workClose);worksheet.append(workTitle,workHelp,workActions,paper);panel.after(worksheet);
+ let selected=[],duration=45,workOpen=false;
+ function setWorksheet(open,focus){
+  workOpen=Boolean(open&&selected.length);
+  worksheet.hidden=!workOpen;
+  work.setAttribute('aria-expanded',String(workOpen));
+  work.textContent=workOpen?'児童用ワークを閉じる':'児童用ワークを見る';
+  if(workOpen&&focus){workTitle.focus({preventScroll:true});workTitle.scrollIntoView({block:'start'});}
+  else if(!workOpen&&focus)work.focus();
+ }
+ work.addEventListener('click',()=>setWorksheet(!workOpen,true));
+ workClose.addEventListener('click',()=>setWorksheet(false,true));
+ workPrint.addEventListener('click',()=>{
+  if(!workOpen||!selected.length)return;
+  doc.body.classList.add('lesson-worksheet-print');
+  const restore=()=>doc.body.classList.remove('lesson-worksheet-print');
+  win.addEventListener('afterprint',restore,{once:true});
+  try{win.print();}catch{restore();}
+ });
+ function writing(label,hint,count){
+  const box=el('section',null,'lesson-paper-writing');
+  box.append(el('h4',label),el('p',hint,'lesson-paper-hint'));
+  for(let i=0;i<count;i++)box.append(el('div',null,'lesson-paper-line'));
+  return box;
+ }
+ function storyLink(s){
+  const a=el('a',s.name+'｜'+s.title);
+  a.href='index.html?person='+s.id.split('-')[0]+'&episode='+s.id;
+  return a;
+ }
+ function renderWorksheet(){
+  paper.replaceChildren();
+  const pages=worksheetPages(selected,stories);
+  workHelp.textContent=pages.length+'ページ（A4・白黒向け）。児童が紙に書き込むためのワークです。名前や答えはアプリに入力・保存しません。';
+  pages.forEach((model,i)=>{
+   const sheet=el('article',null,'lesson-paper-sheet');sheet.dataset.worksheetKind=model.kind;
+   const top=el('header',null,'lesson-paper-header');top.append(el('span','まなびたね｜偉人エピソード図鑑'),el('span',(i+1)+' / '+pages.length));
+   const name=el('p','年　　組　　名前　　　　　　　　　　','lesson-paper-name');
+   sheet.append(top,el('h3',model.kind==='story'?'偉人の工夫を調べよう':'読み比べて、考えをまとめよう'),name);
+   if(model.kind==='story'){
+    sheet.dataset.worksheetEpisode=model.id;
+    const topic=el('p',null,'lesson-paper-topic');topic.append(storyLink(model),el('small',' 話ID：'+model.id));sheet.append(topic);
+    sheet.append(writing('1　読む前に予想','題名から、どんな工夫や課題がありそう？',2),
+     writing('2　本文から見つける','どんなことをした？ どんな工夫があった？',3),
+     writing('3　根拠を確かめる','そう考えたのは本文のどこ？ 参考資料を見たら、資料名やページも書こう。',4));
+    if(model.sources.length){
+     const source=el('aside',null,'lesson-paper-source');source.append(el('strong','人物の参考資料（例）'));
+     const ul=el('ul');for(const s of model.sources)ul.append(el('li',s));source.append(ul,el('p','参考資料の題名は手がかりです。本文のどの記述を確かめられるかは、資料を読んで判断しよう。'));sheet.append(source);
+    }
+    sheet.append(writing('4　ふり返り','新しく分かったことや、さらに知りたいことは？',3));
+   }else{
+    const list=el('ol',null,'lesson-paper-compare');
+    for(const s of model.stories){const li=el('li');li.append(storyLink(s));list.append(li);}sheet.append(list);
+    sheet.append(writing('1　共通点','選んだ話に、似ている工夫や課題はあった？',4),
+     writing('2　違い','時代・目的・方法など、何が違った？',4),
+     writing('3　根拠を示す','どの話・資料からそう考えた？ まだ分からないことは？',4),
+     writing('4　自分の学び','学校や生活で生かせそうなこと、さらに調べたいことは？',3));
+   }
+   sheet.append(el('footer','本文や資料を確かめ、自分の言葉で書こう。','lesson-paper-footer'));paper.append(sheet);
+  });
+ }
  function render(){
   for(const [id,bs] of buttons){
    const active=selected.includes(id),s=stories.get(id);
@@ -93,10 +175,12 @@ function init(doc,win){
    }
    steps.append(h,ol);
   }
-  clear.disabled=!selected.length;print.disabled=!selected.length;notes.hidden=!selected.length;
+  clear.disabled=!selected.length;print.disabled=!selected.length;work.disabled=!selected.length;notes.hidden=!selected.length;
+  if(!selected.length)setWorksheet(false,false);
+  renderWorksheet();
  }
  render();
 }
-if(typeof module==='object'&&module.exports)module.exports={toggle,plan,LIMIT};
+if(typeof module==='object'&&module.exports)module.exports={toggle,plan,worksheetPages,LIMIT};
 if(typeof document!=='undefined'&&typeof window!=='undefined')init(document,window);
 })();

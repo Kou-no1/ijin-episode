@@ -1,0 +1,62 @@
+name: Import versioned portrait and scene packs
+on:
+  push:
+    branches:
+      - rebuild/learning-metan-20261209
+    paths:
+      - 'ijin_portrait_pack_v*.zip'
+      - 'ijin_scene_pack_v*.zip'
+permissions:
+  contents: write
+concurrency:
+  group: ijin-portrait-batch01
+  cancel-in-progress: false
+jobs:
+  verify-and-import:
+    if: github.repository == 'Kou-no1/ijin-episode' && github.ref == 'refs/heads/rebuild/learning-metan-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: rebuild/learning-metan-20261209
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install verification library
+        run: python -m pip install Pillow==12.3.0
+      - name: Verify and import only the updated registered archives
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = rebuild/learning-metan-20261209
+          git diff --name-only --diff-filter=AM -z "$BEFORE" "$AFTER" -- 'ijin_portrait_pack_v*.zip' 'ijin_scene_pack_v*.zip' > /tmp/ijin-packs
+          while IFS= read -r -d '' pack; do
+            test -f "$pack"
+            if [[ "$pack" == ijin_scene_pack_v*.zip ]]; then
+              python scripts/import-scene-pack.py "$pack"
+              python scripts/import-scene-pack.py "$pack" --import
+            else
+              python scripts/import-portrait-pack.py "$pack"
+              python scripts/import-portrait-pack.py "$pack" --import
+            fi
+          done < /tmp/ijin-packs
+          python scripts/prepare-portraits.py --check
+          python scripts/import-scene-pack.py --check
+      - name: Commit only verified draft folders
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- assets/portraits/ assets/scenes/
+          if git diff --cached --quiet; then
+            echo 'All draft folders already matched.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import validated visual assets (preserve review status)'
+          git push origin HEAD:refs/heads/rebuild/learning-metan-20261209

@@ -1,0 +1,781 @@
+/* 出典照合済みの学習補助。reviewed は本文確認を実施した話。全人物の監修を意味しない。 */
+window.IJIN_EVIDENCE = {
+  "032": {
+    "title": "国土地理院・文化財資料から調べる",
+    "summary": "伊能図は1800〜1816年の測量をもとに、忠敬の死後の1821年に完成した。大図・中図・小図には異なる縮尺がある。",
+    "question": "縮尺が小さくなると、同じ大きさの紙にどんな範囲を描けるかな？",
+    "answer": "より広い範囲を描ける。細かな形を見る場合は大縮尺の地図が向いている。",
+    "sources": [
+      {
+        "name": "国土地理院：伊能図",
+        "url": "https://service.gsi.go.jp/kochizu/app/about/inoutaizu_saisyokuzu"
+      },
+      {
+        "name": "千葉県：伊能忠敬関係資料",
+        "url": "https://www.pref.chiba.lg.jp/kyouiku/bunkazai/bunkazai/n190-001.html"
+      }
+    ],
+    "reviewed": [
+      "032-01",
+      "032-02",
+      "032-03"
+    ]
+  },
+  "064": {
+    "title": "統計と手紙から調べる",
+    "summary": "ナイチンゲールは衛生状態と傷病者の記録を分析し、図を使って問題を伝えた。1855年の手紙では病院で働く人材の不足にも触れている。",
+    "question": "気持ちを伝えるだけでなく、数字や手紙を使うとどんなよさがあるかな？",
+    "answer": "困っている状況や必要な改善を、他の人が理解しやすくなる。",
+    "sources": [
+      {
+        "name": "総務省統計局：ナイチンゲールと統計",
+        "url": "https://www.stat.go.jp/naruhodo/15_episode/episode/nightingale.html"
+      },
+      {
+        "name": "英国国立陸軍博物館：1855年の手紙",
+        "url": "https://collection.nam.ac.uk/detail.php?acc=1968-07-293-9"
+      }
+    ],
+    "reviewed": [
+      "064-03"
+    ]
+  },
+  "J59": {
+    "title": "国立国会図書館の資料から調べる",
+    "summary": "田村藍水（1718〜1776）は薬用植物・物産の調査や朝鮮人参の国産化に取り組んだ。平賀源内は藍水の弟子だった。",
+    "question": "昔の人物が何を研究したのか、残された本のどこを調べるとよいかな？",
+    "answer": "題名・著者・出版年などから調べ始め、本文やほかの資料も照らし合わせる。",
+    "sources": [
+      {
+        "name": "国立国会図書館：本草学者の業績",
+        "url": "https://www.ndl.go.jp/jikihitsu/part1/s3_1/"
+      },
+      {
+        "name": "NDLサーチ：朝鮮人参耕作記",
+        "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007308874"
+      }
+    ],
+    "reviewed": [
+      "J59-01",
+      "J59-02"
+    ]
+  },
+  "002": {
+    "title": "研究者を育てた仕事を調べる",
+    "summary": "1889年の破傷風菌純粋培養、1890年の抗毒素研究。1892年と1914年には異なる研究所を設立した。",
+    "question": "研究をする人を育てることには、どんな意味があるかな？",
+    "answer": "知識や技術が次の人に受け継がれ、新しい発見や研究につながる。",
+    "sources": [
+      {
+        "name": "北里大学：学祖 北里柴三郎",
+        "url": "https://www.kitasato-u.ac.jp/pharm/faculty/kitasato/"
+      },
+      {
+        "name": "北里柴三郎記念博物館：北里柴三郎の生涯",
+        "url": "https://www.kitasato.ac.jp/jp/kinen-shitsu/shibasaburo/lifetime.html"
+      },
+      {
+        "name": "北里柴三郎記念博物館：所蔵資料のご紹介（1889年の草稿、1890年の共著論文）",
+        "url": "https://www.kitasato.ac.jp/jp/kinen-shitsu/about/collections.html"
+      },
+      {
+        "name": "学校法人北里研究所：年譜",
+        "url": "https://www.kitasato.ac.jp/kitasato/nenpu/index.html"
+      },
+      {
+        "name": "日本銀行：新しい日本銀行券の発行開始",
+        "url": "https://www.boj.or.jp/about/press/koen_2024/ko240703a.htm"
+      }
+    ],
+    "reviewed": [
+      "002-01",
+      "002-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "030": {
+    "title": "会社と社会事業の両方を調べる",
+    "summary": "渋沢栄一は第一国立銀行を拠点として企業の創設などに取り組み、教育や社会公共事業の支援にも力を注いだ。",
+    "question": "会社を作ることと、教育や福祉を支えることは、どんな点でつながるかな？",
+    "answer": "どちらも人のくらしや社会のしくみを支える活動として考えることができる。",
+    "sources": [
+      {
+        "name": "渋沢栄一記念財団：渋沢栄一略歴",
+        "url": "https://www.shibusawa.or.jp/eiichi/eiichi.html"
+      }
+    ],
+    "reviewed": []
+  },
+  "N07": {
+    "title": "資料と本文を読み比べる",
+    "summary": "2006年のマウスiPS細胞、2007年のヒトiPS細胞、2012年のガードンとの共同受賞。",
+    "question": "発見した技術を人の治療に使う前に、なぜ確認が必要なのかな？",
+    "answer": "安全性や効果を研究し、どのように使えるかを確かめる必要があるから。",
+    "sources": [
+      {
+        "name": "京都大学iPS細胞研究所：iPS細胞とは",
+        "url": "https://www.cira.kyoto-u.ac.jp/j/faq/faq_ips.html"
+      },
+      {
+        "name": "京都大学iPS細胞研究所：山中伸弥 研究概要",
+        "url": "https://www.cira.kyoto-u.ac.jp/j/research/yamanaka_summary.html"
+      },
+      {
+        "name": "京都大学：山中伸弥教授",
+        "url": "https://www.kyoto-u.ac.jp/ja/about/history/honor/award-b/nobel/2015/yamanaka"
+      },
+      {
+        "name": "京都大学iPS細胞研究所：2012年ノーベル賞受賞",
+        "url": "https://www.cira.kyoto-u.ac.jp/j/pressrelease/other/121008-183500.html"
+      }
+    ],
+    "reviewed": [
+      "N07-02",
+      "N07-01"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "N16": {
+    "title": "資料と本文を読み比べる",
+    "summary": "1948年出生。先行材料研究を基に1985年に電池の原型を完成し、1991年以降に商品化が進んだ。",
+    "question": "発明に先立つ研究や、製品化を担う技術者はなぜ重要？",
+    "answer": "既存の発見を組み合わせ、実際に安全に使える製品へ改良するため。",
+    "sources": [
+      {
+        "name": "科学技術振興機構：吉野彰氏の講演",
+        "url": "https://scienceportal.jst.go.jp/stories/20191101_01/"
+      },
+      {
+        "name": "名城大学：吉野彰 プロフィル・略歴",
+        "url": "https://www.meijo-u.ac.jp/sp/meijoresearch/researcher/lib/profile.html"
+      },
+      {
+        "name": "旭化成：吉野彰 研究成果",
+        "url": "https://www.asahi-kasei.com/jp/asahikasei-brands/yoshino"
+      },
+      {
+        "name": "国際科学技術財団：2018年日本国際賞 授賞理由",
+        "url": "https://www.japanprize.jp/prize_past_2018_prize01.html"
+      }
+    ],
+    "reviewed": [
+      "N16-02",
+      "N16-01"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "N10": {
+    "title": "資料と本文を読み比べる",
+    "summary": "窒化ガリウムの結晶と電気的性質の研究から1989年の青色LED、2014年の共同受賞へ。赤崎勇は1929〜2021年。",
+    "question": "完成した道具だけでなく、材料を研究することにどんな価値がある？",
+    "answer": "従来は難しかった性能や新しい用途を実現する土台になる。",
+    "sources": [
+      {
+        "name": "名古屋大学：青色LEDのIEEE Milestone認定",
+        "url": "https://www.nagoya-u.ac.jp/info/press/ledieee_milestone.html"
+      },
+      {
+        "name": "名城大学：赤﨑勇教授のご逝去について",
+        "url": "https://www.meijo-u.ac.jp/news/detail_24555.html"
+      },
+      {
+        "name": "日本物理学会：名誉会員の赤﨑勇氏逝去",
+        "url": "https://www.jps.or.jp/information/2021/04/post_112.php"
+      }
+    ],
+    "reviewed": [
+      "N10-02",
+      "N10-01"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "W07": {
+    "title": "資料と本文を読み比べる",
+    "summary": "1821年の電磁回転と1831年の電磁誘導は別の発見。電気を運動へ、運動を電気へ変える技術につながった。",
+    "question": "電流が流れた瞬間を観察することには、どんな意味がある？",
+    "answer": "何を変えたときに現象が起きるかを調べ、原因を考える手がかりになる。",
+    "sources": [
+      {
+        "name": "英国王立研究所：Faraday's ring-coil apparatus",
+        "url": "https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus"
+      },
+      {
+        "name": "英国王立研究所：Faraday's generator",
+        "url": "https://www.rigb.org/explore-science/explore/collection/michael-faradays-generator"
+      },
+      {
+        "name": "英国王立研究所：Michael Faraday (1791–1867)",
+        "url": "https://www.rigb.org/explore-science/explore/person/michael-faraday-1791-1867"
+      },
+      {
+        "name": "英国王立研究所：History of the Christmas Lectures",
+        "url": "https://www.rigb.org/christmas-lectures/history-christmas-lecturesr"
+      }
+    ],
+    "reviewed": [
+      "W07-02",
+      "W07-01"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "W14": {
+    "title": "資料と本文を読み比べる",
+    "summary": "1869年の周期表。元素の重さと性質を比べ、未発見元素を予想した。現代の配列は原子番号が基準。",
+    "question": "分からないマスを空けておくことは、なぜ科学的なのかな？",
+    "answer": "未確認のことを事実と混同せず、後から確かめられる予想として残せるため。",
+    "sources": [
+      {
+        "name": "英国王立化学会：Development of the periodic table",
+        "url": "https://periodic-table.rsc.org/history/about"
+      },
+      {
+        "name": "科学史研究所：Julius Lothar Meyer and Dmitri Ivanovich Mendeleev",
+        "url": "https://www.sciencehistory.org/education/scientific-biographies/julius-lothar-meyer-and-dmitri-ivanovich-mendeleev/"
+      }
+    ],
+    "reviewed": [
+      "W14-02",
+      "W14-01"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "N29": {
+    "title": "資料と本文を読み比べる",
+    "summary": "明暗の対比で夜の情景を描いた肉筆画。提灯の文字も作者を知る資料。",
+    "question": "画面のどこが光源で、どこに影ができているかな？",
+    "answer": "提灯や室内の明かりを見つけ、照らされたものと暗い部分を比べてみよう。",
+    "sources": [
+      {
+        "name": "太田記念美術館：葛飾応為 吉原格子先之図",
+        "url": "https://www.ukiyoe-ota-muse.jp/collection/list05/"
+      }
+    ],
+    "reviewed": [
+      "N29-02"
+    ]
+  },
+  "N05": {
+    "title": "資料から転機を読み解く",
+    "summary": "装置の目的を広げて弱い信号を観測できるよう改良した。",
+    "question": "改良が新しい発見につながった理由は？",
+    "answer": "以前は見分けにくかった信号も観測できるようになった。",
+    "sources": [
+      {
+        "name": "東京大学：地下1000メートルで証拠を捕まえる",
+        "url": "https://www.u-tokyo.ac.jp/focus/ja/features/f_00038.html"
+      }
+    ],
+    "reviewed": [
+      "N05-02"
+    ],
+    "reviewedAt": "2026-12-09"
+  },
+  "N14": {
+    "title": "資料から転機を読み解く",
+    "summary": "予想と違う観測結果をニュートリノ振動で説明した。",
+    "question": "予想と違うデータはどのように扱う？",
+    "answer": "データを書き換えず、原因を考え、観測結果と照らし合わせる。",
+    "sources": [
+      {
+        "name": "米国エネルギー省：A Nobel for Neutrinos",
+        "url": "https://science.osti.gov/hep/Highlights/2015/HEP-2015-11-a"
+      },
+      {
+        "name": "東京大学宇宙線研究所：年表",
+        "url": "https://www-sk.icrr.u-tokyo.ac.jp/about/history/"
+      }
+    ],
+    "reviewed": [
+      "N14-02"
+    ],
+    "reviewedAt": "2026-12-09"
+  },
+  "N18": {
+    "title": "資料から転機を読み解く",
+    "summary": "クラゲの発光研究で見つかったGFPは後の細胞研究に役立った。",
+    "question": "発見したものが別の研究に役立つのはなぜ？",
+    "answer": "後の研究者が性質に着目し、新しい利用方法を考えたから。",
+    "sources": [
+      {
+        "name": "名古屋大学：下村脩の研究",
+        "url": "https://www.chem.nagoya-u.ac.jp/museum/%E4%B8%8B%E6%9D%91%E8%84%A9/"
+      },
+      {
+        "name": "Nature：Osamu Shimomura (1928–2018)",
+        "url": "https://www.nature.com/articles/d41586-018-07401-1"
+      }
+    ],
+    "reviewed": [
+      "N18-02"
+    ],
+    "reviewedAt": "2026-12-09"
+  },
+  "N13": {
+    "title": "資料から転機を読み解く",
+    "summary": "土壌の微生物の研究と製薬会社との共同研究が薬の開発につながった。",
+    "question": "研究が薬の開発につながった過程は？",
+    "answer": "菌が作る物質を調べ、専門の研究者が協力して開発を進めた。",
+    "sources": [
+      {
+        "name": "北里大学：大村博士の研究成果",
+        "url": "https://www.kitasato-u.ac.jp/nobelprize/research_result.html"
+      },
+      {
+        "name": "大村智記念学術館：大村智博士の紹介",
+        "url": "https://omura-museum.yamanashi.ac.jp/profile/"
+      }
+    ],
+    "reviewed": [
+      "N13-02"
+    ],
+    "reviewedAt": "2026-12-09"
+  },
+  "N17": {
+    "title": "資料から転機を読み解く",
+    "summary": "気候モデルは物理法則を使い条件を変えた場合の変化を調べる。",
+    "question": "気候モデルの目的は？",
+    "answer": "条件を変えた場合の気候の変化を計算し、観測と照らして理解を深める。",
+    "sources": [
+      {
+        "name": "気象庁：気候変動による影響を正しく理解し将来に備えるために",
+        "url": "https://www.jma.go.jp/jma/kishou/books/hakusho/2022/index4.html"
+      },
+      {
+        "name": "米国物理学会：2021 Nobel Prize in Physics",
+        "url": "https://www.aps.org/apsnews/2021/11/2021-nobel-prize-in-physics-awarded-for-research-in-complex-systems"
+      }
+    ],
+    "reviewed": [
+      "N17-02"
+    ],
+    "reviewedAt": "2026-12-09"
+  },
+  "N03": {
+    "title": "資料から転機を読み解く",
+    "summary": "特定の高分子材料の電気的性質を変えられることが明らかになった。",
+    "question": "この研究から考えられることは？",
+    "answer": "材料の種類や条件によって、電気の通しやすさが変わることがある。",
+    "sources": [
+      {
+        "name": "筑波大学：白川英樹",
+        "url": "https://www.tsukuba.ac.jp/about/outline-identity/nobel/shirakawa/"
+      },
+      {
+        "name": "筑波大学：白川英樹名誉教授 訃報（2026年9月3日）",
+        "url": "https://www.tsukuba.ac.jp/news/20260903154606.html"
+      }
+    ],
+    "reviewed": [
+      "N03-02"
+    ],
+    "reviewedAt": "2026-12-09"
+  },
+  "062": {
+    "title": "資料から転機を読み解く",
+    "summary": "アンネは日記を書き直し、複数の原稿が残った。",
+    "question": "二つの原稿を読み比べると何が分かる？",
+    "answer": "作者がどんな表現を変えたかを調べられる。ほかの史料と合わせて当時を考えよう。",
+    "sources": [
+      {
+        "name": "アンネ・フランクの家：日記の二つの版と原稿",
+        "url": "https://www.annefrank.org/en/anne-frank/diary/complete-works-anne-frank/"
+      }
+    ],
+    "reviewed": [
+      "062-02"
+    ],
+    "reviewedAt": "2026-12-09"
+  },
+  "066": {
+    "title": "資料から転機を読み解く",
+    "summary": "外交史料館の記録では2000通以上の通過ビザを発給した。",
+    "question": "歴史の数字を読むときに大切なことは？",
+    "answer": "ビザの通数と移動した人の人数を区別し、資料を確かめる。",
+    "sources": [
+      {
+        "name": "外務省外交史料館：杉原千畝（国立国会図書館）",
+        "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000075514&page=ref_view"
+      }
+    ],
+    "reviewed": [
+      "066-02"
+    ],
+    "reviewedAt": "2026-12-09"
+  },
+  "N27": {
+    "title": "絵巻の資料から学ぶ",
+    "summary": "京都国立博物館所蔵の1778年の奥之細道図は、芭蕉の文章を蕪村が書写し、挿絵を添えた二巻の作品。",
+    "question": "文章と絵を組み合わせると、旅の様子についてどんなことを考えられる？",
+    "answer": "文章で伝わる言葉や出来事と、絵で表された人物や風景を比べられる。絵が実際の旅の写真ではないことにも注意しよう。",
+    "sources": [
+      {
+        "name": "京都国立博物館：奥之細道図",
+        "url": "https://knmdb.kyohaku.go.jp/980.html"
+      },
+      {
+        "name": "e国宝：奥の細道図",
+        "url": "https://emuseum.nich.go.jp/detail?content_base_id=100981"
+      },
+      {
+        "name": "大阪市都島区：与謝蕪村",
+        "url": "https://www.city.osaka.lg.jp/miyakojima/page/0000083259.html"
+      },
+      {
+        "name": "国立国会図書館典拠：蕪村 1716–1784",
+        "url": "https://id.ndl.go.jp/auth/ndlna/00272141"
+      },
+      {
+        "name": "京都国立博物館：呉春筆 与謝蕪村像",
+        "url": "https://knmdb.kyohaku.go.jp/20928.html"
+      }
+    ],
+    "reviewed": [
+      "N27-02",
+      "N27-01"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "J23": {
+    "title": "能の歴史と伝書",
+    "summary": "世阿弥は観阿弥らの芸を学び、多くの作品と伝書を残した。足利義満は父子の芸能活動を後援した。",
+    "question": "舞台で見せることと、書物に残すことにはどんな違いがある？",
+    "answer": "舞台は演技や音をその場で伝え、書物は後の人が読み返して学ぶ手がかりになる。文化は表現者や後継者、支える人の活動によって伝わる。",
+    "sources": [
+      {
+        "name": "日本芸術文化振興会：大成と発展",
+        "url": "https://www2.ntj.jac.go.jp/unesco/noh/jp/history/history2.html"
+      },
+      {
+        "name": "文化デジタルライブラリー：世阿弥と能作者たち",
+        "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc9/zeami/auther/index.html"
+      }
+    ],
+    "reviewed": [
+      "J23-02",
+      "J23-01"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "N31": {
+    "title": "旅の記録を調べる",
+    "summary": "1862年の上海視察の体験は『遊清五録』に記録され、『東行先生遺文』に収録されている。",
+    "question": "昔の旅の日記だけで、その土地のすべてが分かるかな？",
+    "answer": "日記は書き手の観察や考えを知る手がかりになるが、別の立場の記録や地図とも比べる必要がある。",
+    "sources": [
+      {
+        "name": "国立国会図書館レファレンス協同データベース：高杉晋作の遊清五録（山梨県立図書館）",
+        "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000001216&page=ref_view"
+      },
+      {
+        "name": "萩市観光協会：高杉晋作",
+        "url": "https://www.hagishi.com/oidemase/greatman/takasugishinsaku"
+      },
+      {
+        "name": "山口県立山口図書館：高杉晋作（明治維新人物調べ方案内）",
+        "url": "https://library.pref.yamaguchi.lg.jp/how_to_investigate/takasugi_shinsaku/"
+      },
+      {
+        "name": "文化遺産データベース：高杉晋作肖像画（萩博物館所蔵）",
+        "url": "https://online.bunka.go.jp/db/heritages/detail/207953"
+      },
+      {
+        "name": "下関市公式観光サイト：高杉晋作略年表",
+        "url": "https://shimonoseki.travel/shimonosekistory/takasugi/"
+      }
+    ],
+    "reviewed": [
+      "N31-02",
+      "N31-01"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "J69": {
+    "title": "残された手紙を調べる",
+    "summary": "萩博物館の安政5年2月24日付（1858年、当時の暦）の久坂玄瑞書簡は、江戸への遊学の途中に吉田松陰へ送った手紙。",
+    "question": "手紙のどんな情報を見れば、人の移動やつながりを調べられる？",
+    "answer": "差出人、宛先、日付、地名、書かれた出来事が手がかりになる。一通で全生涯を説明できるわけではない。",
+    "sources": [
+      {
+        "name": "文化遺産オンライン：久坂玄瑞書簡（萩博物館所蔵）",
+        "url": "https://api.online.bunka.go.jp/heritages/detail/76122"
+      },
+      {
+        "name": "幕末維新関係資料等データベース：久坂玄瑞書簡",
+        "url": "https://isinsi.jp/database/items/item_detail/12262/"
+      },
+      {
+        "name": "山口県立山口図書館：久坂玄瑞（明治維新人物調べ方案内）",
+        "url": "https://library.pref.yamaguchi.lg.jp/how_to_investigate/kusaka_genzui/"
+      },
+      {
+        "name": "国立国会図書館典拠：久坂玄瑞（1840–1864）",
+        "url": "https://id.ndl.go.jp/auth/ndlna/00270671"
+      },
+      {
+        "name": "国立国会図書館サーチ：久坂玄瑞全集",
+        "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001368808"
+      }
+    ],
+    "reviewed": [
+      "J69-02",
+      "J69-01"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "050": {
+    "title": "作品と絵手本から学ぶ",
+    "summary": "北斎の『冨嶽三十六景』の代表作は70代の仕事。『北斎漫画』初編は1814年刊。",
+    "question": "北斎の絵手本や版画は、学びを広げるためにどう役立った？",
+    "answer": "離れた人も絵を学べる。版画では絵師・彫師・摺師の仕事を通じて作品が広がった。",
+    "sources": [
+      {
+        "name": "すみだ北斎美術館：北斎の生涯",
+        "url": "https://hokusai-museum.jp/modules/Page/pages/view/402"
+      },
+      {
+        "name": "すみだ北斎美術館：浮世絵と北斎・作品の見方",
+        "url": "https://hokusai-museum.jp/modules/Exhibition/exhibitions/view/4329"
+      },
+      {
+        "name": "すみだ北斎美術館：グレートウェーブ・インパクト",
+        "url": "https://hokusai-museum.jp/modules/Exhibition/exhibitions/view/3731?lang=ja"
+      }
+    ],
+    "reviewed": [
+      "050-01",
+      "050-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "051": {
+    "title": "風景版画を比較する",
+    "summary": "保永堂版『東海道五十三次』は53宿に両端の地を加えた55枚。広重の版画をゴッホが油絵にした。",
+    "question": "同じ題材の版画と油絵を見比べると何を考えられる？",
+    "answer": "構図・色・画材などの共通点と違いを調べられる。作品が時代を越えて伝わったことも分かる。",
+    "sources": [
+      {
+        "name": "MOA美術館：冨嶽三十六景と東海道五十三次",
+        "url": "https://www.moaart.or.jp/event/tennrannkai-2021-hokusai/"
+      },
+      {
+        "name": "ゴッホ美術館：歌川広重とゴッホの作品比較",
+        "url": "https://www.vangoghmuseum.nl/ja/japanese-prints/person/33202/utagawa-hiroshige"
+      }
+    ],
+    "reviewed": [
+      "051-01",
+      "051-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "053": {
+    "title": "物語と日記、絵巻を区別する",
+    "summary": "『源氏物語』は54巻の長編物語。『紫式部日記絵巻』は日記をもとに後の鎌倉時代に作られた。",
+    "question": "日記と絵巻は同じ時代に作られたのかな？",
+    "answer": "日記は平安時代の記録。絵巻は後の時代の表現なので、制作時期と資料の性質を区別する。",
+    "sources": [
+      {
+        "name": "国文学研究資料館：源氏物語",
+        "url": "https://school.nijl.ac.jp/etenji/bungakushi/contents/detail/detail02-02_010.html"
+      },
+      {
+        "name": "五島美術館：紫式部日記絵巻",
+        "url": "https://www.gotoh-museum.or.jp/collection/shikibu/"
+      },
+      {
+        "name": "宮城県図書館・国立国会図書館レファレンス協同データベース：紫式部と清少納言の面会",
+        "url": "https://crd.ndl.go.jp/reference/entry/reference/show?id=1000346756&page=ref_view"
+      }
+    ],
+    "reviewed": [
+      "053-01",
+      "053-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "054": {
+    "title": "随筆と記録から学ぶ",
+    "summary": "『枕草子』は定子に仕えた生活や身近なものへの考えを記した作品。二人の出仕時期はずれていたとする研究がある。",
+    "question": "二人の作者を比べるとき、どんなことに気をつける？",
+    "answer": "仕えた人・時期・作品の内容を比較する。批評があるだけでは直接会った証拠にはならない。",
+    "sources": [
+      {
+        "name": "国文学研究資料館：枕草子",
+        "url": "https://school.nijl.ac.jp/etenji/bungakushi/contents/detail/detail02-02_008.html"
+      },
+      {
+        "name": "三省堂：『枕草子』の3種の章段（赤間恵都子）",
+        "url": "https://dictionary.sanseido-publ.co.jp/column/makura05"
+      },
+      {
+        "name": "九州大学附属図書館：枕草子の諸本",
+        "url": "https://guides.lib.kyushu-u.ac.jp/c.php?g=774839&p=5560044"
+      },
+      {
+        "name": "宮城県図書館・国立国会図書館レファレンス協同データベース：紫式部と清少納言の面会",
+        "url": "https://crd.ndl.go.jp/reference/entry/reference/show?id=1000346756&page=ref_view"
+      }
+    ],
+    "reviewed": [
+      "054-01",
+      "054-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "055": {
+    "title": "旅の記録と俳句を調べる",
+    "summary": "1689年に曾良と旅をし、『おくのほそ道』と曾良の日記には違いがある。1686年の古池の句には現存短冊がある。",
+    "question": "文学作品と旅の日記を比べるとき、どんなことを確かめる？",
+    "answer": "日付・場所・書かれた出来事の違いを調べ、作品としての表現と事実の記録を区別する。",
+    "sources": [
+      {
+        "name": "芭蕉翁顕彰会：おくのほそ道の行程と句",
+        "url": "https://www.basho-bp.jp/?page_id=28"
+      },
+      {
+        "name": "岩手県立図書館：芭蕉・曾良と平泉",
+        "url": "https://www.library.pref.iwate.jp/ex/hiraizumi/alacarte02.html"
+      },
+      {
+        "name": "出光美術館：ふる池や発句短冊",
+        "url": "https://idemitsu-museum.or.jp/collection/calligraphy/basho/02.php"
+      },
+      {
+        "name": "福井県立図書館・レファレンス協同データベース：古池の句の表記",
+        "url": "https://crd.ndl.go.jp/reference/detail?page=ref_view&id=1000087707"
+      }
+    ],
+    "reviewed": [
+      "055-01",
+      "055-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "J22": {
+    "title": "北山文化を建物と芸能から調べる",
+    "summary": "1397年に北山殿を営み、能の担い手を後援した。現在の金閣は1955年に再建された建物。",
+    "question": "現在の金閣を見るとき、どんな歴史を区別するとよい？",
+    "answer": "義満の時代の建築と後の再建を区別する。建物の様式や文化を支えた人々を資料で調べる。",
+    "sources": [
+      {
+        "name": "文化庁・世界遺産推薦書：鹿苑寺の成り立ちと建築",
+        "url": "https://online.bunka.go.jp/suisensyo/kyoto/MAINTEXT/3b-M-j.html"
+      },
+      {
+        "name": "京都府：世界遺産 鹿苑寺（金閣寺）",
+        "url": "https://www.pref.kyoto.jp/isan/kinkaku.html"
+      },
+      {
+        "name": "富田林市史：南北両朝の合一",
+        "url": "https://adeac.jp/tondabayashi-city/texthtml/d000020/cp000002/ht000074"
+      },
+      {
+        "name": "日本芸術文化振興会：能楽の大成と発展",
+        "url": "https://www2.ntj.jac.go.jp/unesco/noh/jp/history/history2.html"
+      }
+    ],
+    "reviewed": [
+      "J22-01"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "033": {
+    "title": "松下村塾と残された書簡を調べる",
+    "summary": "叔父の玉木文之進が1842年に塾を創設し、松陰は1856年に近隣の若者への講義を始め、1857年に塾舎を整えた。1855年に自著への批評を山県太華に求めた書が残る。",
+    "question": "同じ学問を学んだ人でも、意見が異なるのはなぜだろう？",
+    "answer": "立場や根拠、当時の社会への見方が異なるため。塾の歴史と書簡の資料を使い、教えた内容と相手の反論を区別しよう。",
+    "sources": [
+      {
+        "name": "萩市：文とゆかりの地 松下村塾",
+        "url": "https://www.city.hagi.lg.jp/soshiki/5/h9339.html"
+      },
+      {
+        "name": "松陰神社：松下村塾の変遷",
+        "url": "https://showin-jinja.or.jp/about/syokasonjuku/"
+      },
+      {
+        "name": "萩市：野山獄・岩倉獄跡",
+        "url": "https://www.city.hagi.lg.jp/soshiki/5/h9352.html"
+      },
+      {
+        "name": "文化遺産オンライン：太華山県先生に与へて講孟箚記の評を乞ふ書（萩博物館所蔵）",
+        "url": "https://online.bunka.go.jp/heritages/detail/140924"
+      },
+      {
+        "name": "国立国会図書館サーチ：講孟余話（旧名 講孟箚記）",
+        "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000663250"
+      },
+      {
+        "name": "県立長野図書館：松下村塾についての調査（国立国会図書館レファレンス協同データベース）",
+        "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000025454&page=ref_view"
+      }
+    ],
+    "reviewed": [
+      "033-01",
+      "033-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "001": {
+    "title": "当時の考えと今の医学を読み比べる",
+    "summary": "野口英世は黄熱病を研究したが、細菌を原因とする仮説は否定された。現在は黄熱ウイルスが原因と確認されている。",
+    "question": "新しい証拠が自分の考えと合わなかったら、どうすればいいかな？",
+    "answer": "記録を見直し、ほかの資料や研究と比べ、必要なら考えを修正する。",
+    "sources": [
+      {
+        "name": "内閣府：野口英世 生涯年表",
+        "url": "https://www.cao.go.jp/noguchisho/about/chronological.html"
+      },
+      {
+        "name": "野口英世記念会：野口英世の生涯",
+        "url": "https://www.noguchihideyo.or.jp/sp/person/history.html"
+      },
+      {
+        "name": "国立国会図書館：野口英世",
+        "url": "https://www.ndl.go.jp/portrait/datas/312"
+      },
+      {
+        "name": "ロックフェラー・アーカイブ・センター：Noguchi, Hideyo",
+        "url": "https://digitalcommons.rockefeller.edu/faculty-members/54/"
+      },
+      {
+        "name": "野口英世記念会：母シカの手紙",
+        "url": "https://www.noguchihideyo.or.jp/about/exhi05.html"
+      },
+      {
+        "name": "医学史論文（1989年）：野口英世の黄熱研究（要旨）",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2671469/"
+      },
+      {
+        "name": "厚生労働省：黄熱",
+        "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000124572.html"
+      }
+    ],
+    "reviewed": [
+      "001-01",
+      "001-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  },
+  "003": {
+    "title": "赤痢菌の発見と治療研究を調べる",
+    "summary": "1897年の赤痢菌の報告、1901年のドイツ留学、1904年の共同報告。現行暦の生年は1871年。",
+    "question": "病気の原因を調べる研究と、治療法を探す研究はどう違うかな？",
+    "answer": "前者は病気を起こすものを確かめ、後者は治療方法を検証する。",
+    "sources": [
+      {
+        "name": "山元町歴史民俗資料館：志賀潔博士の功績と年譜",
+        "url": "https://www.town.yamamoto.miyagi.jp/site/museum/163.html"
+      },
+      {
+        "name": "国立国会図書館：志賀潔",
+        "url": "https://www.ndl.go.jp/portrait/datas/6049"
+      }
+    ],
+    "reviewed": [
+      "003-01",
+      "003-02"
+    ],
+    "reviewedAt": "2026-12-11"
+  }
+};

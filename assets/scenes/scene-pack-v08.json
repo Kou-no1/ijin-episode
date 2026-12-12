@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "pack": "scene-pack-v08",
+  "packageName": "ijin_scene_pack_v08.zip",
+  "entries": [
+    {
+      "version": 1,
+      "sceneId": "N27-02",
+      "episodeId": "N27-02",
+      "personId": "N27",
+      "title": "芭蕉の文章を、絵巻に受け継ぐ",
+      "generator": "GPT Images",
+      "generationId": "dbf7895d-52eb-434f-a940-c9db468e0ffa",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "kind": "historical_reconstruction",
+      "caption": "AIによる教育用想像図。蕪村本人の容貌や1778年の制作場所を復元した史料ではなく、画中の文字・絵も現存する作品の複製ではありません。",
+      "alt": "江戸中期をイメージした畳の部屋で、絵師が巻物に筆で絵を添える。手前に開いた本、左に筆や硯、右に巻物の端がある。",
+      "original": {
+        "path": "assets/scenes/N27-02/original.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 3452085,
+        "sha256": "36a90dc163c5ba49b354a2612e822965950d81d0812ed2fd4fabe85201602595"
+      },
+      "main": {
+        "path": "assets/scenes/N27-02/scene-main.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 581016,
+        "sha256": "b5ee8da48462407e3698a2156cb1fe47c09521500a0dd2fcb64ebdcf2394ab8f"
+      },
+      "points": [
+        {
+          "id": "book",
+          "title": "文章を読む",
+          "short": "本と文章を見よう",
+          "description": "京都国立博物館の作品解説によると、蕪村は芭蕉の紀行文『奥の細道』を書写しました。この本の形や文字は想像によるもので、蕪村が実際に用いた本ではありません。",
+          "cropBox": [
+            0,
+            721,
+            630,
+            1024
+          ],
+          "asset": {
+            "path": "assets/scenes/N27-02/crop-book.webp",
+            "width": 630,
+            "height": 303,
+            "bytes": 79358,
+            "sha256": "b695a7b92d8c10340c3ab282bb93dc8bb6795187dbd3eef3dc036e07833fbe46"
+          }
+        },
+        {
+          "id": "tools",
+          "title": "筆と硯（すずり）",
+          "short": "描く道具を探そう",
+          "description": "紙に書や絵を表すための道具に注目しよう。画中の筆、硯や器は時代をイメージした描写で、蕪村の実物の道具と確認したものではありません。",
+          "cropBox": [
+            0,
+            320,
+            412,
+            741
+          ],
+          "asset": {
+            "path": "assets/scenes/N27-02/crop-tools.webp",
+            "width": 412,
+            "height": 421,
+            "bytes": 69682,
+            "sha256": "2a318a86224cefda511a7efebb269e9452121ca353b853f1df9e3c5cecf37464"
+          }
+        },
+        {
+          "id": "composition",
+          "title": "文章と挿絵（さしえ）",
+          "short": "文字と絵を比べよう",
+          "description": "1778年の「奥之細道図」は芭蕉の文章を書写し、関連する絵を添えた作品です。ここに描いた風景や文字は架空のもので、所蔵館の本物の作品とは区別して見よう。",
+          "cropBox": [
+            382,
+            582,
+            1247,
+            898
+          ],
+          "asset": {
+            "path": "assets/scenes/N27-02/crop-composition.webp",
+            "width": 865,
+            "height": 316,
+            "bytes": 114158,
+            "sha256": "0b6f27a00733447c3bf19290537fe6a85ca7410c2e3e791c2fde16016221bf6a"
+          }
+        },
+        {
+          "id": "scroll",
+          "title": "巻物の形",
+          "short": "巻物の端を見よう",
+          "description": "京都国立博物館所蔵の1778年の作品は二巻からなります。巻物を少しずつ開いて鑑賞する形に注目しよう。この想像図の巻物の大きさや構造は実測したものではありません。",
+          "cropBox": [
+            1235,
+            563,
+            1536,
+            970
+          ],
+          "asset": {
+            "path": "assets/scenes/N27-02/crop-scroll.webp",
+            "width": 301,
+            "height": 407,
+            "bytes": 40336,
+            "sha256": "a9df2e1ad1c44c2aaa725f847dfcf199af0217c7efbbe9085141f2673954b280"
+          }
+        }
+      ],
+      "question": {
+        "prompt": "蕪村は芭蕉の旅の文章をどのように受け継ぎましたか？",
+        "options": [
+          "芭蕉といっしょに旅をした",
+          "芭蕉の文章を書写して絵を添えた",
+          "芭蕉の文章をすべて消して絵だけにした"
+        ],
+        "correct": 1,
+        "explanation": "蕪村が生まれたのは芭蕉が亡くなった後です。文章と挿絵を組み合わせた作品によって、先人の文化を受け継いだことを調べられます。"
+      },
+      "references": [
+        {
+          "name": "京都国立博物館：奥之細道図（1778年、二巻）",
+          "url": "https://knmdb.kyohaku.go.jp/980.html"
+        },
+        {
+          "name": "e国宝：奥の細道図（作品全体と部分）",
+          "url": "https://emuseum.nich.go.jp/detail?content_base_id=100981"
+        },
+        {
+          "name": "国指定文化財等データベース：紙本淡彩奥の細道図",
+          "url": "https://kunishitei.bunka.go.jp/heritage/detail/201/2290"
+        }
+      ],
+      "reviewNotes": "2026-12-11に所蔵館と文化財データベースの作品説明を確認。本文で扱う書写・挿絵・年・二巻の事実は照合済み。画像は制作場面の想像図で、容貌、髪型、衣装、部屋、道具、画中の文字・風景、制作姿勢は史料と未照合。文字は実在する文章として読ませない。正式な史実・権利審査は未実施。"
+    }
+  ]
+}

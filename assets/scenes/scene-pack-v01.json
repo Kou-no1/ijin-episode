@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "pack": "scene-pack-v01",
+  "packageName": "ijin_scene_pack_v01.zip",
+  "entries": [
+    {
+      "version": 1,
+      "sceneId": "032-02",
+      "episodeId": "032-02",
+      "personId": "032",
+      "title": "測量隊の仕事を見てみよう",
+      "generator": "GPT Images",
+      "generationId": "8acfc984-dc3a-4858-96c3-8307ca77ec7f",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "kind": "historical_reconstruction",
+      "caption": "AIによる再構成イラスト。実際の場所・人物・測量器具を正確に復元した史料ではありません。",
+      "alt": "江戸時代の海岸沿いで、測量隊が方位を調べ、縄で距離を測り、記録する様子を描いた再構成画。",
+      "original": {
+        "path": "assets/scenes/032-02/original.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 3378237,
+        "sha256": "2266cc5b34f92a7d009c7797d005d7b38107acc5cdee4427e8723414c93046d3"
+      },
+      "main": {
+        "path": "assets/scenes/032-02/scene-main.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 528748,
+        "sha256": "6c653670620376c64c60212ad3eb285adc92e4262570af58e0aa99b5576c4bc5"
+      },
+      "points": [
+        {
+          "id": "compass",
+          "title": "方位盤（ほういばん）",
+          "short": "方角を調べる",
+          "description": "進む方向を調べるため、棒の先に方位盤をつけた道具が使われました。地図を作るには、距離だけでなく方角も大切です。",
+          "cropBox": [
+            330,
+            440,
+            480,
+            600
+          ],
+          "asset": {
+            "path": "assets/scenes/032-02/crop-compass.webp",
+            "width": 150,
+            "height": 160,
+            "bytes": 9850,
+            "sha256": "06561b942aa65a743b4f16e4a78ffda61feab9deb15c72bc028876c4820ada72"
+          }
+        },
+        {
+          "id": "rope",
+          "title": "間縄（けんなわ）",
+          "short": "距離を測る",
+          "description": "測量地点の間の距離は、間縄や鉄鎖などで測りました。図は縄で距離を測る役割を表しています。",
+          "cropBox": [
+            805,
+            515,
+            1450,
+            945
+          ],
+          "asset": {
+            "path": "assets/scenes/032-02/crop-rope.webp",
+            "width": 645,
+            "height": 430,
+            "bytes": 116484,
+            "sha256": "5d8626c0862f603204454c6ccd634043c0ab48418f5331a3cf2182792306a9e2"
+          }
+        },
+        {
+          "id": "marker",
+          "title": "梵天（ぼんてん）",
+          "short": "次の地点の目印",
+          "description": "白い布などをつけた竹竿を目印にして、測量地点を見分けました。",
+          "cropBox": [
+            1280,
+            0,
+            1536,
+            345
+          ],
+          "asset": {
+            "path": "assets/scenes/032-02/crop-marker.webp",
+            "width": 256,
+            "height": 345,
+            "bytes": 30512,
+            "sha256": "787e1bc27d16de32204e5ce4b888ab6d3d300dc986a1bd12ca482902fd9723ee"
+          }
+        },
+        {
+          "id": "record",
+          "title": "記録（きろく）",
+          "short": "結果を残す",
+          "description": "測った距離や方角を記録しておくと、あとで地図を作ったり、仲間が仕事を引き継いだりできます。",
+          "cropBox": [
+            440,
+            260,
+            680,
+            485
+          ],
+          "asset": {
+            "path": "assets/scenes/032-02/crop-record.webp",
+            "width": 240,
+            "height": 225,
+            "bytes": 20472,
+            "sha256": "b454bced77ac71fc2ec13757fbd337882fdb8de79926d156b281783ce51de434"
+          }
+        }
+      ],
+      "question": {
+        "prompt": "地図を作るために、地点間の距離といっしょに何を調べたのでしょう？",
+        "options": [
+          "方角",
+          "服の色",
+          "海の水温"
+        ],
+        "correct": 0,
+        "explanation": "距離と方角の記録を組み合わせると、地点同士の位置関係を考えることができます。"
+      },
+      "references": [
+        {
+          "name": "千葉県公式観光サイト・伊能忠敬の知られざる生涯（測量方法）",
+          "url": "https://maruchiba.jp/feature/detail_286.html"
+        },
+        {
+          "name": "東京都測量設計業協会・測量の旅立ち",
+          "url": "https://www.sokuryo.or.jp/inou/inou3"
+        }
+      ],
+      "reviewNotes": "描画された羅針盤の目盛、縄の固定法、衣装・景観は演出。史料の実物形状・場所・人物像と一致すると断定しない。原画と切り出しの正式な史実・権利確認は未完了。"
+    }
+  ]
+}

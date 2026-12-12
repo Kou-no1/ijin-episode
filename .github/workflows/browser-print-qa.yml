@@ -1,0 +1,48 @@
+name: Browser and print QA
+on:
+  push:
+    branches:
+      - 'rebuild/learning-metan-20261209'
+    paths:
+      - 'index.html'
+      - 'learning.js'
+      - 'learning.css'
+      - 'lesson-pack*'
+      - 'teacher-hub.html'
+      - 'network-work*'
+      - 'scene-work*'
+      - 'scene-gallery.js'
+      - 'assets/scenes/manifest.js'
+      - 'scripts/browser-qa.cjs'
+      - '.github/workflows/browser-print-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-print-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser driver and verify environment
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.51.1
+          google-chrome --version
+          if ! command -v pdfinfo >/dev/null || ! fc-list :lang=ja | grep -q 'Noto'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils fonts-noto-cjk
+          fi
+          command -v pdfinfo
+      - name: Run actual Chromium interaction and PDF checks
+        run: node scripts/browser-qa.cjs
+      - name: Retain synthetic QA screenshots and PDFs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-print-qa
+          path: qa-browser-output/
+          retention-days: 7
+          if-no-files-found: ignore

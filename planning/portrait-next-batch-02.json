@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 1,
+  "batchId": "portrait-batch-02-candidates",
+  "createdAt": "2026-12-12",
+  "status": "planned",
+  "purpose": "既存データ・承認台帳を変更しない第2便肖像の制作準備",
+  "sourceRepository": "Kou-no1/ijin-episode",
+  "sourceCommit": "9797e9ad1ab5cb51efcb50f7a61fc87017349e72",
+  "sourceFiles": [
+    "index.html",
+    "evidence.js",
+    "assets/portraits/production-plan.json",
+    "assets/scenes/scene-pack-v01.json",
+    "assets/scenes/scene-pack-v02.json",
+    "assets/scenes/scene-pack-v03.json",
+    "assets/scenes/scene-pack-v04.json",
+    "assets/scenes/scene-pack-v05.json",
+    "assets/scenes/scene-pack-v06.json",
+    "assets/scenes/scene-pack-v07.json",
+    "assets/scenes/scene-pack-v08.json",
+    "assets/scenes/scene-pack-v09.json",
+    "assets/scenes/scene-pack-v10.json",
+    "assets/scenes/scene-pack-v11.json"
+  ],
+  "catalogRecords": 232,
+  "catalogEpisodes": 317,
+  "pilotPortraitCount": 12,
+  "candidateCount": 12,
+  "reviewedEpisodesInCandidates": 24,
+  "sceneLinkedCandidates": 5,
+  "style": {
+    "styleId": "museum-painted-portrait-v1",
+    "generator": "GPT Images",
+    "peoplePerImage": 1,
+    "aspectRatio": "4:5",
+    "sharedPrompt": "縦4:5、上半身肖像、目線が見やすい、博物館の教育図鑑向けの写実寄りの精密な彩色画。絵具の柔らかな質感、温かい象牙色の無地背景、紺・茶・くすんだ金の統一色調、均一な構図と自然な人体。小物は控えめ。文字、ロゴ、額縁、透かしなし。実際の史料写真として扱わない。",
+    "rasterPolicy": "生成原画の実画素数を記録し、原本を保持する。低解像度画像の拡大を高精細と表現しない。",
+    "derivativeMaximumSizes": {
+      "main": [
+        960,
+        1200
+      ],
+      "thumb": [
+        240,
+        240
+      ],
+      "card": [
+        480,
+        600
+      ]
+    }
+  },
+  "entries": [
+    {
+      "personId": "W07",
+      "name": "マイケル・ファラデー",
+      "assetId": "portrait-W07-v1",
+      "priority": 1,
+      "status": "planned",
+      "generator": "GPT Images",
+      "field": "物理学者",
+      "country": "イギリス",
+      "reviewedEpisodeIds": [
+        "W07-01",
+        "W07-02"
+      ],
+      "sceneIds": [
+        "W07-02"
+      ],
+      "selectionReason": "電磁誘導の場面 W07-02 と照合済み2話を、一覧の肖像から結ぶ。",
+      "compositionNotes": "史料を選んだ年代の洋装で上半身。実験器具を入れる場合は画面端に小さくし、1831年の実験場面と1857年写真の年齢を混同しない。",
+      "likenessCandidate": "historical_photo",
+      "likenessNotes": "1857年写真の書誌を確認。顔・衣装の実画像照合は未実施。",
+      "appearanceStatus": "pending_review",
+      "rightsStatus": "pending_review",
+      "references": [
+        {
+          "name": "National Portrait Gallery：Michael Faraday, NPG Ax7281",
+          "url": "https://www.npg.org.uk/collections/search/portrait/mw14625/Michael-Faraday",
+          "role": "portrait_catalog",
+          "status": "source_page_located",
+          "checkedAt": "2026-12-12",
+          "notes": "Maull & Polyblank、1857年10月刊行の写真。利用案内あり。"
+        }
+      ],
+      "original": null,
+      "derivatives": null,
+      "nextAction": "採用史料の実画像・成立年代・衣装を確認し、必要な利用条件を記録してから、GPT Imagesで1人ずつ未承認ドラフトを制作する。"
+    },
+    {
+      "personId": "W14",
+      "name": "ドミートリー・メンデレーエフ",
+      "assetId": "portrait-W14-v1",
+      "priority": 2,
+      "status": "planned",
+      "generator": "GPT Images",
+      "field": "化学者",
+      "country": "ロシア",
+      "reviewedEpisodeIds": [
+        "W14-01",
+        "W14-02"
+      ],
+      "sceneIds": [
+        "W14-02"
+      ],
+      "selectionReason": "周期表の場面 W14-02 と照合済み2話に肖像をそろえる。",
+      "compositionNotes": "約1900年の肖像写真を候補に、上半身の彩色画。1869年の周期表考案時の顔として断定しない。文字入りの現代周期表は描かない。",
+      "likenessCandidate": "historical_photo",
+      "likenessNotes": "約1900年の写真の書誌と所蔵ページの権利表示を確認。生成画の容貌・権利承認は未実施。",
+      "appearanceStatus": "pending_review",
+      "rightsStatus": "pending_review",
+      "references": [
+        {
+          "name": "Science History Institute：Portrait of Dmitri Mendeleev (1834–1907)",
+          "url": "https://digital.sciencehistory.org/works/6682x411q",
+          "role": "portrait_catalog",
+          "status": "source_page_located",
+          "checkedAt": "2026-12-12",
+          "notes": "約1900年。ページに Public Domain Mark 1.0 と Courtesy of Science History Institute の表示を確認。生成画の権利承認とは別。"
+        }
+      ],
+      "original": null,
+      "derivatives": null,
+      "nextAction": "採用史料の実画像・成立年代・衣装を確認し、必要な利用条件を記録してから、GPT Imagesで1人ずつ未承認ドラフトを制作する。"
+    },
+    {
+      "personId": "N27",
+      "name": "与謝蕪村",
+      "assetId": "portrait-N27-v1",
+      "priority": 3,
+      "status": "planned",
+      "generator": "GPT Images",
+      "field": "俳人・画家",
+      "country": "日本",
+      "reviewedEpisodeIds": [
+        "N27-01",
+        "N27-02"
+      ],
+      "sceneIds": [
+        "N27-02"
+      ],
+      "selectionReason": "絵巻の場面 N27-02 と照合済み2話に肖像をそろえ、芭蕉と蕪村を見分けやすくする。",
+      "compositionNotes": "呉春筆の肖像を資料候補とし、簡素な着物と上半身。筆や紙は控えめにする。",
+      "likenessCandidate": null,
+      "likenessNotes": "京都国立博物館は死の直前ないし直後の像と説明している。生前像・死後像の分類を生成前に決め、病の表現を勝手に別の年代へ移さない。",
+      "appearanceStatus": "pending_review",
+      "rightsStatus": "pending_review",
+      "references": [
+        {
+          "name": "京都国立博物館：与謝蕪村像（呉春筆）",
+          "url": "https://knmdb.kyohaku.go.jp/20928.html",
+          "role": "portrait_catalog",
+          "status": "source_page_located",
+          "checkedAt": "2026-12-12",
+          "notes": "原資料の成立時期と容貌の限界を記録する。画像利用申請の案内あり。"
+        }
+      ],
+      "original": null,
+      "derivatives": null,
+      "nextAction": "採用史料の実画像・成立年代・衣装を確認し、必要な利用条件を記録してから、GPT Imagesで1人ずつ未承認ドラフトを制作する。"
+    },
+    {
+      "personId": "N31",
+      "name": "高杉晋作",
+      "assetId": "portrait-N31-v1",
+      "priority": 4,
+      "status": "planned",
+      "generator": "GPT Images",
+      "field": "幕末の志士",
+      "country": "日本",
+      "reviewedEpisodeIds": [
+        "N31-01",
+        "N31-02"
+      ],
+      "sceneIds": [
+        "N31-02"
+      ],
+      "selectionReason": "上海視察の場面 N31-02 と照合済み2話の入口をつなぐ。",
+      "compositionNotes": "採用する肖像資料に合わせた髪形・着物。書物は控えめにし、武器や戦闘場面を主役にしない。",
+      "likenessCandidate": null,
+      "likenessNotes": "萩博物館所蔵の肖像画の掲載を確認。制作年代・原資料との関係・容貌の実画像照合は未確認。",
+      "appearanceStatus": "pending_review",
+      "rightsStatus": "pending_review",
+      "references": [
+        {
+          "name": "文化遺産データベース：高杉晋作肖像画（萩博物館）",
+          "url": "https://online.bunka.go.jp/db/heritages/detail/207953",
+          "role": "portrait_catalog",
+          "status": "source_page_located",
+          "checkedAt": "2026-12-12",
+          "notes": "絹本墨画の肖像。写真としては分類しない。"
+        }
+      ],
+      "original": null,
+      "derivatives": null,
+      "nextAction": "採用史料の実画像・成立年代・衣装を確認し、必要な利用条件を記録してから、GPT Imagesで1人ずつ未承認ドラフトを制作する。"
+    },
+    {
+      "personId": "J69",
+      "name": "久坂玄瑞",
+      "assetId": "portrait-J69-v1",
+      "priority": 5,
+      "status": "planned",
+      "generator": "GPT Images",
+      "field": "幕末の志士",
+      "country": "日本",
+      "reviewedEpisodeIds": [
+        "J69-01",
+        "J69-02"
+      ],
+      "sceneIds": [
+        "J69-02"
+      ],
+      "selectionReason": "書簡の場面 J69-02 と照合済み2話に肖像をそろえる。",
+      "compositionNotes": "採用史料に合わせた着物姿。書簡は文字のない紙の束として小さく添える。",
+      "likenessCandidate": null,
+      "likenessNotes": "山口県立山口博物館蔵の肖像の掲載を確認。原資料の技法・成立・年代と実画像の照合を生成前に確認する。",
+      "appearanceStatus": "pending_review",
+      "rightsStatus": "pending_review",
+      "references": [
+        {
+          "name": "維新史回廊構想推進協議会：久坂玄瑞",
+          "url": "https://isinsi.jp/data/p-kusakag.html",
+          "role": "portrait_catalog",
+          "status": "source_page_located",
+          "checkedAt": "2026-12-12",
+          "notes": "山口県立山口博物館蔵の肖像を掲載。掲載ページは複製・転載の許諾が必要と明記。"
+        },
+        {
+          "name": "山口県立山口図書館：久坂玄瑞（明治維新人物調べ方案内）",
+          "url": "https://library.pref.yamaguchi.lg.jp/how_to_investigate/kusaka_genzui/",
+          "role": "context",
+          "status": "source_page_located",
+          "checkedAt": "2026-12-12",
+          "notes": "年譜・資料探索用。顔の根拠にはしない。"
+        }
+      ],
+      "original": null,
+      "derivatives": null,
+      "nextAction": "採用史料の実画像・成立年代・衣装を確認し、必要な利用条件を記録してから、GPT Imagesで1人ずつ未承認ドラフトを制作する。"
+    },
+    {
+      "personId": "001",
+      "name": "野口英世",
+      "assetId": "portrait-001-v1",
+      "priority": 6,
+      "status": "planned",
+      "generator": "GPT Images",
+      "field": "医学者",
+      "country": "日本",
+      "reviewedEpisodeIds": [
+        "001-01",
+        "001-02"
+      ],
+      "sceneIds": [],
+      "selectionReason": "既存の北里柴三郎と志賀潔につながる医学探究の比較を、照合済み2話から広げる。",
+      "compositionNotes": "採用写真の年代に合わせた洋装の上半身。小物を使う場合も顕微鏡で画面を埋めない。",
+      "likenessCandidate": "historical_photo",
+      "likenessNotes": "国立国会図書館の複数の肖像掲載を確認。撮影年代・容貌・衣装の採用根拠は個別確認が必要。",
+      "appearanceStatus": "pending_review",
+      "rightsStatus": "pending_review",
+      "references": [
+        {
+          "name": "国立国会図書館：野口英世",
+          "url": "https://www.ndl.go.jp/portrait/datas/312",
+          "role": "portrait_catalog",
+          "status": "source_page_located",
+          "checkedAt": "2026-12-12",
+          "notes": "複数肖像から1点を選び、その出典を別途記録する。"
+        }
+      ],
+      "original": null,
+      "derivatives": null,
+      "nextAction": "採用史料の実画像・成立年代・衣装を確認し、必要な利用条件を記録してから、GPT Imagesで1人ずつ未承認ドラフトを制作する。"
+    },
+    {
+      "personId": "003",
+      "name": "志賀潔",
+      "assetId": "portrait-003-v1",
+      "priority": 7,
+      "status": "planned",
+      "generator": "GPT Images",
+      "field": "医学者",
+      "country": "日本",
+      "reviewedEpisodeIds": [
+        "003-01",
+        "003-02"
+      ],
+      "sceneIds": [],
+      "selectionReason": "野口英世・北里柴三郎と比べる医学探究の3人をそろえる。2話とも照合済み。",
+      "compositionNotes": "採用写真の年代に合わせた洋装の上半身。本人以外の医学者の顔の特徴を混ぜない。",
+      "likenessCandidate": "historical_photo",
+      "likenessNotes": "国立国会図書館の肖像掲載を確認。採用写真の撮影年代・衣装・容貌の実画像照合は未実施。",
+      "appearanceStatus": "pending_review",
+      "rightsStatus": "pending_review",
+      "references": [
+        {
+          "name": "国立国会図書館：志賀潔",
+          "url": "https://www.ndl.go.jp/portrait/datas/6049",
+          "role": "portrait_catalog",
+          "status": "source_page_located",
+          "checkedAt": "2026-12-12",
+          "notes": "掲載肖像2点から根拠を固定する。"
+        }
+      ],
+      "original": null,
+      "derivatives": null,
+      "nextAction": "採用史料の実画像・成立年代・衣装を確認し、必要な利用条件を記録してから、GPT Imagesで1人ずつ未承認ドラフトを制作する。"
+    },
+    {
+      "personId": "050",
+      "name": "葛飾北斎",
+      "assetId": "portrait-050-v1",
+      "priority": 8,
+      "status": "planned",
+      "generator": "GPT Images",
+      "field": "芸術家",
+      "country": "日本",
+      "reviewedEpisodeIds": [
+        "050-01",
+        "050-02"
+      ],
+      "sceneIds": [],
+      "selectionReason": "既存の葛飾応為の肖像と照合済み2話に結び、絵の見方・学び方の比較を充実させる。",
+      "compositionNotes": "自筆書簡の顔の記述と似顔絵を参考候補とした晩年の上半身。紙・筆は控えめ。原資料にない精密な顔の特徴を確実な史実として扱わない。",
+      "likenessCandidate": null,
+      "likenessNotes": "島根県立美術館の北斎自筆書簡（1847〜48年頃）に自画像とお栄の似顔絵の説明がある。再構成画の確実性は別に確認する。",
+      "appearanceStatus": "pending_review",
+      "rightsStatus": "pending_review",
+      "references": [
+        {
+          "name": "島根県立美術館：北斎書簡（北斎・お栄似顔絵付）",
+          "url": "https://www.shimane-art-museum-ukiyoe.jp/life/life-manji/manji/h119-01.html",
+          "role": "portrait_catalog",
+          "status": "source_page_located",
+          "checkedAt": "2026-12-12",
+          "notes": "自筆書簡の資料解説を確認。既存 N29 の容貌検討にも参照可能。"
+        }
+      ],
+      "original": null,
+      "derivatives": null,
+      "nextAction": "採用史料の実画像・成立年代・衣装を確認し、必要な利用条件を記録してから、GPT Imagesで1人ずつ未承認ドラフトを制作する。"
+    },
+    {
+      "personId": "053",
+      "name": "紫式部",
+      "assetId": "portrait-053-v1",
+      "priority": 9,
+      "status": "planned",
+      "generator": "GPT Images",
+      "field": "文学者",
+      "country": "日本",
+      "reviewedEpisodeIds": [
+        "053-01",
+        "053-02"
+      ],
+      "sceneIds": [],
+      "selectionReason": "照合済み2話から、清少納言との資料比較と文学探究へ入りやすくする。",
+      "compositionNotes": "平安時代の女性文学者を示す上半身の想像図。衣装を別途照合し、文書は小さく添える。",
+      "likenessCandidate": "uncertain_likeness",
+      "likenessNotes": "今回は確かな容貌を示す資料を選定していない。日記絵巻は日記から約250年後の制作とされ、本人の写実的な肖像の証拠とはしない。",
+      "appearanceStatus": "pending_review",
+      "rightsStatus": "pending_review",
+      "references": [
+        {
+          "name": "五島美術館：紫式部日記絵巻",
+          "url": "https://www.gotoh-museum.or.jp/collection/shikibu/",
+          "role": "context",
+          "status": "source_page_located",
+          "checkedAt": "2026-12-12",
+          "notes": "日記と後世の絵巻を区別するための資料。容貌の証明にはしない。"
+        }
+      ],
+      "original": null,
+      "derivatives": null,
+      "nextAction": "採用史料の実画像・成立年代・衣装を確認し、必要な利用条件を記録してから、GPT Imagesで1人ずつ未承認ドラフトを制作する。"
+    },
+    {
+      "personId": "054",
+      "name": "清少納言",
+      "assetId": "portrait-054-v1",
+      "priority": 10,
+      "status": "planned",
+      "generator": "GPT Images",
+      "field": "文学者",
+      "country": "日本",
+      "reviewedEpisodeIds": [
+        "054-01",
+        "054-02"
+      ],
+      "sceneIds": [],
+      "selectionReason": "紫式部と対になる照合済み2話をそろえ、人物の混同を減らす。",
+      "compositionNotes": "平安時代の女性文学者を示す上半身の想像図。紫式部との見分けを色だけに頼らず、ラベルで明示する。",
+      "likenessCandidate": "uncertain_likeness",
+      "likenessNotes": "今回は容貌資料を選定していない。『枕草子』の書誌・作品内容は顔や髪形の証拠にしない。",
+      "appearanceStatus": "pending_review",
+      "rightsStatus": "pending_review",
+      "references": [
+        {
+          "name": "九州大学附属図書館：枕草子（日本古典籍 所蔵資料解説）",
+          "url": "https://guides.lib.kyushu-u.ac.jp/c.php?g=774839&p=5560044",
+          "role": "context",
+          "status": "source_page_located",
+          "checkedAt": "2026-12-12",
+          "notes": "本文資料を扱うための参照先。容貌・衣装資料の確認は別途必要。"
+        }
+      ],
+      "original": null,
+      "derivatives": null,
+      "nextAction": "採用史料の実画像・成立年代・衣装を確認し、必要な利用条件を記録してから、GPT Imagesで1人ずつ未承認ドラフトを制作する。"
+    },
+    {
+      "personId": "055",
+      "name": "松尾芭蕉",
+      "assetId": "portrait-055-v1",
+      "priority": 11,
+      "status": "planned",
+      "generator": "GPT Images",
+      "field": "文学者",
+      "country": "日本",
+      "reviewedEpisodeIds": [
+        "055-01",
+        "055-02"
+      ],
+      "sceneIds": [],
+      "selectionReason": "与謝蕪村の場面と、芭蕉自身の照合済み2話を作品の継承という軸で結ぶ。",
+      "compositionNotes": "採用する肖像資料の着物・頭巾等を確認した上半身。蕪村の顔と取り違えず、旅の道具は控えめにする。",
+      "likenessCandidate": "portrait_after_death",
+      "likenessNotes": "芭蕉記念館掲載の与謝蕪村筆1779年の芭蕉像を候補とする場合は死後像として記録する。別の生前資料を採用する場合は分類を再確認する。",
+      "appearanceStatus": "pending_review",
+      "rightsStatus": "pending_review",
+      "references": [
+        {
+          "name": "江東区芭蕉記念館：貸出画像（与謝蕪村筆 芭蕉坐像図）",
+          "url": "https://www.kcf.or.jp/basho/outline/library/",
+          "role": "portrait_catalog",
+          "status": "source_page_located",
+          "checkedAt": "2026-12-12",
+          "notes": "1779年作の像の掲載を確認。貸出・利用条件と実画像は未確認。"
+        }
+      ],
+      "original": null,
+      "derivatives": null,
+      "nextAction": "採用史料の実画像・成立年代・衣装を確認し、必要な利用条件を記録してから、GPT Imagesで1人ずつ未承認ドラフトを制作する。"
+    },
+    {
+      "personId": "033",
+      "name": "吉田松陰",
+      "assetId": "portrait-033-v1",
+      "priority": 12,
+      "status": "planned",
+      "generator": "GPT Images",
+      "field": "教育者",
+      "country": "日本",
+      "reviewedEpisodeIds": [
+        "033-01",
+        "033-02"
+      ],
+      "sceneIds": [],
+      "selectionReason": "高杉晋作・久坂玄瑞と、学ぶ場や書簡を扱う照合済み2話を結ぶ。",
+      "compositionNotes": "採用する肖像画の時代と構図を確認した上半身。書物は控えめにし、肖像画を写真として分類しない。",
+      "likenessCandidate": null,
+      "likenessNotes": "国立国会図書館の肖像掲載を確認。採用作品の制作者・成立時期・原資料との関係は未確認。",
+      "appearanceStatus": "pending_review",
+      "rightsStatus": "pending_review",
+      "references": [
+        {
+          "name": "国立国会図書館：吉田松陰",
+          "url": "https://www.ndl.go.jp/portrait/datas/217",
+          "role": "portrait_catalog",
+          "status": "source_page_located",
+          "checkedAt": "2026-12-12",
+          "notes": "掲載肖像の出典と成立を個別に確認する。"
+        }
+      ],
+      "original": null,
+      "derivatives": null,
+      "nextAction": "採用史料の実画像・成立年代・衣装を確認し、必要な利用条件を記録してから、GPT Imagesで1人ずつ未承認ドラフトを制作する。"
+    }
+  ],
+  "holds": [
+    {
+      "personId": "J23",
+      "name": "観阿弥・世阿弥",
+      "status": "identity_design_needed",
+      "reason": "現行の1つの人物IDが観阿弥・世阿弥の2人をまとめている。世阿弥だけの顔を人物全体の肖像として登録しない。",
+      "nextAction": "既存ID・学習記録を保持したまま、カード内で2人の肖像と名前を区別する表示案を先に設計する。",
+      "existingReviewedEpisodeIds": [
+        "J23-01",
+        "J23-02"
+      ],
+      "sceneIds": [
+        "J23-02"
+      ]
+    }
+  ],
+  "registrationNotes": [
+    "このJSONは制作候補の台帳であり、承認済み画像のmanifestでもインポート用固定台帳でもない。",
+    "現行release-audit.cjsはproduction-plan.jsonとpack-v12.jsonの先行12件一致を検査するため、候補12件を既存production-plan.jsonへ直接追記しない。",
+    "status=source_page_locatedはページと書誌を確認した状態。容貌・時代考証・権利の承認を示さない。",
+    "実画像は未生成。既存原本・人物ID・本文・学習保存形式・公開manifestは変更しない。"
+  ]
+}

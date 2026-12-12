@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "pack": "scene-pack-v07",
+  "packageName": "ijin_scene_pack_v07.zip",
+  "entries": [
+    {
+      "version": 1,
+      "sceneId": "N16-02",
+      "episodeId": "N16-02",
+      "personId": "N16",
+      "title": "吉野彰と電池の発明を支えたくふう",
+      "generator": "GPT Images",
+      "generationId": "d1e0ad87-aaaf-4404-ab8c-022ffb75c31d",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "kind": "historical_reconstruction",
+      "caption": "AIによる1980年代の電池研究をイメージした再構成イラスト。実際の人物・研究室・試作品・材料・計測結果を示す史料ではありません。電池の製作・分解・実験手順として使用しないでください。",
+      "alt": "1980年代をイメージした研究室で、二人の研究者が机の上の電池のような試作品と記録を見ながら話し合う。周囲に材料の瓶、計測器、ノートがある。",
+      "original": {
+        "path": "assets/scenes/N16-02/original.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2661279,
+        "sha256": "fe915cd0c8f2e71f482efbb2aeddf51264c98dfe6de3910aa1ad09cca56f33aa"
+      },
+      "main": {
+        "path": "assets/scenes/N16-02/scene-main.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 401188,
+        "sha256": "c1ea8439afe308d80a71785fff1e373d6baf62946f6ebd235779a21f01d89902"
+      },
+      "points": [
+        {
+          "id": "materials",
+          "title": "電極の材料",
+          "short": "材料の組み合わせを考える",
+          "description": "吉野彰は、グッドイナフらの研究で見つかった正極材料と、炭素を使った負極材料の組み合わせを研究しました。瓶の中身は架空の描写で、見た目だけで材料を特定することはできません。",
+          "cropBox": [
+            28,
+            570,
+            412,
+            956
+          ],
+          "asset": {
+            "path": "assets/scenes/N16-02/crop-materials.webp",
+            "width": 384,
+            "height": 386,
+            "bytes": 58522,
+            "sha256": "c022f37045f689271e1c56ad6b88c13a3658f22c6ce91a95e829f308520e9766"
+          }
+        },
+        {
+          "id": "prototype",
+          "title": "電池の原型（げんけい）",
+          "short": "研究を形にする",
+          "description": "1985年、吉野らはコバルト酸リチウムを正極に、炭素材料を負極に使うリチウムイオン電池の原型を完成させました。絵の電池は実物の試作品の形や寸法を再現したものではありません。",
+          "cropBox": [
+            492,
+            700,
+            748,
+            830
+          ],
+          "asset": {
+            "path": "assets/scenes/N16-02/crop-prototype.webp",
+            "width": 256,
+            "height": 130,
+            "bytes": 9244,
+            "sha256": "4bcb53baea4de601fd907822473664499ddeaf755a6aadb7b06273ad2dd81507"
+          }
+        },
+        {
+          "id": "testing",
+          "title": "計測と評価（ひょうか）",
+          "short": "性能を確かめる",
+          "description": "研究では、電池の性能や安全性を確かめ、改良を重ねることが重要です。絵の計測器と画面は演出で、実際の測定値や結果を示すものではありません。電池を自分で分解したり、傷つけたりしないでね。",
+          "cropBox": [
+            912,
+            220,
+            1255,
+            557
+          ],
+          "asset": {
+            "path": "assets/scenes/N16-02/crop-testing.webp",
+            "width": 343,
+            "height": 337,
+            "bytes": 19798,
+            "sha256": "de58660559f0b04644b5e2dfb00f981e211abb6dc73a655ca3c7370816e73302"
+          }
+        },
+        {
+          "id": "notes",
+          "title": "研究の記録と協力",
+          "short": "発見を受け継ぐ",
+          "description": "リチウムイオン電池は、ウィッティンガム、グッドイナフ、吉野らの研究と、その後の多くの技術者の改良によって暮らしに広がりました。画中のノートと研究者は架空の場面です。",
+          "cropBox": [
+            765,
+            690,
+            1295,
+            863
+          ],
+          "asset": {
+            "path": "assets/scenes/N16-02/crop-notes.webp",
+            "width": 530,
+            "height": 173,
+            "bytes": 30992,
+            "sha256": "ab111d909ba599a4f68c332d50c4d42e92e350cfe8bdd7e79b3d89f53493bce4"
+          }
+        }
+      ],
+      "question": {
+        "prompt": "吉野彰らの電池の研究から、発明についてどんなことが分かるでしょう？",
+        "options": [
+          "発明は必ず一人だけで完成する",
+          "材料や性能を調べる必要はない",
+          "先に得られた知識を組み合わせ、試作や評価を重ねることが大切"
+        ],
+        "correct": 2,
+        "explanation": "吉野らは先行研究の成果と炭素材料を組み合わせて電池の原型を作り、その後も多くの人の改良で実用化が進みました。"
+      },
+      "references": [
+        {
+          "name": "科学技術振興機構：吉野彰氏の講演（2019年）",
+          "url": "https://scienceportal.jst.go.jp/stories/20191101_01/"
+        },
+        {
+          "name": "旭化成：吉野彰の研究成果",
+          "url": "https://www.asahi-kasei.com/jp/asahikasei-brands/yoshino"
+        },
+        {
+          "name": "経済産業省：2020年版ものづくり白書",
+          "url": "https://www.meti.go.jp/report/whitepaper/mono/2020/honbun_html/honbun/103031.html"
+        }
+      ],
+      "reviewNotes": "1985年の原型完成と前後の研究開発を学ぶための架空の合成場面。人物の容貌、服装、研究室、試作品、瓶の内容、配線、計測器、数値、ノートは実物資料と未照合。共同受賞者が同じ研究室で共同作業した場面ではない。電池の構造・組成・作り方や安全試験の実施方法を示す図には使用しない。正式な史実・権利審査は未実施。"
+    }
+  ]
+}

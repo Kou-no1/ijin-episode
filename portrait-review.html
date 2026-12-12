@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>偉人エピソード図鑑｜肖像画レビュー01</title>
+<style>
+:root{color-scheme:light;--ink:#23334b;--paper:#fffdf8;--border:#c6b89a;--muted:#6a6256}
+*{box-sizing:border-box}body{margin:0;background:#f4f0e7;color:var(--ink);font-family:"BIZ UDPGothic","Yu Gothic",Meiryo,sans-serif;line-height:1.65}main{max-width:1100px;margin:auto;padding:24px 16px 48px}
+header{border-bottom:2px solid #aa8b50;padding-bottom:15px;margin-bottom:22px}h1{margin:0;font-size:clamp(23px,5vw,36px);line-height:1.4}h2{font-size:22px;margin:10px 0 6px}p{margin:6px 0 12px}
+.notice{padding:12px;background:#fff8e6;border:1px solid var(--border);border-radius:10px;color:#614517}.caption{font-size:14px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{min-height:48px;padding:10px 16px;border:1px solid #8a7958;border-radius:8px;background:#fffdf8;color:var(--ink);font:inherit;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--ink);color:white}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #9b6500;outline-offset:3px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.person{min-width:0;padding:16px;border:1px solid var(--border);border-radius:15px;background:var(--paper)}figure{margin:0;text-align:center}.portrait{display:block;width:min(100%,360px);height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--border);border-radius:10px;margin:auto;background:#e5ddc9}.variant{display:none}
+body[data-mode="main"] .variant.main,body[data-mode="thumb"] .variant.thumb,body[data-mode="card"] .variant.card{display:block}
+.thumb .portrait{width:92px;aspect-ratio:1}.card .portrait{width:min(100%,180px)}.missing{display:grid;place-items:center;min-height:90px;background:#eee5d2;border-radius:8px;padding:12px;font-size:14px}
+ul{padding-left:20px}a{color:#244974;overflow-wrap:anywhere}summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700}details{border-top:1px solid var(--border);margin-top:12px}
+.checks label{display:flex;align-items:flex-start;gap:10px;padding:8px 0;min-height:48px}.checks input{width:20px;height:20px;flex:none;margin:4px 0 0;accent-color:#23334b}.check-count{font-size:14px;font-weight:bold}
+@media(max-width:580px){.gallery{grid-template-columns:1fr}main{padding:15px 12px 36px}.person{padding:12px}.tabs button{flex:1 1 110px}.portrait{max-width:280px}}@media print{.tabs,.checks{display:none}main{padding:0}.person{break-inside:avoid}}
+</style>
+</head>
+<body data-mode="main">
+<main>
+<header><p class="caption">まなびたね｜開発・校正用</p><h1>偉人エピソード図鑑　肖像画レビュー</h1><p>制作バッチ01｜2人分の原画と3種類の表示サイズを確認する</p></header>
+<div class="notice"><strong>試作・公開未承認</strong><br>AIによる再構成イラストです。史料写真ではありません。衣装、小物、容貌は教育用の演出を含み、史実として扱いません。チェック欄はこの画面内だけの作業メモで、公開の承認や権利の確認を代行するものではありません。</div>
+<div class="tabs" role="group" aria-label="表示サイズ"><button type="button" data-mode="main" aria-pressed="true">詳細（960×1200）</button><button type="button" data-mode="thumb" aria-pressed="false">一覧（240×240）</button><button type="button" data-mode="card" aria-pressed="false">比較（480×600）</button></div>
+<div class="gallery">
+<article class="person" data-person="032">
+<figure class="variant main"><img class="portrait" src="assets/portraits/032/portrait-main.webp" width="960" height="1200" alt="伊能忠敬の試作再構成画"></figure>
+<figure class="variant thumb"><img class="portrait" src="assets/portraits/032/portrait-thumb.webp" width="240" height="240" alt="伊能忠敬の一覧用試作画"></figure>
+<figure class="variant card"><img class="portrait" src="assets/portraits/032/portrait-card.webp" width="480" height="600" alt="伊能忠敬の比較用試作画"></figure>
+<h2><ruby>伊能忠敬<rt>いのうただたか</rt></ruby></h2><p class="caption">1745–1818｜測量・地図</p><p>江戸後期の測量家のイメージ。地図・測量器具は演出であり、実物の復元ではありません。</p>
+<details><summary>史料・校正のポイント</summary><p>死後に描かれた唯一の肖像画が記念館に所蔵されています。実際の顔を正確に再現できるとは限りません。頭髪、衣装、地図、器具を確認してください。</p><a href="https://www.city.katori.lg.jp/sightseeing/museum/document/id1.html" target="_blank" rel="noopener noreferrer">香取市・伊能忠敬記念館：伊能忠敬像</a></details>
+<div class="checks"><p class="check-count" aria-live="polite">確認メモ：0 / 4</p><label><input type="checkbox">人物の見分けやすさ</label><label><input type="checkbox">史料との整合性・想像部分</label><label><input type="checkbox">衣服と小物の妥当性</label><label><input type="checkbox">一覧・詳細・比較の見え方</label></div></article>
+<article class="person" data-person="002">
+<figure class="variant main"><img class="portrait" src="assets/portraits/002/portrait-main.webp" width="960" height="1200" alt="北里柴三郎の試作再構成画"></figure>
+<figure class="variant thumb"><img class="portrait" src="assets/portraits/002/portrait-thumb.webp" width="240" height="240" alt="北里柴三郎の一覧用試作画"></figure>
+<figure class="variant card"><img class="portrait" src="assets/portraits/002/portrait-card.webp" width="480" height="600" alt="北里柴三郎の比較用試作画"></figure>
+<h2><ruby>北里柴三郎<rt>きたさとしばさぶろう</rt></ruby></h2><p class="caption">1853–1931｜医学・細菌学</p><p>明治〜大正期の研究者のイメージ。顕微鏡や研究ノートは生成画の演出です。</p>
+<details><summary>史料・校正のポイント</summary><p>年代によって髪型、眼鏡、ひげなどが異なります。若い時期と晩年の写真を混同せず、作品の年代設定と照らして確認してください。</p><a href="https://www.ndl.go.jp/portrait/datas/259/" target="_blank" rel="noopener noreferrer">国立国会図書館：北里柴三郎</a><br><a href="https://www.kitasato-u.ac.jp/kmc-hp/hospital/about/" target="_blank" rel="noopener noreferrer">北里大学：参考肖像</a></details>
+<div class="checks"><p class="check-count" aria-live="polite">確認メモ：0 / 4</p><label><input type="checkbox">人物の見分けやすさ</label><label><input type="checkbox">史料との整合性・想像部分</label><label><input type="checkbox">衣服と小物の妥当性</label><label><input type="checkbox">一覧・詳細・比較の見え方</label></div></article>
+</div>
+<p class="caption">画質・史料・権利の正式な承認は別途。通常の図鑑では承認済み画像のみ表示します。</p>
+</main>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.body.dataset.mode=b.dataset.mode;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
+document.querySelectorAll('img.portrait').forEach(img=>{const missing=()=>{if(img.hidden)return;img.hidden=true;img.style.display='none';const p=document.createElement('p');p.className='missing';p.textContent='画像未登録・読込失敗：素材ZIPを取り込んでください。';img.after(p);};img.addEventListener('error',missing);if(img.complete&&!img.naturalWidth)missing();});
+document.querySelectorAll('.checks').forEach(c=>c.addEventListener('change',()=>{c.querySelector('.check-count').textContent='確認メモ：'+c.querySelectorAll('input:checked').length+' / 4';}));
+</script>
+</body></html>

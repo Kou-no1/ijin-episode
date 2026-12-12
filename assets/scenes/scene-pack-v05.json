@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "pack": "scene-pack-v05",
+  "packageName": "ijin_scene_pack_v05.zip",
+  "entries": [
+    {
+      "version": 1,
+      "sceneId": "002-02",
+      "episodeId": "002-02",
+      "personId": "002",
+      "title": "北里柴三郎と研究を受け継ぐ人々",
+      "generator": "GPT Images",
+      "generationId": "4d6d81e8-79ab-4974-b53f-ef7b466840b0",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "kind": "historical_reconstruction",
+      "caption": "AIによる明治・大正期の医学研究と人材育成をイメージした再構成イラスト。人物・器具・研究室・記録は実際の史料ではありません。研究手順を示す図ではありません。",
+      "alt": "昔の研究室をイメージした室内で、北里柴三郎を想起させる研究者が若い研究者とノートを見ながら話し合う再構成画。机の上に顕微鏡と本がある。",
+      "original": {
+        "path": "assets/scenes/002-02/original.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2812315,
+        "sha256": "4e9f9b949084585a1d04f8cc2041cb791099045479a5cebba462471eb7e6c017"
+      },
+      "main": {
+        "path": "assets/scenes/002-02/scene-main.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 403958,
+        "sha256": "64e56d86050c0248b39d86bee1015d634d7af589cb78b1203ef2c87da4d2001a"
+      },
+      "points": [
+        {
+          "id": "microscope",
+          "title": "顕微鏡（けんびきょう）",
+          "short": "小さな世界を観察する",
+          "description": "医学研究では、肉眼で見えにくいものを観察する道具が役立ちます。顕微鏡は研究の手がかりを得るための道具の一つです。描かれた器具は実物の再現ではありません。",
+          "cropBox": [
+            80,
+            230,
+            455,
+            915
+          ],
+          "asset": {
+            "path": "assets/scenes/002-02/crop-microscope.webp",
+            "width": 375,
+            "height": 685,
+            "bytes": 81776,
+            "sha256": "0bb946e0cda798d6efc2ca243ba5f001a18c00d58cc091d392a18181eabe9656"
+          }
+        },
+        {
+          "id": "notebook",
+          "title": "研究の記録",
+          "short": "分かったことを残す",
+          "description": "観察したことと自分の考えを分けて記録すると、後で見直したり、ほかの研究者と共有したりできます。絵のノートは実際の研究記録ではありません。",
+          "cropBox": [
+            405,
+            682,
+            1070,
+            850
+          ],
+          "asset": {
+            "path": "assets/scenes/002-02/crop-notebook.webp",
+            "width": 665,
+            "height": 168,
+            "bytes": 41878,
+            "sha256": "ef6ea78a9262863b132d6323928f276ca7b7d3b6f50f8be4d45fc791f10c93b9"
+          }
+        },
+        {
+          "id": "mentoring",
+          "title": "研究者を育てる",
+          "short": "知識を受け継ぐ",
+          "description": "北里柴三郎は自身の研究だけでなく、多くの門下生を育て、研究を支援しました。絵の若い研究者は架空の人物で、実際の指導場面ではありません。",
+          "cropBox": [
+            525,
+            55,
+            1470,
+            620
+          ],
+          "asset": {
+            "path": "assets/scenes/002-02/crop-mentoring.webp",
+            "width": 945,
+            "height": 565,
+            "bytes": 129188,
+            "sha256": "ed056072370fe17fe1b088d8bc2508c6aa0c609f924e10eaef83f54076bdc828"
+          }
+        },
+        {
+          "id": "books",
+          "title": "知識を共有する",
+          "short": "学びを次につなぐ",
+          "description": "北里は1917年に慶應義塾大学医学科の創設にも力を注ぎました。研究する場所や学ぶ機会を整えることは、次の世代の研究を支えることにつながります。絵の本は特定の史料ではありません。",
+          "cropBox": [
+            1040,
+            620,
+            1536,
+            1008
+          ],
+          "asset": {
+            "path": "assets/scenes/002-02/crop-books.webp",
+            "width": 496,
+            "height": 388,
+            "bytes": 53988,
+            "sha256": "cfa12040a0321a829290765c26b0e33df10ba126a75aa80587461d7a2a72952c"
+          }
+        }
+      ],
+      "question": {
+        "prompt": "北里柴三郎が多くの研究者を育てたことには、どんな意味があったのでしょう？",
+        "options": [
+          "一人だけが知識を持ち続けるため",
+          "知識や技術が次の世代へ伝わり、新しい研究につながるため",
+          "すべての研究が同じ結果になるようにするため"
+        ],
+        "correct": 1,
+        "explanation": "研究を支える人が増え、学んだ知識や技術が受け継がれると、次の研究や社会への貢献につながります。"
+      },
+      "references": [
+        {
+          "name": "北里大学薬学部：学祖 北里柴三郎",
+          "url": "https://www.kitasato-u.ac.jp/pharm/faculty/kitasato/"
+        },
+        {
+          "name": "北里柴三郎記念博物館：北里柴三郎の門下生",
+          "url": "https://www.kitasato.ac.jp/jp/kinen-shitsu/shibasaburo/pupils/index2.html"
+        },
+        {
+          "name": "学校法人北里研究所：創立者・北里柴三郎",
+          "url": "https://www.kitasato.ac.jp/kitasato/"
+        },
+        {
+          "name": "国立国会図書館：近代日本人の肖像 北里柴三郎",
+          "url": "https://www.ndl.go.jp/portrait/datas/259"
+        }
+      ],
+      "reviewNotes": "研究の観察・記録・人材育成を学ぶための架空の合成場面。容貌・衣装・顕微鏡の型式・ノート・研究室の造作は実物と未照合。若い研究者の名前を特定せず、当時の実験手順・研究結果を示す画像として扱わない。正式な史実・権利審査は未実施。"
+    }
+  ]
+}

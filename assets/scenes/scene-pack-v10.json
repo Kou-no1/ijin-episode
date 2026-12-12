@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "pack": "scene-pack-v10",
+  "packageName": "ijin_scene_pack_v10.zip",
+  "entries": [
+    {
+      "version": 1,
+      "sceneId": "N31-02",
+      "episodeId": "N31-02",
+      "personId": "N31",
+      "title": "上海で見たことを、旅の記録に残す",
+      "generator": "GPT Images",
+      "generationId": "48b68fe9-b6c8-4e0d-af56-771805d9de1c",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "kind": "historical_reconstruction",
+      "caption": "AIによる教育用想像図。1862年の海外視察を題材とした架空の場面で、高杉晋作本人の容貌、港の位置や設備、船、衣装、執筆場所を正確に復元した史料ではありません。",
+      "alt": "川沿いで筆と帳面を持った旅人が港を見ている。川に帆船と煙を出す船、岸に荷物を運ぶ人や商人が描かれている。",
+      "original": {
+        "path": "assets/scenes/N31-02/original.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 3436638,
+        "sha256": "e70781e371fc4bde3fc8b1884991d79bee664f0f052b0f793785e09090fa2e1e"
+      },
+      "main": {
+        "path": "assets/scenes/N31-02/scene-main.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 628930,
+        "sha256": "03b14b5996a475ad2259d4ab091cd7d4b5311700afe9c5be54b8144218cee5ab"
+      },
+      "points": [
+        {
+          "id": "ships",
+          "title": "川を行き交う船",
+          "short": "船の形を比べよう",
+          "description": "帆を使う船や煙を出す船を比べ、船の形・動かし方の違いに注目しよう。晋作の記録には上海への航海についての記述があります。画中の船は1862年の特定の船を復元したものではありません。",
+          "cropBox": [
+            865,
+            167,
+            1536,
+            488
+          ],
+          "asset": {
+            "path": "assets/scenes/N31-02/crop-ships.webp",
+            "width": 671,
+            "height": 321,
+            "bytes": 75562,
+            "sha256": "0ab9e5ebc9a8fe2d7004cd489dd15d12bf2904bde7651f8d2306b0922fc1d4c5"
+          }
+        },
+        {
+          "id": "port",
+          "title": "港で働く人々",
+          "short": "荷物と仕事を見よう",
+          "description": "港では人や物の移動に注目できます。絵では荷物を運ぶ人や話し合う人が描かれています。具体的な仕事・服装・荷物の中身は想像図の表現であり、晋作が実際に見た場面だと断定できません。",
+          "cropBox": [
+            571,
+            351,
+            1422,
+            864
+          ],
+          "asset": {
+            "path": "assets/scenes/N31-02/crop-port.webp",
+            "width": 851,
+            "height": 513,
+            "bytes": 202106,
+            "sha256": "13b6e5378120d01d108e542e10b2418fada4d22642d9bd3d695d4fd8cfed36b1"
+          }
+        },
+        {
+          "id": "observer",
+          "title": "旅先を観察する人",
+          "short": "見ているものを考えよう",
+          "description": "1862年、高杉晋作は幕府の貿易視察団の一行に加わり、上海へ渡りました。旅先で何を見て何を考えたのかは残された記録から調べます。描かれた人物の容貌や座った場所は史料による再現ではありません。",
+          "cropBox": [
+            0,
+            207,
+            545,
+            718
+          ],
+          "asset": {
+            "path": "assets/scenes/N31-02/crop-observer.webp",
+            "width": 545,
+            "height": 511,
+            "bytes": 119580,
+            "sha256": "4083d634cff7a46c9320ae00b0e111563238c9ab6b927db7bb88d01c6f633495"
+          }
+        },
+        {
+          "id": "journal",
+          "title": "旅の記録を残す",
+          "short": "筆と記録帳を見よう",
+          "description": "『遊清五録』には航海や上海滞在の記録などが収められています。日付・場所・出来事と書き手の考えを区別して読むことが大切です。絵の帳面は現存資料そのものではありません。",
+          "cropBox": [
+            210,
+            642,
+            978,
+            1015
+          ],
+          "asset": {
+            "path": "assets/scenes/N31-02/crop-journal.webp",
+            "width": 768,
+            "height": 373,
+            "bytes": 115040,
+            "sha256": "f45b99e55294595e0a77638d58d3a42bbab753817fc6163073b45cdbbe7a8aef"
+          }
+        }
+      ],
+      "question": {
+        "prompt": "高杉晋作の旅の記録を読むとき、どんなことに気をつけるとよいでしょう？",
+        "options": [
+          "日記だけで当時の上海のすべてが分かる",
+          "想像図を当時の写真と同じように扱う",
+          "記録した出来事と書き手の考えを区別し、別の資料とも比べる"
+        ],
+        "correct": 2,
+        "explanation": "旅の日記は書き手の観察を知る手がかりです。他の立場の記録や地図などとも比べると、資料から分かることと分からないことを考えられます。"
+      },
+      "references": [
+        {
+          "name": "国立国会図書館レファレンス協同データベース：高杉晋作の「遊清五録」（山梨県立図書館）",
+          "url": "https://crd.ndl.go.jp/reference/detail?page=ref_view&id=1000001216"
+        },
+        {
+          "name": "国立国会図書館サーチ：遊清五録 現代語訳（2025年刊）",
+          "url": "https://ndlsearch.ndl.go.jp/books/R100000137-I06A0000000000972031K"
+        }
+      ],
+      "reviewNotes": "2026-12-11、図書館の調査記録・書誌で1862年の上海視察と航海・滞在記録の存在を確認。本文の原文全体は未照合。画中の容貌・髪型・服装・港湾設備・船・商人・荷物・書物・執筆場所と姿勢は想像による描写。特定の史料の再現ではなく、国や民族の特徴を断定する教材に使わない。史実・権利の正式承認は未実施。"
+    }
+  ]
+}

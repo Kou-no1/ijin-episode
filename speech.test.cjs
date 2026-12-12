@@ -63,13 +63,16 @@ test('corrected names and their old records remain available',()=>{
 
 test('existing ruby vocabulary is also used in legacy episodes and headings',()=>{
   const {context:c,person,episodes} = setup();
-  const old = episodes('001').find(e=>e.source==='legacy');
-  const fallback={...old,titleHtml:undefined,bodyHtml:old.body};
-  const text=c.buildSpeechChunks(person('001'),[fallback]).join('');
-  assert(text.includes('のぐちひでよ'));
-  assert(text.includes('いろり'));
-  assert(text.includes('おうねつびょう'));
-  assert(!text.includes('黄熱病'));
+  const story = id => episodes('001').find(e=>e.id===id);
+  const legacy=story('001-02');
+  assert.equal(legacy.source,'legacy');
+  const plainSpeech=e=>c.buildSpeechChunks(person('001'),[{...e,titleHtml:undefined,bodyHtml:e.body}]).join('');
+  const childhood=plainSpeech(story('001-01')),research=plainSpeech(legacy);
+  assert(childhood.includes('のぐちひでよ'));
+  assert(childhood.includes('いろり'));
+  assert(research.includes('のぐちひでよ'));
+  assert(research.includes('おうねつびょう'));
+  assert(!research.includes('黄熱病'));
 });
 
 test('longest names win; short personal names do not change other kanji words',()=>{
@@ -87,7 +90,7 @@ test('per-episode overrides are scoped; explicit ruby takes precedence',()=>{
   assert.equal(c.applySpeechReadings('上方',c.buildSpeechReadings(person('001'),{id:'other'})),original);
 });
 
-test('all 296 episodes produce speech without HTML markup, with unchanged catalog data',()=>{
+test('all 317 episodes produce speech without HTML markup, with unchanged catalog data',()=>{
   const {context:c,person}=setup();
   const before=JSON.stringify(c.EPISODES);
   for(const ep of c.EPISODES) {
@@ -97,7 +100,7 @@ test('all 296 episodes produce speech without HTML markup, with unchanged catalo
     assert(!/[\u3400-\u9fff々〆〇]/.test(chunks.join('')),ep.id+' has unread kanji');
     assert.equal(chunks[0],c.rubySpeechText(ep.titleHtml)+'。',ep.id+' heading');
   }
-  assert.equal(c.EPISODES.length,296);
+  assert.equal(c.EPISODES.length,317);
   assert.equal(c.PEOPLE.length,232);
   assert.equal(JSON.stringify(c.EPISODES),before);
 });

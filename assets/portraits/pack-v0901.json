@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "pack": "portrait-pack-v0901",
+  "packageName": "ijin_portrait_pack_v0901.zip",
+  "status": "review_pending",
+  "entries": [
+    {
+      "personId": "N16",
+      "name": "吉野彰",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/N16/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "fc6448cf30c599f61b7a73d2d597ec78d3979f13d5e5b5446b43c6fed425dbf9"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/N16/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "sha256": "ef8959c743b098c763451220bd04316622b0b6e9948d12b7ad6d6791ebf727c7",
+          "bytes": 208826
+        },
+        "thumb": {
+          "path": "assets/portraits/N16/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "sha256": "2bd2358b967b7d563387dbb3be3bd14eb4e499fd670f75d732458c69d30b669a",
+          "bytes": 7982
+        },
+        "card": {
+          "path": "assets/portraits/N16/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "sha256": "e89c1f7c377a091d42e316d76cd8eec2351289a7951727a8ee03c4144798523c",
+          "bytes": 41016
+        }
+      }
+    }
+  ]
+}

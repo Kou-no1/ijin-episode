@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "pack": "portrait-pack-v1001",
+  "packageName": "ijin_portrait_pack_v1001.zip",
+  "status": "review_pending",
+  "entries": [
+    {
+      "personId": "N10",
+      "name": "赤崎勇",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/N10/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "e10f85f39ed6246aba4602568d783f5cecdfb18cacfba95fef46084b82931511"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/N10/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "sha256": "ebcff6c0e1dbd946e584dc2ff7e75a6edf7dd7eb57898973de2fd9be0100d263",
+          "bytes": 200042
+        },
+        "thumb": {
+          "path": "assets/portraits/N10/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "sha256": "887a12e0ab50c6c4394deb4130d48081adb948303af8b8e99a1fd56fcb73e776",
+          "bytes": 7836
+        },
+        "card": {
+          "path": "assets/portraits/N10/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "sha256": "c43fe0afb8c821fc43c2519898718abf70f1fdf19e59511232d9b984b292b908",
+          "bytes": 38154
+        }
+      }
+    }
+  ]
+}

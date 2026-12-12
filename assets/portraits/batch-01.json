@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "batch": "portrait-batch-01",
+  "createdAt": "2026-12-09",
+  "status": "prepared_external_review_pending",
+  "repositoryImageFiles": 0,
+  "packageName": "ijin_portrait_batch01_review.zip",
+  "entries": [
+    {
+      "personId": "032",
+      "name": "伊能忠敬",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/032/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "d8731cb6af9c7b6c32708730c50ea3bcb4d7a78afb6f9337862ef22075466d7a"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/032/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "bytes": 236856,
+          "sha256": "55c0370988c95c955446a3bfaf946dab2c2e5aabe9fc188f29b0dfccc38e5500"
+        },
+        "thumb": {
+          "path": "assets/portraits/032/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "bytes": 10508,
+          "sha256": "daada5e247c552a6484740993a0609a8a0f71bc1538aa36db43ea3db99ceed12"
+        },
+        "card": {
+          "path": "assets/portraits/032/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "bytes": 46428,
+          "sha256": "56e40e086f7ab7668f0a54454246478e6b3cca7443902a5e4cd24c3f24daf4db"
+        }
+      },
+      "reference": "https://www.city.katori.lg.jp/sightseeing/museum/document/id1.html"
+    },
+    {
+      "personId": "002",
+      "name": "北里柴三郎",
+      "generator": "GPT Images",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "original": {
+        "path": "assets/portraits/002/original.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "33af5a27681d1c073f1eb5ecf379751b7e2fbc2c836cf1fbc1e685aea28c9341"
+      },
+      "derivatives": {
+        "main": {
+          "path": "assets/portraits/002/portrait-main.webp",
+          "width": 960,
+          "height": 1200,
+          "bytes": 202480,
+          "sha256": "79337bbf58669255f0e2447b39db6530590689b2ab167ed8d525f83a7333e268"
+        },
+        "thumb": {
+          "path": "assets/portraits/002/portrait-thumb.webp",
+          "width": 240,
+          "height": 240,
+          "bytes": 8864,
+          "sha256": "69c93532b5f0b639c9cd3b3550ee93a97c453e919c265a479a386fdbc44bcd1b"
+        },
+        "card": {
+          "path": "assets/portraits/002/portrait-card.webp",
+          "width": 480,
+          "height": 600,
+          "bytes": 36930,
+          "sha256": "b3a740a76cb421b7d48a604e305be0a17576806d34b0bce1c101721e8e874435"
+        }
+      },
+      "reference": "https://www.ndl.go.jp/portrait/datas/259/"
+    }
+  ]
+}

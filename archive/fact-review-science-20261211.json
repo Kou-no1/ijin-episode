@@ -1,0 +1,120 @@
+{
+  "base": "bba4d38b425b402903c4258140236a0dae2ad3e6",
+  "reviewedAt": "2026-12-11",
+  "scope": "既存4話の公開資料照合と改訂。専門家監修・全史料原文の通読を意味しない。",
+  "people": [],
+  "episodes": [
+    {
+      "before": {
+        "id": "002-01",
+        "personId": "002",
+        "title": "世界初の純粋培養に成功した「日本細菌学の父」",
+        "tags": [
+          "研究",
+          "医学",
+          "師弟愛"
+        ],
+        "body": "北里柴三郎は、肥後国（今の熊本県）の名主の家に生まれました。医学を志してドイツに留学し、細菌学の権威コッホのもとで学ぶと、それまで誰も成功していなかった破傷風菌だけを取り出して培養する「純粋培養」に世界で初めて成功します。さらに、この技術を応用して、破傷風とジフテリアの血清療法を確立し、多くの人の命を救いました。帰国後は伝染病研究所を設立し、後進の育成にも力を注ぎます。研究所では若き日の野口英世を指導したことでも知られています。「研究は世の中の役に立ってこそ意味がある」という考えを貫き、「日本の細菌学の父」と呼ばれる北里は、2024年から新しい千円札の顔にもなりました。",
+        "bodyHtml": "<ruby>北里柴三郎<rt>きたさとしばさぶろう</rt></ruby>は、<ruby>肥後国<rt>ひごのくに</rt></ruby>（<ruby>今<rt>いま</rt></ruby>の<ruby>熊本県<rt>くまもとけん</rt></ruby>）の<ruby>名主<rt>なぬし</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>に<ruby>生<rt>う</rt></ruby>まれました。<ruby>医学<rt>いがく</rt></ruby>を<ruby>志<rt>こころざ</rt></ruby>してドイツに<ruby>留学<rt>りゅうがく</rt></ruby>し、<ruby>細菌学<rt>さいきんがく</rt></ruby>の<ruby>権威<rt>けんい</rt></ruby>コッホのもとで<ruby>学<rt>まな</rt></ruby>ぶと、それまで<ruby>誰<rt>だれ</rt></ruby>も<ruby>成功<rt>せいこう</rt></ruby>していなかった<ruby>破傷風菌<rt>はしょうふうきん</rt></ruby>だけを<ruby>取<rt>と</rt></ruby>り<ruby>出<rt>だ</rt></ruby>して<ruby>培養<rt>ばいよう</rt></ruby>する「<ruby>純粋培養<rt>じゅんすいばいよう</rt></ruby>」に<ruby>世界<rt>せかい</rt></ruby>で<ruby>初<rt>はじ</rt></ruby>めて<ruby>成功<rt>せいこう</rt></ruby>します。さらに、この<ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>応用<rt>おうよう</rt></ruby>して、<ruby>破傷<rt>はしょう</rt></ruby><ruby>風<rt>ふう</rt></ruby>とジフテリアの<ruby>血清療法<rt>けっせいりょうほう</rt></ruby>を<ruby>確立<rt>かくりつ</rt></ruby>し、<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>の<ruby>命<rt>いのち</rt></ruby>を<ruby>救<rt>すく</rt></ruby>いました。<ruby>帰国後<rt>きこくご</rt></ruby>は<ruby>伝染病<rt>でんせんびょう</rt></ruby><ruby>研究所<rt>けんきゅうしょ</rt></ruby>を<ruby>設立<rt>せつりつ</rt></ruby>し、<ruby>後進<rt>こうしん</rt></ruby>の<ruby>育成<rt>いくせい</rt></ruby>にも<ruby>力<rt>ちから</rt></ruby>を<ruby>注<rt>そそ</rt></ruby>ぎます。<ruby>研究所<rt>けんきゅうしょ</rt></ruby>では<ruby>若<rt>わか</rt></ruby>き<ruby>日<rt>ひ</rt></ruby>の<ruby>野口英世<rt>のぐちひでよ</rt></ruby>を<ruby>指導<rt>しどう</rt></ruby>したことでも<ruby>知<rt>し</rt></ruby>られています。「<ruby>研究<rt>けんきゅう</rt></ruby>は<ruby>世<rt>よ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>の<ruby>役<rt>やく</rt></ruby>に<ruby>立<rt>た</rt></ruby>ってこそ<ruby>意味<rt>いみ</rt></ruby>がある」という<ruby>考<rt>かんが</rt></ruby>えを<ruby>貫<rt>つらぬ</rt></ruby>き、「<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>細菌学<rt>さいきんがく</rt></ruby>の<ruby>父<rt>ちち</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ばれる<ruby>北里<rt>きたさと</rt></ruby>は、<ruby>2024年<rt>にせんにじゅうよねん</rt></ruby>から<ruby>新<rt>あたら</rt></ruby>しい<ruby>千<rt>せん</rt></ruby><ruby>円<rt>えん</rt></ruby><ruby>札<rt>さつ</rt></ruby>の<ruby>顔<rt>かお</rt></ruby>にもなりました。",
+        "titleHtml": "<ruby>世界初<rt>せかいはつ</rt></ruby>の<ruby>純粋培養<rt>じゅんすいばいよう</rt></ruby>に<ruby>成功<rt>せいこう</rt></ruby>した「<ruby>日本<rt>にっぽん</rt></ruby><ruby>細菌学<rt>さいきんがく</rt></ruby>の<ruby>父<rt>ちち</rt></ruby>」"
+      },
+      "reason": "1889年の純粋培養と1890年の抗毒素・共同論文を区別し、未確認の直接発言を除外。",
+      "sources": [
+        {
+          "name": "北里柴三郎記念博物館：北里柴三郎の生涯",
+          "url": "https://www.kitasato.ac.jp/jp/kinen-shitsu/shibasaburo/lifetime.html"
+        },
+        {
+          "name": "北里柴三郎記念博物館：所蔵資料のご紹介（1889年の草稿、1890年の共著論文）",
+          "url": "https://www.kitasato.ac.jp/jp/kinen-shitsu/about/collections.html"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "002-02",
+        "personId": "002",
+        "title": "もうひとつのエピソード",
+        "tags": [
+          "医学"
+        ],
+        "body": "熊本の農家に生まれた北里柴三郎は、医学を志してドイツに留学し、細菌学の権威コッホのもとで研究に励んだ。当時、治療法がないとされていた破傷風菌の純粋培養に世界で初めて成功し、さらに毒素に対抗する抗体を使う「血清療法」という画期的な治療法を確立する。この功績は1901年の第一回ノーベル賞の有力候補ともなったが、共同研究者のベーリングのみが受賞し、彼自身は選ばれなかった。それでも研究をあきらめず、帰国後は私財を投じて伝染病研究所を設立し、志賀潔や北島多一など多くの弟子を育てて「日本の細菌学の父」と呼ばれるようになった。また福澤諭吉の支援で慶應義塾大学医学科の創設にも尽力し、その功績は2024年から発行された新千円札の肖像に選ばれたことでも改めて称えられている。北里研究所は後に北里大学として発展し、多くの医療人材を育成する教育機関となっている。",
+        "bodyHtml": "<ruby>熊本<rt>くまもと</rt></ruby>の<ruby>農家<rt>のうか</rt></ruby>に<ruby>生<rt>う</rt></ruby>まれた<ruby>北里柴三郎<rt>きたさとしばさぶろう</rt></ruby>は、<ruby>医学<rt>いがく</rt></ruby>を<ruby>志<rt>こころざ</rt></ruby>してドイツに<ruby>留学<rt>りゅうがく</rt></ruby>し、<ruby>細菌学<rt>さいきんがく</rt></ruby>の<ruby>権威<rt>けんい</rt></ruby>コッホのもとで<ruby>研究<rt>けんきゅう</rt></ruby>に<ruby>励<rt>はげ</rt></ruby>んだ。<ruby>当時<rt>とうじ</rt></ruby>、<ruby>治療<rt>ちりょう</rt></ruby><ruby>法<rt>ほう</rt></ruby>がないとされていた<ruby>破傷風菌<rt>はしょうふうきん</rt></ruby>の<ruby>純粋培養<rt>じゅんすいばいよう</rt></ruby>に<ruby>世界<rt>せかい</rt></ruby>で<ruby>初<rt>はじ</rt></ruby>めて<ruby>成功<rt>せいこう</rt></ruby>し、さらに<ruby>毒素<rt>どくそ</rt></ruby>に<ruby>対抗<rt>たいこう</rt></ruby>する<ruby>抗体<rt>こうたい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う「<ruby>血清療法<rt>けっせいりょうほう</rt></ruby>」という<ruby>画期的<rt>かっきてき</rt></ruby>な<ruby>治療<rt>ちりょう</rt></ruby><ruby>法<rt>ほう</rt></ruby>を<ruby>確立<rt>かくりつ</rt></ruby>する。この<ruby>功績<rt>こうせき</rt></ruby>は<ruby>1901年<rt>せんきゅうひゃくいちねん</rt></ruby>の<ruby>第<rt>だい</rt></ruby><ruby>一回<rt>いっかい</rt></ruby>ノーベル<ruby>賞<rt>しょう</rt></ruby>の<ruby>有力<rt>ゆうりょく</rt></ruby><ruby>候補<rt>こうほ</rt></ruby>ともなったが、<ruby>共同研究者<rt>きょうどうけんきゅうしゃ</rt></ruby>のベーリングのみが<ruby>受賞<rt>じゅしょう</rt></ruby>し、<ruby>彼<rt>かれ</rt></ruby><ruby>自身<rt>じしん</rt></ruby>は<ruby>選<rt>えら</rt></ruby>ばれなかった。それでも<ruby>研究<rt>けんきゅう</rt></ruby>をあきらめず、<ruby>帰国後<rt>きこくご</rt></ruby>は<ruby>私財<rt>しざい</rt></ruby>を<ruby>投<rt>とう</rt></ruby>じて<ruby>伝染病<rt>でんせんびょう</rt></ruby><ruby>研究所<rt>けんきゅうしょ</rt></ruby>を<ruby>設立<rt>せつりつ</rt></ruby>し、<ruby>志賀潔<rt>しがきよし</rt></ruby>や<ruby>北島<rt>きたじま</rt></ruby><ruby>多一<rt>たいち</rt></ruby>など<ruby>多<rt>おお</rt></ruby>くの<ruby>弟子<rt>でし</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てて「<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>細菌学<rt>さいきんがく</rt></ruby>の<ruby>父<rt>ちち</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ばれるようになった。また<ruby>福澤諭吉<rt>ふくざわゆきち</rt></ruby>の<ruby>支援<rt>しえん</rt></ruby>で<ruby>慶應義塾大学<rt>けいおうぎじゅくだいがく</rt></ruby><ruby>医学科<rt>いがくか</rt></ruby>の<ruby>創設<rt>そうせつ</rt></ruby>にも<ruby>尽力<rt>じんりょく</rt></ruby>し、その<ruby>功績<rt>こうせき</rt></ruby>は<ruby>2024年<rt>にせんにじゅうよねん</rt></ruby>から<ruby>発行<rt>はっこう</rt></ruby>された<ruby>新<rt>しん</rt></ruby><ruby>千<rt>せん</rt></ruby><ruby>円<rt>えん</rt></ruby><ruby>札<rt>さつ</rt></ruby>の<ruby>肖像<rt>しょうぞう</rt></ruby>に<ruby>選<rt>えら</rt></ruby>ばれたことでも<ruby>改<rt>あらた</rt></ruby>めて<ruby>称<rt>たた</rt></ruby>えられている。<ruby>北里研究所<rt>きたさとけんきゅうじょ</rt></ruby>は<ruby>後<rt>あと</rt></ruby>に<ruby>北里大学<rt>きたさとだいがく</rt></ruby>として<ruby>発展<rt>はってん</rt></ruby>し、<ruby>多<rt>おお</rt></ruby>くの<ruby>医療<rt>いりょう</rt></ruby><ruby>人材<rt>じんざい</rt></ruby>を<ruby>育成<rt>いくせい</rt></ruby>する<ruby>教育機関<rt>きょういくきかん</rt></ruby>となっている。",
+        "titleHtml": "もうひとつのエピソード",
+        "source": "legacy",
+        "sourceId": "002"
+      },
+      "reason": "支援を受けた1892年の研究所と1914年の新設、1917年の医学科を区別し、受賞見込みや心情の未確認断定を除外。",
+      "sources": [
+        {
+          "name": "北里柴三郎記念博物館：北里柴三郎の生涯",
+          "url": "https://www.kitasato.ac.jp/jp/kinen-shitsu/shibasaburo/lifetime.html"
+        },
+        {
+          "name": "学校法人北里研究所：年譜",
+          "url": "https://www.kitasato.ac.jp/kitasato/nenpu/index.html"
+        },
+        {
+          "name": "日本銀行：新しい日本銀行券の発行開始",
+          "url": "https://www.boj.or.jp/about/press/koen_2024/ko240703a.htm"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "W07-01",
+        "personId": "W07",
+        "title": "この人の歩み",
+        "tags": [
+          "科学"
+        ],
+        "body": "鍛冶屋の息子として生まれたマイケル・ファラデーは、貧しさから13歳で製本屋に奉公に出され、正式な学校教育をほとんど受けられなかったが、店で扱う本を読みあさって独学で科学の知識を身につけた。やがて化学者デービーの講演に感激して助手にしてほしいと手紙を送り、その熱意が認められて研究の道に入ると、磁石を動かすことで電流を生み出せる「電磁誘導」を1831年に発見し、これが後の発電機やモーターの原理となった。実験を重視する姿勢を貫き、ロンドンの王立研究所で子ども向けの科学講演「クリスマス・レクチャー」を始めたことでも知られ、貴族に取り入ることを好まず生涯を実験にささげた、現代の電気文明の基礎を築いた科学者として今も尊敬を集めている。国王から爵位を勧められても「最後まで普通のファラデーでありたい」と辞退したという逸話も、彼の謙虚な人柄をよく表している。",
+        "bodyHtml": "<ruby>鍛冶屋<rt>かじや</rt></ruby>の<ruby>息子<rt>むすこ</rt></ruby>として<ruby>生<rt>う</rt></ruby>まれたマイケル・ファラデーは、<ruby>貧<rt>まず</rt></ruby>しさから<ruby>13歳<rt>じゅうさんさい</rt></ruby>で<ruby>製本<rt>せいほん</rt></ruby><ruby>屋<rt>や</rt></ruby>に<ruby>奉公<rt>ほうこう</rt></ruby>に<ruby>出<rt>だ</rt></ruby>され、<ruby>正式<rt>せいしき</rt></ruby>な<ruby>学校教育<rt>がっこうきょういく</rt></ruby>をほとんど<ruby>受<rt>う</rt></ruby>けられなかったが、<ruby>店<rt>みせ</rt></ruby>で<ruby>扱<rt>あつか</rt></ruby>う<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みあさって<ruby>独学<rt>どくがく</rt></ruby>で<ruby>科学<rt>かがく</rt></ruby>の<ruby>知識<rt>ちしき</rt></ruby>を<ruby>身<rt>み</rt></ruby>につけた。やがて<ruby>化学者<rt>かがくしゃ</rt></ruby>デービーの<ruby>講演<rt>こうえん</rt></ruby>に<ruby>感激<rt>かんげき</rt></ruby>して<ruby>助手<rt>じょしゅ</rt></ruby>にしてほしいと<ruby>手紙<rt>てがみ</rt></ruby>を<ruby>送<rt>おく</rt></ruby>り、その<ruby>熱意<rt>ねつい</rt></ruby>が<ruby>認<rt>みと</rt></ruby>められて<ruby>研究<rt>けんきゅう</rt></ruby>の<ruby>道<rt>みち</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ると、<ruby>磁石<rt>じしゃく</rt></ruby>を<ruby>動<rt>うご</rt></ruby>かすことで<ruby>電流<rt>でんりゅう</rt></ruby>を<ruby>生<rt>う</rt></ruby>み<ruby>出<rt>だ</rt></ruby>せる「<ruby>電磁<rt>でんじ</rt></ruby><ruby>誘導<rt>ゆうどう</rt></ruby>」を<ruby>1831年<rt>せんはっぴゃくさんじゅういちねん</rt></ruby>に<ruby>発見<rt>はっけん</rt></ruby>し、これが<ruby>後<rt>あと</rt></ruby>の<ruby>発電機<rt>はつでんき</rt></ruby>やモーターの<ruby>原理<rt>げんり</rt></ruby>となった。<ruby>実験<rt>じっけん</rt></ruby>を<ruby>重視<rt>じゅうし</rt></ruby>する<ruby>姿勢<rt>しせい</rt></ruby>を<ruby>貫<rt>つらぬ</rt></ruby>き、ロンドンの<ruby>王立<rt>おうりつ</rt></ruby><ruby>研究所<rt>けんきゅうしょ</rt></ruby>で<ruby>子<rt>こ</rt></ruby>ども<ruby>向<rt>む</rt></ruby>けの<ruby>科学<rt>かがく</rt></ruby><ruby>講演<rt>こうえん</rt></ruby>「クリスマス・レクチャー」を<ruby>始<rt>はじ</rt></ruby>めたことでも<ruby>知<rt>し</rt></ruby>られ、<ruby>貴族<rt>きぞく</rt></ruby>に<ruby>取<rt>と</rt></ruby>り<ruby>入<rt>い</rt></ruby>ることを<ruby>好<rt>この</rt></ruby>まず<ruby>生涯<rt>しょうがい</rt></ruby>を<ruby>実験<rt>じっけん</rt></ruby>にささげた、<ruby>現代<rt>げんだい</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby><ruby>文明<rt>ぶんめい</rt></ruby>の<ruby>基礎<rt>きそ</rt></ruby>を<ruby>築<rt>きず</rt></ruby>いた<ruby>科学者<rt>かがくしゃ</rt></ruby>として<ruby>今<rt>いま</rt></ruby>も<ruby>尊敬<rt>そんけい</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>めている。<ruby>国王<rt>こくおう</rt></ruby>から<ruby>爵位<rt>しゃくい</rt></ruby>を<ruby>勧<rt>すす</rt></ruby>められても「<ruby>最後<rt>さいご</rt></ruby>まで<ruby>普通<rt>ふつう</rt></ruby>のファラデーでありたい」と<ruby>辞退<rt>じたい</rt></ruby>したという<ruby>逸話<rt>いつわ</rt></ruby>も、<ruby>彼<rt>かれ</rt></ruby>の<ruby>謙虚<rt>けんきょ</rt></ruby>な<ruby>人柄<rt>ひとがら</rt></ruby>をよく<ruby>表<rt>あらわ</rt></ruby>している。",
+        "titleHtml": "この<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>み",
+        "source": "legacy",
+        "sourceId": "W07"
+      },
+      "reason": "1821年の電磁回転と1831年の電磁誘導を区別し、講演初登壇年を明記。爵位を正式に提示されたという裏付けのない逸話を除外。",
+      "sources": [
+        {
+          "name": "英国王立研究所：Michael Faraday (1791–1867)",
+          "url": "https://www.rigb.org/explore-science/explore/person/michael-faraday-1791-1867"
+        },
+        {
+          "name": "英国王立研究所：History of the Christmas Lectures",
+          "url": "https://www.rigb.org/christmas-lectures/history-christmas-lecturesr"
+        },
+        {
+          "name": "英国王立研究所：Faraday's generator",
+          "url": "https://www.rigb.org/explore-science/explore/collection/michael-faradays-generator"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "W14-01",
+        "personId": "W14",
+        "title": "この人の歩み",
+        "tags": [
+          "科学"
+        ],
+        "body": "ロシアの化学者ドミートリー・メンデレーエフは、シベリアの町で14人きょうだいの末っ子として生まれ、当時知られていた63種類の元素を原子の重さの順に並べ直し、性質のよく似た元素が周期的に現れる規則性を見つけ出して1869年に「周期表」を発表した。カードに元素の性質を書き並べて何日も考え続けた末、夢の中で元素が正しい順番に並ぶ光景を見てひらめいたという逸話が伝わっている。彼の周期表が優れていた点は、当時まだ発見されていなかった元素のために表の中にあえて空欄を残し、その性質まで予言したことで、後にガリウムやゲルマニウムが発見されると予言のとおりの性質を持っていたことが確かめられ、周期表の正しさが世界中の化学者に証明された。この表は今も世界中の理科室の壁に貼られ、元素の世界を読み解く地図として多くの子どもたちに大切に受け継がれ続けている。",
+        "bodyHtml": "ロシアの<ruby>化学者<rt>かがくしゃ</rt></ruby>ドミートリー・メンデレーエフは、シベリアの<ruby>町<rt>まち</rt></ruby>で<ruby>14人<rt>じゅうよにん</rt></ruby>きょうだいの<ruby>末<rt>すえ</rt></ruby>っ<ruby>子<rt>こ</rt></ruby>として<ruby>生<rt>う</rt></ruby>まれ、<ruby>当時<rt>とうじ</rt></ruby><ruby>知<rt>し</rt></ruby>られていた63<ruby>種類<rt>しゅるい</rt></ruby>の<ruby>元素<rt>げんそ</rt></ruby>を<ruby>原子<rt>げんし</rt></ruby>の<ruby>重<rt>おも</rt></ruby>さの<ruby>順<rt>じゅん</rt></ruby>に<ruby>並<rt>なら</rt></ruby>べ<ruby>直<rt>なお</rt></ruby>し、<ruby>性質<rt>せいしつ</rt></ruby>のよく<ruby>似<rt>に</rt></ruby>た<ruby>元素<rt>げんそ</rt></ruby>が<ruby>周期的<rt>しゅうきてき</rt></ruby>に<ruby>現<rt>あらわ</rt></ruby>れる<ruby>規則<rt>きそく</rt></ruby><ruby>性<rt>せい</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけ<ruby>出<rt>だ</rt></ruby>して<ruby>1869年<rt>せんはっぴゃくろくじゅうきゅうねん</rt></ruby>に「<ruby>周期表<rt>しゅうきひょう</rt></ruby>」を<ruby>発表<rt>はっぴょう</rt></ruby>した。カードに<ruby>元素<rt>げんそ</rt></ruby>の<ruby>性質<rt>せいしつ</rt></ruby>を<ruby>書<rt>か</rt></ruby>き<ruby>並<rt>なら</rt></ruby>べて<ruby>何日<rt>なんにち</rt></ruby>も<ruby>考<rt>かんが</rt></ruby>え<ruby>続<rt>つづ</rt></ruby>けた<ruby>末<rt>すえ</rt></ruby>、<ruby>夢<rt>ゆめ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>元素<rt>げんそ</rt></ruby>が<ruby>正<rt>ただ</rt></ruby>しい<ruby>順番<rt>じゅんばん</rt></ruby>に<ruby>並<rt>なら</rt></ruby>ぶ<ruby>光景<rt>こうけい</rt></ruby>を<ruby>見<rt>み</rt></ruby>てひらめいたという<ruby>逸話<rt>いつわ</rt></ruby>が<ruby>伝<rt>つた</rt></ruby>わっている。<ruby>彼<rt>かれ</rt></ruby>の<ruby>周期表<rt>しゅうきひょう</rt></ruby>が<ruby>優<rt>すぐ</rt></ruby>れていた<ruby>点<rt>てん</rt></ruby>は、<ruby>当時<rt>とうじ</rt></ruby>まだ<ruby>発見<rt>はっけん</rt></ruby>されていなかった<ruby>元素<rt>げんそ</rt></ruby>のために<ruby>表<rt>ひょう</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にあえて<ruby>空欄<rt>くうらん</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>し、その<ruby>性質<rt>せいしつ</rt></ruby>まで<ruby>予言<rt>よげん</rt></ruby>したことで、<ruby>後<rt>あと</rt></ruby>にガリウムやゲルマニウムが<ruby>発見<rt>はっけん</rt></ruby>されると<ruby>予言<rt>よげん</rt></ruby>のとおりの<ruby>性質<rt>せいしつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていたことが<ruby>確<rt>たし</rt></ruby>かめられ、<ruby>周期表<rt>しゅうきひょう</rt></ruby>の<ruby>正<rt>ただ</rt></ruby>しさが<ruby>世界中<rt>せかいじゅう</rt></ruby>の<ruby>化学者<rt>かがくしゃ</rt></ruby>に<ruby>証明<rt>しょうめい</rt></ruby>された。この<ruby>表<rt>ひょう</rt></ruby>は<ruby>今<rt>いま</rt></ruby>も<ruby>世界中<rt>せかいじゅう</rt></ruby>の<ruby>理科室<rt>りかしつ</rt></ruby>の<ruby>壁<rt>かべ</rt></ruby>に<ruby>貼<rt>は</rt></ruby>られ、<ruby>元素<rt>げんそ</rt></ruby>の<ruby>世界<rt>せかい</rt></ruby>を<ruby>読<rt>よ</rt></ruby>み<ruby>解<rt>と</rt></ruby>く<ruby>地図<rt>ちず</rt></ruby>として<ruby>多<rt>おお</rt></ruby>くの<ruby>子<rt>こ</rt></ruby>どもたちに<ruby>大切<rt>たいせつ</rt></ruby>に<ruby>受<rt>う</rt></ruby>け<ruby>継<rt>つ</rt></ruby>がれ<ruby>続<rt>つづ</rt></ruby>けている。",
+        "titleHtml": "この<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>み",
+        "source": "legacy",
+        "sourceId": "W14"
+      },
+      "reason": "きょうだい人数や夢の逸話の断定を削除し、化学教科書、マイヤーの並行研究、原子番号による現代の配列を説明。",
+      "sources": [
+        {
+          "name": "英国王立化学会：Development of the periodic table",
+          "url": "https://periodic-table.rsc.org/history/about"
+        },
+        {
+          "name": "科学史研究所：Julius Lothar Meyer and Dmitri Ivanovich Mendeleev",
+          "url": "https://www.sciencehistory.org/education/scientific-biographies/julius-lothar-meyer-and-dmitri-ivanovich-mendeleev/"
+        }
+      ]
+    }
+  ]
+}

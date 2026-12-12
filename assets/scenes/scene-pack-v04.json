@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "pack": "scene-pack-v04",
+  "packageName": "ijin_scene_pack_v04.zip",
+  "entries": [
+    {
+      "version": 1,
+      "sceneId": "064-03",
+      "episodeId": "064-03",
+      "personId": "064",
+      "title": "ナイチンゲールと統計で社会を変える仕事",
+      "generator": "GPT Images",
+      "generationId": "b435d123-2679-4c85-a4e7-4df943f5aad4",
+      "status": "review_pending",
+      "rightsStatus": "pending_review",
+      "kind": "historical_reconstruction",
+      "caption": "AIによる19世紀の統計研究をイメージした再構成イラスト。1855年の手紙と1858年の統計報告など、異なる時期の仕事を一つの場面で表しています。画中の数字・グラフ・手紙・建物は実際の史料ではありません。",
+      "alt": "19世紀の書斎をイメージした室内で、女性が資料を読み、机の上に帳簿、放射状の図、手紙、報告書が並ぶ再構成画。",
+      "original": {
+        "path": "assets/scenes/064-03/original.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2789760,
+        "sha256": "d43d2403295a080691c226f96886481fdb1fa231cbdb95b03bfcf4b1ec65c0c2"
+      },
+      "main": {
+        "path": "assets/scenes/064-03/scene-main.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 463320,
+        "sha256": "b4ae124e328d752e79515f30b3c391e6becd891a1e7bcfb42bc67999977413ac"
+      },
+      "points": [
+        {
+          "id": "ledger",
+          "title": "病院の記録",
+          "short": "数字を集める",
+          "description": "患者の状況や死因などを記録すると、病院で何が起きているかを調べる手がかりになります。絵の帳簿は当時の記録をイメージした演出で、実際の数値ではありません。",
+          "cropBox": [
+            0,
+            635,
+            470,
+            875
+          ],
+          "asset": {
+            "path": "assets/scenes/064-03/crop-ledger.webp",
+            "width": 470,
+            "height": 240,
+            "bytes": 40886,
+            "sha256": "9d992e4163f768a223826dbefccea17f05efcf6f1064efc8e72a31f7ad68639d"
+          }
+        },
+        {
+          "id": "diagram",
+          "title": "統計の図",
+          "short": "数字を見える形に",
+          "description": "1858年の報告には、月ごとの死亡率と死因を面積や色で表す図が掲載されました。数値だけよりも違いを伝えやすくする工夫です。画中の図は架空の再構成で、実際の統計グラフではありません。",
+          "cropBox": [
+            420,
+            635,
+            1150,
+            970
+          ],
+          "asset": {
+            "path": "assets/scenes/064-03/crop-diagram.webp",
+            "width": 730,
+            "height": 335,
+            "bytes": 67746,
+            "sha256": "d35318c4796042ef6629a0886092a02d103b8ffcbfa065049603d6f0048c2a2e"
+          }
+        },
+        {
+          "id": "letter",
+          "title": "手紙と提案",
+          "short": "必要な支援を伝える",
+          "description": "1855年1月の手紙で、ナイチンゲールは病院の世話をする訓練された人員が不足していることを軍の指揮官に伝えました。絵の手紙の文字は実物の文面ではありません。",
+          "cropBox": [
+            1090,
+            665,
+            1536,
+            915
+          ],
+          "asset": {
+            "path": "assets/scenes/064-03/crop-letter.webp",
+            "width": 446,
+            "height": 250,
+            "bytes": 44154,
+            "sha256": "d41ffa677b2d72616c97f2e7213bc51a41ffecb383d2abf91ff969ee4bcab01e"
+          }
+        },
+        {
+          "id": "reports",
+          "title": "報告書と協力",
+          "short": "改善を続ける",
+          "description": "衛生委員会による下水道や換気の改善も死亡率の低下に関わりました。ナイチンゲールは戦後も統計資料をもとに改善を求めました。多くの人が役割を担ったことを考えよう。",
+          "cropBox": [
+            1125,
+            438,
+            1536,
+            668
+          ],
+          "asset": {
+            "path": "assets/scenes/064-03/crop-reports.webp",
+            "width": 411,
+            "height": 230,
+            "bytes": 40980,
+            "sha256": "f7440ebbea114f597bc9c9f30d20afda65c1cf47b4d2b7d26ae81b1dd76a7258"
+          }
+        }
+      ],
+      "question": {
+        "prompt": "ナイチンゲールが数字を図にしたり、手紙を書いたりしたのはなぜでしょう？",
+        "options": [
+          "数字や文字をきれいに飾るためだけ",
+          "病院で起きている問題を伝え、改善のための協力を求めるため",
+          "一人ですべての病院の問題を解決できると示すため"
+        ],
+        "correct": 1,
+        "explanation": "記録を分析して図で伝え、人員や環境の改善を求めました。衛生委員会や他の人々の取り組みも重要でした。"
+      },
+      "references": [
+        {
+          "name": "英国国立陸軍博物館：ナイチンゲールと病院の改善",
+          "url": "https://www.nam.ac.uk/explore/florence-nightingale-lady-lamp"
+        },
+        {
+          "name": "英国国立陸軍博物館：1855年の手紙",
+          "url": "https://collection.nam.ac.uk/detail.php?acc=1968-07-293-9"
+        },
+        {
+          "name": "ヨーク大学：Florence Nightingale’s statistical diagrams",
+          "url": "https://www.york.ac.uk/depts/maths/histstat/small.htm"
+        },
+        {
+          "name": "Science Museum Group Journal：A statistical campaign",
+          "url": "https://journal.sciencemuseum.ac.uk/article/nightingale-and-martineau/"
+        }
+      ],
+      "reviewNotes": "統計を活用して社会の改善を求めた仕事を学ぶための合成的な再構成画。画中のグラフの扇形の数・面積・色、帳簿と手紙の内容、人物の容貌・衣装・書斎・窓外の時計塔は史料と未照合。描かれた図は実際の鶏頭図や数値データとして利用しない。1855年と1858年の異なる出来事を同時に描写した歴史記録ではない。正式な史実・権利審査は未実施。"
+    }
+  ]
+}

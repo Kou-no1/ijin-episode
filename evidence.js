@@ -1026,5 +1026,75 @@ window.IJIN_EVIDENCE = {
       "N20-01"
     ],
     "reviewedAt": "2026-12-12"
+  },
+  "J21": {
+    "title": "幕府の成立と建武式目を読み比べる",
+    "summary": "1336年の建武式目と1338年の征夷大将軍任官は別の出来事。建武式目が法令か意見書かには説の違いがある。",
+    "question": "1336年と1338年を同じ出来事として説明すると、何が分かりにくくなるかな？",
+    "answer": "政治方針をまとめた時期と将軍に任命された時期を区別すると、幕府の成立過程を理解しやすい。",
+    "sources": [
+      {
+        "name": "栃木県：足利尊氏",
+        "url": "https://www.pref.tochigi.lg.jp/c05/intro/tochigiken/hakken/jinbutsu1_08.html"
+      },
+      {
+        "name": "国立国会図書館・ジャパンサーチ：建武式目",
+        "url": "https://jpsearch.go.jp/item/dignl-2532258"
+      },
+      {
+        "name": "文化遺産オンライン：足利尊氏自筆願文",
+        "url": "https://online.bunka.go.jp/heritages/detail/167935"
+      }
+    ],
+    "reviewed": [
+      "J21-01"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "023": {
+    "title": "城下町の政策を古文書で確かめる",
+    "summary": "1567年に岐阜へ本拠を移し、1576年に安土へ移った。加納の制札や安土の掟書には特権、税の免除、商人への規則が記されている。",
+    "question": "楽市楽座は商人にどんな利益を与え、どんな決まりを求めたのかな？",
+    "answer": "税などの負担を減らす一方、商人の宿泊場所などを決める条文もあった。対象や時期によって内容が異なる。",
+    "sources": [
+      {
+        "name": "岐阜市：岐阜城の歴代城主",
+        "url": "https://www.city.gifu.lg.jp/kankoubunka/kankou/1013051/1005097/1034742/1034737.html"
+      },
+      {
+        "name": "岐阜県：楽市楽座制札",
+        "url": "https://www.pref.gifu.lg.jp/page/355032.html"
+      },
+      {
+        "name": "文化庁：安土山下町中掟書",
+        "url": "https://kunishitei.bunka.go.jp/heritage/detail/201/9117"
+      }
+    ],
+    "reviewed": [
+      "023-01",
+      "023-02"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "025": {
+    "title": "家康の年表と幕府の法令",
+    "summary": "1590年江戸入城、1600年関ヶ原、1603年将軍任官、1605年秀忠への継承、1615年の武家諸法度発布を区別する。",
+    "question": "家康と秀忠の役割を年表で比べると、どんなことが分かるかな？",
+    "answer": "幕府の制度は将軍交代の後にも整備された。1615年の武家諸法度は家康の指示で案が作られ、秀忠が発布した。",
+    "sources": [
+      {
+        "name": "国立公文書館：徳川家康の関係年表",
+        "url": "https://www.archives.go.jp/exhibition/digital/ieyasu/history.html"
+      },
+      {
+        "name": "国立公文書館：家康の内政・外交",
+        "url": "https://www.archives.go.jp/exhibition/digital/ieyasu/contents3_02/"
+      }
+    ],
+    "reviewed": [
+      "025-01",
+      "025-02"
+    ],
+    "reviewedAt": "2026-12-12"
   }
 };

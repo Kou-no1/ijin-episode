@@ -60,3 +60,17 @@ test('support, nursing and Edo studies use the revised five exact episodes',()=>
  assert.match(episodes.find(e=>e.id==='064-01').body,/下水を修理/);
  assert.match(episodes.find(e=>e.id==='061-01').body,/1歳7か月/);
 });
+
+test('medieval and early modern review preserves distinct chronology and evidence',()=>{
+ const {rows,episodes,evidence}=inputs();
+ for(const id of ['J21-01','023-01','023-02','025-01','025-02']){
+  const e=episodes.find(x=>x.id===id);assert(e,id);assert(evidence[e.personId].reviewed.includes(id));
+  assert.equal(e.bodyHtml.replace(/<ruby>([^<>]+)<rt>[^<>]+<\/rt><\/ruby>/g,'$1'),e.body);
+  assert.equal(e.titleHtml.replace(/<ruby>([^<>]+)<rt>[^<>]+<\/rt><\/ruby>/g,'$1'),e.title);
+  assert(evidence[e.personId].sources.length>=2);
+ }
+ const row=rows.find(r=>r.unitId==='warrior');assert(row.reviewedCount>=6);
+ assert.match(episodes.find(e=>e.id==='J21-01').body,/1338年/);
+ assert.match(episodes.find(e=>e.id==='023-02').body,/宿泊/);
+ assert.match(episodes.find(e=>e.id==='025-02').body,/秀忠が大名たちに武家諸法度/);
+});

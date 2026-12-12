@@ -339,7 +339,8 @@ async function main(){
   await page.reload({waitUntil:'load'});
   check(await page.locator('[data-text-scene-id="032-02"] .ijin-text-quiz').isHidden(),'text scene activity resets on reload');
   await page.goto(base+'/teacher-hub.html',{waitUntil:'load'});
-  await page.locator('a[href="lesson-pack.html?lesson=visual-literacy&mode=student"]').click();
+  await Promise.all([page.waitForURL('**/lesson-pack.html?lesson=visual-literacy&mode=student',{waitUntil:'load'}),page.locator('a[href="lesson-pack.html?lesson=visual-literacy&mode=student"]').click()]);
+  await page.locator('#sheets .sheet.student').waitFor({state:'visible'});
   check(await page.locator('#sheets .sheet.student').count()===1,'teacher hub opens exact student sheet');
   await page.locator('#mono').click();
   check(await page.locator('body').getAttribute('data-mono')==='true','monochrome toggle');
@@ -353,7 +354,8 @@ async function main(){
   await noOverflow(page,'network worksheet 390px');
   await pdf(page,'network-faraday-both',2);
   await page.goto(base+'/teacher-hub.html',{waitUntil:'load'});
-  await page.locator('a[href="scene-worksheets.html"]').click();
+  await Promise.all([page.waitForURL('**/scene-worksheets.html',{waitUntil:'load'}),page.locator('a[href="scene-worksheets.html"]').click()]);
+  await page.locator('#topics button').first().waitFor({state:'visible'});
   check(await page.locator('#topics button').count()===11,'eleven scene worksheet topics');
   await page.locator('[data-group="art"]').click();
   check(await page.locator('#topics button').count()===3,'scene subject filter');

@@ -13,7 +13,7 @@ test('every theme and episode is listed with source review status',()=>{
   assert(part.includes('資料照合記録あり '+row.reviewedCount+'話'));
   for(const m of row.members)for(const id of m.episodeIds)assert(part.includes('data-episode="'+id+'"'));
  }
- assert(!/<script|localStorage|fetch\(/.test(html));assert.match(html,/正式な単元配当ではありません/);
+ assert.equal((html.match(/<script\b/g)||[]).length,1);assert.match(html,/<script defer src="teacher-lesson-builder\.js"><\/script>/);assert(!/localStorage|fetch\(/.test(html));assert.match(html,/正式な単元配当ではありません/);
 });
 test('mislabelled source review is rejected',()=>{
  const {rows,episodes,evidence}=inputs(),copy=JSON.parse(JSON.stringify(rows));

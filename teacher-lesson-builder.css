@@ -1,0 +1,25 @@
+/* Scoped teacher-planner styles; the unenhanced guide stays usable. */
+.lesson-builder{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px;margin:20px 0;min-width:0}
+.lesson-builder h2{margin:0 0 10px}
+.lesson-builder button,.lesson-select{min-height:48px;max-width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:700 14px/1.5 inherit;font-family:inherit;font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.lesson-builder button:focus-visible,.lesson-select:focus-visible{outline:3px solid #9b6b16;outline-offset:2px}
+.lesson-builder button:disabled,.lesson-select:disabled{opacity:.55;cursor:default}
+.lesson-builder button[aria-pressed="true"],.lesson-select[aria-pressed="true"],.lesson-builder .lesson-print{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lesson-select{display:inline-block;margin:6px 0 0 6px;vertical-align:middle}
+.lesson-durations,.lesson-actions{display:flex;flex-wrap:wrap;gap:8px}
+.lesson-durations button{flex:1 1 64px}
+.lesson-actions button{flex:1 1 160px}
+.lesson-count{font-weight:700;margin:12px 0}
+.lesson-selected{padding-left:24px;margin:0}
+.lesson-selected-story{padding:6px 0;overflow-wrap:anywhere}
+.lesson-selected-story a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;max-width:100%;overflow-wrap:anywhere}
+.lesson-remove{margin:4px 0 4px 8px}
+.lesson-question{padding:12px;background:#f5efe4;border-radius:8px;font-weight:700}
+.lesson-timeline{padding-left:24px;margin:0 0 16px}
+.lesson-timeline li{margin:8px 0;break-inside:avoid}
+.lesson-timeline p{margin:3px 0 8px}
+.lesson-caution{font-size:14px;color:#526173}
+.lesson-notes{margin:12px 0}
+.lesson-writing-line{height:28px;border-bottom:1px solid #c7bca8}
+@media(max-width:650px){.lesson-builder{padding:12px}.lesson-select{margin-left:0;display:block}}
+@media print{.lesson-builder,.lesson-select{display:none!important}body.lesson-builder-print main>:not(#lesson-builder){display:none!important}body.lesson-builder-print #lesson-builder{display:block!important;border:0;padding:0;margin:0}body.lesson-builder-print .lesson-builder-controls{display:none!important}body.lesson-builder-print .lesson-selected-story a{min-height:0;text-decoration:none}body.lesson-builder-print .lesson-question{background:none;border:1px solid #888}body.lesson-builder-print .lesson-caution{color:#000}body.lesson-builder-print .lesson-writing-line{border-color:#888}}

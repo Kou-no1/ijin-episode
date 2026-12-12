@@ -5,12 +5,12 @@
 /* Crop-derived hotspots: alternate text buttons stay available at every width. */
 .ijin-scene-stage{position:relative;min-width:0}.ijin-scene-hotspots{position:absolute;inset:0;pointer-events:none}.ijin-scene-hotspots[hidden],.ijin-scene-bounds[hidden]{display:none!important}
 .ijin-scene-bounds{position:absolute;border:2px solid #fff;outline:2px solid #76500d;background:#e7c87724;pointer-events:none;border-radius:3px;box-sizing:border-box}
-.ijin-scene-hotspot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:44px;height:44px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #241b14aa;background:#24344d;color:white;font:700 18px/1 sans-serif;cursor:pointer}
+.ijin-scene-hotspot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:48px;height:48px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #241b14aa;background:#24344d;color:white;font:700 18px/1 sans-serif;cursor:pointer}
 .ijin-scene-hotspot[aria-pressed=true]{background:#f8d888;color:#24344d;border-color:#24344d}.ijin-scene-hotspot:focus-visible{z-index:2;outline:3px solid #946400;outline-offset:3px}
 .ijin-scene-zoom,.ijin-scene-observe{min-height:48px;max-width:100%;padding:8px 14px;margin:10px 0 2px;border:1px solid #9a8353;border-radius:9px;background:#fffdf8;color:#24344d;font:inherit;cursor:pointer;overflow-wrap:anywhere}
 .ijin-scene-zoom[aria-pressed=true]{background:#24344d;color:#fff}.ijin-scene-zoom:disabled{opacity:.6;cursor:not-allowed}
 .ijin-scene-panel .ijin-scene-crop.is-expanded{overflow:auto;max-width:100%;max-height:70vh;overscroll-behavior:contain}.ijin-scene-panel .ijin-scene-crop.is-expanded .ijin-scene-image{width:200%;min-width:200%;max-width:none;max-height:none;height:auto;margin:0;border-radius:0}
-@media(max-width:480px){.ijin-scene-hotspots{display:none}}
+
 @media print{.ijin-scene-hotspots,.ijin-scene-zoom,.ijin-scene-observe{display:none!important}.ijin-scene-panel .ijin-scene-crop.is-expanded{overflow:visible;max-height:none}.ijin-scene-panel .ijin-scene-crop.is-expanded .ijin-scene-image{width:auto;min-width:0;max-width:100%;max-height:380px}}
 
 
@@ -22,3 +22,21 @@
 .ijin-text-scene [hidden]{display:none!important}
 .ijin-text-scene .ijin-worksheet-link{display:inline-flex;align-items:center;min-height:48px}
 @media print{.ijin-text-scene{display:none!important}}
+
+
+/* Exact center markers are shown only when they have enough physical space.
+ * On narrow displays, the enlarged canvas scrolls within this region, not the page. */
+.ijin-scene-view{min-width:0;max-width:100%;overflow:auto;border-radius:9px}
+.ijin-scene-view.is-searching{max-height:min(65vh,600px);overscroll-behavior:contain;outline:1px solid #9a8353}
+.ijin-scene-view:focus-visible{outline:3px solid #946400;outline-offset:2px}
+.ijin-scene-view-toggle{min-height:48px;margin-top:8px;padding:8px 14px;border:1px solid #9a8353;border-radius:9px;background:#fffdf8;color:#24344d;font:inherit;cursor:pointer}
+.ijin-scene-view-toggle[aria-pressed=true]{background:#24344d;color:#fff}
+.ijin-scene-hotspot[data-discovered=true]{border:3px solid #f8d888;box-shadow:0 0 0 2px #416b59;background:#416b59}
+.ijin-scene-hotspot[data-discovered=true][aria-pressed=true]{background:#f8d888;color:#24344d}
+.ijin-image-progress{display:block;width:100%;height:12px;accent-color:#416b59;margin:10px 0 4px}
+.ijin-scene .ijin-text-question{font-weight:700}
+.ijin-scene .ijin-text-hint summary{min-height:48px;padding:10px 0;cursor:pointer;font-weight:700}
+.ijin-image-transfer{margin-top:14px}
+.ijin-scene [hidden]{display:none!important}
+.ijin-image-transfer .ijin-worksheet-link{display:inline-flex;align-items:center;min-height:48px}
+@media print{.ijin-scene-view{overflow:visible!important;max-height:none!important}.ijin-scene-view .ijin-scene-stage{min-width:0!important}.ijin-scene-view-toggle,.ijin-scene-view-hint,.ijin-image-progress,.ijin-image-transfer{display:none!important}}

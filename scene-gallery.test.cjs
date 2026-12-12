@@ -50,3 +50,28 @@ test('all eleven text alternatives use the corresponding worksheet without draft
  assert.equal(api.resolveText(rows,'999-99'),null);
  assert.equal(api.observationProgress(4,new Set([0,0,1,3,9])),3);
 });
+
+
+test('all fixed image points match their worksheet by stable IDs and quiz contract',()=>{
+ const rows=require('./scene-worksheet-data.js');
+ for(let i=1;i<=11;i++){
+  const p=require('./assets/scenes/scene-pack-v'+String(i).padStart(2,'0')+'.json').entries[0];
+  assert.equal(api.matchedWorksheet(p,rows)?.id,p.sceneId);
+  const pos=p.points.map(x=>api.pointBounds(p,x)),width=api.hotspotMinWidth(pos,p.main.width/p.main.height);
+  assert(Number.isInteger(width)&&width<=1800,p.sceneId+' safe enlarged width '+width);
+  const height=width*p.main.height/p.main.width,coords=pos.map(x=>({x:x.cx*width/100,y:x.cy*height/100}));
+  for(let j=0;j<coords.length;j++){
+   const a=coords[j];assert(Math.min(a.x,width-a.x,a.y,height-a.y)>=28-1e-8);
+   for(let k=0;k<j;k++){const b=coords[k];assert(Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y))>=52-1e-8);}
+  }
+  assert.equal(api.matchedWorksheet({...p,points:p.points.map((x,i)=>i?x:{...x,id:'not-matching'})},rows),null);
+  assert.equal(api.matchedWorksheet({...p,question:{...p.question,correct:(p.question.correct+1)%3}},rows),null);
+ }
+});
+test('hotspot geometry refuses coincident centers, invalid coordinates, or bad aspect',()=>{
+ assert.equal(api.hotspotMinWidth([{cx:50,cy:50},{cx:50,cy:50}],1.5),null);
+ assert.equal(api.hotspotMinWidth([{cx:0,cy:50}],1.5),null);
+ assert.equal(api.hotspotMinWidth([{cx:50,cy:50}],0),null);
+ assert.equal(api.hotspotMinWidth([null],1.5),null);
+ assert.equal(api.hotspotMinWidth([{cx:50,cy:50}],1),56);
+});

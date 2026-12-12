@@ -78,6 +78,29 @@ async function main(){
   await decoded(scene.locator('img'),'scene main and crop');
   await scene.locator('.ijin-scene-point').nth(1).click();
   check((await scene.textContent()).includes('1 / 4 か所'),'scene observation interaction works');
+  check(await scene.locator('.ijin-image-quiz').isHidden(),'image quiz stays locked before four discoveries');
+  const enlarge=scene.locator('.ijin-scene-view-toggle');await enlarge.waitFor({state:'visible'});await enlarge.click();
+  await scene.locator('.ijin-scene-hotspots').waitFor({state:'visible'});
+  check(await scene.locator('.ijin-scene-hotspot').count()===4,'all real crop centers have markers on narrow screen');
+  const geometry=await scene.locator('.ijin-scene-hotspot').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
+  check(geometry.every((a,i)=>a.w>=48&&a.h>=48&&geometry.slice(0,i).every(b=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y))>=51.5)),'enlarged touch targets do not overlap');
+  await layout(page,'enlarged scene 390');await screenshot(page,'private-faraday-enlarged');
+  await scene.locator('.ijin-scene-hotspot').nth(1).click();
+  check(await scene.locator('progress').getAttribute('value')==='1','reopening the same numbered marker does not add a discovery');
+  for(const i of [0,2,3])await scene.locator('.ijin-scene-hotspot').nth(i).click();
+  check(await scene.locator('progress').getAttribute('value')==='4','four unique image discoveries counted');
+  check(await scene.locator('.ijin-image-quiz').isVisible(),'four discoveries unlock image quiz');
+  check(await scene.locator('.ijin-text-hint').count()===1,'matched worksheet hint is available at selected crop');
+  await scene.locator('.ijin-image-quiz button').nth(0).click();
+  check(await scene.locator('.ijin-image-boundary').isHidden(),'wrong image quiz answer keeps source challenge locked');
+  await scene.locator('.ijin-image-quiz button').nth(1).click();
+  check(await scene.locator('.ijin-image-boundary').isVisible(),'correct answer unlocks source challenge');
+  await scene.locator('.ijin-image-boundary button').nth(1).click();
+  check(await scene.locator('.ijin-image-transfer').isVisible(),'source challenge unlocks real-life question');
+  await noPersistentAccess(page,'image inquiry after all stages');
+  await enlarge.click();check(await enlarge.getAttribute('aria-pressed')==='false','return to full scene image');
+  for(const w of [320,390,768,1440]){await page.setViewportSize({width:w,height:900});await layout(page,'image inquiry '+w);}
+  await page.setViewportSize({width:390,height:844});
   await layout(page,'detail 390');await screenshot(page,'private-faraday-detail');
   await page.getByRole('button',{name:'☆ 気になる人物にする',exact:true}).click();
   check(await page.evaluate(()=>JSON.parse(IJIN_PRIVATE_REVIEW.memory.getItem('ijin-private-review-memory-v1')).saved.includes('W07')),'favorite changes only memory state');
@@ -89,7 +112,18 @@ async function main(){
   await decoded(page.locator('.ijin-recs img.portrait-raster'),'comparison');await layout(page,'comparison 390');await screenshot(page,'private-comparison');
   await noPersistentAccess(page,'comparison');
   const sceneIds=Object.keys(report.assets).filter(n=>/^assets\/scenes\/[^/]+\/meta\.json$/.test(n)).map(n=>n.split('/')[2]);
+  const activityRows=require('../scene-worksheet-data.js');
   for(const id of sceneIds){
+   const row=activityRows.find(r=>r.id===id);check(!!row,id+' has matching text inquiry');
+   await page.goto(base+'/index.html?person='+row.personId+'&scene='+id,{waitUntil:'load'});
+   const activity=page.locator('[data-scene-id="'+id+'"]');await activity.waitFor({state:'visible'});
+   check(await activity.locator('.ijin-image-quiz').isHidden(),id+' quiz starts locked');
+   for(let i=0;i<4;i++)await activity.locator('.ijin-scene-point').nth(i).click();
+   check(await activity.locator('progress').getAttribute('value')==='4',id+' four discoveries');
+   await activity.locator('.ijin-image-quiz button').nth(row.question.correct).click();
+   await activity.locator('.ijin-image-boundary button').nth(row.limit.supported?0:1).click();
+   check(await activity.locator('.ijin-image-transfer').isVisible(),id+' completed source reasoning and transfer');
+   await noPersistentAccess(page,id+' image learning');
    await page.goto(base+'/scene-worksheets.html?scene='+id+'&mode=both',{waitUntil:'load'});
    check(await page.locator('#sheets .student img').count()===1,id+' draft illustration in actual worksheet');
    await decoded(page.locator('#sheets .student img'),id+' worksheet');

@@ -314,10 +314,10 @@ window.IJIN_EVIDENCE = {
     "reviewedAt": "2026-12-09"
   },
   "N18": {
-    "title": "資料から転機を読み解く",
-    "summary": "クラゲの発光研究で見つかったGFPは後の細胞研究に役立った。",
-    "question": "発見したものが別の研究に役立つのはなぜ？",
-    "answer": "後の研究者が性質に着目し、新しい利用方法を考えたから。",
+    "title": "光る生き物の研究から新しい観察技術へ",
+    "summary": "ウミホタルの発光研究を経て、1962年にイクオリンとGFPの研究を報告。1979年にはGFPの発色団を明らかにした。後の研究者がGFPを細胞観察に応用した。",
+    "question": "クラゲの色の違いに注目することが、なぜ新しい研究につながったのかな？",
+    "answer": "光る物質を分けて性質を調べることで、別の物質や仕組みが見つかり、応用の土台となった。",
     "sources": [
       {
         "name": "名古屋大学：下村脩の研究",
@@ -326,18 +326,31 @@ window.IJIN_EVIDENCE = {
       {
         "name": "Nature：Osamu Shimomura (1928–2018)",
         "url": "https://www.nature.com/articles/d41586-018-07401-1"
+      },
+      {
+        "name": "長崎大学薬学部：下村脩・研究の原点",
+        "url": "https://www.ph.nagasaki-u.ac.jp/history/shimomura/origin.html"
+      },
+      {
+        "name": "名古屋大学：2008年ノーベル賞展示室",
+        "url": "https://www.sci.nagoya-u.ac.jp/nobel2008/chemistry/chemistry.html"
+      },
+      {
+        "name": "名古屋大学：蛍光タンパク質の説明",
+        "url": "https://www.nagoya-u.ac.jp/researchinfo/result/2024/01/post-611.html"
       }
     ],
     "reviewed": [
-      "N18-02"
+      "N18-02",
+      "N18-01"
     ],
-    "reviewedAt": "2026-12-09"
+    "reviewedAt": "2026-12-12"
   },
   "N13": {
-    "title": "資料から転機を読み解く",
-    "summary": "土壌の微生物の研究と製薬会社との共同研究が薬の開発につながった。",
-    "question": "研究が薬の開発につながった過程は？",
-    "answer": "菌が作る物質を調べ、専門の研究者が協力して開発を進めた。",
+    "title": "微生物の研究から薬の開発・提供へ",
+    "summary": "土壌微生物の研究、製薬会社との共同開発、1987年以降の無償提供を区別。2015年の受賞理由は寄生性線虫の感染症に対する新しい治療法の発見。",
+    "question": "物質を発見してから、必要な人に薬が届くまでにはどんな協力が必要かな？",
+    "answer": "研究者、製薬会社、保健機関、地域の人々などが、それぞれ異なる役割を担っている。",
     "sources": [
       {
         "name": "北里大学：大村博士の研究成果",
@@ -346,12 +359,25 @@ window.IJIN_EVIDENCE = {
       {
         "name": "大村智記念学術館：大村智博士の紹介",
         "url": "https://omura-museum.yamanashi.ac.jp/profile/"
+      },
+      {
+        "name": "北里大学：2015年ノーベル生理学・医学賞",
+        "url": "https://www.kitasato-u.ac.jp/lisci/international/OmuraSatoshi.html"
+      },
+      {
+        "name": "WHO：オンコセルカ症の解説",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/onchocerciasis"
+      },
+      {
+        "name": "WHO：オンコセルカ症対策と薬の無償提供",
+        "url": "https://www.who.int/news/item/11-12-2010-elimination-of-river-blindness-feasible"
       }
     ],
     "reviewed": [
-      "N13-02"
+      "N13-02",
+      "N13-01"
     ],
-    "reviewedAt": "2026-12-09"
+    "reviewedAt": "2026-12-12"
   },
   "N17": {
     "title": "資料から転機を読み解く",
@@ -1168,6 +1194,35 @@ window.IJIN_EVIDENCE = {
     "reviewed": [
       "024-01",
       "024-02"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "031": {
+    "title": "農村復興を土地の記録から考える",
+    "summary": "小田原から桜町領、日光へと活動が広がった。1831年の五常講関係資料には田畑の利用、年貢負担、用水路工事の協力について記録がある。",
+    "question": "田畑と用水路を守ることと、地域の助け合いにはどんなつながりがあるかな？",
+    "answer": "農業を続けるための土地・水・資金の問題を、地域で支え合う仕組みから考えられる。",
+    "sources": [
+      {
+        "name": "栃木県：二宮尊徳",
+        "url": "https://www.pref.tochigi.lg.jp/c05/intro/tochigiken/hakken/jinbutsu1_14.html"
+      },
+      {
+        "name": "小田原市：二宮尊徳関係資料",
+        "url": "https://www.city.odawara.kanagawa.jp/field/lifelong/property/cultural/rekishishiryou/rekishininomiya.html"
+      },
+      {
+        "name": "おだわらデジタルミュージアム：五常講（作別反別書上）",
+        "url": "https://odawara-digital-museum.jp/archive/detail/2_7393/"
+      },
+      {
+        "name": "日光市：歴史民俗資料館・二宮尊徳記念館の概要",
+        "url": "https://www.city.nikko.lg.jp/kanko_bunka_sports/bunkazai/4/6207.html"
+      }
+    ],
+    "reviewed": [
+      "031-01",
+      "031-02"
     ],
     "reviewedAt": "2026-12-12"
   }

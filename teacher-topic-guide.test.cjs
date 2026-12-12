@@ -42,7 +42,7 @@ test('invention and industry themes have reviewed entries and guide counts track
 test('science review batch retains seven verified episode identities',()=>{
  const {rows,evidence}=inputs();
  for(const id of ['006-01','006-02','W01-01','008-01','008-02','007-01','007-02'])assert(evidence[id.split('-')[0]].reviewed.includes(id));
- assert.equal(rows.find(r=>r.unitId==='discover').reviewedCount,8);
+ assert.equal(rows.find(r=>r.unitId==='discover').reviewedCount,10);
  assert.equal(rows.find(r=>r.unitId==='science').reviewedCount,11);
 });
 
@@ -86,4 +86,17 @@ test('ancient history and Hideyoshi review distinguishes documents, dates and so
  assert.match(episodes.find(e=>e.id==='024-01').body,/1589年.*検地帳/);
  assert.match(episodes.find(e=>e.id==='024-02').body,/朝鮮の人々に大きな被害/);
  assert.equal(rows.find(r=>r.unitId==='warrior').pendingCount,0);
+});
+
+test('rural recovery and science discovery review covers all four episodes and completes two themes',()=>{
+ const {rows,episodes,evidence}=inputs();
+ for(const id of ['031-01','031-02','N18-01','N13-01']){
+  const e=episodes.find(x=>x.id===id);assert(e,id);assert(evidence[e.personId].reviewed.includes(id));assert(evidence[e.personId].sources.length>=2);
+  for(const [plain,markup] of [[e.title,e.titleHtml],[e.body,e.bodyHtml]])assert.equal(markup.replace(/<ruby>([^<>]+)<rt>[^<>]+<\/rt><\/ruby>/g,'$1'),plain);
+ }
+ assert.match(episodes.find(e=>e.id==='031-02').body,/1831年.*用水路/);
+ assert.match(episodes.find(e=>e.id==='N18-01').body,/1962年.*1979年/);
+ assert.match(episodes.find(e=>e.id==='N13-01').body,/1979年.*1987年.*2015年/);
+ for(const id of ['map','discover'])assert.equal(rows.find(r=>r.unitId===id).pendingCount,0);
+ assert(evidence.N18.reviewed.includes('N18-02'));assert(evidence.N13.reviewed.includes('N13-02'));
 });

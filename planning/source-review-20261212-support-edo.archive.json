@@ -1,0 +1,95 @@
+{
+  "sourceCommit": "5925cb0b05b7e748e16c7e8a7590e2af629bd413",
+  "reviewedAt": "2026-12-12",
+  "purpose": "Preserve exact pre-revision text and previous evidence; public-source checking is not specialist approval.",
+  "episodes": [
+    {
+      "id": "061-01",
+      "personId": "061",
+      "title": "「ウォーター」の一言で世界が変わった少女",
+      "tags": [
+        "努力",
+        "福祉",
+        "教育"
+      ],
+      "body": "ヘレン・ケラーは、生後まもない病気がもとで、目も見えず、耳も聞こえず、話すこともできなくなりました。何も伝えられないもどかしさから、幼いころは物にあたって暴れることもあったといいます。7歳のとき、家庭教師のサリバン先生と出会い、井戸水に触れながら「water(ウォーター)」という言葉と、水という感覚がつながった瞬間、ヘレンの世界は大きく変わりました。この出会いをきっかけに、ヘレンは生涯にわたってサリバン先生とともに歩み続けました。そこから指文字や点字を覚え、大学にも進学して、世界で初めて大学を卒業した盲ろう者になります。その後は世界中を旅して、体の不自由な人たちの教育や福祉のために力をつくしました。三重の障がいを乗り越えたヘレンの生き方は、今も多くの人に希望を与えています。",
+      "bodyHtml": "ヘレン・ケラーは、<ruby>生後<rt>せいご</rt></ruby>まもない<ruby>病気<rt>びょうき</rt></ruby>がもとで、<ruby>目<rt>め</rt></ruby>も<ruby>見<rt>み</rt></ruby>えず、<ruby>耳<rt>みみ</rt></ruby>も<ruby>聞<rt>き</rt></ruby>こえず、<ruby>話<rt>はな</rt></ruby>すこともできなくなりました。<ruby>何<rt>なに</rt></ruby>も<ruby>伝<rt>つた</rt></ruby>えられないもどかしさから、<ruby>幼<rt>おさな</rt></ruby>いころは<ruby>物<rt>もの</rt></ruby>にあたって<ruby>暴<rt>あば</rt></ruby>れることもあったといいます。<ruby>7歳<rt>ななさい</rt></ruby>のとき、<ruby>家庭<rt>かてい</rt></ruby><ruby>教師<rt>きょうし</rt></ruby>のサリバン<ruby>先生<rt>せんせい</rt></ruby>と<ruby>出会<rt>であ</rt></ruby>い、<ruby>井戸水<rt>いどみず</rt></ruby>に<ruby>触<rt>ふ</rt></ruby>れながら「water(ウォーター)」という<ruby>言葉<rt>ことば</rt></ruby>と、<ruby>水<rt>みず</rt></ruby>という<ruby>感覚<rt>かんかく</rt></ruby>がつながった<ruby>瞬間<rt>しゅんかん</rt></ruby>、ヘレンの<ruby>世界<rt>せかい</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きく<ruby>変<rt>か</rt></ruby>わりました。この<ruby>出会<rt>であ</rt></ruby>いをきっかけに、ヘレンは<ruby>生涯<rt>しょうがい</rt></ruby>にわたってサリバン<ruby>先生<rt>せんせい</rt></ruby>とともに<ruby>歩<rt>あゆ</rt></ruby>み<ruby>続<rt>つづ</rt></ruby>けました。そこから<ruby>指文字<rt>ゆびもじ</rt></ruby>や<ruby>点字<rt>てんじ</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>え、<ruby>大学<rt>だいがく</rt></ruby>にも<ruby>進学<rt>しんがく</rt></ruby>して、<ruby>世界<rt>せかい</rt></ruby>で<ruby>初<rt>はじ</rt></ruby>めて<ruby>大学<rt>だいがく</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>した<ruby>盲ろう者<rt>もうろうしゃ</rt></ruby>になります。その<ruby>後<rt>あと</rt></ruby>は<ruby>世界中<rt>せかいじゅう</rt></ruby>を<ruby>旅<rt>たび</rt></ruby>して、<ruby>体<rt>からだ</rt></ruby>の<ruby>不自由<rt>ふじゆう</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>たちの<ruby>教育<rt>きょういく</rt></ruby>や<ruby>福祉<rt>ふくし</rt></ruby>のために<ruby>力<rt>ちから</rt></ruby>をつくしました。<ruby>三重<rt>さんじゅう</rt></ruby>の<ruby>障<rt>しょう</rt></ruby>がいを<ruby>乗<rt>の</rt></ruby>り<ruby>越<rt>こ</rt></ruby>えたヘレンの<ruby>生<rt>い</rt></ruby>き<ruby>方<rt>かた</rt></ruby>は、<ruby>今<rt>いま</rt></ruby>も<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>に<ruby>希望<rt>きぼう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えています。",
+      "titleHtml": "「ウォーター」の<ruby>一言<rt>ひとこと</rt></ruby>で<ruby>世界<rt>せかい</rt></ruby>が<ruby>変<rt>か</rt></ruby>わった<ruby>少女<rt>しょうじょ</rt></ruby>"
+    },
+    {
+      "id": "064-01",
+      "personId": "064",
+      "title": "数字で病院を変えた看護師",
+      "tags": [
+        "医学",
+        "観察力",
+        "行動力"
+      ],
+      "body": "ナイチンゲールはイギリスの豊かな家に生まれました。当時、看護の仕事は女性が専門的に学ぶ道として認められにくいものでしたが、強い思いで勉強を続けます。クリミア戦争が始まると、仲間の看護師たちと兵士の病院へ向かいました。夜も患者を見回る姿から「ランプを持つ貴婦人」と呼ばれます。けれども、彼女の仕事は手当てだけではありません。病院の水や衛生の問題に目を向け、何が原因で人が亡くなるのかを数字で調べました。戦場でのけがより病気による死が多いことを、色分けした図でわかりやすく示したのです。戦争後も病院や軍のしくみをよくするために働き、看護を学ぶ学校も開きました。思いやりに観察と数字を組み合わせれば、もっと多くの命を守れると示した人です。",
+      "bodyHtml": "ナイチンゲールはイギリスの<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>家<rt>いえ</rt></ruby>に<ruby>生<rt>う</rt></ruby>まれました。<ruby>当時<rt>とうじ</rt></ruby>、<ruby>看護<rt>かんご</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>は<ruby>女性<rt>じょせい</rt></ruby>が<ruby>専門的<rt>せんもんてき</rt></ruby>に<ruby>学<rt>まな</rt></ruby>ぶ<ruby>道<rt>みち</rt></ruby>として<ruby>認<rt>みと</rt></ruby>められにくいものでしたが、<ruby>強<rt>つよ</rt></ruby>い<ruby>思<rt>おも</rt></ruby>いで<ruby>勉強<rt>べんきょう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けます。クリミア<ruby>戦争<rt>せんそう</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まると、<ruby>仲間<rt>なかま</rt></ruby>の<ruby>看護師<rt>かんごし</rt></ruby>たちと<ruby>兵士<rt>へいし</rt></ruby>の<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>向<rt>む</rt></ruby>かいました。<ruby>夜<rt>よる</rt></ruby>も<ruby>患者<rt>かんじゃ</rt></ruby>を<ruby>見回<rt>みまわ</rt></ruby>る<ruby>姿<rt>すがた</rt></ruby>から「ランプを<ruby>持<rt>も</rt></ruby>つ<ruby>貴婦人<rt>きふじん</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ばれます。けれども、<ruby>彼女<rt>かのじょ</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>は<ruby>手当<rt>てあ</rt></ruby>てだけではありません。<ruby>病院<rt>びょういん</rt></ruby>の<ruby>水<rt>みず</rt></ruby>や<ruby>衛生<rt>えいせい</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>に<ruby>目<rt>め</rt></ruby>を<ruby>向<rt>む</rt></ruby>け、<ruby>何<rt>なに</rt></ruby>が<ruby>原因<rt>げんいん</rt></ruby>で<ruby>人<rt>ひと</rt></ruby>が<ruby>亡<rt>な</rt></ruby>くなるのかを<ruby>数字<rt>すうじ</rt></ruby>で<ruby>調<rt>しら</rt></ruby>べました。<ruby>戦場<rt>せんじょう</rt></ruby>でのけがより<ruby>病気<rt>びょうき</rt></ruby>による<ruby>死<rt>し</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いことを、<ruby>色分<rt>いろわ</rt></ruby>けした<ruby>図<rt>ず</rt></ruby>でわかりやすく<ruby>示<rt>しめ</rt></ruby>したのです。<ruby>戦争<rt>せんそう</rt></ruby><ruby>後<rt>ご</rt></ruby>も<ruby>病院<rt>びょういん</rt></ruby>や<ruby>軍<rt>ぐん</rt></ruby>のしくみをよくするために<ruby>働<rt>はたら</rt></ruby>き、<ruby>看護<rt>かんご</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶ<ruby>学校<rt>がっこう</rt></ruby>も<ruby>開<rt>ひら</rt></ruby>きました。<ruby>思<rt>おも</rt></ruby>いやりに<ruby>観察<rt>かんさつ</rt></ruby>と<ruby>数字<rt>すうじ</rt></ruby>を<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせれば、もっと<ruby>多<rt>おお</rt></ruby>くの<ruby>命<rt>いのち</rt></ruby>を<ruby>守<rt>まも</rt></ruby>れると<ruby>示<rt>しめ</rt></ruby>した<ruby>人<rt>ひと</rt></ruby>です。",
+      "titleHtml": "<ruby>数字<rt>すうじ</rt></ruby>で<ruby>病院<rt>びょういん</rt></ruby>を<ruby>変<rt>か</rt></ruby>えた<ruby>看護師<rt>かんごし</rt></ruby>"
+    },
+    {
+      "id": "061-02",
+      "personId": "061",
+      "title": "もうひとつのエピソード",
+      "tags": [
+        "福祉"
+      ],
+      "body": "ヘレン・ケラーは1歳半のとき、高熱を出す病気がもとで視力と聴力の両方を失ってしまう。言葉も通じず、感情のコントロールもできずに荒れていた幼い彼女に、家庭教師アニー・サリバンが根気強く向き合った。井戸の水に手を触れさせながら、もう一方の手のひらに「water」という文字を綴り続けたある日、ヘレンは「すべての物には名前がある」ということに突然気づき、そこから言葉の世界が開かれていく。その後、ラドクリフ大学まで進学して優秀な成績で卒業し、視覚・聴覚障害者として世界初の学士号取得者となった。日本にも三度来日し、贈られた秋田犬を通じてアメリカにこの犬種を広めたことでも知られる。世界各地を訪れて障害を持つ人々の権利のために生涯を捧げ、多くの人に勇気を与える存在となった。国際的な福祉団体の設立にも関わり、日本を含む世界35か国以上を訪れて講演活動を行ったことでも知られる。",
+      "bodyHtml": "ヘレン・ケラーは<ruby>1歳<rt>いっさい</rt></ruby><ruby>半<rt>はん</rt></ruby>のとき、<ruby>高熱<rt>こうねつ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す<ruby>病気<rt>びょうき</rt></ruby>がもとで<ruby>視力<rt>しりょく</rt></ruby>と<ruby>聴力<rt>ちょうりょく</rt></ruby>の<ruby>両方<rt>りょうほう</rt></ruby>を<ruby>失<rt>うしな</rt></ruby>ってしまう。<ruby>言葉<rt>ことば</rt></ruby>も<ruby>通<rt>つう</rt></ruby>じず、<ruby>感情<rt>かんじょう</rt></ruby>のコントロールもできずに<ruby>荒<rt>あ</rt></ruby>れていた<ruby>幼<rt>おさな</rt></ruby>い<ruby>彼女<rt>かのじょ</rt></ruby>に、<ruby>家庭<rt>かてい</rt></ruby><ruby>教師<rt>きょうし</rt></ruby>アニー・サリバンが<ruby>根気<rt>こんき</rt></ruby><ruby>強<rt>つよ</rt></ruby>く<ruby>向<rt>む</rt></ruby>き<ruby>合<rt>あ</rt></ruby>った。<ruby>井戸<rt>いど</rt></ruby>の<ruby>水<rt>みず</rt></ruby>に<ruby>手<rt>て</rt></ruby>を<ruby>触<rt>ふ</rt></ruby>れさせながら、もう<ruby>一方<rt>いっぽう</rt></ruby>の<ruby>手<rt>て</rt></ruby>のひらに「water」という<ruby>文字<rt>もじ</rt></ruby>を<ruby>綴<rt>つづ</rt></ruby>り<ruby>続<rt>つづ</rt></ruby>けたある<ruby>日<rt>ひ</rt></ruby>、ヘレンは「すべての<ruby>物<rt>もの</rt></ruby>には<ruby>名前<rt>なまえ</rt></ruby>がある」ということに<ruby>突然<rt>とつぜん</rt></ruby><ruby>気<rt>き</rt></ruby>づき、そこから<ruby>言葉<rt>ことば</rt></ruby>の<ruby>世界<rt>せかい</rt></ruby>が<ruby>開<rt>ひら</rt></ruby>かれていく。その<ruby>後<rt>ご</rt></ruby>、ラドクリフ<ruby>大学<rt>だいがく</rt></ruby>まで<ruby>進学<rt>しんがく</rt></ruby>して<ruby>優秀<rt>ゆうしゅう</rt></ruby>な<ruby>成績<rt>せいせき</rt></ruby>で<ruby>卒業<rt>そつぎょう</rt></ruby>し、<ruby>視覚<rt>しかく</rt></ruby>・<ruby>聴覚障害者<rt>ちょうかくしょうがいしゃ</rt></ruby>として<ruby>世界初<rt>せかいはつ</rt></ruby>の<ruby>学士号<rt>がくしごう</rt></ruby><ruby>取得者<rt>しゅとくしゃ</rt></ruby>となった。<ruby>日本<rt>にっぽん</rt></ruby>にも<ruby>三<rt>さん</rt></ruby><ruby>度<rt>ど</rt></ruby><ruby>来日<rt>らいにち</rt></ruby>し、<ruby>贈<rt>おく</rt></ruby>られた<ruby>秋田犬<rt>あきたけん</rt></ruby>を<ruby>通<rt>つう</rt></ruby>じてアメリカにこの<ruby>犬種<rt>けんしゅ</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>めたことでも<ruby>知<rt>し</rt></ruby>られる。<ruby>世界<rt>せかい</rt></ruby><ruby>各地<rt>かくち</rt></ruby>を<ruby>訪<rt>おとず</rt></ruby>れて<ruby>障害<rt>しょうがい</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>権利<rt>けんり</rt></ruby>のために<ruby>生涯<rt>しょうがい</rt></ruby>を<ruby>捧<rt>ささ</rt></ruby>げ、<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>に<ruby>勇気<rt>ゆうき</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える<ruby>存在<rt>そんざい</rt></ruby>となった。<ruby>国際的<rt>こくさいてき</rt></ruby>な<ruby>福祉<rt>ふくし</rt></ruby><ruby>団体<rt>だんたい</rt></ruby>の<ruby>設立<rt>せつりつ</rt></ruby>にも<ruby>関<rt>かか</rt></ruby>わり、<ruby>日本<rt>にっぽん</rt></ruby>を<ruby>含<rt>ふく</rt></ruby>む<ruby>世界<rt>せかい</rt></ruby>35か<ruby>国<rt>こく</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>を<ruby>訪<rt>おとず</rt></ruby>れて<ruby>講演<rt>こうえん</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>ったことでも<ruby>知<rt>し</rt></ruby>られる。",
+      "titleHtml": "もうひとつのエピソード",
+      "source": "legacy",
+      "sourceId": "061"
+    },
+    {
+      "id": "N20-01",
+      "personId": "N20",
+      "title": "この人の歩み",
+      "tags": [
+        "医学"
+      ],
+      "body": "杉田玄白は、江戸小塚原の刑場で行われた腑分け(人体解剖)に立ち会い、持参していたオランダの解剖学書「ターヘル・アナトミア」の図の正確さに衝撃を受けた。そこで前野良沢らわずかな仲間とともに、オランダ語の辞書もほとんどない状態から、一日に一語も進まないような苦労を重ねながら翻訳作業に取り組み、3年半かけて1774年に「解体新書」を完成させた。特に、鼻筋の盛り上がりを意味するオランダ語をどう訳すか一晩中議論を重ね、ようやく「うずたかし」という訳語にたどり着いたという逸話も残っている。この本の刊行は、日本人が本格的に西洋の学問を学ぶ「蘭学」が花開くきっかけとなり、その後の日本の医学や科学の発展に大きな影響を与えた。杉田玄白は本の完成後もおごることなく学問に励み、多くの後進を育てる医師としても活躍した。晩年に書いた回想録「蘭学事始」には、辞書もない中で翻訳に苦闘した若き日々の様子が生き生きと記されており、後世の蘭学者たちに勇気を与える書物となった。",
+      "bodyHtml": "<ruby>杉田玄白<rt>すぎたげんぱく</rt></ruby>は、<ruby>江戸<rt>えど</rt></ruby><ruby>小塚原<rt>こづかっぱら</rt></ruby>の<ruby>刑場<rt>けいじょう</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>われた<ruby>腑分<rt>ふわ</rt></ruby>け(<ruby>人体<rt>じんたい</rt></ruby><ruby>解剖<rt>かいぼう</rt></ruby>)に<ruby>立<rt>た</rt></ruby>ち<ruby>会<rt>あ</rt></ruby>い、<ruby>持参<rt>じさん</rt></ruby>していたオランダの<ruby>解剖<rt>かいぼう</rt></ruby><ruby>学書<rt>がくしょ</rt></ruby>「ターヘル・アナトミア」の<ruby>図<rt>ず</rt></ruby>の<ruby>正確<rt>せいかく</rt></ruby>さに<ruby>衝撃<rt>しょうげき</rt></ruby>を<ruby>受<rt>う</rt></ruby>けた。そこで<ruby>前野<rt>まえの</rt></ruby><ruby>良沢<rt>りょうたく</rt></ruby>らわずかな<ruby>仲間<rt>なかま</rt></ruby>とともに、オランダ<ruby>語<rt>ご</rt></ruby>の<ruby>辞書<rt>じしょ</rt></ruby>もほとんどない<ruby>状態<rt>じょうたい</rt></ruby>から、<ruby>一<rt>いち</rt></ruby><ruby>日<rt>にち</rt></ruby>に<ruby>一<rt>いち</rt></ruby><ruby>語<rt>ご</rt></ruby>も<ruby>進<rt>すす</rt></ruby>まないような<ruby>苦労<rt>くろう</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねながら<ruby>翻訳<rt>ほんやく</rt></ruby><ruby>作業<rt>さぎょう</rt></ruby>に<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>み、<ruby>3年<rt>さんねん</rt></ruby><ruby>半<rt>はん</rt></ruby>かけて<ruby>1774年<rt>せんななひゃくななじゅうよねん</rt></ruby>に「<ruby>解体新書<rt>かいたいしんしょ</rt></ruby>」を<ruby>完成<rt>かんせい</rt></ruby>させた。<ruby>特<rt>とく</rt></ruby>に、<ruby>鼻筋<rt>はなすじ</rt></ruby>の<ruby>盛<rt>も</rt></ruby>り<ruby>上<rt>あ</rt></ruby>がりを<ruby>意味<rt>いみ</rt></ruby>するオランダ<ruby>語<rt>ご</rt></ruby>をどう<ruby>訳<rt>やく</rt></ruby>すか<ruby>一<rt>いち</rt></ruby><ruby>晩<rt>ばん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby><ruby>議論<rt>ぎろん</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ね、ようやく「うずたかし」という<ruby>訳語<rt>やくご</rt></ruby>にたどり<ruby>着<rt>つ</rt></ruby>いたという<ruby>逸話<rt>いつわ</rt></ruby>も<ruby>残<rt>のこ</rt></ruby>っている。この<ruby>本<rt>ほん</rt></ruby>の<ruby>刊行<rt>かんこう</rt></ruby>は、<ruby>日本人<rt>にほんじん</rt></ruby>が<ruby>本格的<rt>ほんかくてき</rt></ruby>に<ruby>西洋<rt>せいよう</rt></ruby>の<ruby>学問<rt>がくもん</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶ「<ruby>蘭学<rt>らんがく</rt></ruby>」が<ruby>花<rt>はな</rt></ruby><ruby>開<rt>ひら</rt></ruby>くきっかけとなり、その<ruby>後<rt>あと</rt></ruby>の<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>医学<rt>いがく</rt></ruby>や<ruby>科学<rt>かがく</rt></ruby>の<ruby>発展<rt>はってん</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>影響<rt>えいきょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えた。<ruby>杉田玄白<rt>すぎたげんぱく</rt></ruby>は<ruby>本<rt>ほん</rt></ruby>の<ruby>完成<rt>かんせい</rt></ruby><ruby>後<rt>ご</rt></ruby>もおごることなく<ruby>学問<rt>がくもん</rt></ruby>に<ruby>励<rt>はげ</rt></ruby>み、<ruby>多<rt>おお</rt></ruby>くの<ruby>後進<rt>こうしん</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てる<ruby>医師<rt>いし</rt></ruby>としても<ruby>活躍<rt>かつやく</rt></ruby>した。<ruby>晩年<rt>ばんねん</rt></ruby>に<ruby>書<rt>か</rt></ruby>いた<ruby>回想録<rt>かいそうろく</rt></ruby>「<ruby>蘭学<rt>らんがく</rt></ruby><ruby>事始<rt>ことはじめ</rt></ruby>」には、<ruby>辞書<rt>じしょ</rt></ruby>もない<ruby>中<rt>なか</rt></ruby>で<ruby>翻訳<rt>ほんやく</rt></ruby>に<ruby>苦闘<rt>くとう</rt></ruby>した<ruby>若<rt>わか</rt></ruby>き<ruby>日々<rt>ひび</rt></ruby>の<ruby>様子<rt>ようす</rt></ruby>が<ruby>生<rt>い</rt></ruby>き<ruby>生<rt>い</rt></ruby>きと<ruby>記<rt>しる</rt></ruby>されており、<ruby>後世<rt>こうせい</rt></ruby>の<ruby>蘭学者<rt>らんがくしゃ</rt></ruby>たちに<ruby>勇気<rt>ゆうき</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える<ruby>書物<rt>しょもつ</rt></ruby>となった。",
+      "titleHtml": "この<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>み",
+      "source": "legacy",
+      "sourceId": "N20"
+    },
+    {
+      "id": "064-02",
+      "personId": "064",
+      "title": "もうひとつのエピソード",
+      "tags": [
+        "医学"
+      ],
+      "body": "イギリスの看護師フローレンス・ナイチンゲールは、1854年にクリミア戦争の負傷者を治療する病院に向かい、劣悪な衛生環境に置かれた野戦病院で兵士たちの看病にあたった。夜どおしランプを手に病室を見回ったことから「クリミアの天使」「ランプを持つ貴婦人」と呼ばれ、負傷兵たちの心の支えとなった。彼女は病気の原因を数字で示すため、死因ごとの割合を花びらのような図で表す独自のグラフを考案し、衛生状態を改善することで死亡率を劇的に下げられることを説得力をもって示した。この功績によりイギリス王立統計協会の女性初の会員に選ばれている。1860年にはロンドンに看護学校を設立し、看護を経験だけに頼るものから科学的な学問へと押し上げた、近代看護の母である。1859年に著した「看護覚え書」は、清潔な環境や新鮮な空気の大切さを説く実践的な内容で、出版から160年以上たった今も世界中の看護師に読み継がれている一冊となっている。",
+      "bodyHtml": "イギリスの<ruby>看護師<rt>かんごし</rt></ruby>フローレンス・ナイチンゲールは、<ruby>1854年<rt>せんはっぴゃくごじゅうよねん</rt></ruby>にクリミア<ruby>戦争<rt>せんそう</rt></ruby>の<ruby>負傷者<rt>ふしょうしゃ</rt></ruby>を<ruby>治療<rt>ちりょう</rt></ruby>する<ruby>病院<rt>びょういん</rt></ruby>に<ruby>向<rt>む</rt></ruby>かい、<ruby>劣悪<rt>れつあく</rt></ruby>な<ruby>衛生<rt>えいせい</rt></ruby><ruby>環境<rt>かんきょう</rt></ruby>に<ruby>置<rt>お</rt></ruby>かれた<ruby>野戦<rt>やせん</rt></ruby><ruby>病院<rt>びょういん</rt></ruby>で<ruby>兵士<rt>へいし</rt></ruby>たちの<ruby>看病<rt>かんびょう</rt></ruby>にあたった。<ruby>夜<rt>よ</rt></ruby>どおしランプを<ruby>手<rt>て</rt></ruby>に<ruby>病室<rt>びょうしつ</rt></ruby>を<ruby>見回<rt>みまわ</rt></ruby>ったことから「クリミアの<ruby>天使<rt>てんし</rt></ruby>」「ランプを<ruby>持<rt>も</rt></ruby>つ<ruby>貴婦人<rt>きふじん</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ばれ、<ruby>負傷兵<rt>ふしょうへい</rt></ruby>たちの<ruby>心<rt>こころ</rt></ruby>の<ruby>支<rt>ささ</rt></ruby>えとなった。<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>病気<rt>びょうき</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>を<ruby>数字<rt>すうじ</rt></ruby>で<ruby>示<rt>しめ</rt></ruby>すため、<ruby>死因<rt>しいん</rt></ruby>ごとの<ruby>割合<rt>わりあい</rt></ruby>を<ruby>花<rt>はな</rt></ruby>びらのような<ruby>図<rt>ず</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>す<ruby>独自<rt>どくじ</rt></ruby>のグラフを<ruby>考案<rt>こうあん</rt></ruby>し、<ruby>衛生状態<rt>えいせいじょうたい</rt></ruby>を<ruby>改善<rt>かいぜん</rt></ruby>することで<ruby>死亡率<rt>しぼうりつ</rt></ruby>を<ruby>劇的<rt>げきてき</rt></ruby>に<ruby>下<rt>さ</rt></ruby>げられることを<ruby>説得力<rt>せっとくりょく</rt></ruby>をもって<ruby>示<rt>しめ</rt></ruby>した。この<ruby>功績<rt>こうせき</rt></ruby>によりイギリス<ruby>王立<rt>おうりつ</rt></ruby><ruby>統計<rt>とうけい</rt></ruby><ruby>協会<rt>きょうかい</rt></ruby>の<ruby>女性<rt>じょせい</rt></ruby><ruby>初<rt>はつ</rt></ruby>の<ruby>会員<rt>かいいん</rt></ruby>に<ruby>選<rt>えら</rt></ruby>ばれている。<ruby>1860年<rt>せんはっぴゃくろくじゅうねん</rt></ruby>にはロンドンに<ruby>看護<rt>かんご</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>を<ruby>設立<rt>せつりつ</rt></ruby>し、<ruby>看護<rt>かんご</rt></ruby>を<ruby>経験<rt>けいけん</rt></ruby>だけに<ruby>頼<rt>たよ</rt></ruby>るものから<ruby>科学的<rt>かがくてき</rt></ruby>な<ruby>学問<rt>がくもん</rt></ruby>へと<ruby>押<rt>お</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げた、<ruby>近代<rt>きんだい</rt></ruby><ruby>看護<rt>かんご</rt></ruby>の<ruby>母<rt>はは</rt></ruby>である。<ruby>1859年<rt>せんはっぴゃくごじゅうきゅうねん</rt></ruby>に<ruby>著<rt>あらわ</rt></ruby>した「<ruby>看護<rt>かんご</rt></ruby><ruby>覚<rt>おぼ</rt></ruby>え<ruby>書<rt>がき</rt></ruby>」は、<ruby>清潔<rt>せいけつ</rt></ruby>な<ruby>環境<rt>かんきょう</rt></ruby>や<ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>空気<rt>くうき</rt></ruby>の<ruby>大切<rt>たいせつ</rt></ruby>さを<ruby>説<rt>と</rt></ruby>く<ruby>実践的<rt>じっせんてき</rt></ruby>な<ruby>内容<rt>ないよう</rt></ruby>で、<ruby>出版<rt>しゅっぱん</rt></ruby>から<ruby>160年<rt>ひゃくろくじゅうねん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>たった<ruby>今<rt>いま</rt></ruby>も<ruby>世界中<rt>せかいじゅう</rt></ruby>の<ruby>看護師<rt>かんごし</rt></ruby>に<ruby>読<rt>よ</rt></ruby>み<ruby>継<rt>つ</rt></ruby>がれている<ruby>一冊<rt>いっさつ</rt></ruby>となっている。",
+      "titleHtml": "もうひとつのエピソード",
+      "source": "legacy",
+      "sourceId": "W22"
+    }
+  ],
+  "evidence": {
+    "061": null,
+    "064": {
+      "title": "統計と手紙から調べる",
+      "summary": "ナイチンゲールは衛生状態と傷病者の記録を分析し、図を使って問題を伝えた。1855年の手紙では病院で働く人材の不足にも触れている。",
+      "question": "気持ちを伝えるだけでなく、数字や手紙を使うとどんなよさがあるかな？",
+      "answer": "困っている状況や必要な改善を、他の人が理解しやすくなる。",
+      "sources": [
+        {
+          "name": "総務省統計局：ナイチンゲールと統計",
+          "url": "https://www.stat.go.jp/naruhodo/15_episode/episode/nightingale.html"
+        },
+        {
+          "name": "英国国立陸軍博物館：1855年の手紙",
+          "url": "https://collection.nam.ac.uk/detail.php?acc=1968-07-293-9"
+        }
+      ],
+      "reviewed": [
+        "064-03"
+      ]
+    },
+    "N20": null
+  }
+}

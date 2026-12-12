@@ -45,3 +45,18 @@ test('science review batch retains seven verified episode identities',()=>{
  assert.equal(rows.find(r=>r.unitId==='discover').reviewedCount,8);
  assert.equal(rows.find(r=>r.unitId==='science').reviewedCount,11);
 });
+
+test('support, nursing and Edo studies use the revised five exact episodes',()=>{
+ const {rows,episodes,evidence}=inputs();
+ for(const id of ['061-01','061-02','064-01','064-02','N20-01']){
+  const e=episodes.find(x=>x.id===id);
+  assert(e,id);assert(evidence[e.personId].reviewed.includes(id));
+  assert(evidence[e.personId].sources.length>=2);
+  assert.equal(e.bodyHtml.replace(/<ruby>([^<>]+)<rt>[^<>]+<\/rt><\/ruby>/g,'$1'),e.body);
+  assert.equal(e.titleHtml.replace(/<ruby>([^<>]+)<rt>[^<>]+<\/rt><\/ruby>/g,'$1'),e.title);
+ }
+ for(const id of ['kind','edo'])assert.equal(rows.find(r=>r.unitId===id).pendingCount,0);
+ assert.equal(rows.find(r=>r.unitId==='society').pendingCount,6);
+ assert.match(episodes.find(e=>e.id==='064-01').body,/下水を修理/);
+ assert.match(episodes.find(e=>e.id==='061-01').body,/1歳7か月/);
+});

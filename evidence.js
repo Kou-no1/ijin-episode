@@ -34,11 +34,22 @@ window.IJIN_EVIDENCE = {
       {
         "name": "英国国立陸軍博物館：1855年の手紙",
         "url": "https://collection.nam.ac.uk/detail.php?acc=1968-07-293-9"
+      },
+      {
+        "name": "英国国立陸軍博物館：ナイチンゲールと病院の衛生改善",
+        "url": "https://www.nam.ac.uk/explore/florence-nightingale-lady-lamp"
+      },
+      {
+        "name": "キングス・カレッジ・ロンドン：ナイチンゲール",
+        "url": "https://www.kcl.ac.uk/people/florence-nightingale"
       }
     ],
     "reviewed": [
-      "064-03"
-    ]
+      "064-03",
+      "064-01",
+      "064-02"
+    ],
+    "reviewedAt": "2026-12-12"
   },
   "J59": {
     "title": "国立国会図書館の資料から調べる",
@@ -960,6 +971,59 @@ window.IJIN_EVIDENCE = {
     "reviewed": [
       "007-01",
       "007-02"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "061": {
+    "title": "伝え方と学ぶ機会を調べる",
+    "summary": "1887年にアン・サリバンの指文字による教育が始まり、1904年にラドクリフ大学を卒業した。1924年から米国盲人財団の活動に関わった。",
+    "question": "本人の努力だけでなく、学びを支える環境や伝え方にはどんな工夫があったかな？",
+    "answer": "手のひらに文字を伝える方法や点字、先生などの支援が学びを広げた。",
+    "sources": [
+      {
+        "name": "米国盲人財団：ヘレン・ケラー年表",
+        "url": "https://afb.org/life-chronology"
+      },
+      {
+        "name": "米国盲人財団：ヘレン・ケラーの伝記",
+        "url": "https://www.afb.org/about-afb/history/helen-keller/biography-and-chronology/biography"
+      },
+      {
+        "name": "パーキンス盲学校：ヘレン・ケラー関連資料",
+        "url": "https://www.perkins.org/finding-aid/helen-keller-ephemera/"
+      },
+      {
+        "name": "パーキンス盲学校：ヘレン・ケラー年表",
+        "url": "https://www.perkins.org/resource/helen-keller-timeline/"
+      }
+    ],
+    "reviewed": [
+      "061-01",
+      "061-02"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "N20": {
+    "title": "翻訳と図から西洋医学を学ぶ",
+    "summary": "1771年に翻訳を始め、1774年に解体新書が刊行された。杉田玄白、前野良沢、中川淳庵、桂川甫周らが翻訳に、小田野直武が図に関わった。蘭学事始は玄白による回想録。",
+    "question": "違う言語の本を翻訳して、正確に伝えるためには何が必要かな？",
+    "answer": "複数の人で意味を確かめ、もとの本や図と照らし合わせる。回想録と当時の刊行物の性質も区別する。",
+    "sources": [
+      {
+        "name": "国立国会図書館：解体新書",
+        "url": "https://www.ndl.go.jp/nichiran/data/R/042/042-001r.html"
+      },
+      {
+        "name": "国立国会図書館：日蘭交流の年表",
+        "url": "https://www.ndl.go.jp/nichiran/chronology.html"
+      },
+      {
+        "name": "国立国会図書館：蘭学者の活躍・蘭学事始",
+        "url": "https://www.ndl.go.jp/nichiran/s2/s2_2.html"
+      }
+    ],
+    "reviewed": [
+      "N20-01"
     ],
     "reviewedAt": "2026-12-12"
   }

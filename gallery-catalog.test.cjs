@@ -8,7 +8,7 @@ const {galleryModel,galleryFilter,galleryCounts,galleryCardHtml}=ctx.api,people=
 const sceneData=JSON.parse(src.slice(src.indexOf('const SCENE_TOPICS = ')+21,src.indexOf(';\nfunction sceneCatalog')));
 const model=galleryModel(people,ep,['032-01'],['032'],ev,sceneData);
 test('catalog metadata derives only from actual episodes and selected read/saved state',()=>{
- assert.equal(model.length,232);assert.equal(model.reduce((n,x)=>n+x.total,0),317);assert.equal(model.reduce((n,x)=>n+x.reviewed,0),52);
+ assert.equal(model.length,232);assert.equal(model.reduce((n,x)=>n+x.total,0),317);assert.equal(model.reduce((n,x)=>n+x.reviewed,0),ctx.EPISODES.filter(e=>ev[e.personId]?.reviewed?.includes(e.id)).length);assert(model.reduce((n,x)=>n+x.reviewed,0)>=59,'preserve the seven added review records');
  assert.equal(model.reduce((n,x)=>n+x.scenes,0),11);assert.equal(galleryCounts(model).all,232);
  assert.equal(galleryCounts(model).saved,1);assert.equal(galleryCounts(model).read,1);
  assert.equal(galleryFilter(model,'scene').every(r=>r.scenes>0),true);

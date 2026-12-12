@@ -211,7 +211,8 @@ async function main(){
   check(await page.locator('.topic').count()===13,'teacher guide contains thirteen topics');
   for(const w of [320,390,768,1440]){await page.setViewportSize({width:w,height:900});await noOverflow(page,'teacher topic guide '+w+'px');}
   await page.setViewportSize({width:390,height:844});
-  await page.locator('#g34-map [data-episode="032-02"] .story-link').click();
+  await Promise.all([page.waitForURL('**/index.html?person=032&episode=032-02',{waitUntil:'load'}),page.locator('#g34-map [data-episode="032-02"] .story-link').click()]);
+  await page.locator('#detail').waitFor({state:'visible'});
   check(await page.locator('#detail').isVisible(),'direct teacher link opens person detail');
   check(await page.evaluate(()=>document.activeElement.nextElementSibling?.dataset.episodeId==='032-02'),'direct teacher link focuses the exact story');
   check(await page.evaluate(key=>localStorage.getItem(key),KEY)===linkRecord,'direct link does not change learning records');
@@ -221,6 +222,31 @@ async function main(){
   await page.goto(base+'/index.html?compare=032,064,W07',{waitUntil:'load'});
   check(await page.locator('#detail').isHidden(),'public compare URL does not open private comparison');
   check(await page.evaluate(key=>localStorage.getItem(key),KEY)===linkRecord,'public compare URL does not change records');
+  await page.goto(base+'/index.html?person=032&scene=032-02',{waitUntil:'load'});
+  const textScene=page.locator('[data-text-scene-id="032-02"]');
+  await textScene.waitFor({state:'visible'});
+  check(await textScene.locator('img').count()===0,'text scene never loads unapproved art');
+  check(await textScene.locator('.ijin-text-clue').count()===4,'text scene has four actual worksheet clues');
+  check(await textScene.locator('.ijin-text-quiz').isHidden(),'quiz waits for all four clues');
+  check(await page.evaluate(()=>document.activeElement.closest('[data-text-scene-id]')?.dataset.textSceneId==='032-02'),'scene link focuses text alternative');
+  await textScene.locator('.ijin-text-clue').nth(0).click();
+  await textScene.locator('.ijin-text-clue').nth(0).click();
+  check(await textScene.locator('progress').getAttribute('value')==='1','reopening a clue does not count twice');
+  for(let i=1;i<4;i++)await textScene.locator('.ijin-text-clue').nth(i).click();
+  check(await textScene.locator('progress').getAttribute('value')==='4','four distinct clues complete discovery');
+  check(await textScene.locator('.ijin-text-quiz').isVisible(),'all clues unlock understanding quiz');
+  await textScene.locator('.ijin-text-quiz button').nth(1).click();
+  check(await textScene.locator('.ijin-text-boundary').isHidden(),'wrong quiz answer does not unlock source reasoning');
+  await textScene.locator('.ijin-text-quiz button').nth(0).click();
+  check(await textScene.locator('.ijin-text-boundary').isVisible(),'correct answer opens source boundary question');
+  await textScene.locator('.ijin-text-boundary button').nth(1).click();
+  check(await textScene.locator('.ijin-text-transfer').isVisible(),'source boundary answer opens real-life transfer');
+  for(const w of [320,390,768,1440]){await page.setViewportSize({width:w,height:900});await noOverflow(page,'text exploration '+w+'px');}
+  await page.setViewportSize({width:390,height:844});
+  await shot(page,'text-scene-inou');
+  check(await page.evaluate(key=>localStorage.getItem(key),KEY)===linkRecord,'text scene activity does not change stored learning records');
+  await page.reload({waitUntil:'load'});
+  check(await page.locator('[data-text-scene-id="032-02"] .ijin-text-quiz').isHidden(),'text scene activity resets on reload');
   await page.goto(base+'/teacher-hub.html',{waitUntil:'load'});
   await page.locator('a[href="lesson-pack.html?lesson=visual-literacy&mode=student"]').click();
   check(await page.locator('#sheets .sheet.student').count()===1,'teacher hub opens exact student sheet');

@@ -98,7 +98,7 @@ function collect(){
  const scenes=assessImages('scenes',scenesFixed,manifest('assets/scenes/manifest.js','IJIN_SCENE_ASSETS'),eids,errors);
  const audio=JSON.parse(execFileSync(process.execPath,[path.join(root,'scripts/generate-metan.cjs'),'--report-json'],{encoding:'utf8',maxBuffer:4*1024*1024}));
  if(audio.selected!==episodes.length||audio.invalidIds.length||audio.unknownIds.length)errors.push('Audio manifest contains invalid, stale or unknown tracks');
- const pages=['index.html','teacher-hub.html','lesson-pack.html','lesson-packs.html','compare-worksheets.html','turning-worksheets.html','worksheets.html','network-worksheets.html','scene-worksheets.html','print-cards.html'];
+ const pages=['index.html','teacher-hub.html','teacher-topic-guide.html','lesson-pack.html','lesson-packs.html','compare-worksheets.html','turning-worksheets.html','worksheets.html','network-worksheets.html','scene-worksheets.html','print-cards.html'];
  const localLinksChecked=inspectLocalLinks(pages,errors);
  const result={schemaVersion:1,content,portraits,scenes,audio,localLinksChecked,integrityErrors:errors};
  result.blockers=blockersFor(result);

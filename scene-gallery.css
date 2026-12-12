@@ -12,3 +12,13 @@
 .ijin-scene-panel .ijin-scene-crop.is-expanded{overflow:auto;max-width:100%;max-height:70vh;overscroll-behavior:contain}.ijin-scene-panel .ijin-scene-crop.is-expanded .ijin-scene-image{width:200%;min-width:200%;max-width:none;max-height:none;height:auto;margin:0;border-radius:0}
 @media(max-width:480px){.ijin-scene-hotspots{display:none}}
 @media print{.ijin-scene-hotspots,.ijin-scene-zoom,.ijin-scene-observe{display:none!important}.ijin-scene-panel .ijin-scene-crop.is-expanded{overflow:visible;max-height:none}.ijin-scene-panel .ijin-scene-crop.is-expanded .ijin-scene-image{width:auto;min-width:0;max-width:100%;max-height:380px}}
+
+
+/* Image-free equivalent: no draft art or simulated observation coordinates. */
+.ijin-text-scene .ijin-text-progress{display:block;width:100%;height:12px;accent-color:#416b59;margin:10px 0 4px}
+.ijin-text-scene .ijin-text-question{font-weight:700}
+.ijin-text-scene .ijin-text-hint summary{min-height:48px;padding:10px 0;cursor:pointer;font-weight:700}
+.ijin-text-scene .ijin-text-transfer{margin-top:14px}
+.ijin-text-scene [hidden]{display:none!important}
+.ijin-text-scene .ijin-worksheet-link{display:inline-flex;align-items:center;min-height:48px}
+@media print{.ijin-text-scene{display:none!important}}

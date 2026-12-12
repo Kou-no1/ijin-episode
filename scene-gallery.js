@@ -60,5 +60,70 @@ function create(registry,id,options={}){
  s.question.options.forEach((label,i)=>{const b=el('button','',label);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{answers.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));feedback.textContent=i===s.question.correct?'正解！ '+s.question.explanation:'もう一度、観察ポイントや説明を読んで考えてみよう。';});answers.push(b);choice.append(b);});quiz.append(choice,feedback);section.append(quiz);
  const details=el('details','ijin-scene-sources');details.append(el('summary','','参考資料を見る'));const list=el('ul');for(const r of s.references){const li=el('li'),a=el('a','',r.name);a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);list.append(li);}details.append(list);section.append(details);return section;
 }
-const api={resolve,create,pointBounds,observationProgress};if(typeof module==='object'&&module.exports)module.exports=api;else root.IJIN_SCENE_GALLERY=api;
+
+/* Text exploration uses the already published worksheet's text, never draft pixels.
+ * Its activity state stays in the DOM of the open detail, not learner storage. */
+function resolveText(rows,id){
+ if(!idPattern.test(id)||!Array.isArray(rows))return null;
+ const matches=rows.filter(r=>r?.id===id);
+ if(matches.length!==1)return null;
+ const r=matches[0],q=r.question,l=r.limit;
+ if(r.personId!==id.split('-')[0]||![r.name,r.title,r.goal,r.transfer].every(nonempty))return null;
+ if(!Array.isArray(r.clues)||r.clues.length!==4)return null;
+ const ids=new Set();
+ for(const c of r.clues){
+  if(!c||!/^[a-z][a-z0-9-]{0,31}$/.test(c.id||'')||ids.has(c.id)||![c.label,c.fact,c.ask,c.answer].every(nonempty))return null;
+  ids.add(c.id);
+ }
+ if(!q||![q.prompt,q.explanation].every(nonempty)||!Array.isArray(q.options)||q.options.length!==3||!q.options.every(nonempty)||new Set(q.options).size!==3||!Number.isInteger(q.correct)||q.correct<0||q.correct>=3)return null;
+ if(!l||![l.statement,l.why].every(nonempty)||typeof l.supported!=='boolean')return null;
+ if(!Array.isArray(r.sources)||!r.sources.length||r.sources.some(s=>!s||!nonempty(s.name)||!/^https:\/\/[^/\s"'<>\\]+(?:[/?#][^\s"'<>\\]*)?$/.test(s.url||'')))return null;
+ return r;
+}
+function createText(rows,id,options={}){
+ const r=resolveText(rows,id),doc=options.document||root.document;if(!r||!doc)return null;
+ const el=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+ const section=el('section','ijin-scene ijin-text-scene');section.dataset.textSceneId=id;section.setAttribute('aria-label',r.title+'・資料で探究');
+ section.append(el('h4','',r.title+'｜手がかり探究'),el('p','ijin-scene-note','場面イラストは準備中です。観察ワークの説明文と参考資料を使って、4つの手がかりを調べよう。'),el('p','',r.goal));
+ const controls=el('div','ijin-scene-controls'),progress=el('p','ijin-scene-note',''),bar=el('progress','ijin-text-progress'),panel=el('div','ijin-scene-panel');
+ controls.setAttribute('role','group');controls.setAttribute('aria-label','調べる手がかり');progress.setAttribute('role','status');bar.max=r.clues.length;bar.value=0;bar.setAttribute('aria-label','開いた手がかりの数');
+ panel.append(el('p','','気になる手がかりのカードを選んでね。'));
+ const seen=new Set(),buttons=[];let active=-1;
+ const quiz=el('section','ijin-scene-quiz ijin-text-quiz');quiz.hidden=true;
+ const boundary=el('section','ijin-scene-quiz ijin-text-boundary');boundary.hidden=true;
+ const transfer=el('section','ijin-scene-panel ijin-text-transfer');transfer.hidden=true;
+ function paint(){
+  const count=observationProgress(r.clues.length,seen);bar.value=count;
+  progress.textContent=count+' / '+r.clues.length+' 個の手がかりを開いた'+(count===r.clues.length?'よ！ 理解クイズに挑戦しよう。':'よ。');
+  buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===active));b.textContent=(i+1)+'　'+r.clues[i].label+(seen.has(i)?'（確認済み）':'');});
+  quiz.hidden=count!==r.clues.length;
+ }
+ function reveal(i){
+  const c=r.clues[i];if(!c)return;active=i;seen.add(i);
+  const answer=el('details','ijin-text-hint');answer.append(el('summary','','考え方のヒントを見る'),el('p','',c.answer));
+  panel.replaceChildren(el('h5','',(i+1)+'　'+c.label),el('p','',c.fact),el('p','ijin-text-question',c.ask),answer);paint();
+ }
+ r.clues.forEach((c,i)=>{const b=el('button','ijin-text-clue');b.type='button';b.addEventListener('click',()=>reveal(i));buttons.push(b);controls.append(b);});
+ section.append(controls,bar,progress,panel);
+ function question(target,heading,prompt,labels,correct,explanation,onCorrect){
+  target.append(el('h5','',heading),el('p','',prompt));
+  const choices=el('div','ijin-scene-controls'),feedback=el('p','ijin-scene-feedback','考えを選んでみよう。');choices.setAttribute('role','group');choices.setAttribute('aria-label',heading);feedback.setAttribute('role','status');
+  const bs=[];
+  labels.forEach((label,i)=>{const b=el('button','',label);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{
+    bs.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));
+    if(i===correct){feedback.textContent='正解！ '+explanation;onCorrect();}else{feedback.textContent='もう一度、手がかりや説明を見直して考えよう。';}
+   });bs.push(b);choices.append(b);});
+  target.append(choices,feedback);
+ }
+ question(quiz,'理解クイズ',r.question.prompt,r.question.options,r.question.correct,r.question.explanation,()=>{boundary.hidden=false;});
+ boundary.append(el('p','ijin-scene-note','文章や再構成画から分かることには限界があります。次の文は資料から確かめられるかな？'));
+ question(boundary,'資料の限界クイズ',r.limit.statement,['この手がかりから確かめられる','この手がかりだけでは確かめられない'],r.limit.supported?0:1,r.limit.why,()=>{transfer.hidden=false;});
+ transfer.append(el('h5','','自分の生活につなげよう'),el('p','',r.transfer),el('p','ijin-scene-note','考えを下の探究メモや紙の観察ワークに書いてみよう。ここでの回答は一時的なもので、読了・学習記録を自動変更しません。'));
+ const link=el('a','ijin-worksheet-link','この場面の観察ワークを印刷する');link.href='scene-worksheets.html?scene='+encodeURIComponent(id);link.target='_blank';link.rel='noopener noreferrer';transfer.append(link);
+ const sources=el('details','ijin-scene-sources'),list=el('ul');sources.append(el('summary','','参考資料を見る'));
+ for(const s of r.sources){const li=el('li'),a=el('a','',s.name);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);list.append(li);}
+ sources.append(list);section.append(quiz,boundary,transfer,sources);paint();return section;
+}
+
+const api={resolve,create,pointBounds,observationProgress,resolveText,createText};if(typeof module==='object'&&module.exports)module.exports=api;else root.IJIN_SCENE_GALLERY=api;
 })(typeof window==='object'?window:globalThis);

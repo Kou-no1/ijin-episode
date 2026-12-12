@@ -33,3 +33,20 @@ test('all four literature and history draft scenes have fixed plans without appr
  assert.equal(b.status,'all_generated_review_pending');assert.equal(b.entries.length,4);
  for(const e of b.entries){assert.equal(e.status,'generated_review_pending');assert.equal(e.repositoryAssetsPresent,false);const p=require('./'+e.fixedPlan);assert.equal(p.packageName,e.packageName);assert(p.entries.some(x=>x.sceneId===e.episodeId&&x.status==='review_pending'&&x.rightsStatus==='pending_review'));}
 });
+
+test('all eleven text alternatives use the corresponding worksheet without draft image paths',()=>{
+ const rows=require('./scene-worksheet-data.js');
+ assert.equal(rows.length,11);assert.equal(new Set(rows.map(r=>r.id)).size,11);
+ for(const r of rows){
+  assert.equal(api.resolveText(rows,r.id),r);
+  assert.equal(r.clues.length,4);assert(!JSON.stringify(r).includes('assets/scenes/'));
+  assert.equal(api.resolveText([r,r],r.id),null);
+  assert.equal(api.resolveText([{...r,personId:'999'}],r.id),null);
+  assert.equal(api.resolveText([{...r,clues:r.clues.slice(1)}],r.id),null);
+  assert.equal(api.resolveText([{...r,question:{...r.question,correct:9}}],r.id),null);
+  assert.equal(api.resolveText([{...r,limit:{...r.limit,supported:'false'}}],r.id),null);
+  assert.equal(api.resolveText([{...r,sources:[{name:'bad',url:'javascript:alert(1)'}]}],r.id),null);
+ }
+ assert.equal(api.resolveText(rows,'999-99'),null);
+ assert.equal(api.observationProgress(4,new Set([0,0,1,3,9])),3);
+});

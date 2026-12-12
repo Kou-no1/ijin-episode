@@ -1096,5 +1096,79 @@ window.IJIN_EVIDENCE = {
       "025-02"
     ],
     "reviewedAt": "2026-12-12"
+  },
+  "022": {
+    "title": "歴史書と寺院の資料を照らし合わせる",
+    "summary": "603年の冠位十二階、604年の十七条の憲法、607年の小野妹子派遣を区別する。法隆寺の創建は607年ごろと伝わり、西院伽藍は670年の焼失後の再建と考えられる。",
+    "question": "歴史書と仏像の銘文、建物の跡は、それぞれどんな情報を伝えているかな？",
+    "answer": "記録の書かれた時期や資料の種類が異なるため、互いに照らし合わせると出来事をより慎重に考えられる。",
+    "sources": [
+      {
+        "name": "奈良県：影絵で見る聖徳太子の実績",
+        "url": "https://www.pref.nara.lg.jp/narakikimanyo/2865.html"
+      },
+      {
+        "name": "福井県文書館：福井県史年表（507〜700年）",
+        "url": "https://www.library-archives.pref.fukui.lg.jp/fukui/07/nenpyo/rekishi/chrn01.html"
+      },
+      {
+        "name": "奈良県：有識者インタビュー前編",
+        "url": "https://www.pref.nara.lg.jp/narakikimanyo/2860.html"
+      },
+      {
+        "name": "法隆寺：金堂の薬師如来像",
+        "url": "https://www.horyuji.or.jp/garan/kondo/detail/"
+      },
+      {
+        "name": "文化庁：法隆寺地域の仏教建造物・推薦書",
+        "url": "https://online.bunka.go.jp/suisensyo/horyuji/MAINTEXT/3a-j.html"
+      }
+    ],
+    "reviewed": [
+      "022-01",
+      "022-02"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "024": {
+    "title": "検地帳と博物館資料から政治を考える",
+    "summary": "1590年の全国統一、太閤検地、1588年の刀狩令、1592〜1598年の朝鮮侵略を区別し、政策や戦争が人々の暮らしに与えた影響を考える。",
+    "question": "検地帳や戦争に関する博物館資料から、政治が人々に与えた影響をどのように考えられるかな？",
+    "answer": "土地の記録は年貢負担などを考える手がかりになり、戦争の資料は国内だけでなく朝鮮の人々への影響や国交の変化を考える手がかりになる。",
+    "sources": [
+      {
+        "name": "大阪府：豊臣秀吉ゆかりの地",
+        "url": "https://www.pref.osaka.lg.jp/o070080/toshimiryoku/osakathemuseum/toyotomihideyoshi.html"
+      },
+      {
+        "name": "名古屋市秀吉清正記念館：常設展示室",
+        "url": "https://www.city.nagoya.jp/kankou/bunka/1034457/1016040/1016042/1016046/1033653.html"
+      },
+      {
+        "name": "各務原市：太閤検地の検地帳",
+        "url": "https://www.city.kakamigahara.lg.jp/kankobunka/bunkazai/1011619/1005229.html"
+      },
+      {
+        "name": "高根沢町史：太閤検地",
+        "url": "https://adeac.jp/takanezawa-lib/texthtml/d100010/mp000010-000010/ht003180"
+      },
+      {
+        "name": "文化遺産オンライン：刀狩令写",
+        "url": "https://online.bunka.go.jp/heritages/detail/622235"
+      },
+      {
+        "name": "佐賀県立名護屋城博物館：歴史の中の名護屋城",
+        "url": "https://saga-museum.jp/nagoya/exhibition/permanent/02.html"
+      },
+      {
+        "name": "佐賀県立名護屋城博物館：文禄・慶長の役から国交回復へ",
+        "url": "https://saga-museum.jp/nagoya/exhibition/limited/2023/08/004262.html"
+      }
+    ],
+    "reviewed": [
+      "024-01",
+      "024-02"
+    ],
+    "reviewedAt": "2026-12-12"
   }
 };

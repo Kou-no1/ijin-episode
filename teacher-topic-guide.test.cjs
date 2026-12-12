@@ -74,3 +74,16 @@ test('medieval and early modern review preserves distinct chronology and evidenc
  assert.match(episodes.find(e=>e.id==='023-02').body,/宿泊/);
  assert.match(episodes.find(e=>e.id==='025-02').body,/秀忠が大名たちに武家諸法度/);
 });
+
+test('ancient history and Hideyoshi review distinguishes documents, dates and social impacts',()=>{
+ const {rows,episodes,evidence}=inputs();
+ for(const id of ['022-01','022-02','024-01','024-02']){
+  const e=episodes.find(x=>x.id===id);assert(e,id);assert(evidence[e.personId].reviewed.includes(id));assert(evidence[e.personId].sources.length>=2);
+  for(const [plain,markup] of [[e.title,e.titleHtml],[e.body,e.bodyHtml]])assert.equal(markup.replace(/<ruby>([^<>]+)<rt>[^<>]+<\/rt><\/ruby>/g,'$1'),plain);
+ }
+ assert.match(episodes.find(e=>e.id==='022-01').body,/603年.*604年/);
+ assert.match(episodes.find(e=>e.id==='022-02').body,/670年の焼失/);
+ assert.match(episodes.find(e=>e.id==='024-01').body,/1589年.*検地帳/);
+ assert.match(episodes.find(e=>e.id==='024-02').body,/朝鮮の人々に大きな被害/);
+ assert.equal(rows.find(r=>r.unitId==='warrior').pendingCount,0);
+});

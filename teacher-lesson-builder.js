@@ -34,6 +34,21 @@ function worksheetPages(ids,stories){
  if(pages.length>1)pages.push({kind:'compare',stories:pages.map(({id,name,title})=>({id,name,title}))});
  return pages;
 }
+function lessonHash(ids,duration,allowed){
+ if(!Array.isArray(ids)||ids.length<1||ids.length>3||![15,30,45].includes(duration)||!allowed||typeof allowed.has!=='function')return '';
+ if(new Set(ids).size!==ids.length||!ids.every(id=>typeof id==='string'&&/^(?:\d{3}|[A-Z]\d{2})-\d{2}$/.test(id)&&allowed.has(id)))return '';
+ return '#lesson='+ids.join(',')+'&minutes='+duration;
+}
+function parseLessonHash(hash,allowed){
+ const empty={ids:[],duration:45,status:'none'};
+ if(typeof hash!=='string'||!hash.startsWith('#lesson'))return empty;
+ const bad={ids:[],duration:45,status:'invalid'};
+ if(hash.length>80)return bad;
+ const m=/^#lesson=([A-Z0-9,-]+)&minutes=(15|30|45)$/.exec(hash);
+ if(!m)return bad;
+ const ids=m[1].split(','),duration=Number(m[2]);
+ return lessonHash(ids,duration,allowed)===hash?{ids,duration,status:'valid'}:bad;
+}
 function init(doc,win){
  const header=doc.querySelector('main > header');
  if(!header||doc.getElementById('lesson-builder'))return;
@@ -57,7 +72,7 @@ function init(doc,win){
  }
  const panel=el('section',null,'lesson-builder');panel.id='lesson-builder';panel.setAttribute('aria-labelledby','lesson-builder-title');
  const title=el('h2','授業案を組み立てる');title.id='lesson-builder-title';
- const intro=el('p','下の資料照合記録がある話から最大3話を選んで、授業や家庭学習の流れを作れます。選んだ内容はこのページ内だけに保持されます。','lesson-builder-controls');
+ const intro=el('p','下の資料照合記録がある話から最大3話を選んで、授業や家庭学習の流れを作れます。選んだ内容はこのページ内だけに保持されます。必要なら選択した話と時間だけの共有リンクを作れます。','lesson-builder-controls');
  const durationBox=el('div',null,'lesson-durations lesson-builder-controls');durationBox.setAttribute('role','group');durationBox.setAttribute('aria-label','授業時間');
  const timeButtons=new Map();
  for(const d of [15,30,45]){
@@ -81,7 +96,15 @@ function init(doc,win){
   win.addEventListener('afterprint',restore,{once:true});
   try{win.print();}catch{restore();}
  });
- actions.append(clear,print,work);panel.append(title,intro,durationBox,status,list,question,steps,caution,notes,actions);header.after(panel);
+ const share=btn('授業案の共有リンクを作る','lesson-action');share.dataset.planShare='true';share.setAttribute('aria-expanded','false');share.setAttribute('aria-controls','lesson-share');
+ const shareBox=el('div',null,'lesson-share lesson-builder-controls');shareBox.id='lesson-share';shareBox.hidden=true;
+ const shareLabel=el('label','授業案のリンク（話IDと授業時間のみ）');shareLabel.htmlFor='lesson-share-url';
+ const shareInput=el('input');shareInput.id='lesson-share-url';shareInput.type='text';shareInput.readOnly=true;
+ const copyLink=btn('リンクをコピー','lesson-action');
+ const shareStatus=el('p',null,'lesson-share-status');shareStatus.setAttribute('role','status');
+ shareBox.append(shareLabel,shareInput,copyLink,shareStatus);
+ const linkNotice=el('p',null,'lesson-share-notice lesson-builder-controls');linkNotice.setAttribute('role','status');
+ actions.append(clear,print,work,share);panel.append(title,intro,durationBox,status,list,question,steps,caution,notes,actions,shareBox,linkNotice);header.after(panel);
  const worksheet=el('section',null,'lesson-worksheet');worksheet.id='lesson-worksheet';worksheet.hidden=true;worksheet.setAttribute('aria-labelledby','lesson-worksheet-title');
  const workTitle=el('h2','児童用・偉人調べ学習ワーク');workTitle.id='lesson-worksheet-title';workTitle.tabIndex=-1;
  const workHelp=el('p',null,'lesson-worksheet-help');workHelp.setAttribute('role','status');
@@ -90,7 +113,33 @@ function init(doc,win){
  const workClose=btn('授業案に戻る','lesson-action');workClose.dataset.worksheetClose='true';
  const paper=el('div',null,'lesson-paper');
  workActions.append(workPrint,workClose);worksheet.append(workTitle,workHelp,workActions,paper);panel.after(worksheet);
- let selected=[],duration=45,workOpen=false;
+ const restored=parseLessonHash(win.location.hash,stories);
+ let selected=restored.ids,duration=restored.duration,workOpen=false;
+ if(restored.status==='valid')linkNotice.textContent='共有リンクから授業案を開きました。資料照合記録のある話と授業時間を復元しています。';
+ else if(restored.status==='invalid')linkNotice.textContent='この共有リンクは無効か、現在の教材に対応していません。話を選び直してください。';
+ function refreshShare(){
+  const hash=lessonHash(selected,duration,stories);
+  const next=hash?win.location.href.split('#')[0].split('?')[0]+hash:'';
+  if(shareInput.value!==next){shareInput.value=next;shareStatus.textContent='';}
+  if(!next){shareBox.hidden=true;share.setAttribute('aria-expanded','false');}
+  share.disabled=!next;
+  share.textContent=shareBox.hidden?'授業案の共有リンクを作る':'共有リンクを閉じる';
+ }
+ share.addEventListener('click',()=>{
+  if(!selected.length)return;
+  shareBox.hidden=!shareBox.hidden;share.setAttribute('aria-expanded',String(!shareBox.hidden));refreshShare();
+  if(!shareBox.hidden){shareInput.focus();shareInput.select();}
+ });
+ copyLink.addEventListener('click',async()=>{
+  const value=shareInput.value;if(!value)return;
+  try{
+   if(!win.navigator?.clipboard?.writeText)throw Error('clipboard unavailable');
+   await win.navigator.clipboard.writeText(value);
+   if(!shareBox.hidden&&shareInput.value===value)shareStatus.textContent='リンクをコピーしました。';
+  }catch{
+   if(!shareBox.hidden&&shareInput.value===value){shareInput.focus();shareInput.select();shareStatus.textContent='リンクを選択しました。端末のコピー操作でコピーしてください。';}
+  }
+ });
  function setWorksheet(open,focus){
   workOpen=Boolean(open&&selected.length);
   worksheet.hidden=!workOpen;
@@ -177,10 +226,10 @@ function init(doc,win){
   }
   clear.disabled=!selected.length;print.disabled=!selected.length;work.disabled=!selected.length;notes.hidden=!selected.length;
   if(!selected.length)setWorksheet(false,false);
-  renderWorksheet();
+  renderWorksheet();refreshShare();
  }
  render();
 }
-if(typeof module==='object'&&module.exports)module.exports={toggle,plan,worksheetPages,LIMIT};
+if(typeof module==='object'&&module.exports)module.exports={toggle,plan,worksheetPages,lessonHash,parseLessonHash,LIMIT};
 if(typeof document!=='undefined'&&typeof window!=='undefined')init(document,window);
 })();

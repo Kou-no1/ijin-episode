@@ -48,3 +48,16 @@ test('worksheet creates one story sheet for each eligible unique ID, plus synthe
  assert.deepEqual(three[3].stories.map(x=>x.id),['014-01','014-02','015-01']);
  assert.equal(data.size,4);
 });
+
+const {lessonHash,parseLessonHash}=require('./teacher-lesson-builder.js');
+test('teacher plan link round trips all lengths and durations in order',()=>{
+ for(const d of [15,30,45])for(const ids of [['014-01'],['N33-01','014-01'],['015-01','N33-01','014-01']]){
+  const hash=lessonHash(ids,d,allowed);
+  assert.deepEqual(parseLessonHash(hash,allowed),{ids,duration:d,status:'valid'});
+ }
+});
+test('teacher plan links reject unknown, duplicate, malformed, oversized or injected selections atomically',()=>{
+ for(const h of ['#lesson=014-01,014-01&minutes=15','#lesson=999-01&minutes=45','#lesson=014-01&minutes=20','#lesson=014-01&minutes=45&name=x','#lesson=014-01,N33-01,015-01,014-02&minutes=45','#lesson=014-01&minutes=45\\n','#lesson=%30&minutes=45','#lesson=','#lesson='+'a'.repeat(100)])assert.deepEqual(parseLessonHash(h,allowed),{ids:[],duration:45,status:'invalid'});
+ for(const h of ['', '#top','#grade-upper'])assert.deepEqual(parseLessonHash(h,allowed),{ids:[],duration:45,status:'none'});
+ assert.equal(lessonHash(['014-01'], '45',allowed),'');assert.equal(lessonHash(['014-01'],45,null),'');assert.equal(lessonHash([],45,allowed),'');
+});

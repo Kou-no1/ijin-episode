@@ -62,3 +62,7 @@
  body.lesson-worksheet-print .lesson-paper-sheet:last-child{break-after:auto}
  body.lesson-worksheet-print .lesson-paper-sheet a{color:#111;text-decoration:none}
 }
+
+/* Share links are opt-in and contain only public story IDs and duration. */
+.lesson-share{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:8px;display:grid;gap:8px;min-width:0}
+.lesson-share[hidden]{display:none!important}.lesson-share label{font-weight:700;font-size:14px}.lesson-share input{width:100%;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:6px;padding:8px;color:var(--ink);font:inherit}.lesson-share input:focus-visible{outline:3px solid #9b6b16;outline-offset:2px}.lesson-share-status,.lesson-share-notice{font-size:14px;color:#526173;margin:0}.lesson-share-notice:not(:empty){margin-top:10px}

@@ -52,5 +52,5 @@ test('rendered cases contain date, source and navigation with no fictitious year
 });
 test('journeys use existing compare and notebook without new saved state',()=>{
  new vm.Script(js);assert(js.includes("startHistoryCompare(m.ids,'history-journeys')"));assert(js.includes('openComparisonNotebook(comparisonNoteKey(m.ids,byId))'));assert(js.includes("historyCompareOrigin==='history-journeys'?'history-journeys'"));assert(js.includes('historyJourneyAnswers.clear()'));
- assert(!js.slice(js.indexOf('function clean(raw)'),js.indexOf('let state;')).includes('historyJourneyAnswers'));
+ assert(!js.slice(js.indexOf('function clean(raw)'),js.indexOf('let state')).includes('historyJourneyAnswers'));
 });

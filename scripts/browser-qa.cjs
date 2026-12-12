@@ -36,6 +36,66 @@ async function pdf(page,name,expected){
  check(/Page size:\s+59[45](?:\.\d+)?\s+x\s+84[12](?:\.\d+)?\s+pts/m.test(info),name+' A4 page dimensions');
  return file;
 }
+async function backupChecks(browser,base,errors){
+ const ctx=await browser.newContext({viewport:{width:390,height:844},locale:'ja-JP',reducedMotion:'reduce'});
+ await ctx.route('**/*',route=>route.request().url().startsWith(base)||route.request().url().startsWith('data:')?route.continue():route.abort());
+ const seed={grade:'g34',unit:'map',last:'032',read:['032-01'],saved:['032'],compare:['032','064'],notes:{'032':['今のメモ','','']},missions:{},comparisonNotes:{}};
+ await ctx.addInitScript(({KEY,seed})=>{if(!sessionStorage.getItem('restore-qa-seeded')){sessionStorage.setItem('restore-qa-seeded','1');localStorage.setItem(KEY,JSON.stringify(seed));}},{KEY,seed});
+ const page=await ctx.newPage();page.setDefaultTimeout(12000);page.on('pageerror',e=>errors.push(String(e)));
+ await page.goto(base+'/index.html',{waitUntil:'load'});
+ const before=await page.evaluate(key=>localStorage.getItem(key),KEY);
+ const adults=page.locator('.ijin-adults');await adults.locator('summary').first().click();
+ const status=page.locator('.ijin-backup-status');
+ const upload=async(data,message)=>{
+  await page.locator('#ijin-backup-file').setInputFiles({name:'synthetic-learning.json',mimeType:'application/json',buffer:Buffer.from(typeof data==='string'?data:JSON.stringify(data))});
+  await status.filter({hasText:message}).waitFor();
+ };
+ await upload('{bad json','読み込めませんでした');
+ check(await page.evaluate(key=>localStorage.getItem(key),KEY)===before,'malformed import leaves exact stored bytes unchanged');
+ await upload({version:99},'読み込めませんでした');
+ check(await page.evaluate(key=>localStorage.getItem(key),KEY)===before,'future version leaves exact stored bytes unchanged');
+ const oldExport={version:1,...seed,read:['064-03'],saved:['064'],compare:[],notes:{'032':['別のメモ','',''],'064':['資料を比べた','','']}};
+ await upload(oldExport,'まだ記録は変わっていません');
+ check(await page.evaluate(key=>localStorage.getItem(key),KEY)===before,'legacy JSON preview never writes');
+ check((await page.locator('.ijin-backup').textContent()).includes('競合'),'different existing notes are reported as conflicts');
+ for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:900});await noOverflow(page,'restore preview '+width+'px');}
+ await page.setViewportSize({width:390,height:844});await page.locator('#ijin-backup-title').scrollIntoViewIfNeeded();await shot(page,'restore-preview-390');
+ await page.locator('[data-action="backup-cancel"]').click();
+ check(await page.evaluate(key=>localStorage.getItem(key),KEY)===before,'cancel import preserves exact stored bytes');
+ await upload(oldExport,'まだ記録は変わっていません');
+ await page.locator('[data-action="backup-apply"]').click();
+ await status.filter({hasText:'取り込みました'}).waitFor();
+ const merged=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),KEY);
+ check(merged.read.includes('032-01')&&merged.read.includes('064-03'),'merge retains current and imported reading records');
+ check(merged.notes['032'][0]==='今のメモ'&&merged.notes['064'][0]==='資料を比べた','merge preserves conflicting current note and adds new note');
+ const mergedBytes=await page.evaluate(key=>localStorage.getItem(key),KEY);
+ await upload(oldExport,'まだ記録は変わっていません');await page.locator('[data-backup-mode="replace"]').click();
+ page.once('dialog',d=>d.dismiss());await page.locator('[data-action="backup-apply"]').click();
+ check(await page.evaluate(key=>localStorage.getItem(key),KEY)===mergedBytes,'cancel replacement protects existing records');
+ const hostileText='<img src=x onerror="window.__injected=1">';
+ const next={app:'ijin-episode',schemaVersion:1,version:1,...seed,read:['050-01'],saved:['050'],notes:{'050':[hostileText,'','']}};
+ await upload(next,'まだ記録は変わっていません');
+ check(await page.locator('.ijin-backup img[src="x"]').count()===0,'imported HTML is displayed as text in preview');
+ check(await page.evaluate(()=>typeof window.__injected==='undefined'),'imported HTML cannot execute');
+ await page.evaluate(key=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===key)throw new DOMException('synthetic quota','QuotaExceededError');return original.call(this,k,v);};window.__restoreStorage=()=>{Storage.prototype.setItem=original;};},KEY);
+ await page.locator('[data-action="backup-apply"]').click();await status.filter({hasText:'保存できませんでした'}).waitFor();
+ check(await page.evaluate(key=>localStorage.getItem(key),KEY)===mergedBytes,'quota failure leaves previous saved bytes intact');
+ check((await page.locator('.ijin-backup-table').textContent()).includes('人物メモ'),'quota failure keeps preview available');
+ await page.evaluate(()=>window.__restoreStorage());
+ await page.locator('[data-action="backup-apply"]').click();await status.filter({hasText:'取り込みました'}).waitFor();
+ const committed=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),KEY);
+ check(committed.read.includes('050-01')&&committed.read.includes('064-03')&&committed.notes['032'][0]==='今のメモ','retry commits the complete merge after storage recovery');
+ await upload({...next,read:['001-01'],saved:['001'],notes:{'001':['新しい取り込み','','']}},'まだ記録は変わっていません');
+ const external={...committed,saved:[...new Set([...committed.saved,'053'])]};
+ await page.evaluate(({KEY,external})=>localStorage.setItem(KEY,JSON.stringify(external)),{KEY,external});
+ const externalBytes=await page.evaluate(key=>localStorage.getItem(key),KEY);
+ await page.locator('[data-action="backup-apply"]').click();await status.filter({hasText:'別の画面で記録が変わったため'}).waitFor();
+ check(await page.evaluate(key=>localStorage.getItem(key),KEY)===externalBytes,'external writer update is preserved instead of overwritten by stale preview');
+ await page.reload({waitUntil:'load'});
+ check(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).notes['050'][0],KEY)===hostileText,'saved imported notes survive actual page reload');
+ check(await page.locator('.ijin-learning [data-open="032"]').count()>=1,'restored last person remains available');
+ await ctx.close();
+}
 async function main(){
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port;
@@ -57,7 +117,37 @@ async function main(){
   await page.goto(base+'/index.html',{waitUntil:'load'});
   const rec=page.locator('#ijin-learning .ijin-recs');
   const action=id=>rec.locator('[data-action="'+id+'"]');
-  const rootAction=id=>page.locator('#ijin-learning > [data-action="'+id+'"]');
+  const rootAction=id=>({click:async()=>{
+   const shortcuts=page.locator('#ijin-learning .ijin-shortcuts').first();
+   if(!(await shortcuts.evaluate(el=>el.open)))await shortcuts.locator('summary').click();
+   await shortcuts.locator('[data-home-action="'+id+'"]').click();
+  }});
+  const originalLearning=await page.evaluate(key=>localStorage.getItem(key),KEY);
+  check(JSON.parse(originalLearning).notes['032'][0]==='既存メモ','initial navigation keeps existing notes');
+  check(!Object.hasOwn(JSON.parse(originalLearning),'comparisonNotes'),'initial load does not rewrite old record');
+  check(await page.locator('.ijin-purpose-grid > button').count()===4,'four main purpose entries');
+  for(const width of [320,390,768,1440]){
+   await page.setViewportSize({width,height:900});
+   await page.evaluate(()=>window.scrollTo(0,0));
+   await noOverflow(page,'start navigation '+width+'px');
+   const gradeBox=await page.locator('[data-grade="g12"]').boundingBox();
+   check(gradeBox.height>=56&&gradeBox.y<600,'grade entry visible with large target '+width);
+   await shot(page,'start-'+width);
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('[data-grade="g34"]').click();
+  check(await page.locator('[data-start-episode="032-02"]').count()===1,'grade selects one reviewed unread story');
+  await page.locator('[data-start-episode="032-02"]').click();
+  await page.locator('#detail [data-episode-id="032-02"]').waitFor({state:'visible'});
+  check((await page.locator('#detail').textContent()).includes('伊能忠敬'),'recommended CTA opens exact person and story');
+  await page.locator('#close-detail-btn').click();
+  await page.locator('.ijin-topic-picker > summary').click();
+  await page.locator('[data-unit="expression"]').click();
+  check(await page.locator('[data-start-person="050"]').count()===1,'topic change selects a source-checked story in the selected topic');
+  await page.locator('.ijin-start-entry[data-action="explore"]').click();
+  check((await rec.textContent()).includes('人物相関図'),'purpose entry reveals existing exploration tools');
+  await page.locator('[data-action="home"]').click();
+
   await rootAction('notebook').click();
   await action('notebook-current').click();
   check(await rec.locator('.ijin-notebook-person').count()===3,'open three-person notebook from legacy record');
@@ -121,6 +211,9 @@ async function main(){
   await page.locator('#mono').click();
   check(await page.locator('body').getAttribute('data-mono')==='true','monochrome toggle');
   await pdf(page,'lesson-visual-literacy-student',1);
+  await page.goto(base+'/lesson-pack.html?lesson=records&mode=all&mono=1',{waitUntil:'load'});
+  check(await page.locator('#sheets .sheet').count()===3,'product sample reuses the three-page records lesson');
+  await pdf(page,'sample-records-lesson-monochrome',3);
   await page.goto(base+'/network-worksheets.html?person=W07&mode=both&mono=1',{waitUntil:'load'});
   check(await page.locator('#sheets .sheet').count()===2,'network worksheet direct link');
   check(await page.locator('body').getAttribute('data-mono')==='true','network worksheet monochrome state');
@@ -260,6 +353,10 @@ async function main(){
   await page.locator('#close-detail-btn').click();
   check(await page.evaluate(()=>document.activeElement.dataset.id==='032'),'return focuses same visual card');
   await controls.locator('[data-gallery-mode="portrait"]').click();
+  await rootAction('compare').click();
+  await rec.locator('[data-compare-remove]').first().click();
+  check(await page.evaluate(()=>document.activeElement.matches('.ijin-recs h3')&&document.activeElement.getClientRects().length>0),'removing a compared person restores focus to visible heading');
+  await backupChecks(browser,base,errors);
   check(errors.length===0,'no uncaught page errors '+errors.join('; '));
   console.log('TOTAL CHECKS: '+checks);
   fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify({checks,errors,viewportWidths:[320,390,768,1440]},null,2));

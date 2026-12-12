@@ -1,0 +1,799 @@
+{
+  "schemaVersion": 1,
+  "appId": "ijin-episode",
+  "projectName": "偉人エピソード図鑑",
+  "planVersion": "1.0.0",
+  "updatedAt": "2026-12-12",
+  "timezone": "Asia/Tokyo",
+  "master": {
+    "version": "2.8.1",
+    "versionDate": "2026-12-11",
+    "url": "https://docs.google.com/document/d/1qpyrQtGH5PhQ21pgJiOrgvJLbzM48JJi-ANyzyx93uk/edit?tab=t.0",
+    "checkedAt": "2026-12-12",
+    "otherProjectIdsNotApplied": [
+      "A21"
+    ]
+  },
+  "ledger": {
+    "url": "https://docs.google.com/document/d/1qpyrQtGH5PhQ21pgJiOrgvJLbzM48JJi-ANyzyx93uk/edit?tab=t.qingsimrk09g",
+    "status": "registered",
+    "registeredAt": "2026-12-12T12:32:07+09:00",
+    "readBackVerified": true,
+    "entryUrl": "https://docs.google.com/document/d/1qpyrQtGH5PhQ21pgJiOrgvJLbzM48JJi-ANyzyx93uk/edit?tab=t.qingsimrk09g",
+    "idCollisionCheck": {
+      "checkedAt": "2026-12-12",
+      "scope": "Muse台帳481段落で偉人エピソード図鑑・ijin-episode・IJIN-VID-001/002を確認",
+      "result": "no_matching_project_or_video_ids",
+      "checkedBy": "registry_editor"
+    },
+    "headingLevels": {
+      "project": 2,
+      "video": 3
+    },
+    "verification": {
+      "existingParagraphsPreserved": 481,
+      "addedParagraphs": 130,
+      "fullPromptTextMatched": true,
+      "projectHeadingLevel": 2,
+      "videoHeadingLevel": 3,
+      "videoIds": [
+        "IJIN-VID-001",
+        "IJIN-VID-002"
+      ]
+    }
+  },
+  "scope": {
+    "adoptedVideoCount": 2,
+    "sceneDecisionCount": 11,
+    "generationRequested": false,
+    "mediaCreated": false,
+    "runtimePlayerAdded": false,
+    "sourceImagesReused": false,
+    "publicationApproved": false,
+    "description": "設計・投入用原稿・正式台帳への登録・読取専用検査。Museへの依頼・動画生成・公開は未実施。"
+  },
+  "sources": [
+    {
+      "id": "GSI-INOU-MAP",
+      "publisher": "国土地理院",
+      "title": "古地図コレクション：伊能大図",
+      "url": "https://service.gsi.go.jp/kochizu/app/about/inoutaizu_saisyokuzu",
+      "sourceType": "official_institution_publication",
+      "checkedAt": "2026-12-12",
+      "accessMethod": "official_html_text",
+      "facts": [
+        "沿岸や街道を進みながら距離と方位を野帳に記録した。"
+      ],
+      "limits": [
+        "野帳原本の全文校閲ではない。",
+        "生成する場所・人数・衣装・作業時間を裏付けない。"
+      ],
+      "sourceImagesReused": false
+    },
+    {
+      "id": "GSI-INOU-METHOD",
+      "publisher": "国土地理院",
+      "title": "伊能忠敬の測量方法（PDF p.3）",
+      "url": "https://www.gsi.go.jp/common/000143706.pdf#page=3",
+      "sourceType": "official_institution_publication",
+      "checkedAt": "2026-12-12",
+      "accessMethod": "indexed_pdf_page_text",
+      "facts": [
+        "杖先の方位盤は方向の観測、間縄や鉄鎖は距離の測定に用いられた。"
+      ],
+      "limits": [
+        "該当ページの公開抽出テキストを確認。写真・図の目視鑑定は未実施。",
+        "目盛・長さ・結び方・道具の精密復元は確認範囲外。"
+      ],
+      "sourceImagesReused": false
+    },
+    {
+      "id": "KATORI-INOU-TOOLS",
+      "publisher": "香取市・伊能忠敬記念館",
+      "title": "小中学生用：伊能忠敬が使った測量道具（PDF p.1）",
+      "url": "https://www.city.katori.lg.jp/sightseeing/museum/guide.files/kinenkan1.pdf#page=1",
+      "sourceType": "collection_custodian_publication",
+      "checkedAt": "2026-12-12",
+      "accessMethod": "indexed_pdf_page_text",
+      "facts": [
+        "梵天は測点の目印で、竹竿に白い布などを付けるという説明がある。"
+      ],
+      "limits": [
+        "該当ページの公開抽出テキストを確認。図版の精密な外観照合は未実施。",
+        "生成映像の人数・隊形・器具寸法は史実として確定していない。"
+      ],
+      "sourceImagesReused": false
+    },
+    {
+      "id": "RI-FARADAY-RING",
+      "publisher": "Royal Institution",
+      "title": "Michael Faraday's ring-coil apparatus",
+      "url": "https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus",
+      "sourceType": "collection_custodian_publication",
+      "checkedAt": "2026-12-12",
+      "accessMethod": "official_html_text",
+      "facts": [
+        "1831年8月の鉄環には反対側のコイルと綿の絶縁があり、一方の通電で他方に短い電流が生じる。"
+      ],
+      "limits": [
+        "日記原本の全文・全配線・当日の計器を照合したものではない。",
+        "表示する応答の時間や強さは実測値ではない。",
+        "写真の撮影者表記は転載許可ではない。"
+      ],
+      "sourceImagesReused": false
+    },
+    {
+      "id": "RI-FARADAY-GENERATOR",
+      "publisher": "Royal Institution",
+      "title": "Michael Faraday's generator",
+      "url": "https://www.rigb.org/explore-science/explore/collection/michael-faradays-generator",
+      "sourceType": "collection_custodian_publication",
+      "checkedAt": "2026-12-12",
+      "accessMethod": "official_html_text",
+      "facts": [
+        "1831年10月の棒磁石とコイルの装置は8月の鉄環とは別の題材。"
+      ],
+      "limits": [
+        "8月の鉄環へ棒磁石や別装置の計器を移し替えない。",
+        "元写真の使用許諾は確認していない。"
+      ],
+      "sourceImagesReused": false
+    }
+  ],
+  "shared": {
+    "credit": {
+      "text": "🌱まなびたね/manabitane.jp",
+      "position": "bottom-right",
+      "opacity": 0.6,
+      "safeMarginRatio": {
+        "right": 0.03,
+        "bottom": 0.03
+      },
+      "safeMarginIsMinimum": true,
+      "allFrames": true,
+      "fixedPositionAndSize": true,
+      "postComposeIfNeeded": true,
+      "includeInAllFinishedVariants": true,
+      "avoidCaptionAndSubjectOverlap": true
+    },
+    "narration": {
+      "defaultAudio": "silent",
+      "provider": "VOICEVOX",
+      "speaker": "四国めたん",
+      "style": "ノーマル",
+      "resolveSpeakerFromActualEngine": true,
+      "generationStatus": "not_generated",
+      "approvalRequired": true,
+      "allowBrowserFallback": false,
+      "allowMuseGeneratedSpeech": false,
+      "allowOtherSpeakers": false,
+      "allowMuseMusicOrEffects": false
+    },
+    "compositionRules": {
+      "generatedTextAllowed": false,
+      "generatedQuantitativeDiagramsAllowed": false,
+      "generatedExactWiringAllowed": false,
+      "sourceImagesAreNotLicensedByBeingLinked": true,
+      "unreviewedSceneOrPortraitInputsAllowed": false
+    },
+    "futureRuntime": {
+      "implementationStatus": "not_started",
+      "autoplay": false,
+      "loop": false,
+      "initiallyMuted": true,
+      "lazyLoad": true,
+      "explicitPlayAndPause": true,
+      "reducedMotion": "poster_and_static_explanation_until_explicit_play",
+      "offlineFallback": "poster_and_equivalent_text",
+      "captionsAndTranscriptRequired": true,
+      "viewingDoesNotAutoCompleteLearning": true
+    },
+    "acceptance": {
+      "requiredChecks": [
+        "history_science",
+        "appearance_continuity",
+        "rights",
+        "native_dimensions_fps_duration",
+        "full_decode_and_sha256",
+        "all_frame_credit",
+        "captions_readability_sync",
+        "audio_provenance_if_used",
+        "accessibility_and_offline_after_implementation"
+      ],
+      "allActualMediaChecksPending": true
+    }
+  },
+  "sceneDecisions": [
+    {
+      "sceneId": "032-02",
+      "episodeId": "032-02",
+      "personId": "032",
+      "sceneTitle": "測量隊の仕事を見てみよう",
+      "sourcePlan": "assets/scenes/scene-pack-v01.json",
+      "decision": "adopt",
+      "priority": "P1",
+      "videoIds": [
+        "IJIN-VID-001"
+      ],
+      "reason": "測距・方位確認・記録を同じ測点の作業として順に観察すると、役割の関係を説明しやすい。",
+      "staticAlternative": "3つの静止カットと本文。",
+      "existingImageApprovalUnchanged": true
+    },
+    {
+      "sceneId": "W07-02",
+      "episodeId": "W07-02",
+      "personId": "W07",
+      "sceneTitle": "ファラデーの実験室を観察しよう",
+      "sourcePlan": "assets/scenes/scene-pack-v02.json",
+      "decision": "adopt",
+      "priority": "P1",
+      "videoIds": [
+        "IJIN-VID-002"
+      ],
+      "reason": "開始時の短い応答と、その後の状態を時間軸で比べる。因果を示す図は生成に任せず後合成する。",
+      "staticAlternative": "同じ条件の2コマ図と本文。",
+      "existingImageApprovalUnchanged": true
+    },
+    {
+      "sceneId": "W14-02",
+      "episodeId": "W14-02",
+      "personId": "W14",
+      "sceneTitle": "メンデレーエフと元素の規則性を探そう",
+      "sourcePlan": "assets/scenes/scene-pack-v03.json",
+      "decision": "not_adopted_now",
+      "priority": null,
+      "videoIds": [],
+      "reason": "元素名・順序・空欄の正確さを読む目的は固定データで担保する。",
+      "staticAlternative": "正確なカード比較・本文。",
+      "existingImageApprovalUnchanged": true
+    },
+    {
+      "sceneId": "064-03",
+      "episodeId": "064-03",
+      "personId": "064",
+      "sceneTitle": "ナイチンゲールと統計で社会を変える仕事",
+      "sourcePlan": "assets/scenes/scene-pack-v04.json",
+      "decision": "not_adopted_now",
+      "priority": null,
+      "videoIds": [],
+      "reason": "図の数値・読み取り根拠を静止状態で確かめる方が目的に合う。",
+      "staticAlternative": "データで構築した図表・比較。",
+      "existingImageApprovalUnchanged": true
+    },
+    {
+      "sceneId": "002-02",
+      "episodeId": "002-02",
+      "personId": "002",
+      "sceneTitle": "北里柴三郎と研究を受け継ぐ人々",
+      "sourcePlan": "assets/scenes/scene-pack-v05.json",
+      "decision": "not_adopted_now",
+      "priority": null,
+      "videoIds": [],
+      "reason": "人物・役割・資料のつながりを読む学習に、研究室の動きを増やす根拠が足りない。",
+      "staticAlternative": "本文と人物の関係。",
+      "existingImageApprovalUnchanged": true
+    },
+    {
+      "sceneId": "N29-02",
+      "episodeId": "N29-02",
+      "personId": "N29",
+      "sceneTitle": "葛飾応為から学ぶ 夜の光と影",
+      "sourcePlan": "assets/scenes/scene-pack-v06.json",
+      "decision": "not_adopted_now",
+      "priority": null,
+      "videoIds": [],
+      "reason": "同じ画面の光・影・視線の静止比較で観察目的を満たす。",
+      "staticAlternative": "拡大・注目点の切替。",
+      "existingImageApprovalUnchanged": true
+    },
+    {
+      "sceneId": "N16-02",
+      "episodeId": "N16-02",
+      "personId": "N16",
+      "sceneTitle": "吉野彰と電池の発明を支えたくふう",
+      "sourcePlan": "assets/scenes/scene-pack-v07.json",
+      "decision": "not_adopted_now",
+      "priority": null,
+      "videoIds": [],
+      "reason": "内部の動きには電極・材料・反応条件の別途照合が必要。",
+      "staticAlternative": "現場面の道具観察・本文。",
+      "existingImageApprovalUnchanged": true
+    },
+    {
+      "sceneId": "N27-02",
+      "episodeId": "N27-02",
+      "personId": "N27",
+      "sceneTitle": "芭蕉の文章を、絵巻に受け継ぐ",
+      "sourcePlan": "assets/scenes/scene-pack-v08.json",
+      "decision": "not_adopted_now",
+      "priority": null,
+      "videoIds": [],
+      "reason": "文章と絵の対応の観察は静止比較が適する。架空の筆跡を作らない。",
+      "staticAlternative": "本文・画像の並置。",
+      "existingImageApprovalUnchanged": true
+    },
+    {
+      "sceneId": "J23-02",
+      "episodeId": "J23-02",
+      "personId": "J23",
+      "sceneTitle": "舞台のくふうを、書物に残す",
+      "sourcePlan": "assets/scenes/scene-pack-v09.json",
+      "decision": "not_adopted_now",
+      "priority": null,
+      "videoIds": [],
+      "reason": "型・演目・時代・人物同定が未確認。観阿弥・世阿弥の共同人物IDを単独人物に置き換えない。",
+      "staticAlternative": "資料・伝書の静止観察。",
+      "existingImageApprovalUnchanged": true
+    },
+    {
+      "sceneId": "N31-02",
+      "episodeId": "N31-02",
+      "personId": "N31",
+      "sceneTitle": "上海で見たことを、旅の記録に残す",
+      "sourcePlan": "assets/scenes/scene-pack-v10.json",
+      "decision": "not_adopted_now",
+      "priority": null,
+      "videoIds": [],
+      "reason": "旅の記録と解釈の区別が目的で、未確認の街並みや行動の映像は推測を増やす。",
+      "staticAlternative": "記録と説明の比較。",
+      "existingImageApprovalUnchanged": true
+    },
+    {
+      "sceneId": "J69-02",
+      "episodeId": "J69-02",
+      "personId": "J69",
+      "sceneTitle": "師に送った手紙から、旅を読み解く",
+      "sourcePlan": "assets/scenes/scene-pack-v11.json",
+      "decision": "not_adopted_now",
+      "priority": null,
+      "videoIds": [],
+      "reason": "差出人・宛先・文面の根拠を静止資料で確かめる。",
+      "staticAlternative": "書簡の出典・注目点・本文。",
+      "existingImageApprovalUnchanged": true
+    }
+  ],
+  "otherDecisions": [
+    {
+      "kind": "portrait_animation",
+      "decision": "not_adopted",
+      "reason": "肖像のまばたき・口・ズームだけでは学習の変化を説明しない。"
+    },
+    {
+      "kind": "usage_guide",
+      "decision": "screen_recording_if_needed",
+      "reason": "操作説明には実画面の収録を優先。今回のMuse動画本数には追加しない。"
+    }
+  ],
+  "videos": [
+    {
+      "id": "IJIN-VID-001",
+      "title": "距離・方角・記録をつなぐ測量隊",
+      "version": "v1",
+      "priority": "P1",
+      "sceneId": "032-02",
+      "episodeId": "032-02",
+      "personId": "032",
+      "audience": "小学校中・高学年を中心。低学年は大人との観察。",
+      "learningGoal": "地点間の距離・方角・記録を組み合わせる測量の役割を説明できる。",
+      "adoptionReason": "測距・方位確認・記録を同じ測点の作業として順に観察すると、役割の関係を説明しやすい。",
+      "intendedScreen": "人物詳細032-02の本文後・場面観察の任意再生（将来）。",
+      "sourceIds": [
+        "GSI-INOU-MAP",
+        "GSI-INOU-METHOD",
+        "KATORI-INOU-TOOLS"
+      ],
+      "reconstructionBoundary": "場所・日付・衣装・4人の隊形・細かな作業順は説明用再構成。特定の史料・測量隊員数・本人の容貌を復元しない。",
+      "composition": "江戸時代の雰囲気を持つ場所を特定しない沿岸の土道。同じ二測点と4人を維持する。人物の顔を強調せず、縄の両端・方位確認・記録の役割を読む。",
+      "style": {
+        "palette": [
+          "象牙色",
+          "藍",
+          "木と土の茶",
+          "抑えた金色"
+        ],
+        "materials": [
+          "和紙",
+          "木",
+          "土",
+          "縄"
+        ],
+        "light": "昼の柔らかな拡散光",
+        "scale": "人と器具の自然な比率。実測の寸法や目盛を想像で付けない。"
+      },
+      "shots": [
+        {
+          "startSeconds": 0,
+          "endSeconds": 4,
+          "compositionAndCamera": "二測点と4人を斜め上の中広角で示し、ゆっくり寄る。",
+          "motionAndContinuity": "目印・縄・道具・人数を固定する。",
+          "postproduction": "学習用の再構成ラベルと冒頭字幕。"
+        },
+        {
+          "startSeconds": 4,
+          "endSeconds": 9,
+          "compositionAndCamera": "同じ二測点の一つの直線区間を斜め横から見る。",
+          "motionAndContinuity": "2人が縄を静かに整える。縄の長さ・材質・端点を保持。",
+          "postproduction": "距離のラベルと数値のない説明線。"
+        },
+        {
+          "startSeconds": 9,
+          "endSeconds": 14,
+          "compositionAndCamera": "始点の観測者の肩越しに、同じ次の目印を残す。",
+          "motionAndContinuity": "杖先の方位盤を扱い方角を確かめる。目盛の精密描写はしない。",
+          "postproduction": "方角のラベル。必要な方向線は後合成。"
+        },
+        {
+          "startSeconds": 14,
+          "endSeconds": 18,
+          "compositionAndCamera": "同じ場所の記録係の手元。紙と筆を見せる。",
+          "motionAndContinuity": "生成文字を読ませず、特定野帳の複製にしない。",
+          "postproduction": "距離と方角を記録する説明。"
+        },
+        {
+          "startSeconds": 18,
+          "endSeconds": 20,
+          "compositionAndCamera": "最初と同じ位置関係の中景を静かに保持する。",
+          "motionAndContinuity": "人物・器具・測点の連続性を保つ。",
+          "postproduction": "距離＋方角＋記録のまとめ。"
+        }
+      ],
+      "exactPostproduction": [
+        "全編の学習用の再構成ラベル",
+        "日本語字幕・まとめ文字",
+        "方向・距離を示す定性的な線（数値なし）",
+        "全編固定のブランドクレジット"
+      ],
+      "negativeConstraints": [
+        "現代GPS・スマートフォン・レーザー・自動車・電線・現代舗装",
+        "縄が海岸の曲線をなぞるだけで直線測距に見える描写",
+        "縄・手指・人数・器具・測点の増減や瞬間移動",
+        "生成した正確図・地図・数値・目盛・偽の野帳本文",
+        "本人の顔だけを動かす動画・架空の発言",
+        "点滅・激しいカメラ動作・恐怖や戦闘・UIの焼き付け"
+      ],
+      "captions": [
+        {
+          "startSeconds": 0,
+          "endSeconds": 4,
+          "text": "地図づくりは、みんなの仕事"
+        },
+        {
+          "startSeconds": 4,
+          "endSeconds": 9,
+          "text": "距離をはかる"
+        },
+        {
+          "startSeconds": 9,
+          "endSeconds": 14,
+          "text": "方角をたしかめる"
+        },
+        {
+          "startSeconds": 14,
+          "endSeconds": 18,
+          "text": "距離と方角を、記録に残す"
+        },
+        {
+          "startSeconds": 18,
+          "endSeconds": 20,
+          "text": "距離 ＋ 方角 ＋ 記録"
+        }
+      ],
+      "narrationDraft": "距離をはかる。方角をたしかめる。その記録をつないで、地図をつくります。",
+      "acceptanceCriteria": [
+        "同じ二測点と4人の役割が一貫し、距離・方角・記録の関係が読み取れる。",
+        "史料の特定場面を完全復元したと誤認させず、器具と動作を実物でレビューする。",
+        "文字・図・クレジットの正確さを全編・全配信版で確認する。",
+        "原本を保持し実寸法・fps・尺・全デコード・ハッシュ・権利を記録する。",
+        "無音・字幕・全文説明で内容が分かり、実装時に停止・動き軽減・通信断の代替を確認する。"
+      ],
+      "plannedDeliverables": [
+        {
+          "filename": "ijin-vid-001-survey-team-v1-master.mp4",
+          "role": "finished_master",
+          "required": true,
+          "description": "実ネイティブ寸法の無音完成原本。全編クレジット・正確な説明・字幕を後合成。"
+        },
+        {
+          "filename": "ijin-vid-001-survey-team-v1-web-1080p.mp4",
+          "role": "web_mp4",
+          "required": true,
+          "description": "MP4/H.264希望。最大1920×1080、原本より拡大しない。"
+        },
+        {
+          "filename": "ijin-vid-001-survey-team-v1-web-1080p.webm",
+          "role": "web_webm",
+          "required": false,
+          "description": "対応可能な場合のWebM。MP4と内容・表示タイミングを同一にする。"
+        },
+        {
+          "filename": "ijin-vid-001-survey-team-v1-poster.jpg",
+          "role": "poster",
+          "required": true,
+          "description": "学習内容を示す静止画像。右下クレジットを保持。"
+        },
+        {
+          "filename": "ijin-vid-001-survey-team-v1-ja.vtt",
+          "role": "captions_ja",
+          "required": true,
+          "description": "UTF-8 WebVTT。映像との同期と読みやすさを検査する。"
+        },
+        {
+          "filename": "ijin-vid-001-survey-team-v1-transcript-ja.txt",
+          "role": "transcript_ja",
+          "required": true,
+          "description": "字幕・任意音声原稿・静止状態で分かる映像説明。"
+        },
+        {
+          "filename": "ijin-vid-001-survey-team-v1-qa.json",
+          "role": "qa_record",
+          "required": true,
+          "description": "実寸法・fps・尺・codec・bytes・SHA-256・素材権利・確認者・要修正点。"
+        }
+      ],
+      "durationSeconds": 20,
+      "target": {
+        "aspectRatio": "16:9",
+        "requestedNativeWidth": 3840,
+        "requestedNativeHeight": 2160,
+        "requestedFps": 24,
+        "capabilityConfirmed": false,
+        "fallbackRequiresConfirmation": true,
+        "fallbackNativeWidth": 1920,
+        "fallbackNativeHeight": 1080,
+        "upscaleMustNotBeCalledNative4K": true
+      },
+      "status": {
+        "prompt": "prepared",
+        "museRequest": "not_requested",
+        "delivery": "not_received",
+        "qa": "not_run",
+        "implementation": "not_started",
+        "publication": "not_published"
+      },
+      "approvals": {
+        "historyScience": null,
+        "appearance": null,
+        "rights": null,
+        "narration": null
+      },
+      "actualAssets": [],
+      "actualResolution": null,
+      "receivedAt": null,
+      "requestEvidence": null,
+      "plannedAssetDirectory": "assets/videos/IJIN-VID-001/",
+      "inputImages": [],
+      "inputMode": "text_and_factual_source_urls_only",
+      "promptFile": "planning/muse-video-prompts-v1.md",
+      "promptHeading": "IJIN-VID-001｜距離・方角・記録をつなぐ測量隊｜v1",
+      "modelTimeIsNotMeasuredTime": true,
+      "unresolved": [
+        "Museの実対応尺・解像度・形式・出力分離",
+        "生成後の史実・科学・外観・権利レビュー",
+        "後編集の実制作・字幕可読性",
+        "任意音声の実生成と試聴",
+        "実素材による端末・通信断・動き軽減の検証"
+      ]
+    },
+    {
+      "id": "IJIN-VID-002",
+      "title": "電流を流し始めた瞬間を比べる",
+      "version": "v1",
+      "priority": "P1",
+      "sceneId": "W07-02",
+      "episodeId": "W07-02",
+      "personId": "W07",
+      "audience": "小学校高学年を中心に、中学生の発展観察。小学校では公式を扱わない。",
+      "learningGoal": "開始時の短い応答と、同じ電流が流れ続けるその後の状態を区別できる。",
+      "adoptionReason": "開始時の短い応答と、その後の状態を時間軸で比べる。因果を示す図は生成に任せず後合成する。",
+      "intendedScreen": "人物詳細W07-02の本文後・場面観察の任意再生（将来）。",
+      "sourceIds": [
+        "RI-FARADAY-RING",
+        "RI-FARADAY-GENERATOR"
+      ],
+      "reconstructionBoundary": "1831年8月の鉄環を題材にした再構成と説明モデル。実験室・全配線・当日の計器の復元ではない。応答の表示時間や強さは実測値ではない。",
+      "composition": "静かな木の机。中央から左に鉄環と二つのコイル、右上から中央右に説明図用の余白。人物の顔は出さず匿名の手元のみ。",
+      "style": {
+        "palette": [
+          "藍",
+          "象牙色",
+          "木の茶"
+        ],
+        "materials": [
+          "木",
+          "鉄",
+          "絶縁された銅線",
+          "綿"
+        ],
+        "light": "柔らかい側方の拡散光",
+        "scale": "装置の部品比率を一定に保つ。正確な寸法・巻数・電流値は表示しない。"
+      },
+      "shots": [
+        {
+          "startSeconds": 0,
+          "endSeconds": 4,
+          "compositionAndCamera": "斜め上からの固定に近い中景。",
+          "motionAndContinuity": "鉄環と反対側の二組のコイルが停止し、数・位置・形が変わらない。",
+          "postproduction": "再構成・説明用モデルのラベルと二回路の独自模式図。"
+        },
+        {
+          "startSeconds": 4,
+          "endSeconds": 7,
+          "compositionAndCamera": "同じ画角からごく緩やかに寄る。",
+          "motionAndContinuity": "未通電の状態を維持。複雑な通電操作を生成せず、器具の形と位置を保つ。",
+          "postproduction": "一方に電流を流し始めると？という予想表示。一次側も二次側もまだ電流を表示しない。"
+        },
+        {
+          "startSeconds": 7,
+          "endSeconds": 11,
+          "compositionAndCamera": "同じ器具と図の領域を固定。",
+          "motionAndContinuity": "火花・発光・煙・振動・生成メーター針の動きを入れない。",
+          "postproduction": "7.0秒の同一フレームで一次側の開始と二次側の応答印を同時表示。8.0秒で応答印を消す。一次側は同じ電流が継続。表示の1秒は実測時間ではない。"
+        },
+        {
+          "startSeconds": 11,
+          "endSeconds": 16,
+          "compositionAndCamera": "同一画角を保持。",
+          "motionAndContinuity": "コイル・鉄環・線材の形状を保持。",
+          "postproduction": "一次側は同じ電流が続く。二次側の応答表示は消えた状態を保持。"
+        },
+        {
+          "startSeconds": 16,
+          "endSeconds": 20,
+          "compositionAndCamera": "同じ画面を背景に、後編集で二コマを比較。",
+          "motionAndContinuity": "別の実験装置や棒磁石を登場させない。",
+          "postproduction": "流し始めるときの短い応答と、その後を対比。"
+        }
+      ],
+      "exactPostproduction": [
+        "全編の再構成・説明用モデルラベル",
+        "導線で直結しない二回路の独自模式図（科学レビュー前提）",
+        "4–7秒は未通電の予想。7.0秒の同一フレームで一次側切替と二次側の応答印を同時表示し、8.0秒で応答印を消す。表示の1秒は実測値ではない。",
+        "日本語字幕・2コマ比較",
+        "全編固定のブランドクレジット"
+      ],
+      "negativeConstraints": [
+        "1831年10月の棒磁石装置・回転円板との混同",
+        "二回路の誤った直結・裸線の短絡・継続的な二次電流",
+        "生成した回路図・配線・電流矢印・磁力線・メーター針・数値・波形",
+        "火花・稲妻・爆発・感電・光る電子で現象を代用",
+        "現代LED・デジタル計器・オシロスコープ・コンセント",
+        "後年の肖像アニメーション・本人の発言や口の動き",
+        "コイル・手指・器具の増減・点滅・UIの焼き付け"
+      ],
+      "captions": [
+        {
+          "startSeconds": 0,
+          "endSeconds": 4,
+          "text": "鉄の輪に、二組のコイル"
+        },
+        {
+          "startSeconds": 4,
+          "endSeconds": 7,
+          "text": "一方に電流を流し始めると？"
+        },
+        {
+          "startSeconds": 7,
+          "endSeconds": 11,
+          "text": "流し始めると、もう一方に短い電流"
+        },
+        {
+          "startSeconds": 11,
+          "endSeconds": 16,
+          "text": "同じ電流が続いても、応答は続かない"
+        },
+        {
+          "startSeconds": 16,
+          "endSeconds": 20,
+          "text": "変化の前後を、比べてみよう"
+        }
+      ],
+      "narrationDraft": "一方に電流を流し始めると、もう一方には短い間だけ電流が流れました。変化の前後を比べてみましょう。",
+      "acceptanceCriteria": [
+        "8月の鉄環と10月の棒磁石実験を混ぜず、再構成・説明モデルだと分かる。",
+        "反対側の二組のコイルを維持し、誤った電気的直結や短絡を示さない。",
+        "4–7秒は未通電。7.0秒の同一フレームで一次側の開始と二次側の応答を表示し、8.0秒で応答印を消す。その後の二次側に継続応答を示さない。",
+        "配線・応答・字幕を科学レビューし、1秒の表示時間を実測値と見せない。",
+        "全編クレジット・全デコード・実寸法・ハッシュ・権利を確認する。",
+        "無音・字幕・説明文が一致し、実装時に静止二コマ・停止・動き軽減・通信断の代替を検査する。"
+      ],
+      "plannedDeliverables": [
+        {
+          "filename": "ijin-vid-002-induction-ring-v1-master.mp4",
+          "role": "finished_master",
+          "required": true,
+          "description": "実ネイティブ寸法の無音完成原本。全編クレジット・正確な説明・字幕を後合成。"
+        },
+        {
+          "filename": "ijin-vid-002-induction-ring-v1-web-1080p.mp4",
+          "role": "web_mp4",
+          "required": true,
+          "description": "MP4/H.264希望。最大1920×1080、原本より拡大しない。"
+        },
+        {
+          "filename": "ijin-vid-002-induction-ring-v1-web-1080p.webm",
+          "role": "web_webm",
+          "required": false,
+          "description": "対応可能な場合のWebM。MP4と内容・表示タイミングを同一にする。"
+        },
+        {
+          "filename": "ijin-vid-002-induction-ring-v1-poster.jpg",
+          "role": "poster",
+          "required": true,
+          "description": "学習内容を示す静止画像。右下クレジットを保持。"
+        },
+        {
+          "filename": "ijin-vid-002-induction-ring-v1-ja.vtt",
+          "role": "captions_ja",
+          "required": true,
+          "description": "UTF-8 WebVTT。映像との同期と読みやすさを検査する。"
+        },
+        {
+          "filename": "ijin-vid-002-induction-ring-v1-transcript-ja.txt",
+          "role": "transcript_ja",
+          "required": true,
+          "description": "字幕・任意音声原稿・静止状態で分かる映像説明。"
+        },
+        {
+          "filename": "ijin-vid-002-induction-ring-v1-qa.json",
+          "role": "qa_record",
+          "required": true,
+          "description": "実寸法・fps・尺・codec・bytes・SHA-256・素材権利・確認者・要修正点。"
+        }
+      ],
+      "durationSeconds": 20,
+      "target": {
+        "aspectRatio": "16:9",
+        "requestedNativeWidth": 3840,
+        "requestedNativeHeight": 2160,
+        "requestedFps": 24,
+        "capabilityConfirmed": false,
+        "fallbackRequiresConfirmation": true,
+        "fallbackNativeWidth": 1920,
+        "fallbackNativeHeight": 1080,
+        "upscaleMustNotBeCalledNative4K": true
+      },
+      "status": {
+        "prompt": "prepared",
+        "museRequest": "not_requested",
+        "delivery": "not_received",
+        "qa": "not_run",
+        "implementation": "not_started",
+        "publication": "not_published"
+      },
+      "approvals": {
+        "historyScience": null,
+        "appearance": null,
+        "rights": null,
+        "narration": null
+      },
+      "actualAssets": [],
+      "actualResolution": null,
+      "receivedAt": null,
+      "requestEvidence": null,
+      "plannedAssetDirectory": "assets/videos/IJIN-VID-002/",
+      "inputImages": [],
+      "inputMode": "text_and_factual_source_urls_only",
+      "promptFile": "planning/muse-video-prompts-v1.md",
+      "promptHeading": "IJIN-VID-002｜電流を流し始めた瞬間を比べる｜v1",
+      "modelTimeIsNotMeasuredTime": true,
+      "unresolved": [
+        "Museの実対応尺・解像度・形式・出力分離",
+        "生成後の史実・科学・外観・権利レビュー",
+        "後編集の実制作・字幕可読性",
+        "任意音声の実生成と試聴",
+        "実素材による端末・通信断・動き軽減の検証"
+      ],
+      "qualitativeEvents": {
+        "previewStartSeconds": 4,
+        "previewEndSeconds": 7,
+        "previewPrimaryState": "off",
+        "primaryStartSeconds": 7,
+        "secondaryResponseStartSeconds": 7,
+        "secondaryResponseEndSeconds": 8,
+        "sameFrameOnsetRequired": true,
+        "displayDurationIsMeasured": false,
+        "note": "7.0秒の同一フレームで一次側の開始と二次側の応答印を表示。8.0秒で応答印を消す。1秒は教材の表示時間であり実測時間ではない。"
+      }
+    }
+  ]
+}

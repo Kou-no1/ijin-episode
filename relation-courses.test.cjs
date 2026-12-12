@@ -54,7 +54,7 @@ test('state remains ephemeral; history comparison returns to themed course',()=>
  assert(source.includes("historyCompareOrigin==='relation-courses'?'relation-courses'"));
  assert(source.includes("view==='relation-courses'?'relation-courses':'links'"));
  assert(source.includes("activeRelationCourse='';historyGroup"));
- assert(!source.slice(source.indexOf('function clean(raw)'),source.indexOf('let state;')).includes('activeRelationCourse'));
+ assert(!source.slice(source.indexOf('function clean(raw)'),source.indexOf('let state')).includes('activeRelationCourse'));
 });
 
 test('medical route includes evidence-based comparison',()=>{
@@ -70,5 +70,5 @@ test('visual theme cards show only course members, actual answer progress and ac
  assert.equal((overview.match(/data-case-state="pending"/g)||[]).length,16);
  for(const c of m){const card=overview.split('data-relation-course="'+c.id+'"')[1].split('</button>')[0];assert(card.includes(c.title));assert(card.includes(c.prompt));assert(card.includes('class="ijin-course-sign" aria-hidden="true"'));assert(!card.includes(c.description));const members=[...card.matchAll(/data-course-member="([^"]+)">([^<]*)<\/span>/g)];assert(members.length<=3&&members.length>0);for(const [,id,name] of members){assert(c.ids.includes(id));assert.equal(name,esc(people.get(id).name));}}
  for(const id of ['002','003','001'])assert(overview.includes('data-course-member="'+id+'"'));
- assert(source.includes('class="ijin-course-entry" data-action="relation-courses"'));
+ assert(source.includes('data-action="relation-courses"><strong>テーマ別の探究コースを開く'));
 });

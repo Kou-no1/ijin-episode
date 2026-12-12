@@ -3,17 +3,25 @@ on:
   push:
     branches:
       - 'rebuild/learning-metan-20261209'
+      - 'next/**'
     paths:
-      - 'index.html'
-      - 'learning.js'
-      - 'learning.css'
-      - 'lesson-pack*'
-      - 'teacher-hub.html'
-      - 'network-work*'
-      - 'scene-work*'
-      - 'scene-gallery.js'
-      - 'assets/scenes/manifest.js'
-      - 'scripts/browser-qa.cjs'
+      - '**.html'
+      - '**.js'
+      - '**.cjs'
+      - '**.css'
+      - '**.py'
+      - 'assets/**'
+      - 'audio/**'
+      - '.github/workflows/browser-print-qa.yml'
+  pull_request:
+    paths:
+      - '**.html'
+      - '**.js'
+      - '**.cjs'
+      - '**.css'
+      - '**.py'
+      - 'assets/**'
+      - 'audio/**'
       - '.github/workflows/browser-print-qa.yml'
   workflow_dispatch:
 permissions:

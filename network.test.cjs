@@ -62,7 +62,7 @@ test('integration does not introduce persisted network state',()=>{
  assert(source.includes("else if(view==='network'){content=networkHtml"));
  assert(source.includes("view=networkReturn?'network':'links'"));
  assert(source.includes('data-detail-network'));
- const clean=source.slice(source.indexOf('function clean(raw)'),source.indexOf('let state;'));
+ const clean=source.slice(source.indexOf('function clean(raw)'),source.indexOf('let state'));
  assert(!clean.includes('networkFocus'));
 });
 

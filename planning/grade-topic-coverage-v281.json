@@ -1,0 +1,711 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-12",
+  "source": "existing IJIN_COURSES / PEOPLE / EPISODES / IJIN_EVIDENCE",
+  "formalCurriculumAlignment": "not-verified",
+  "rows": [
+    {
+      "gradeId": "g12",
+      "grade": "小1・小2",
+      "unitId": "invent",
+      "unit": "ものをつくる",
+      "alignment": "developmental-recommendation",
+      "members": [
+        {
+          "personId": "014",
+          "name": "エジソン",
+          "episodeIds": [
+            "014-01",
+            "014-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "015",
+          "name": "ライト兄弟",
+          "episodeIds": [
+            "015-01",
+            "015-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "N33",
+          "name": "本田宗一郎",
+          "episodeIds": [
+            "N33-01"
+          ],
+          "reviewedEpisodeIds": []
+        }
+      ],
+      "reviewedCount": 0,
+      "pendingCount": 5,
+      "status": "source-review-needed"
+    },
+    {
+      "gradeId": "g12",
+      "grade": "小1・小2",
+      "unitId": "kind",
+      "unit": "人を助ける",
+      "alignment": "developmental-recommendation",
+      "members": [
+        {
+          "personId": "061",
+          "name": "ヘレン・ケラー",
+          "episodeIds": [
+            "061-01",
+            "061-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "064",
+          "name": "ナイチンゲール",
+          "episodeIds": [
+            "064-01",
+            "064-02",
+            "064-03"
+          ],
+          "reviewedEpisodeIds": [
+            "064-03"
+          ]
+        },
+        {
+          "personId": "001",
+          "name": "野口英世",
+          "episodeIds": [
+            "001-01",
+            "001-02"
+          ],
+          "reviewedEpisodeIds": [
+            "001-01",
+            "001-02"
+          ]
+        }
+      ],
+      "reviewedCount": 3,
+      "pendingCount": 4,
+      "status": "available-with-reviewed-entry"
+    },
+    {
+      "gradeId": "g34",
+      "grade": "小3・小4",
+      "unitId": "map",
+      "unit": "地図とくらし",
+      "alignment": "developmental-recommendation",
+      "members": [
+        {
+          "personId": "032",
+          "name": "伊能忠敬",
+          "episodeIds": [
+            "032-01",
+            "032-02",
+            "032-03"
+          ],
+          "reviewedEpisodeIds": [
+            "032-01",
+            "032-02",
+            "032-03"
+          ]
+        },
+        {
+          "personId": "031",
+          "name": "二宮金次郎（尊徳）",
+          "episodeIds": [
+            "031-01",
+            "031-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "030",
+          "name": "渋沢栄一",
+          "episodeIds": [
+            "030-01",
+            "030-02"
+          ],
+          "reviewedEpisodeIds": []
+        }
+      ],
+      "reviewedCount": 3,
+      "pendingCount": 4,
+      "status": "available-with-reviewed-entry"
+    },
+    {
+      "gradeId": "g34",
+      "grade": "小3・小4",
+      "unitId": "expression",
+      "unit": "絵・音楽・物語",
+      "alignment": "developmental-recommendation",
+      "members": [
+        {
+          "personId": "050",
+          "name": "葛飾北斎",
+          "episodeIds": [
+            "050-01",
+            "050-02"
+          ],
+          "reviewedEpisodeIds": [
+            "050-01",
+            "050-02"
+          ]
+        },
+        {
+          "personId": "058",
+          "name": "宮沢賢治",
+          "episodeIds": [
+            "058-01",
+            "058-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "048",
+          "name": "モーツァルト",
+          "episodeIds": [
+            "048-01",
+            "048-02"
+          ],
+          "reviewedEpisodeIds": []
+        }
+      ],
+      "reviewedCount": 2,
+      "pendingCount": 4,
+      "status": "available-with-reviewed-entry"
+    },
+    {
+      "gradeId": "g5",
+      "grade": "小5",
+      "unitId": "discover",
+      "unit": "科学の発見",
+      "alignment": "developmental-recommendation",
+      "members": [
+        {
+          "personId": "006",
+          "name": "キュリー夫人",
+          "episodeIds": [
+            "006-01",
+            "006-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "008",
+          "name": "ニュートン",
+          "episodeIds": [
+            "008-01",
+            "008-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "002",
+          "name": "北里柴三郎",
+          "episodeIds": [
+            "002-01",
+            "002-02"
+          ],
+          "reviewedEpisodeIds": [
+            "002-01",
+            "002-02"
+          ]
+        },
+        {
+          "personId": "N18",
+          "name": "下村脩",
+          "episodeIds": [
+            "N18-01",
+            "N18-02"
+          ],
+          "reviewedEpisodeIds": [
+            "N18-02"
+          ]
+        },
+        {
+          "personId": "N13",
+          "name": "大村智",
+          "episodeIds": [
+            "N13-01",
+            "N13-02"
+          ],
+          "reviewedEpisodeIds": [
+            "N13-02"
+          ]
+        }
+      ],
+      "reviewedCount": 4,
+      "pendingCount": 6,
+      "status": "available-with-reviewed-entry"
+    },
+    {
+      "gradeId": "g5",
+      "grade": "小5",
+      "unitId": "industry",
+      "unit": "発明と産業",
+      "alignment": "developmental-recommendation",
+      "members": [
+        {
+          "personId": "014",
+          "name": "エジソン",
+          "episodeIds": [
+            "014-01",
+            "014-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "N33",
+          "name": "本田宗一郎",
+          "episodeIds": [
+            "N33-01"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "030",
+          "name": "渋沢栄一",
+          "episodeIds": [
+            "030-01",
+            "030-02"
+          ],
+          "reviewedEpisodeIds": []
+        }
+      ],
+      "reviewedCount": 0,
+      "pendingCount": 5,
+      "status": "source-review-needed"
+    },
+    {
+      "gradeId": "g6",
+      "grade": "小6",
+      "unitId": "old",
+      "unit": "古代・平安の文化",
+      "alignment": "developmental-recommendation",
+      "members": [
+        {
+          "personId": "022",
+          "name": "聖徳太子",
+          "episodeIds": [
+            "022-01",
+            "022-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "053",
+          "name": "紫式部",
+          "episodeIds": [
+            "053-01",
+            "053-02"
+          ],
+          "reviewedEpisodeIds": [
+            "053-01",
+            "053-02"
+          ]
+        },
+        {
+          "personId": "054",
+          "name": "清少納言",
+          "episodeIds": [
+            "054-01",
+            "054-02"
+          ],
+          "reviewedEpisodeIds": [
+            "054-01",
+            "054-02"
+          ]
+        }
+      ],
+      "reviewedCount": 4,
+      "pendingCount": 2,
+      "status": "available-with-reviewed-entry"
+    },
+    {
+      "gradeId": "g6",
+      "grade": "小6",
+      "unitId": "warrior",
+      "unit": "武士から江戸へ",
+      "alignment": "developmental-recommendation",
+      "members": [
+        {
+          "personId": "J21",
+          "name": "足利尊氏",
+          "episodeIds": [
+            "J21-01"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "J22",
+          "name": "足利義満",
+          "episodeIds": [
+            "J22-01"
+          ],
+          "reviewedEpisodeIds": [
+            "J22-01"
+          ]
+        },
+        {
+          "personId": "023",
+          "name": "織田信長",
+          "episodeIds": [
+            "023-01",
+            "023-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "024",
+          "name": "豊臣秀吉",
+          "episodeIds": [
+            "024-01",
+            "024-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "025",
+          "name": "徳川家康",
+          "episodeIds": [
+            "025-01",
+            "025-02"
+          ],
+          "reviewedEpisodeIds": []
+        }
+      ],
+      "reviewedCount": 1,
+      "pendingCount": 7,
+      "status": "available-with-reviewed-entry"
+    },
+    {
+      "gradeId": "g6",
+      "grade": "小6",
+      "unitId": "edo",
+      "unit": "江戸の学問",
+      "alignment": "developmental-recommendation",
+      "members": [
+        {
+          "personId": "032",
+          "name": "伊能忠敬",
+          "episodeIds": [
+            "032-01",
+            "032-02",
+            "032-03"
+          ],
+          "reviewedEpisodeIds": [
+            "032-01",
+            "032-02",
+            "032-03"
+          ]
+        },
+        {
+          "personId": "N20",
+          "name": "杉田玄白",
+          "episodeIds": [
+            "N20-01"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "050",
+          "name": "葛飾北斎",
+          "episodeIds": [
+            "050-01",
+            "050-02"
+          ],
+          "reviewedEpisodeIds": [
+            "050-01",
+            "050-02"
+          ]
+        }
+      ],
+      "reviewedCount": 5,
+      "pendingCount": 1,
+      "status": "available-with-reviewed-entry"
+    },
+    {
+      "gradeId": "g6",
+      "grade": "小6",
+      "unitId": "modern",
+      "unit": "明治から近代へ",
+      "alignment": "developmental-recommendation",
+      "members": [
+        {
+          "personId": "029",
+          "name": "福澤諭吉",
+          "episodeIds": [
+            "029-01",
+            "029-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "030",
+          "name": "渋沢栄一",
+          "episodeIds": [
+            "030-01",
+            "030-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "J71",
+          "name": "伊藤博文",
+          "episodeIds": [
+            "J71-01"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "001",
+          "name": "野口英世",
+          "episodeIds": [
+            "001-01",
+            "001-02"
+          ],
+          "reviewedEpisodeIds": [
+            "001-01",
+            "001-02"
+          ]
+        }
+      ],
+      "reviewedCount": 2,
+      "pendingCount": 5,
+      "status": "available-with-reviewed-entry"
+    },
+    {
+      "gradeId": "junior",
+      "grade": "中学生以上",
+      "unitId": "science",
+      "unit": "科学史を読み比べる",
+      "alignment": "developmental-recommendation",
+      "members": [
+        {
+          "personId": "006",
+          "name": "キュリー夫人",
+          "episodeIds": [
+            "006-01",
+            "006-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "W01",
+          "name": "ピエール・キュリー",
+          "episodeIds": [
+            "W01-01"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "007",
+          "name": "アインシュタイン",
+          "episodeIds": [
+            "007-01",
+            "007-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "008",
+          "name": "ニュートン",
+          "episodeIds": [
+            "008-01",
+            "008-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "W06",
+          "name": "スティーヴン・ホーキング",
+          "episodeIds": [
+            "W06-01"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "N05",
+          "name": "小柴昌俊",
+          "episodeIds": [
+            "N05-01",
+            "N05-02"
+          ],
+          "reviewedEpisodeIds": [
+            "N05-02"
+          ]
+        },
+        {
+          "personId": "N14",
+          "name": "梶田隆章",
+          "episodeIds": [
+            "N14-01",
+            "N14-02"
+          ],
+          "reviewedEpisodeIds": [
+            "N14-02"
+          ]
+        },
+        {
+          "personId": "N17",
+          "name": "真鍋淑郎",
+          "episodeIds": [
+            "N17-01",
+            "N17-02"
+          ],
+          "reviewedEpisodeIds": [
+            "N17-02"
+          ]
+        },
+        {
+          "personId": "N03",
+          "name": "白川英樹",
+          "episodeIds": [
+            "N03-01",
+            "N03-02"
+          ],
+          "reviewedEpisodeIds": [
+            "N03-02"
+          ]
+        }
+      ],
+      "reviewedCount": 4,
+      "pendingCount": 12,
+      "status": "available-with-reviewed-entry"
+    },
+    {
+      "gradeId": "junior",
+      "grade": "中学生以上",
+      "unitId": "society",
+      "unit": "社会と人権",
+      "alignment": "developmental-recommendation",
+      "members": [
+        {
+          "personId": "038",
+          "name": "キング牧師",
+          "episodeIds": [
+            "038-01",
+            "038-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "061",
+          "name": "ヘレン・ケラー",
+          "episodeIds": [
+            "061-01",
+            "061-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "064",
+          "name": "ナイチンゲール",
+          "episodeIds": [
+            "064-01",
+            "064-02",
+            "064-03"
+          ],
+          "reviewedEpisodeIds": [
+            "064-03"
+          ]
+        },
+        {
+          "personId": "029",
+          "name": "福澤諭吉",
+          "episodeIds": [
+            "029-01",
+            "029-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "062",
+          "name": "アンネ・フランク",
+          "episodeIds": [
+            "062-01",
+            "062-02"
+          ],
+          "reviewedEpisodeIds": [
+            "062-02"
+          ]
+        },
+        {
+          "personId": "066",
+          "name": "杉原千畝",
+          "episodeIds": [
+            "066-01",
+            "066-02"
+          ],
+          "reviewedEpisodeIds": [
+            "066-02"
+          ]
+        }
+      ],
+      "reviewedCount": 3,
+      "pendingCount": 10,
+      "status": "available-with-reviewed-entry"
+    },
+    {
+      "gradeId": "junior",
+      "grade": "中学生以上",
+      "unitId": "culture",
+      "unit": "文化と表現",
+      "alignment": "developmental-recommendation",
+      "members": [
+        {
+          "personId": "053",
+          "name": "紫式部",
+          "episodeIds": [
+            "053-01",
+            "053-02"
+          ],
+          "reviewedEpisodeIds": [
+            "053-01",
+            "053-02"
+          ]
+        },
+        {
+          "personId": "050",
+          "name": "葛飾北斎",
+          "episodeIds": [
+            "050-01",
+            "050-02"
+          ],
+          "reviewedEpisodeIds": [
+            "050-01",
+            "050-02"
+          ]
+        },
+        {
+          "personId": "045",
+          "name": "ゴッホ",
+          "episodeIds": [
+            "045-01",
+            "045-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "048",
+          "name": "モーツァルト",
+          "episodeIds": [
+            "048-01",
+            "048-02"
+          ],
+          "reviewedEpisodeIds": []
+        },
+        {
+          "personId": "N35",
+          "name": "手塚治虫",
+          "episodeIds": [
+            "N35-01"
+          ],
+          "reviewedEpisodeIds": []
+        }
+      ],
+      "reviewedCount": 4,
+      "pendingCount": 5,
+      "status": "available-with-reviewed-entry"
+    }
+  ]
+}

@@ -3,13 +3,29 @@ on:
   push:
     branches:
       - 'rebuild/learning-metan-20261209'
+      - 'next/**'
     paths:
       - '**.html'
       - '**.js'
       - '**.cjs'
+      - '**.css'
       - '**.py'
       - 'assets/**'
       - 'audio/**'
+      - 'data/**'
+      - 'planning/*video*'
+      - '.github/workflows/lesson-resource-checks.yml'
+  pull_request:
+    paths:
+      - '**.html'
+      - '**.js'
+      - '**.cjs'
+      - '**.css'
+      - '**.py'
+      - 'assets/**'
+      - 'audio/**'
+      - 'data/**'
+      - 'planning/*video*'
       - '.github/workflows/lesson-resource-checks.yml'
   workflow_dispatch:
 permissions:
@@ -30,9 +46,11 @@ jobs:
       - run: python scripts/test-visual-recovery.py
       - run: python scripts/test-portrait-stage.py
       - run: python scripts/test-scene-stage.py
+      - run: python scripts/test-private-app-review.py
       - run: python3 check.py index.html
       - run: node scripts/generate-print-card-catalog.cjs --check
       - run: node --test *.test.cjs
+      - run: node scripts/check-video-plan.cjs
       - name: Prepare browser checks for private review templates
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.51.1
@@ -44,6 +62,10 @@ jobs:
           python scripts/render-review-qa-fixtures.py
       - name: Check review galleries with synthetic images
         run: node scripts/review-gallery-qa.cjs
+      - name: Prepare isolated full-app review with synthetic images
+        run: python scripts/render-private-app-review-fixtures.py /tmp/ijin-private-app-fixture
+      - name: Check isolated full-app review in Chromium
+        run: node scripts/private-app-review-qa.cjs /tmp/ijin-private-app-fixture qa-private-app-output
       - name: Audit release readiness without deploying
         run: node scripts/release-audit.cjs --write-report
       - name: Retain release-readiness report
@@ -60,5 +82,13 @@ jobs:
         with:
           name: visual-review-qa-synthetic
           path: qa-visual-review-output/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Retain isolated full-app synthetic checks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-app-review-qa-synthetic
+          path: qa-private-app-output/
           if-no-files-found: ignore
           retention-days: 7

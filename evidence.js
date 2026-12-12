@@ -1298,5 +1298,108 @@ window.IJIN_EVIDENCE = {
       "J71-01"
     ],
     "reviewedAt": "2026-12-12"
+  },
+  "058": {
+    "title": "年譜から文学・科学・農業のつながりを考える",
+    "summary": "農学・地質の学習、農学校での教育、1924年の二つの著書、1926年の羅須地人協会の活動を区別する。",
+    "question": "自然や暮らしについて調べたことは、物語や詩の表現とどう結び付きそうかな？",
+    "answer": "観察した風景や生き物、学んだ知識を表現に生かせる。具体的な作品や年譜を照らし合わせて確かめよう。",
+    "sources": [
+      {
+        "name": "花巻市：宮沢賢治の年譜",
+        "url": "https://www.city.hanamaki.iwate.jp/miyazawakenji/about_kenji/1003946.html"
+      },
+      {
+        "name": "花巻市：宮沢賢治について",
+        "url": "https://www.city.hanamaki.iwate.jp/miyazawakenji/about_kenji/index.html"
+      },
+      {
+        "name": "宮沢賢治イーハトーブ館：1924年の春・刊行100年",
+        "url": "https://www.city.hanamaki.iwate.jp/miyazawakenji/ihatov/1004872/1021984.html"
+      }
+    ],
+    "reviewed": [
+      "058-01",
+      "058-02"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "048": {
+    "title": "家族の楽譜帳・舞台作品から音楽を考える",
+    "summary": "姉マリア・アンナと父レオポルトとの学習・演奏旅行、台本作家との合作、コンスタンツェの作品普及活動を区別する。",
+    "question": "一つの音楽作品が生まれ、後の時代にも演奏されるために、どんな人々の協力が必要かな？",
+    "answer": "作曲家、演奏家、台本作家、楽譜を守る人などがそれぞれ役割を担う。",
+    "sources": [
+      {
+        "name": "国際モーツァルテウム財団：モーツァルトの生涯・家族・オペラ",
+        "url": "https://mozarteum.at/en/wolfgang-amade-mozart"
+      }
+    ],
+    "reviewed": [
+      "048-01",
+      "048-02"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "045": {
+    "title": "作品・手紙・売買記録を読み比べる",
+    "summary": "アルルで制作したひまわりの作品群、テオの支援、ヨーによる展覧会と1914年の手紙の出版を区別する。生前の売却作品は正確な数が不明で、一枚のみではない。",
+    "question": "絵の色や構図、手紙、売買記録はそれぞれどんなことを伝えてくれるかな？",
+    "answer": "絵から表現の工夫、手紙から制作や支援の記録、売買記録から作品が社会に伝わる過程を考えられる。",
+    "sources": [
+      {
+        "name": "ゴッホ美術館：1880年の画家への転機",
+        "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/all-stories/van-gogh-keeps-the-faith"
+      },
+      {
+        "name": "ゴッホ美術館：ひまわり",
+        "url": "https://www.vangoghmuseum.nl/en/prints/collection/s0031V1962"
+      },
+      {
+        "name": "ゴッホ美術館：生前に売れた絵の数",
+        "url": "https://www.vangoghmuseum.nl/en/art-and-stories/vincent-van-gogh-faq/how-many-paintings-did-vincent-sell-during-his-lifetime?v=1"
+      },
+      {
+        "name": "ゴッホ美術館：ゴッホの手紙",
+        "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/all-stories/van-goghs-letters"
+      },
+      {
+        "name": "ゴッホ美術館：ヨーの伝記研究",
+        "url": "https://www.vangoghmuseum.nl/en/about/knowledge-and-research/completed-research-projects/research-project-biography-of-jo-van-gogh-bonger"
+      }
+    ],
+    "reviewed": [
+      "045-01",
+      "045-02"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "N35": {
+    "title": "医学・漫画・アニメの年譜を比べる",
+    "summary": "1951年の卒業、1952年の国家試験合格と漫画連載、1961年の医学博士号、1963年のテレビアニメ放送を区別する。",
+    "question": "同じ物語を漫画からアニメにすると、どんな表現の方法が増えるかな？",
+    "answer": "動き、音、声、時間の流れなどで表現できる。制作に関わる人の役割にも注目しよう。",
+    "sources": [
+      {
+        "name": "手塚治虫公式：1950年代年譜",
+        "url": "https://tezukaosamu.net/jp/about/1950.html"
+      },
+      {
+        "name": "手塚治虫公式：1960年代年譜",
+        "url": "https://tezukaosamu.net/jp/about/1960.html"
+      },
+      {
+        "name": "手塚治虫記念館：手塚治虫と医学",
+        "url": "https://tezukaosamu.net/jp/museum/permanent01_03.html"
+      },
+      {
+        "name": "手塚治虫公式：鉄腕アトム（漫画・アニメの解説）",
+        "url": "https://tezukaosamu.net/jp/manga/291.html"
+      }
+    ],
+    "reviewed": [
+      "N35-01"
+    ],
+    "reviewedAt": "2026-12-12"
   }
 };

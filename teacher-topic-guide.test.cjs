@@ -113,3 +113,16 @@ test('modern education and politics review preserves authorship and multiple per
  assert.equal(rows.find(r=>r.unitId==='modern').pendingCount,0);
  assert(rows.find(r=>r.unitId==='society').pendingCount<=4);
 });
+
+test('literature and art themes have reviewed exact story IDs and distinguish sources, creators and supporters',()=>{
+ const {rows,episodes,evidence}=inputs();
+ for(const id of ['058-01','058-02','048-01','048-02','045-01','045-02','N35-01']){
+  const e=episodes.find(x=>x.id===id);assert(e,id);assert(evidence[e.personId].reviewed.includes(id));assert(evidence[e.personId].sources.length>=1);
+  for(const [plain,markup] of [[e.title,e.titleHtml],[e.body,e.bodyHtml]])assert.equal(markup.replace(/<ruby>([^<>]+)<rt>[^<>]+<\/rt><\/ruby>/g,'$1'),plain);
+ }
+ assert.match(episodes.find(e=>e.id==='045-02').body,/正確な枚数は不明.*複数の作品/);
+ assert.match(episodes.find(e=>e.id==='048-01').body,/マリア・アンナ.*姉弟で演奏/);
+ assert.match(episodes.find(e=>e.id==='058-01').body,/1924年.*春と修羅.*注文の多い料理店/);
+ assert.match(episodes.find(e=>e.id==='N35-01').body,/1951年.*1961年.*1952年.*1963年/);
+ for(const id of ['expression','culture'])assert.equal(rows.find(r=>r.unitId===id).pendingCount,0);
+});

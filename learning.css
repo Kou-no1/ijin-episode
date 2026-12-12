@@ -339,3 +339,34 @@
 @media(max-width:540px){#grid[data-gallery-mode=portrait]{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#grid[data-gallery-mode=compact]{grid-template-columns:1fr}.ijin-visual-person .person-card-name{font-size:15px}.ijin-gallery-portrait{aspect-ratio:4/4.4}}
 @media(max-width:340px){#grid .ijin-visual-person{padding:6px}.ijin-gallery-portrait{padding:4px}.ijin-visual-person .person-card-name{font-size:14px}.ijin-gallery-controls{padding:9px}}
 @media print{.ijin-gallery-controls{display:none!important}}
+
+/* Episode-level evidence library. Selection is transient, existing read records are read-only. */
+.ijin-story-library{min-width:0;margin:12px 0}
+.ijin-story-filters{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.ijin-story-filters button,.ijin-story-search button,.ijin-story-pager button{min-height:48px;border:1px solid #9a8353;border-radius:9px;background:#fffdf8;color:#24344d;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.ijin-story-filters button{flex:1 1 100px;font-size:14px}
+.ijin-story-filters button[aria-pressed=true]{background:#24344d;color:white;border-color:#24344d}
+.ijin-story-search label{display:block;font-size:14px;font-weight:bold;margin-bottom:4px}
+.ijin-story-search>div{display:flex;gap:8px;align-items:stretch}
+.ijin-story-search input{flex:1;min-width:0;width:100%;font:inherit;min-height:48px;padding:8px;border:1px solid #9a8353;border-radius:8px;background:white;color:#24344d}
+.ijin-story-search>button{margin-top:6px;font-size:13px}
+.ijin-story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ijin-story-card{display:flex;flex-direction:column;gap:8px;min-width:0;border:1px solid #cdbd9e;border-radius:12px;padding:12px;background:#fffdf8;color:#24344d;overflow-wrap:anywhere}
+.ijin-story-person{display:flex;align-items:center;gap:9px;min-width:0}
+.ijin-story-person>div{min-width:0}
+.ijin-story-person small{display:block;font-size:12px;color:#45556b}
+.ijin-story-card h4{font-size:17px;margin:0;line-height:1.5}
+.ijin-story-labels{display:flex;flex-wrap:wrap;gap:5px}
+.ijin-story-labels span{padding:4px 7px;border:1px solid #cdbd9e;border-radius:6px;font-size:12px;line-height:1.4}
+.ijin-story-labels .ijin-story-verified{background:#e3f3ed;color:#285d4c;border-color:#719487}
+.ijin-story-tags{font-size:12px;color:#45556b;margin:0}
+.ijin-story-card>button{min-height:48px;margin-top:auto;width:100%;overflow-wrap:anywhere}
+.ijin-story-sources summary{cursor:pointer;font-size:14px;min-height:48px;display:flex;align-items:center;font-weight:bold}
+.ijin-story-sources ul{padding-left:18px;margin:4px 0}
+.ijin-story-sources a{display:inline-flex;align-items:center;min-height:48px;overflow-wrap:anywhere;font-size:13px}
+.ijin-story-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.ijin-story-pager button:disabled{opacity:.55;cursor:default}
+.ijin-story-results{font-weight:bold;scroll-margin-top:8px}
+.ijin-story-empty{padding:16px;border:1px dashed #9a8353;border-radius:10px}
+.ijin-story-library :is(button,input,a,summary):focus-visible{outline:3px solid #946400;outline-offset:2px}
+@media(max-width:540px){.ijin-story-grid{grid-template-columns:1fr}.ijin-story-filters button{flex-basis:90px}.ijin-story-card{padding:10px}}

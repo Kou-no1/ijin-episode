@@ -58,5 +58,37 @@
   }
   return person!==null&&personPattern.test(person)&&valid.has(person)?{kind:'person',personId:person}:null;
  }
- return Object.freeze({recommend,coverage,resolveEntry});
+ /* Episode catalogue: a review record belongs to an exact episode, not the whole person. */
+ function searchKey(value){
+  return String(value??'').normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/\s+/g,' ').trim();
+ }
+ function storyLibrary({people,episodes,evidence={},read=[]}={}){
+  if(!Array.isArray(people)||!Array.isArray(episodes))return [];
+  const byId=new Map(people.map(p=>[p.id,p])),seen=new Set(),done=new Set(Array.isArray(read)?read:[]);
+  const rows=[];
+  for(const e of episodes){
+   if(!e||typeof e.id!=='string'||!/^(?:\d{3}|[A-Z]\d{2})-\d{2}$/.test(e.id)||seen.has(e.id))continue;
+   const p=byId.get(e.personId);
+   if(!p||e.id.split('-')[0]!==p.id||typeof e.title!=='string'||!e.title.trim())continue;
+   seen.add(e.id);
+   const entry=evidence?.[p.id];
+   const reviewed=Array.isArray(entry?.reviewed)&&entry.reviewed.includes(e.id);
+   const sources=(Array.isArray(entry?.sources)?entry.sources:[]).filter(s=>s&&typeof s.name==='string'&&s.name.trim()&&typeof s.url==='string'&&/^https:\/\/[^/\s"'<>\\]+(?:[/?#][^\s"'<>\\]*)?$/.test(s.url)).map(s=>({name:s.name,url:s.url}));
+   const tags=Array.isArray(e.tags)?e.tags.filter(x=>typeof x==='string'):[];
+   rows.push({id:e.id,personId:p.id,name:p.name,title:e.title,field:p.field||'',country:p.country||'',tags,reviewed,read:done.has(e.id),sources,search:searchKey([p.name,p.reading,p.field,p.country,e.title,...tags].filter(Boolean).join(' '))});
+  }
+  return rows;
+ }
+ function filterStories(rows,{review='reviewed',reading='all',query='',personIds=null}={}){
+  if(!Array.isArray(rows))return [];
+  const r=['all','reviewed','pending'].includes(review)?review:'reviewed',d=['all','read','unread'].includes(reading)?reading:'all';
+  const words=searchKey(String(query??'').slice(0,80)).split(' ').filter(Boolean),scope=Array.isArray(personIds)?new Set(personIds):null;
+  return rows.filter(x=>(!scope||scope.has(x.personId))&&(r==='all'||(r==='reviewed')===x.reviewed)&&(d==='all'||(d==='read')===x.read)&&words.every(w=>x.search.includes(w)));
+ }
+ function storyPage(rows,page=1,size=12){
+  const n=Array.isArray(rows)?rows.length:0,limit=Number.isInteger(size)&&size>0&&size<=30?size:12;
+  const pages=Math.max(1,Math.ceil(n/limit)),current=Math.min(pages,Math.max(1,Number.isInteger(page)?page:1));
+  return {total:n,page:current,pages,items:Array.isArray(rows)?rows.slice((current-1)*limit,current*limit):[]};
+ }
+ return Object.freeze({recommend,coverage,resolveEntry,storyLibrary,filterStories,storyPage});
 });

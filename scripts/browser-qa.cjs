@@ -148,6 +148,43 @@ async function main(){
   check((await rec.textContent()).includes('人物相関図'),'purpose entry reveals existing exploration tools');
   await page.locator('[data-action="home"]').click();
 
+  const beforeStoryLibrary=await page.evaluate(key=>localStorage.getItem(key),KEY);
+  await page.locator('.ijin-start-entry[data-action="investigate"]').click();
+  await action('story-library').click();
+  check(await rec.locator('.ijin-story-card').count()===12,'story library paginates reviewed episodes');
+  check(await rec.locator('.ijin-story-card[data-story-checked="false"]').count()===0,'default shows only checked stories');
+  const initialStory=await rec.locator('.ijin-story-card').first().getAttribute('data-story-id');
+  await rec.locator('[data-story-page="next"]').click();
+  check(await rec.locator('.ijin-story-card').first().getAttribute('data-story-id')!==initialStory,'episode pagination changes visible cards');
+  await rec.locator('[data-story-review="all"]').click();
+  check((await rec.locator('[data-story-results]').textContent()).startsWith('317話'),'all stories match current catalogue count');
+  await rec.locator('[data-story-review="pending"]').click();
+  check(await rec.locator('.ijin-story-card[data-story-checked="true"]').count()===0,'unreviewed filter never labels a story checked');
+  await rec.locator('[data-story-review="reviewed"]').click();
+  await rec.locator('#ijin-story-query').fill('イノウタダタカ');
+  await rec.locator('[data-story-search] button[type="submit"]').click();
+  check(await rec.locator('.ijin-story-card').count()===3,'kana search finds three Ino reviewed stories');
+  await rec.locator('[data-story-reading="read"]').click();
+  check(await rec.locator('.ijin-story-card[data-story-read="false"]').count()===0,'read filter excludes unread stories');
+  await rec.locator('[data-story-reading="unread"]').click();
+  check(await rec.locator('.ijin-story-card[data-story-read="true"]').count()===0,'unread filter excludes read stories');
+  for(const w of [320,390,768,1440]){await page.setViewportSize({width:w,height:900});await noOverflow(page,'story library '+w+'px');}
+  await page.setViewportSize({width:390,height:844});
+  await rec.locator('[data-story-open="032-02"]').click();
+  check(await page.locator('#detail [data-episode-id="032-02"]').isVisible(),'library opens exact episode');
+  check(await page.evaluate(()=>document.activeElement.nextElementSibling?.dataset.episodeId==='032-02'),'library focuses exact episode');
+  await page.locator('#close-detail-btn').click();
+  check(await rec.locator('#ijin-story-query').inputValue()==='イノウタダタカ','return retains search and filters');
+  check(await page.evaluate(()=>document.activeElement.dataset.storyOpen==='032-02'),'return restores episode button focus');
+  await rec.locator('#ijin-story-query').fill('存在しない語ABC987');
+  await rec.locator('[data-story-search] button[type="submit"]').click();
+  check(await rec.locator('.ijin-story-empty').isVisible(),'empty search explains how to recover');
+  await action('story-clear-search').click();
+  await rec.locator('[data-story-scope="unit"]').click();
+  check(await rec.locator('[data-story-results]').isVisible(),'current theme scope is available');
+  check(await page.evaluate(key=>localStorage.getItem(key),KEY)===beforeStoryLibrary,'episode library navigation and filters never rewrite learner state');
+  await page.locator('[data-action="home"]').click();
+
   await rootAction('notebook').click();
   await action('notebook-current').click();
   check(await rec.locator('.ijin-notebook-person').count()===3,'open three-person notebook from legacy record');

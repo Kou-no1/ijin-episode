@@ -176,6 +176,18 @@ function init(doc,win){
  more.addEventListener('click',()=>{visibleLimit+=8;renderFinder(false);});
  if(restored.status==='valid')linkNotice.textContent='共有リンクから授業案を開きました。資料照合記録のある話と授業時間を復元しています。';
  else if(restored.status==='invalid')linkNotice.textContent='この共有リンクは無効か、現在の教材に対応していません。話を選び直してください。';
+ // An already-open tab can receive a shared fragment without a page reload.
+ win.addEventListener('hashchange',()=>{
+  const next=parseLessonHash(win.location.hash,stories);
+  if(next.status==='none')return;
+  if(next.status==='invalid'){
+   linkNotice.textContent='この共有リンクは無効か、現在の教材に対応していません。現在の授業案は保持しました。';
+   return;
+  }
+  selected=next.ids;duration=next.duration;
+  linkNotice.textContent='共有リンクから授業案を開きました。資料照合記録のある話と授業時間を復元しています。';
+  setWorksheet(false,false);render();
+ });
  function refreshShare(){
   const hash=lessonHash(selected,duration,stories);
   const next=hash?win.location.href.split('#')[0].split('?')[0]+hash:'';

@@ -278,26 +278,35 @@ window.IJIN_EVIDENCE = {
     ]
   },
   "N05": {
-    "title": "資料から転機を読み解く",
-    "summary": "装置の目的を広げて弱い信号を観測できるよう改良した。",
-    "question": "改良が新しい発見につながった理由は？",
-    "answer": "以前は見分けにくかった信号も観測できるようになった。",
+    "title": "光の信号と観測装置の記録",
+    "summary": "1983年カミオカンデ観測開始、1987年超新星ニュートリノ検出、2002年受賞。東京大学の公式解説では11個の検出としている。",
+    "question": "粒子そのものが直接見えにくいとき、どんな手がかりから調べられるかな？",
+    "answer": "物質と反応したときに生じる光などをセンサーで捉え、信号を解析する。",
     "sources": [
       {
         "name": "東京大学：地下1000メートルで証拠を捕まえる",
         "url": "https://www.u-tokyo.ac.jp/focus/ja/features/f_00038.html"
+      },
+      {
+        "name": "東京大学宇宙線研究所：超新星ニュートリノ検出から35年",
+        "url": "https://www-sk.icrr.u-tokyo.ac.jp/news/detail/401/"
+      },
+      {
+        "name": "ハイパーカミオカンデ：カミオカンデシリーズで生まれた2つのノーベル賞",
+        "url": "https://www-sk.icrr.u-tokyo.ac.jp/hk/special/yonde01/"
       }
     ],
     "reviewed": [
-      "N05-02"
+      "N05-02",
+      "N05-01"
     ],
-    "reviewedAt": "2026-12-09"
+    "reviewedAt": "2026-12-12"
   },
   "N14": {
-    "title": "資料から転機を読み解く",
-    "summary": "予想と違う観測結果をニュートリノ振動で説明した。",
-    "question": "予想と違うデータはどのように扱う？",
-    "answer": "データを書き換えず、原因を考え、観測結果と照らし合わせる。",
+    "title": "方向ごとのデータとニュートリノ振動",
+    "summary": "1986年の兆候、1996年スーパーカミオカンデ実験開始、1998年の観測成果、2015年の受賞を区別する。",
+    "question": "上から届く粒子と地球を通って届く粒子を比べると、なぜ移動距離との関係を調べられるかな？",
+    "answer": "届く方向によって移動した距離が異なるため、粒子の種類の変化を比較できる。",
     "sources": [
       {
         "name": "米国エネルギー省：A Nobel for Neutrinos",
@@ -306,12 +315,21 @@ window.IJIN_EVIDENCE = {
       {
         "name": "東京大学宇宙線研究所：年表",
         "url": "https://www-sk.icrr.u-tokyo.ac.jp/about/history/"
+      },
+      {
+        "name": "東京大学宇宙線研究所：梶田隆章の受賞理由",
+        "url": "https://www.icrr.u-tokyo.ac.jp/prwps/commemorative/nobel/description-02.html"
+      },
+      {
+        "name": "スーパーカミオカンデ公式：梶田先生の研究と年譜",
+        "url": "https://www-sk.icrr.u-tokyo.ac.jp/sk/neutrino/kajita/"
       }
     ],
     "reviewed": [
-      "N14-02"
+      "N14-02",
+      "N14-01"
     ],
-    "reviewedAt": "2026-12-09"
+    "reviewedAt": "2026-12-12"
   },
   "N18": {
     "title": "光る生き物の研究から新しい観察技術へ",
@@ -380,10 +398,10 @@ window.IJIN_EVIDENCE = {
     "reviewedAt": "2026-12-12"
   },
   "N17": {
-    "title": "資料から転機を読み解く",
-    "summary": "気候モデルは物理法則を使い条件を変えた場合の変化を調べる。",
-    "question": "気候モデルの目的は？",
-    "answer": "条件を変えた場合の気候の変化を計算し、観測と照らして理解を深める。",
+    "title": "論文のモデル条件と計算結果を調べる",
+    "summary": "1967年の論文要旨では相対湿度を固定した条件でCO2倍増時の約2度の温度上昇を報告。1975年には簡略化した三次元モデルを発表した。",
+    "question": "気候の計算結果を読むとき、数字だけでなく条件を確認するのはなぜかな？",
+    "answer": "モデルの仮定によって結果が変わるため、どんな条件のもとで得られた数値かを確認する必要がある。",
     "sources": [
       {
         "name": "気象庁：気候変動による影響を正しく理解し将来に備えるために",
@@ -392,18 +410,31 @@ window.IJIN_EVIDENCE = {
       {
         "name": "米国物理学会：2021 Nobel Prize in Physics",
         "url": "https://www.aps.org/apsnews/2021/11/2021-nobel-prize-in-physics-awarded-for-research-in-complex-systems"
+      },
+      {
+        "name": "米国気象学会誌：Manabe・Wetherald 1967年論文（要旨）",
+        "url": "https://journals.ametsoc.org/abstract/journals/atsc/24/3/1520-0469_1967_024_0241_teotaw_2_0_co_2.xml"
+      },
+      {
+        "name": "米国気象学会誌：1975年の三次元モデル論文（要旨）",
+        "url": "https://journals.ametsoc.org/view/journals/atsc/32/1/1520-0469_1975_032_0003_teodtc_2_0_co_2.xml"
+      },
+      {
+        "name": "プリンストン大学：2021年ノーベル物理学賞",
+        "url": "https://www.princeton.edu/news/2021/10/05/princetons-syukuro-manabe-receives-nobel-prize-physics"
       }
     ],
     "reviewed": [
-      "N17-02"
+      "N17-02",
+      "N17-01"
     ],
-    "reviewedAt": "2026-12-09"
+    "reviewedAt": "2026-12-12"
   },
   "N03": {
-    "title": "資料から転機を読み解く",
-    "summary": "特定の高分子材料の電気的性質を変えられることが明らかになった。",
-    "question": "この研究から考えられることは？",
-    "answer": "材料の種類や条件によって、電気の通しやすさが変わることがある。",
+    "title": "材料の作り方と導電性を比べる",
+    "summary": "1960年代後半のポリアセチレン薄膜の研究、1976年以降の共同研究、2000年の受賞を区別する。",
+    "question": "材料の形や加える物質を変えると、どうして新しい性質を調べられるのかな？",
+    "answer": "条件を変えた実験結果を比較すれば、材料の構造や電気的な性質との関係を調べられる。",
     "sources": [
       {
         "name": "筑波大学：白川英樹",
@@ -412,12 +443,25 @@ window.IJIN_EVIDENCE = {
       {
         "name": "筑波大学：白川英樹名誉教授 訃報（2026年9月3日）",
         "url": "https://www.tsukuba.ac.jp/news/20260903154606.html"
+      },
+      {
+        "name": "筑波大学GFEST：白川英樹の研究講演",
+        "url": "https://gfest.tsukuba.ac.jp/2021062702-2/"
+      },
+      {
+        "name": "東京科学大学博物館：電気を通すプラスチックの発見",
+        "url": "https://sciencetokyo-museum-archives.note.jp/n/nca6b5222596a"
+      },
+      {
+        "name": "日本学士院：白川英樹の業績",
+        "url": "https://www.japan-acad.go.jp/japanese/members/5/shirakawa_hideki.html"
       }
     ],
     "reviewed": [
-      "N03-02"
+      "N03-02",
+      "N03-01"
     ],
-    "reviewedAt": "2026-12-09"
+    "reviewedAt": "2026-12-12"
   },
   "062": {
     "title": "資料から転機を読み解く",
@@ -1399,6 +1443,26 @@ window.IJIN_EVIDENCE = {
     ],
     "reviewed": [
       "N35-01"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "W06": {
+    "title": "理論と観測を区別して宇宙を考える",
+    "summary": "1962年にケンブリッジ大学で研究を始め、1974年にブラックホールの温度と放射に関する理論を示した。通信・移動の支援技術も活用した。",
+    "question": "理論で導いた予測と、実際の観測結果はどのように違うかな？",
+    "answer": "理論は法則と計算から現象を予測する。観測による検証とは区別して考える。",
+    "sources": [
+      {
+        "name": "ケンブリッジ大学：Stephen Hawking 1942–2018",
+        "url": "https://www.cam.ac.uk/news/professor-stephen-hawking-1942-2018"
+      },
+      {
+        "name": "ケンブリッジ大学・理論宇宙論センター：研究と生涯",
+        "url": "https://www.ctc.cam.ac.uk/outreach/stephen_hawking.php"
+      }
+    ],
+    "reviewed": [
+      "W06-01"
     ],
     "reviewedAt": "2026-12-12"
   }

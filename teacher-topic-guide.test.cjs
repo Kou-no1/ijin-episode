@@ -43,7 +43,7 @@ test('science review batch retains seven verified episode identities',()=>{
  const {rows,evidence}=inputs();
  for(const id of ['006-01','006-02','W01-01','008-01','008-02','007-01','007-02'])assert(evidence[id.split('-')[0]].reviewed.includes(id));
  assert.equal(rows.find(r=>r.unitId==='discover').reviewedCount,10);
- assert.equal(rows.find(r=>r.unitId==='science').reviewedCount,11);
+ assert.equal(rows.find(r=>r.unitId==='science').reviewedCount,16);
 });
 
 test('support, nursing and Edo studies use the revised five exact episodes',()=>{
@@ -125,4 +125,19 @@ test('literature and art themes have reviewed exact story IDs and distinguish so
  assert.match(episodes.find(e=>e.id==='058-01').body,/1924年.*春と修羅.*注文の多い料理店/);
  assert.match(episodes.find(e=>e.id==='N35-01').body,/1951年.*1961年.*1952年.*1963年/);
  for(const id of ['expression','culture'])assert.equal(rows.find(r=>r.unitId===id).pendingCount,0);
+});
+
+test('science history review covers theory, observation, model conditions and research collaboration',()=>{
+ const {rows,episodes,evidence}=inputs();
+ for(const id of ['W06-01','N05-01','N14-01','N17-01','N03-01']){
+  const e=episodes.find(x=>x.id===id);assert(e,id);assert(evidence[e.personId].reviewed.includes(id));assert(evidence[e.personId].sources.length>=2);
+  for(const [plain,markup] of [[e.title,e.titleHtml],[e.body,e.bodyHtml]])assert.equal(markup.replace(/<ruby>([^<>]+)<rt>[^<>]+<\/rt><\/ruby>/g,'$1'),plain);
+ }
+ assert.match(episodes.find(e=>e.id==='W06-01').body,/理論から導いた予測/);
+ assert.match(episodes.find(e=>e.id==='N05-01').body,/1987年.*11個/);
+ assert.match(episodes.find(e=>e.id==='N14-01').body,/1986年.*1996年.*1998年/);
+ assert.match(episodes.find(e=>e.id==='N17-01').body,/相対湿度を一定.*2倍.*およそ2度/);
+ assert.match(episodes.find(e=>e.id==='N03-01').body,/マクダイアミッド.*ヒーガー/);
+ for(const id of ['N05','N14','N17','N03'])assert(evidence[id].reviewed.includes(id+'-02'));
+ assert.equal(rows.find(r=>r.unitId==='science').pendingCount,0);
 });

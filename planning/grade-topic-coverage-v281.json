@@ -597,7 +597,9 @@
           "episodeIds": [
             "W06-01"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "W06-01"
+          ]
         },
         {
           "personId": "N05",
@@ -607,6 +609,7 @@
             "N05-02"
           ],
           "reviewedEpisodeIds": [
+            "N05-01",
             "N05-02"
           ]
         },
@@ -618,6 +621,7 @@
             "N14-02"
           ],
           "reviewedEpisodeIds": [
+            "N14-01",
             "N14-02"
           ]
         },
@@ -629,6 +633,7 @@
             "N17-02"
           ],
           "reviewedEpisodeIds": [
+            "N17-01",
             "N17-02"
           ]
         },
@@ -640,12 +645,13 @@
             "N03-02"
           ],
           "reviewedEpisodeIds": [
+            "N03-01",
             "N03-02"
           ]
         }
       ],
-      "reviewedCount": 11,
-      "pendingCount": 5,
+      "reviewedCount": 16,
+      "pendingCount": 0,
       "status": "available-with-reviewed-entry"
     },
     {

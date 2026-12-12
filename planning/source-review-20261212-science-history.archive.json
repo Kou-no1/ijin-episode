@@ -1,0 +1,150 @@
+{
+  "sourceCommit": "9e18dbe5ce083ecde71eac0e88c1ca796c2f1593",
+  "reviewedAt": "2026-12-12",
+  "episodes": [
+    {
+      "id": "N03-01",
+      "personId": "N03",
+      "title": "この人の歩み",
+      "tags": [
+        "科学"
+      ],
+      "body": "白川英樹は東京工業大学の研究室で、ポリアセチレンという物質を作る実験を指導していたとき、留学生が触媒の濃度を単位を間違えて通常の1000倍にしてしまうという「失敗」に出会った。そこにできたのは黒い粉ではなく、銀色に輝く不思議なフィルムだった。この現象を見逃さずに研究を続け、のちにアメリカのマクダイアミッドやヒーガーと共同でヨウ素を加える工夫をしたところ、電気を通さないはずのプラスチックが金属のように電気を通すことを発見した。薄膜状のポリアセチレンにヨウ素の蒸気を加えると、電気の通しやすさが一気に1000万倍以上にも跳ね上がるという驚くべき変化が起きた。「プラスチックなのに金属のように電気を通す」というこの常識破りの発見は、有機ELディスプレイなど現代の電子機器にも応用される新しい研究分野の出発点となり、2000年にノーベル化学賞を受賞した。",
+      "bodyHtml": "<ruby>白川英樹<rt>しらかわひでき</rt></ruby>は<ruby>東京工業大学<rt>とうきょうこうぎょうだいがく</rt></ruby>の<ruby>研究室<rt>けんきゅうしつ</rt></ruby>で、ポリアセチレンという<ruby>物質<rt>ぶっしつ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る<ruby>実験<rt>じっけん</rt></ruby>を<ruby>指導<rt>しどう</rt></ruby>していたとき、<ruby>留学生<rt>りゅうがくせい</rt></ruby>が<ruby>触媒<rt>しょくばい</rt></ruby>の<ruby>濃度<rt>のうど</rt></ruby>を<ruby>単位<rt>たんい</rt></ruby>を<ruby>間違<rt>まちが</rt></ruby>えて<ruby>通常<rt>つうじょう</rt></ruby>の1000<ruby>倍<rt>ばい</rt></ruby>にしてしまうという「<ruby>失敗<rt>しっぱい</rt></ruby>」に<ruby>出会<rt>であ</rt></ruby>った。そこにできたのは<ruby>黒<rt>くろ</rt></ruby>い<ruby>粉<rt>こな</rt></ruby>ではなく、<ruby>銀色<rt>ぎんいろ</rt></ruby>に<ruby>輝<rt>かがや</rt></ruby>く<ruby>不思議<rt>ふしぎ</rt></ruby>なフィルムだった。この<ruby>現象<rt>げんしょう</rt></ruby>を<ruby>見逃<rt>みのが</rt></ruby>さずに<ruby>研究<rt>けんきゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>け、のちにアメリカのマクダイアミッドやヒーガーと<ruby>共同<rt>きょうどう</rt></ruby>でヨウ<ruby>素<rt>そ</rt></ruby>を<ruby>加<rt>くわ</rt></ruby>える<ruby>工夫<rt>くふう</rt></ruby>をしたところ、<ruby>電気<rt>でんき</rt></ruby>を<ruby>通<rt>とお</rt></ruby>さないはずのプラスチックが<ruby>金属<rt>きんぞく</rt></ruby>のように<ruby>電気<rt>でんき</rt></ruby>を<ruby>通<rt>とお</rt></ruby>すことを<ruby>発見<rt>はっけん</rt></ruby>した。<ruby>薄膜<rt>はくまく</rt></ruby><ruby>状<rt>じょう</rt></ruby>のポリアセチレンにヨウ<ruby>素<rt>そ</rt></ruby>の<ruby>蒸気<rt>じょうき</rt></ruby>を<ruby>加<rt>くわ</rt></ruby>えると、<ruby>電気<rt>でんき</rt></ruby>の<ruby>通<rt>とお</rt></ruby>しやすさが<ruby>一気<rt>いっき</rt></ruby>に<ruby>1000万<rt>せんまん</rt></ruby><ruby>倍<rt>ばい</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>にも<ruby>跳<rt>は</rt></ruby>ね<ruby>上<rt>あ</rt></ruby>がるという<ruby>驚<rt>おどろ</rt></ruby>くべき<ruby>変化<rt>へんか</rt></ruby>が<ruby>起<rt>お</rt></ruby>きた。「プラスチックなのに<ruby>金属<rt>きんぞく</rt></ruby>のように<ruby>電気<rt>でんき</rt></ruby>を<ruby>通<rt>とお</rt></ruby>す」というこの<ruby>常識<rt>じょうしき</rt></ruby><ruby>破<rt>やぶ</rt></ruby>りの<ruby>発見<rt>はっけん</rt></ruby>は、<ruby>有機<rt>ゆうき</rt></ruby>ELディスプレイなど<ruby>現代<rt>げんだい</rt></ruby>の<ruby>電子<rt>でんし</rt></ruby><ruby>機器<rt>きき</rt></ruby>にも<ruby>応用<rt>おうよう</rt></ruby>される<ruby>新<rt>あたら</rt></ruby>しい<ruby>研究<rt>けんきゅう</rt></ruby><ruby>分野<rt>ぶんや</rt></ruby>の<ruby>出発点<rt>しゅっぱつてん</rt></ruby>となり、<ruby>2000年<rt>にせんねん</rt></ruby>にノーベル<ruby>化学賞<rt>かがくしょう</rt></ruby>を<ruby>受賞<rt>じゅしょう</rt></ruby>した。",
+      "titleHtml": "この<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>み",
+      "source": "legacy",
+      "sourceId": "N03"
+    },
+    {
+      "id": "N05-01",
+      "personId": "N05",
+      "title": "この人の歩み",
+      "tags": [
+        "科学"
+      ],
+      "body": "小柴昌俊は、岐阜県の神岡鉱山の地下深くに建設した観測装置「カミオカンデ」を率い、宇宙から届くニュートリノという素粒子を観測する研究に取り組んだ。1987年2月、地球から約16万光年離れた大マゼラン雲で起きた超新星爆発から放たれたニュートリノを、世界で初めてとらえることに成功した。装置がとらえた信号はわずか11個ほどだったが、この観測によって「ニュートリノ天文学」という新しい研究分野が切り開かれた。カミオカンデはもともと陽子の崩壊という別の現象を観測するために作られた装置だったが、そこに偶然にも超新星からの信号がとらえられたのだった。小柴は「勉強はできる方ではなかった」と語りながらも大きな仮説を掲げて粘り強く装置を作り上げる構想力にすぐれ、定年退官の直前という土壇場での大発見という劇的な経緯もあり、2002年にノーベル物理学賞を受賞した。教え子の梶田隆章もまた同じ観測装置の研究を受け継いで後にノーベル賞を受賞している。",
+      "bodyHtml": "<ruby>小柴昌俊<rt>こしばまさとし</rt></ruby>は、<ruby>岐阜県<rt>ぎふけん</rt></ruby>の<ruby>神岡<rt>かみおか</rt></ruby><ruby>鉱山<rt>こうざん</rt></ruby>の<ruby>地下<rt>ちか</rt></ruby><ruby>深<rt>ふか</rt></ruby>くに<ruby>建設<rt>けんせつ</rt></ruby>した<ruby>観測<rt>かんそく</rt></ruby><ruby>装置<rt>そうち</rt></ruby>「カミオカンデ」を<ruby>率<rt>ひき</rt></ruby>い、<ruby>宇宙<rt>うちゅう</rt></ruby>から<ruby>届<rt>とど</rt></ruby>くニュートリノという<ruby>素粒子<rt>そりゅうし</rt></ruby>を<ruby>観測<rt>かんそく</rt></ruby>する<ruby>研究<rt>けんきゅう</rt></ruby>に<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>んだ。<ruby>1987年<rt>せんきゅうひゃくはちじゅうななねん</rt></ruby><ruby>2月<rt>にがつ</rt></ruby>、<ruby>地球<rt>ちきゅう</rt></ruby>から<ruby>約<rt>やく</rt></ruby><ruby>16万<rt>じゅうろくまん</rt></ruby><ruby>光年<rt>こうねん</rt></ruby><ruby>離<rt>はな</rt></ruby>れた<ruby>大<rt>だい</rt></ruby>マゼラン<ruby>雲<rt>くも</rt></ruby>で<ruby>起<rt>お</rt></ruby>きた<ruby>超新星<rt>ちょうしんせい</rt></ruby><ruby>爆発<rt>ばくはつ</rt></ruby>から<ruby>放<rt>はな</rt></ruby>たれたニュートリノを、<ruby>世界<rt>せかい</rt></ruby>で<ruby>初<rt>はじ</rt></ruby>めてとらえることに<ruby>成功<rt>せいこう</rt></ruby>した。<ruby>装置<rt>そうち</rt></ruby>がとらえた<ruby>信号<rt>しんごう</rt></ruby>はわずか<ruby>11個<rt>じゅういっこ</rt></ruby>ほどだったが、この<ruby>観測<rt>かんそく</rt></ruby>によって「ニュートリノ<ruby>天文学<rt>てんもんがく</rt></ruby>」という<ruby>新<rt>あたら</rt></ruby>しい<ruby>研究<rt>けんきゅう</rt></ruby><ruby>分野<rt>ぶんや</rt></ruby>が<ruby>切<rt>き</rt></ruby>り<ruby>開<rt>ひら</rt></ruby>かれた。カミオカンデはもともと<ruby>陽子<rt>ようし</rt></ruby>の<ruby>崩壊<rt>ほうかい</rt></ruby>という<ruby>別<rt>べつ</rt></ruby>の<ruby>現象<rt>げんしょう</rt></ruby>を<ruby>観測<rt>かんそく</rt></ruby>するために<ruby>作<rt>つく</rt></ruby>られた<ruby>装置<rt>そうち</rt></ruby>だったが、そこに<ruby>偶然<rt>ぐうぜん</rt></ruby>にも<ruby>超新星<rt>ちょうしんせい</rt></ruby>からの<ruby>信号<rt>しんごう</rt></ruby>がとらえられたのだった。<ruby>小柴<rt>こしば</rt></ruby>は「<ruby>勉強<rt>べんきょう</rt></ruby>はできる<ruby>方<rt>かた</rt></ruby>ではなかった」と<ruby>語<rt>かた</rt></ruby>りながらも<ruby>大<rt>おお</rt></ruby>きな<ruby>仮説<rt>かせつ</rt></ruby>を<ruby>掲<rt>かか</rt></ruby>げて<ruby>粘<rt>ねば</rt></ruby>り<ruby>強<rt>づよ</rt></ruby>く<ruby>装置<rt>そうち</rt></ruby>を<ruby>作<rt>つく</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げる<ruby>構想力<rt>こうそうりょく</rt></ruby>にすぐれ、<ruby>定年<rt>ていねん</rt></ruby><ruby>退官<rt>たいかん</rt></ruby>の<ruby>直前<rt>ちょくぜん</rt></ruby>という<ruby>土壇場<rt>どたんば</rt></ruby>での<ruby>大発見<rt>だいはっけん</rt></ruby>という<ruby>劇的<rt>げきてき</rt></ruby>な<ruby>経緯<rt>けいい</rt></ruby>もあり、<ruby>2002年<rt>にせんにねん</rt></ruby>にノーベル<ruby>物理学<rt>ぶつりがく</rt></ruby><ruby>賞<rt>しょう</rt></ruby>を<ruby>受賞<rt>じゅしょう</rt></ruby>した。<ruby>教<rt>おし</rt></ruby>え<ruby>子<rt>ご</rt></ruby>の<ruby>梶田隆章<rt>かじたたかあき</rt></ruby>もまた<ruby>同<rt>おな</rt></ruby>じ<ruby>観測<rt>かんそく</rt></ruby><ruby>装置<rt>そうち</rt></ruby>の<ruby>研究<rt>けんきゅう</rt></ruby>を<ruby>受<rt>う</rt></ruby>け<ruby>継<rt>つ</rt></ruby>いで<ruby>後<rt>あと</rt></ruby>にノーベル<ruby>賞<rt>しょう</rt></ruby>を<ruby>受賞<rt>じゅしょう</rt></ruby>している。",
+      "titleHtml": "この<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>み",
+      "source": "legacy",
+      "sourceId": "N05"
+    },
+    {
+      "id": "N14-01",
+      "personId": "N14",
+      "title": "この人の歩み",
+      "tags": [
+        "科学"
+      ],
+      "body": "梶田隆章は、小柴昌俊の後を継ぐようにして、岐阜県神岡町の地下1000メートルに建設された観測装置「スーパーカミオカンデ」を用い、宇宙から降り注ぐ素粒子ニュートリノを観測する研究を続けた。ニュートリノには電子・ミュー・タウという3つの種類があるが、大気中で発生したニュートリノを観測するうち、地球の裏側から届くはずの数が予想より少ないことに気づき、飛んでいる間に別の種類へと姿を変える「ニュートリノ振動」という現象を1998年に発見した。この現象は、それまで質量がないと考えられていたニュートリノにわずかながら質量があることを示す決定的な証拠となり、素粒子物理学の教科書を書き換える発見として世界に衝撃を与えた。梶田は学生時代、指導教員に誘われるまま何気なく研究室に入ったことがこの分野に進むきっかけになったと語っており、地道な観測データの積み重ねが大発見につながった好例として、カナダのマクドナルドとともに2015年にノーベル物理学賞を受賞した。",
+      "bodyHtml": "<ruby>梶田隆章<rt>かじたたかあき</rt></ruby>は、<ruby>小柴昌俊<rt>こしばまさとし</rt></ruby>の<ruby>後<rt>あと</rt></ruby>を<ruby>継<rt>つ</rt></ruby>ぐようにして、<ruby>岐阜県<rt>ぎふけん</rt></ruby><ruby>神岡町<rt>かみおかちょう</rt></ruby>の<ruby>地下<rt>ちか</rt></ruby>1000メートルに<ruby>建設<rt>けんせつ</rt></ruby>された<ruby>観測<rt>かんそく</rt></ruby><ruby>装置<rt>そうち</rt></ruby>「スーパーカミオカンデ」を<ruby>用<rt>もち</rt></ruby>い、<ruby>宇宙<rt>うちゅう</rt></ruby>から<ruby>降<rt>ふ</rt></ruby>り<ruby>注<rt>そそ</rt></ruby>ぐ<ruby>素粒子<rt>そりゅうし</rt></ruby>ニュートリノを<ruby>観測<rt>かんそく</rt></ruby>する<ruby>研究<rt>けんきゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けた。ニュートリノには<ruby>電子<rt>でんし</rt></ruby>・ミュー・タウという3つの<ruby>種類<rt>しゅるい</rt></ruby>があるが、<ruby>大気<rt>たいき</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>で<ruby>発生<rt>はっせい</rt></ruby>したニュートリノを<ruby>観測<rt>かんそく</rt></ruby>するうち、<ruby>地球<rt>ちきゅう</rt></ruby>の<ruby>裏側<rt>うらがわ</rt></ruby>から<ruby>届<rt>とど</rt></ruby>くはずの<ruby>数<rt>かず</rt></ruby>が<ruby>予想<rt>よそう</rt></ruby>より<ruby>少<rt>すく</rt></ruby>ないことに<ruby>気<rt>き</rt></ruby>づき、<ruby>飛<rt>と</rt></ruby>んでいる<ruby>間<rt>あいだ</rt></ruby>に<ruby>別<rt>べつ</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>へと<ruby>姿<rt>すがた</rt></ruby>を<ruby>変<rt>か</rt></ruby>える「ニュートリノ<ruby>振動<rt>しんどう</rt></ruby>」という<ruby>現象<rt>げんしょう</rt></ruby>を<ruby>1998年<rt>せんきゅうひゃくきゅうじゅうはちねん</rt></ruby>に<ruby>発見<rt>はっけん</rt></ruby>した。この<ruby>現象<rt>げんしょう</rt></ruby>は、それまで<ruby>質量<rt>しつりょう</rt></ruby>がないと<ruby>考<rt>かんが</rt></ruby>えられていたニュートリノにわずかながら<ruby>質量<rt>しつりょう</rt></ruby>があることを<ruby>示<rt>しめ</rt></ruby>す<ruby>決定的<rt>けっていてき</rt></ruby>な<ruby>証拠<rt>しょうこ</rt></ruby>となり、<ruby>素粒子<rt>そりゅうし</rt></ruby><ruby>物理学<rt>ぶつりがく</rt></ruby>の<ruby>教科書<rt>きょうかしょ</rt></ruby>を<ruby>書<rt>か</rt></ruby>き<ruby>換<rt>か</rt></ruby>える<ruby>発見<rt>はっけん</rt></ruby>として<ruby>世界<rt>せかい</rt></ruby>に<ruby>衝撃<rt>しょうげき</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えた。<ruby>梶田<rt>かじた</rt></ruby>は<ruby>学生時代<rt>がくせいじだい</rt></ruby>、<ruby>指導<rt>しどう</rt></ruby><ruby>教員<rt>きょういん</rt></ruby>に<ruby>誘<rt>さそ</rt></ruby>われるまま<ruby>何気<rt>なにげ</rt></ruby>なく<ruby>研究室<rt>けんきゅうしつ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ったことがこの<ruby>分野<rt>ぶんや</rt></ruby>に<ruby>進<rt>すす</rt></ruby>むきっかけになったと<ruby>語<rt>かた</rt></ruby>っており、<ruby>地道<rt>じみち</rt></ruby>な<ruby>観測<rt>かんそく</rt></ruby>データの<ruby>積<rt>つ</rt></ruby>み<ruby>重<rt>かさ</rt></ruby>ねが<ruby>大発見<rt>だいはっけん</rt></ruby>につながった<ruby>好例<rt>こうれい</rt></ruby>として、カナダのマクドナルドとともに<ruby>2015年<rt>にせんじゅうごねん</rt></ruby>にノーベル<ruby>物理学<rt>ぶつりがく</rt></ruby><ruby>賞<rt>しょう</rt></ruby>を<ruby>受賞<rt>じゅしょう</rt></ruby>した。",
+      "titleHtml": "この<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>み",
+      "source": "legacy",
+      "sourceId": "N14"
+    },
+    {
+      "id": "N17-01",
+      "personId": "N17",
+      "title": "この人の歩み",
+      "tags": [
+        "科学"
+      ],
+      "body": "真鍋淑郎は、地球の大気を数式で表しコンピューターの中に再現する「気候モデル」の開発に、その黎明期から取り組んだ先駆者である。1967年、共同研究者のウェザラルドとともに、大気中の二酸化炭素の量が2倍に増えると地表の気温がおよそ2度上昇するという計算結果を、世界で初めて数値モデルによって示した論文を発表した。当時のコンピューターの性能は今とは比べ物にならないほど限られていたが、大気と地面の熱のやり取りを丁寧に単純化することで、この画期的な予測を可能にした。真鍋はノーベル賞受賞後の記者会見で「日本では人の気持ちを察しながら生きていかなければならないが、それが苦手だった」とユーモラスに語り、渡米して自由に研究に打ち込めたことが大きな成果につながったと振り返った。この研究は、その後の地球温暖化研究の土台となり、この功績により、気候モデルの発展に貢献したハッセルマン、複雑系の研究をしたパリージとともに2021年にノーベル物理学賞を受賞した。",
+      "bodyHtml": "<ruby>真鍋淑郎<rt>まなべしゅくろう</rt></ruby>は、<ruby>地球<rt>ちきゅう</rt></ruby>の<ruby>大気<rt>たいき</rt></ruby>を<ruby>数式<rt>すうしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>しコンピューターの<ruby>中<rt>なか</rt></ruby>に<ruby>再現<rt>さいげん</rt></ruby>する「<ruby>気候<rt>きこう</rt></ruby>モデル」の<ruby>開発<rt>かいはつ</rt></ruby>に、その<ruby>黎明期<rt>れいめいき</rt></ruby>から<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>んだ<ruby>先駆者<rt>せんくしゃ</rt></ruby>である。<ruby>1967年<rt>せんきゅうひゃくろくじゅうななねん</rt></ruby>、<ruby>共同研究者<rt>きょうどうけんきゅうしゃ</rt></ruby>のウェザラルドとともに、<ruby>大気<rt>たいき</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>の<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>の<ruby>量<rt>りょう</rt></ruby>が2<ruby>倍<rt>ばい</rt></ruby>に<ruby>増<rt>ふ</rt></ruby>えると<ruby>地表<rt>ちひょう</rt></ruby>の<ruby>気温<rt>きおん</rt></ruby>がおよそ<ruby>2度<rt>にど</rt></ruby><ruby>上昇<rt>じょうしょう</rt></ruby>するという<ruby>計算結果<rt>けいさんけっか</rt></ruby>を、<ruby>世界<rt>せかい</rt></ruby>で<ruby>初<rt>はじ</rt></ruby>めて<ruby>数値<rt>すうち</rt></ruby>モデルによって<ruby>示<rt>しめ</rt></ruby>した<ruby>論文<rt>ろんぶん</rt></ruby>を<ruby>発表<rt>はっぴょう</rt></ruby>した。<ruby>当時<rt>とうじ</rt></ruby>のコンピューターの<ruby>性能<rt>せいのう</rt></ruby>は<ruby>今<rt>いま</rt></ruby>とは<ruby>比<rt>くら</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>にならないほど<ruby>限<rt>かぎ</rt></ruby>られていたが、<ruby>大気<rt>たいき</rt></ruby>と<ruby>地面<rt>じめん</rt></ruby>の<ruby>熱<rt>ねつ</rt></ruby>のやり<ruby>取<rt>と</rt></ruby>りを<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>単純化<rt>たんじゅんか</rt></ruby>することで、この<ruby>画期的<rt>かっきてき</rt></ruby>な<ruby>予測<rt>よそく</rt></ruby>を<ruby>可能<rt>かのう</rt></ruby>にした。<ruby>真鍋<rt>まなべ</rt></ruby>はノーベル<ruby>賞<rt>しょう</rt></ruby><ruby>受賞<rt>じゅしょう</rt></ruby><ruby>後<rt>ご</rt></ruby>の<ruby>記者<rt>きしゃ</rt></ruby><ruby>会見<rt>かいけん</rt></ruby>で「<ruby>日本<rt>にっぽん</rt></ruby>では<ruby>人<rt>ひと</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちを<ruby>察<rt>さっ</rt></ruby>しながら<ruby>生<rt>い</rt></ruby>きていかなければならないが、それが<ruby>苦手<rt>にがて</rt></ruby>だった」とユーモラスに<ruby>語<rt>かた</rt></ruby>り、<ruby>渡米<rt>とべい</rt></ruby>して<ruby>自由<rt>じゆう</rt></ruby>に<ruby>研究<rt>けんきゅう</rt></ruby>に<ruby>打<rt>う</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>めたことが<ruby>大<rt>おお</rt></ruby>きな<ruby>成果<rt>せいか</rt></ruby>につながったと<ruby>振<rt>ふ</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>った。この<ruby>研究<rt>けんきゅう</rt></ruby>は、その<ruby>後<rt>あと</rt></ruby>の<ruby>地球<rt>ちきゅう</rt></ruby><ruby>温暖化<rt>おんだんか</rt></ruby><ruby>研究<rt>けんきゅう</rt></ruby>の<ruby>土台<rt>どだい</rt></ruby>となり、この<ruby>功績<rt>こうせき</rt></ruby>により、<ruby>気候<rt>きこう</rt></ruby>モデルの<ruby>発展<rt>はってん</rt></ruby>に<ruby>貢献<rt>こうけん</rt></ruby>したハッセルマン、<ruby>複雑系<rt>ふくざつけい</rt></ruby>の<ruby>研究<rt>けんきゅう</rt></ruby>をしたパリージとともに<ruby>2021年<rt>にせんにじゅういちねん</rt></ruby>にノーベル<ruby>物理学<rt>ぶつりがく</rt></ruby><ruby>賞<rt>しょう</rt></ruby>を<ruby>受賞<rt>じゅしょう</rt></ruby>した。",
+      "titleHtml": "この<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>み",
+      "source": "legacy",
+      "sourceId": "N17"
+    },
+    {
+      "id": "W06-01",
+      "personId": "W06",
+      "title": "この人の歩み",
+      "tags": [
+        "科学"
+      ],
+      "body": "イギリスの物理学者スティーヴン・ホーキングは、ケンブリッジ大学の学生だった21歳のときに全身の筋肉が徐々に動かなくなる難病ALSと診断され、余命数年と告げられたが、その後も車椅子と、頬の筋肉でコンピューターを操作する音声合成装置を使いながら半世紀以上にわたり研究を続けた。ブラックホールはすべてを吸い込むだけでなく、わずかに粒子を放出してゆっくりと蒸発していくという「ホーキング放射」の理論を提唱し、宇宙物理学に大きな足跡を残した。一般向けに書いた宇宙論の本「ホーキング、宇宙を語る」は世界的なベストセラーとなり、車椅子の物理学者として多くの人々に宇宙への興味と、困難に負けない生き方への勇気を同時に与え続けた。「上を見て、足元は見ないように」という言葉のとおり、体の不自由さを感じさせないほどの旺盛な好奇心で宇宙の謎に挑み続けた生涯だった。",
+      "bodyHtml": "イギリスの<ruby>物理学<rt>ぶつりがく</rt></ruby><ruby>者<rt>しゃ</rt></ruby>スティーヴン・ホーキングは、ケンブリッジ<ruby>大学<rt>だいがく</rt></ruby>の<ruby>学生<rt>がくせい</rt></ruby>だった<ruby>21歳<rt>にじゅういっさい</rt></ruby>のときに<ruby>全身<rt>ぜんしん</rt></ruby>の<ruby>筋肉<rt>きんにく</rt></ruby>が<ruby>徐々<rt>じょじょ</rt></ruby>に<ruby>動<rt>うご</rt></ruby>かなくなる<ruby>難病<rt>なんびょう</rt></ruby>ALSと<ruby>診断<rt>しんだん</rt></ruby>され、<ruby>余命<rt>よめい</rt></ruby><ruby>数<rt>すう</rt></ruby><ruby>年<rt>ねん</rt></ruby>と<ruby>告<rt>つ</rt></ruby>げられたが、その<ruby>後<rt>あと</rt></ruby>も<ruby>車椅子<rt>くるまいす</rt></ruby>と、<ruby>頬<rt>ほお</rt></ruby>の<ruby>筋肉<rt>きんにく</rt></ruby>でコンピューターを<ruby>操作<rt>そうさ</rt></ruby>する<ruby>音声<rt>おんせい</rt></ruby><ruby>合成<rt>ごうせい</rt></ruby><ruby>装置<rt>そうち</rt></ruby>を<ruby>使<rt>つか</rt></ruby>いながら<ruby>半<rt>はん</rt></ruby><ruby>世紀<rt>せいき</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>にわたり<ruby>研究<rt>けんきゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けた。ブラックホールはすべてを<ruby>吸<rt>す</rt></ruby>い<ruby>込<rt>こ</rt></ruby>むだけでなく、わずかに<ruby>粒子<rt>りゅうし</rt></ruby>を<ruby>放出<rt>ほうしゅつ</rt></ruby>してゆっくりと<ruby>蒸発<rt>じょうはつ</rt></ruby>していくという「ホーキング<ruby>放射<rt>ほうしゃ</rt></ruby>」の<ruby>理論<rt>りろん</rt></ruby>を<ruby>提唱<rt>ていしょう</rt></ruby>し、<ruby>宇宙<rt>うちゅう</rt></ruby><ruby>物理学<rt>ぶつりがく</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>足跡<rt>あしあと</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>した。<ruby>一般<rt>いっぱん</rt></ruby><ruby>向<rt>む</rt></ruby>けに<ruby>書<rt>か</rt></ruby>いた<ruby>宇宙論<rt>うちゅうろん</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>「ホーキング、<ruby>宇宙<rt>うちゅう</rt></ruby>を<ruby>語<rt>かた</rt></ruby>る」は<ruby>世界的<rt>せかいてき</rt></ruby>なベストセラーとなり、<ruby>車椅子<rt>くるまいす</rt></ruby>の<ruby>物理学<rt>ぶつりがく</rt></ruby><ruby>者<rt>しゃ</rt></ruby>として<ruby>多<rt>おお</rt></ruby>くの<ruby>人々<rt>ひとびと</rt></ruby>に<ruby>宇宙<rt>うちゅう</rt></ruby>への<ruby>興味<rt>きょうみ</rt></ruby>と、<ruby>困難<rt>こんなん</rt></ruby>に<ruby>負<rt>ま</rt></ruby>けない<ruby>生<rt>い</rt></ruby>き<ruby>方<rt>かた</rt></ruby>への<ruby>勇気<rt>ゆうき</rt></ruby>を<ruby>同時<rt>どうじ</rt></ruby>に<ruby>与<rt>あた</rt></ruby>え<ruby>続<rt>つづ</rt></ruby>けた。「<ruby>上<rt>うえ</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>足元<rt>あしもと</rt></ruby>は<ruby>見<rt>み</rt></ruby>ないように」という<ruby>言葉<rt>ことば</rt></ruby>のとおり、<ruby>体<rt>からだ</rt></ruby>の<ruby>不自由<rt>ふじゆう</rt></ruby>さを<ruby>感<rt>かん</rt></ruby>じさせないほどの<ruby>旺盛<rt>おうせい</rt></ruby>な<ruby>好奇心<rt>こうきしん</rt></ruby>で<ruby>宇宙<rt>うちゅう</rt></ruby>の<ruby>謎<rt>なぞ</rt></ruby>に<ruby>挑<rt>いど</rt></ruby>み<ruby>続<rt>つづ</rt></ruby>けた<ruby>生涯<rt>しょうがい</rt></ruby>だった。",
+      "titleHtml": "この<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>み",
+      "source": "legacy",
+      "sourceId": "W06"
+    }
+  ],
+  "evidence": {
+    "W06": null,
+    "N05": {
+      "title": "資料から転機を読み解く",
+      "summary": "装置の目的を広げて弱い信号を観測できるよう改良した。",
+      "question": "改良が新しい発見につながった理由は？",
+      "answer": "以前は見分けにくかった信号も観測できるようになった。",
+      "sources": [
+        {
+          "name": "東京大学：地下1000メートルで証拠を捕まえる",
+          "url": "https://www.u-tokyo.ac.jp/focus/ja/features/f_00038.html"
+        }
+      ],
+      "reviewed": [
+        "N05-02"
+      ],
+      "reviewedAt": "2026-12-09"
+    },
+    "N14": {
+      "title": "資料から転機を読み解く",
+      "summary": "予想と違う観測結果をニュートリノ振動で説明した。",
+      "question": "予想と違うデータはどのように扱う？",
+      "answer": "データを書き換えず、原因を考え、観測結果と照らし合わせる。",
+      "sources": [
+        {
+          "name": "米国エネルギー省：A Nobel for Neutrinos",
+          "url": "https://science.osti.gov/hep/Highlights/2015/HEP-2015-11-a"
+        },
+        {
+          "name": "東京大学宇宙線研究所：年表",
+          "url": "https://www-sk.icrr.u-tokyo.ac.jp/about/history/"
+        }
+      ],
+      "reviewed": [
+        "N14-02"
+      ],
+      "reviewedAt": "2026-12-09"
+    },
+    "N17": {
+      "title": "資料から転機を読み解く",
+      "summary": "気候モデルは物理法則を使い条件を変えた場合の変化を調べる。",
+      "question": "気候モデルの目的は？",
+      "answer": "条件を変えた場合の気候の変化を計算し、観測と照らして理解を深める。",
+      "sources": [
+        {
+          "name": "気象庁：気候変動による影響を正しく理解し将来に備えるために",
+          "url": "https://www.jma.go.jp/jma/kishou/books/hakusho/2022/index4.html"
+        },
+        {
+          "name": "米国物理学会：2021 Nobel Prize in Physics",
+          "url": "https://www.aps.org/apsnews/2021/11/2021-nobel-prize-in-physics-awarded-for-research-in-complex-systems"
+        }
+      ],
+      "reviewed": [
+        "N17-02"
+      ],
+      "reviewedAt": "2026-12-09"
+    },
+    "N03": {
+      "title": "資料から転機を読み解く",
+      "summary": "特定の高分子材料の電気的性質を変えられることが明らかになった。",
+      "question": "この研究から考えられることは？",
+      "answer": "材料の種類や条件によって、電気の通しやすさが変わることがある。",
+      "sources": [
+        {
+          "name": "筑波大学：白川英樹",
+          "url": "https://www.tsukuba.ac.jp/about/outline-identity/nobel/shirakawa/"
+        },
+        {
+          "name": "筑波大学：白川英樹名誉教授 訃報（2026年9月3日）",
+          "url": "https://www.tsukuba.ac.jp/news/20260903154606.html"
+        }
+      ],
+      "reviewed": [
+        "N03-02"
+      ],
+      "reviewedAt": "2026-12-09"
+    }
+  }
+}

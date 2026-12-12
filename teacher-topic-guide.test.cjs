@@ -1,0 +1,25 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const {build,inputs,renderGuide}=require('./scripts/build-teacher-topic-guide.cjs');
+test('teacher guide is regenerated from current catalogue and evidence',()=>{
+ assert.equal(fs.readFileSync('teacher-topic-guide.html','utf8'),build());
+});
+test('every theme and episode is listed with source review status',()=>{
+ const {rows,episodes,evidence}=inputs(),html=renderGuide(rows,episodes,evidence);
+ assert.equal((html.match(/class="topic"/g)||[]).length,rows.length);
+ assert.equal((html.match(/class="grade"/g)||[]).length,new Set(rows.map(r=>r.gradeId)).size);
+ for(const row of rows){
+  const part=html.split('id="'+row.gradeId+'-'+row.unitId+'"')[1].split('</article>')[0];
+  assert(part.includes('資料照合記録あり '+row.reviewedCount+'話'));
+  for(const m of row.members)for(const id of m.episodeIds)assert(part.includes('data-episode="'+id+'"'));
+ }
+ assert(!/<script|localStorage|fetch\(/.test(html));assert.match(html,/正式な単元配当ではありません/);
+});
+test('mislabelled source review is rejected',()=>{
+ const {rows,episodes,evidence}=inputs(),copy=JSON.parse(JSON.stringify(rows));
+ const m=copy[0].members[0],id=m.episodeIds[0];m.reviewedEpisodeIds=m.reviewedEpisodeIds.includes(id)?m.reviewedEpisodeIds.filter(x=>x!==id):[...m.reviewedEpisodeIds,id];
+ assert.throws(()=>renderGuide(copy,episodes,evidence),/mismatch/);
+});
+test('teacher hub links to the guide',()=>{
+ assert.match(fs.readFileSync('teacher-hub.html','utf8'),/href="teacher-topic-guide\.html"/);
+});

@@ -22,7 +22,7 @@ from zipfile import ZipFile
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ('index.html', 'teacher-hub.html', 'lesson-pack.html', 'lesson-packs.html',
+PAGES = ('index.html', 'teacher-hub.html', 'teacher-topic-guide.html', 'lesson-pack.html', 'lesson-packs.html',
          'compare-worksheets.html', 'turning-worksheets.html', 'worksheets.html',
          'network-worksheets.html', 'scene-worksheets.html', 'print-cards.html')
 MANIFESTS = {'assets/portraits/manifest.js': 'IJIN_PORTRAIT_ASSETS',

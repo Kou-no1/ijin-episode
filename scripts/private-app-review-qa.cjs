@@ -83,7 +83,7 @@ async function main(){
   check(await page.evaluate(()=>JSON.parse(IJIN_PRIVATE_REVIEW.memory.getItem('ijin-private-review-memory-v1')).saved.includes('W07')),'favorite changes only memory state');
   await noPersistentAccess(page,'detail after learning operation');
   await page.reload({waitUntil:'load'});
-  check(await page.evaluate(()=>!JSON.parse(IJIN_PRIVATE_REVIEW.memory.getItem('ijin-private-review-memory-v1')).saved.includes('W07')),'reload clears private learning state');
+  check(await page.evaluate(()=>!(JSON.parse(IJIN_PRIVATE_REVIEW.memory.getItem('ijin-private-review-memory-v1')||'null')?.saved||[]).includes('W07')),'reload clears private learning state');
   await page.goto(base+'/index.html?compare=032,064,W07',{waitUntil:'load'});
   check(await page.locator('.ijin-recs img.portrait-raster').count()>=3,'actual comparison shows draft portraits');
   await decoded(page.locator('.ijin-recs img.portrait-raster'),'comparison');await layout(page,'comparison 390');await screenshot(page,'private-comparison');

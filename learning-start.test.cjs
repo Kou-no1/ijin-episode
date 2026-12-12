@@ -28,3 +28,13 @@ test('real grade map preserves IDs and exposes review gaps without formal-curric
  for(const row of rows){assert.equal(row.alignment,'developmental-recommendation');assert(row.members.length>=3);}
  const first=api.recommend({people:c.PEOPLE,episodes:c.EPISODES,evidence:c.window.IJIN_EVIDENCE});assert.equal(first.reviewed,true);
 });
+
+test('direct links validate real person and episode IDs and reject ambiguity',()=>{
+ const read=q=>api.resolveEntry(q,people,episodes);
+ assert.deepEqual(read('?person=002&episode=002-02'),{kind:'episode',personId:'002',episodeId:'002-02'});
+ assert.deepEqual(read('?episode=003-01'),{kind:'episode',personId:'003',episodeId:'003-01'});
+ assert.deepEqual(read('?person=002&scene=002-01&review=candidate'),{kind:'scene',personId:'002',episodeId:'002-01'});
+ assert.deepEqual(read('?person=001'),{kind:'person',personId:'001'});
+ assert.deepEqual(read('?compare=001,002,003'),{kind:'compare',ids:['001','002','003']});
+ for(const q of ['','?person=999','?person=001&episode=002-01','?episode=002-99','?episode=002-01&episode=002-02','?person=002&person=002','?episode=002-01&scene=002-01','?compare=001,001','?compare=001,999','?compare=001,002&person=001','?person=%3Cscript%3E','?person='])assert.equal(read(q),null,q);
+});

@@ -206,6 +206,22 @@ async function main(){
   check(after.notes['032'][0]==='既存メモ'&&after.compare.length===3,'deletion does not affect old notes or comparison');
   await page.goto(base+'/teacher-hub.html',{waitUntil:'load'});
   await noOverflow(page,'teacher hub 390px');
+  const linkRecord=await page.evaluate(key=>localStorage.getItem(key),KEY);
+  await page.locator('a[href="teacher-topic-guide.html"]').click();
+  check(await page.locator('.topic').count()===13,'teacher guide contains thirteen topics');
+  for(const w of [320,390,768,1440]){await page.setViewportSize({width:w,height:900});await noOverflow(page,'teacher topic guide '+w+'px');}
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('#g34-map [data-episode="032-02"] .story-link').click();
+  check(await page.locator('#detail').isVisible(),'direct teacher link opens person detail');
+  check(await page.evaluate(()=>document.activeElement.nextElementSibling?.dataset.episodeId==='032-02'),'direct teacher link focuses the exact story');
+  check(await page.evaluate(key=>localStorage.getItem(key),KEY)===linkRecord,'direct link does not change learning records');
+  await page.goto(base+'/index.html?person=032&episode=002-01',{waitUntil:'load'});
+  check(await page.locator('#detail').isHidden(),'mismatched link safely falls back to catalog');
+  check(await page.evaluate(key=>localStorage.getItem(key),KEY)===linkRecord,'invalid link does not change records');
+  await page.goto(base+'/index.html?compare=032,064,W07',{waitUntil:'load'});
+  check(await page.locator('#detail').isHidden(),'public compare URL does not open private comparison');
+  check(await page.evaluate(key=>localStorage.getItem(key),KEY)===linkRecord,'public compare URL does not change records');
+  await page.goto(base+'/teacher-hub.html',{waitUntil:'load'});
   await page.locator('a[href="lesson-pack.html?lesson=visual-literacy&mode=student"]').click();
   check(await page.locator('#sheets .sheet.student').count()===1,'teacher hub opens exact student sheet');
   await page.locator('#mono').click();

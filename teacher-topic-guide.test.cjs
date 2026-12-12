@@ -23,3 +23,9 @@ test('mislabelled source review is rejected',()=>{
 test('teacher hub links to the guide',()=>{
  assert.match(fs.readFileSync('teacher-hub.html','utf8'),/href="teacher-topic-guide\.html"/);
 });
+
+test('every teacher story link targets the same person and episode',()=>{
+ const html=build(),links=[...html.matchAll(/data-episode="([^"]+)"[\s\S]*?<a class="story-link" href="index\.html\?person=([^"&]+)&amp;episode=([^"]+)"/g)];
+ assert.equal(links.length,(html.match(/data-episode="/g)||[]).length);
+ for(const [,id,person,ep] of links){assert.equal(id,ep);assert.equal(person,id.split('-')[0]);}
+});

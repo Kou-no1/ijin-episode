@@ -1973,10 +1973,10 @@ getFilteredPeople=function(){
 };
 searchInput.placeholder='名前・国・分野・話の題名でさがす';searchInput.setAttribute('aria-label','人物や話を検索');
 const oldOpen=openDetail,oldClose=closeDetail;
-openDetail=function(id,episodeId){
+openDetail=function(id,episodeId,options={}){
  if(!byId.has(id))return;
  if(detailSection.hidden){lastFocus=document.activeElement;lastY=window.scrollY;}
- state.last=id;persist();nav.hidden=true;listing.forEach(e=>e.hidden=true);
+ if(!options.fromLink){state.last=id;persist();}nav.hidden=true;listing.forEach(e=>e.hidden=true);
  oldOpen(id);
  const ep=epByPerson.get(id)?.find(e=>e.id===episodeId);const target=ep?detailSection.querySelector('[data-episode-id="'+ep.id+'"]')?.previousElementSibling:detailSection.querySelector('h2');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});if(ep)target.scrollIntoView({block:'start',behavior:'auto'});}
 };
@@ -2329,4 +2329,16 @@ function bindMetanControls(person,episodes){
 }
 window.bindMetanControls=bindMetanControls;
 renderNav();renderGrid();
+// A shared lesson URL is a navigation action, not a read/save operation.
+const entry=startAPI?.resolveEntry(window.location.search,PEOPLE,EPISODES);
+if(entry?.kind==='compare'){
+ // The private review's START page previews a comparison without writing a real learner's comparison set.
+ if(window.IJIN_PRIVATE_REVIEW){state.compare=[...entry.ids];view='compare';renderNav();focusSourceHeading();}
+}else if(entry){
+ openDetail(entry.personId,entry.episodeId,{fromLink:true});
+ if(entry.kind==='scene'){
+  const heading=detailSection.querySelector('[data-scene-id="'+entry.episodeId+'"] h4');
+  if(heading)jumpDetailTarget(heading);
+ }
+}
 })();

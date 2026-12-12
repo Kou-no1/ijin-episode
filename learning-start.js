@@ -36,5 +36,27 @@
    return {gradeId:course.id,grade:course.label,unitId:unit.id,unit:unit.label,alignment:'developmental-recommendation',members,reviewedCount:reviewed.length,pendingCount:members.reduce((n,x)=>n+x.episodeIds.length-x.reviewedEpisodeIds.length,0),status:reviewed.length?'available-with-reviewed-entry':'source-review-needed'};
   }));
  }
- return Object.freeze({recommend,coverage});
+ function resolveEntry(search,people,episodes){
+  const q=new URLSearchParams(search),keys=['person','episode','scene','compare'];
+  if(keys.some(k=>q.getAll(k).length>1))return null;
+  if(!Array.isArray(people)||!Array.isArray(episodes))return null;
+  const valid=new Set(people.map(p=>p.id)),person=q.get('person'),episode=q.get('episode'),scene=q.get('scene'),compare=q.get('compare');
+  const personPattern=/^(?:\d{3}|[A-Z]\d{2})$/,episodePattern=/^(?:\d{3}|[A-Z]\d{2})-\d{2}$/;
+  if(compare!==null){
+   if(keys.slice(0,3).some(k=>q.has(k)))return null;
+   const ids=compare.split(',');
+   if(ids.length<2||ids.length>3||new Set(ids).size!==ids.length||!ids.every(id=>personPattern.test(id)&&valid.has(id)))return null;
+   return {kind:'compare',ids};
+  }
+  if(episode!==null&&scene!==null)return null;
+  const target=episode??scene;
+  if(target!==null){
+   if(!episodePattern.test(target))return null;
+   const ep=episodes.find(e=>e.id===target);
+   if(!ep||!valid.has(ep.personId)||(person!==null&&person!==ep.personId))return null;
+   return {kind:scene!==null?'scene':'episode',personId:ep.personId,episodeId:ep.id};
+  }
+  return person!==null&&personPattern.test(person)&&valid.has(person)?{kind:'person',personId:person}:null;
+ }
+ return Object.freeze({recommend,coverage,resolveEntry});
 });

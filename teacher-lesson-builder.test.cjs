@@ -61,3 +61,10 @@ test('teacher plan links reject unknown, duplicate, malformed, oversized or inje
  for(const h of ['', '#top','#grade-upper'])assert.deepEqual(parseLessonHash(h,allowed),{ids:[],duration:45,status:'none'});
  assert.equal(lessonHash(['014-01'], '45',allowed),'');assert.equal(lessonHash(['014-01'],45,null),'');assert.equal(lessonHash([],45,allowed),'');
 });
+
+const {normalizeSearch,searchStories}=require('./teacher-lesson-builder.js');
+test('teacher finder searches only supplied reviewed catalogue, normalizes width and kana, and combines terms',()=>{
+ const sample=new Map([['014-01',{name:'エジソン',title:'発明の始まり',topics:['発明と工夫','科学'],sources:['資料A']}],['014-02',{name:'エジソン',title:'次の実験',topics:['科学']}],['N33-01',{name:'別の人物',title:'記録',topics:['歴史']}],['bad',{name:'エジソン',title:'無効'}]]);
+ for(const [q,expected] of [['えじそん',['014-01','014-02']],['エジソン　科学',['014-01','014-02']],['ｴｼﾞｿﾝ 発明',['014-01']],['資料Ａ',['014-01']],['n33-01',['N33-01']],['別の人物 記録',['N33-01']],['発明 歴史',[]],['',[]],['　',[]],['<script>',[]],['存在しない',[]]])assert.deepEqual(searchStories(sample,q).map(x=>x.id),expected);
+ assert.deepEqual(searchStories(null,'発明'),[]);assert.equal(sample.size,4);assert.equal(normalizeSearch('  Ａ カタカナ '),'a かたかな');
+});

@@ -77,11 +77,11 @@ async function main(){
   check(await first.locator('[data-check="appearance"]').inputValue()==='not_reviewed','review state resets on reload');
   const uploader=page.locator('#review-import');
   await uploader.setInputFiles({name:'wrong.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...notes,buildId:'wrong-build'}))});
-  await page.waitForFunction(()=>document.querySelector('#review-message').textContent.includes('読み込めません'));
+  await page.locator('#review-message').filter({hasText:'読み込めません'}).waitFor({state:'visible'});
   check(await first.locator('[data-check="appearance"]').inputValue()==='not_reviewed','wrong build import leaves existing review unchanged');
   page.once('dialog',d=>d.accept());
   await uploader.setInputFiles({name:'notes.json',mimeType:'application/json',buffer:Buffer.from(contents)});
-  await page.waitForFunction(()=>document.querySelector('#review-message').textContent.includes('読み込みました'));
+  await page.locator('#review-message').filter({hasText:'読み込みました'}).waitFor({state:'visible'});
   check(await first.locator('[data-check="appearance"]').inputValue()==='needs_revision','matching review notes can be restored');
   check(await first.locator('textarea').inputValue()==='SYNTHETIC QA NOTE','restored manual note is exact');
   await noPersistentAccess(page,'visual review notes');

@@ -473,6 +473,15 @@ async function main(){
   await page.setViewportSize({width:390,height:844});await jump('timeline').click();
   check(await detail.locator('.ijin-detail-timeline .ijin-detail-event').count()===3,'Ino three actual sourced timeline events');
   check(await page.evaluate(()=>document.activeElement.textContent==='発見・出来事の年表'),'timeline heading receives focus');
+  const life=detail.locator('.ijin-detail-timeline');
+  check((await life.locator('[data-life-year]').evaluateAll(nodes=>nodes.map(x=>x.dataset.lifeYear))).join(',')==='1800,1816,1821','Ino timeline exact years sorted');
+  check((await life.locator('[data-life-gap]').evaluateAll(nodes=>nodes.map(x=>x.dataset.lifeGap))).join(',')==='16,5','Ino year gaps computed from exact records');
+  check(await life.locator('[data-life-span="21"]').count()===1,'Ino timeline real span');
+  check((await life.textContent()).includes('死後'),'posthumous event not described as personal lifespan');
+  await life.locator('.ijin-life-question summary').click();
+  check(await life.locator('.ijin-life-question').getAttribute('open')!==null,'year reasoning prompt opens');
+  for(const w of [320,390,768,1440]){await page.setViewportSize({width:w,height:900});await life.scrollIntoViewIfNeeded();await noOverflow(page,'person timeline '+w+'px');}
+  await page.setViewportSize({width:390,height:844});await life.scrollIntoViewIfNeeded();await shot(page,'person-life-timeline-390');
   await detail.locator('[data-detail-event-episode="032-01"]').first().click();
   check(await page.evaluate(()=>document.activeElement.nextElementSibling?.dataset.episodeId==='032-01'),'timeline jumps to exact episode');
   await jump('scene').click();

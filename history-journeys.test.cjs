@@ -54,3 +54,23 @@ test('journeys use existing compare and notebook without new saved state',()=>{
  new vm.Script(js);assert(js.includes("startHistoryCompare(m.ids,'history-journeys')"));assert(js.includes('openComparisonNotebook(comparisonNoteKey(m.ids,byId))'));assert(js.includes("historyCompareOrigin==='history-journeys'?'history-journeys'"));assert(js.includes('historyJourneyAnswers.clear()'));
  assert(!js.slice(js.indexOf('function clean(raw)'),js.indexOf('let state')).includes('historyJourneyAnswers'));
 });
+
+// Person-level timeline keeps exact dates, same-year groupings, and unknown dates distinct.
+const lifeStart=js.indexOf('function detailTimelineModel('),lifeEnd=js.indexOf('function installDetailExplore(',lifeStart);
+vm.runInContext(js.slice(lifeStart,lifeEnd)+';this.life={detailTimelineModel,detailTimelineHtml};',ctx);
+const life=ctx.life;
+test('person timeline uses reviewed existing events and actual year gaps',()=>{
+ const ino=rows.filter(r=>r.personId==='032');const model=life.detailTimelineModel(ino);
+ assert.equal(model.span,21);assert.deepEqual(Array.from(model.groups,g=>g.year),[1800,1816,1821]);assert.deepEqual(Array.from(model.groups,g=>g.gap),[null,16,5]);
+ assert.equal(model.groups[0].position,0);assert.equal(model.groups[2].position,100);assert(Math.abs(model.groups[1].gapPercent+model.groups[2].gapPercent-100)<1e-10);
+ const rendered=life.detailTimelineHtml(ino,esc);assert(rendered.includes('data-life-span="21"'));assert(rendered.includes('data-life-gap="16"'));assert(rendered.includes('死後'));assert.equal((rendered.match(/data-detail-event-episode=/g)||[]).length,3);
+ for(const r of ino)assert(rendered.includes(esc(r.sources[0].url)));
+});
+test('person timeline groups identical years, deduplicates IDs, separates uncertain and never invents intervals',()=>{
+ const r=rows.find(r=>r.id==='archive-032/survey-start'),u=rows.find(r=>r.id==='archive-J23/treatises');
+ const duplicate={...r,id:'same-year'};const m=life.detailTimelineModel([r,duplicate,r,u]);assert.equal(m.span,null);assert.equal(m.groups.length,1);assert.equal(m.groups[0].events.length,2);assert.equal(m.uncertain.length,1);
+ const html=life.detailTimelineHtml([r,duplicate,u],esc);assert(html.includes('年内の順序は未指定'));assert(html.includes('data-life-uncertain'));assert(!html.includes('ijin-life-track'));assert(!html.includes('data-life-span'));
+ const only=life.detailTimelineHtml([u],esc);assert(only.includes('年を一つに確定した登録記録はありません'));assert(!only.includes('data-life-year='));
+ assert(life.detailTimelineHtml([{...r,label:'<script>'}],esc).includes('&lt;script&gt;'));
+ assert.equal(life.detailTimelineModel(null).span,null);
+});

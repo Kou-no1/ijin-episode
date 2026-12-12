@@ -2282,6 +2282,31 @@ function jumpDetailTarget(target){
  if(!h||!h.isConnected)return false;
  h.setAttribute('tabindex','-1');h.scrollIntoView({block:'start',behavior:'auto'});h.focus({preventScroll:true});return true;
 }
+function detailTimelineModel(rows){
+ const groups=new Map(),uncertain=[],seen=new Set();
+ for(const r of Array.isArray(rows)?rows:[]){
+  if(!r||typeof r.id!=='string'||!r.id||seen.has(r.id))continue;
+  seen.add(r.id);
+  if(r.kind!=='exact'||!Number.isInteger(r.year)||r.year<1000||r.year>9999){uncertain.push(r);continue;}
+  if(!groups.has(r.year))groups.set(r.year,[]);
+  groups.get(r.year).push(r);
+ }
+ const years=[...groups.keys()].sort((a,b)=>a-b);
+ const span=years.length>=2?years.at(-1)-years[0]:null;
+ return {groups:years.map((year,i)=>{
+  const gap=i?year-years[i-1]:null;
+  return {year,events:groups.get(year),gap,position:span===null?50:(year-years[0])/span*100,gapPercent:gap===null||span===null?null:gap/span*100};
+ }),uncertain,span};
+}
+function detailTimelineHtml(rows,esc){
+ const model=detailTimelineModel(rows),{groups,uncertain,span}=model;
+ const card=r=>'<article class="ijin-detail-event"><span class="ijin-detail-date">'+esc(r.dateLabel)+'</span><strong>'+esc(r.label)+'</strong>'+(r.kind==='exact'&&Number.isInteger(r.year)&&r.year>=1000&&r.year<=9999?'':'<small>年を一つに決めない記録</small>')+'<button type="button" class="ijin-secondary" data-detail-event-episode="'+esc(r.episodeId)+'">この話を読む</button><details><summary>参考資料</summary><ul>'+r.sources.map(x=>'<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.name)+'</a></li>').join('')+'</ul></details></article>';
+ const axis=span===null?'':'<div class="ijin-life-axis"><div class="ijin-life-endpoints"><span>'+groups[0].year+'年</span><span>'+groups.at(-1).year+'年</span></div><div class="ijin-life-track" aria-hidden="true">'+groups.map(g=>'<span style="left:'+g.position.toFixed(4)+'%"></span>').join('')+'</div><p>最初と最後の記録は <strong data-life-span="'+span+'">'+span+'年</strong> 離れています。</p><p class="ijin-note">点の位置と下の間隔バーは年の差に比例します。生まれてから亡くなるまでの年数ではありません。</p></div>';
+ const exact=groups.length?'<h4>年が分かっている出来事</h4>'+axis+'<ol class="ijin-life-years">'+groups.map(g=>'<li data-life-year="'+g.year+'">'+(g.gap===null?'':'<div class="ijin-life-gap"><span>前の記録から <strong data-life-gap="'+g.gap+'">'+g.gap+'年</strong></span><div class="ijin-life-gap-track" aria-hidden="true"><span style="width:'+g.gapPercent.toFixed(4)+'%"></span></div></div>')+'<h5>'+g.year+'年'+(g.events.length>1?'（'+g.events.length+'件・年内の順序は未指定）':'')+'</h5><div class="ijin-detail-events">'+g.events.map(card).join('')+'</div></li>').join('')+'</ol>':'<p>年を一つに確定した登録記録はありません。</p>';
+ const extra=uncertain.length?'<h4>年を一つに決めない記録</h4><p class="ijin-note">年代・時期が分かる記録や年代不詳の記録を、確定年の軸に置かず表示します。</p><div class="ijin-detail-events" data-life-uncertain>'+uncertain.map(card).join('')+'</div>':'';
+ const activity=span===null?'':'<details class="ijin-life-question"><summary>年表を使って考えよう</summary><p>最初の記録から最後の記録までは、何年の差があるかな？ 年表の年を使って説明しよう。</p><p>計算で確認：'+groups.at(-1).year+' − '+groups[0].year+' ＝ '+span+'年。年だけを比べた差で、月日までの正確な期間ではありません。</p><p>どんな工夫や協力があったのか、本文や参考資料を読んで確かめよう。</p></details>';
+ return '<h3>発見・出来事の年表</h3><p class="ijin-note">資料と照合済みの登録記録です。生涯のすべての出来事ではありません。本人の死後に受け継がれた成果も含む場合があります。</p>'+exact+extra+activity;
+}
 function installDetailExplore(person,episodes,toc,note,evidence,connected,personMissions){
  const d=detailSection;
  const episodeHeading=id=>episodes.some(e=>e.id===id)?d.querySelector('[data-episode-id="'+id+'"]')?.previousElementSibling:null;
@@ -2289,7 +2314,7 @@ function installDetailExplore(person,episodes,toc,note,evidence,connected,person
  const timeline=currentHistoryRows().filter(r=>r.personId===person.id&&episodes.some(e=>e.id===r.episodeId));
  if(timeline.length){
   const section=document.createElement('section');section.className='ijin-detail-timeline ijin-evidence';
-  section.innerHTML='<h3>発見・出来事の年表</h3><p class="ijin-note">資料と照合済みの登録記録です。生涯のすべての出来事ではありません。</p><div class="ijin-detail-events">'+timeline.map(r=>'<article class="ijin-detail-event"><span class="ijin-detail-date">'+esc(r.dateLabel)+'</span><strong>'+esc(r.label)+'</strong>'+(r.kind==='exact'?'':'<small>年を一つに決めない記録</small>')+'<button type="button" class="ijin-secondary" data-detail-event-episode="'+esc(r.episodeId)+'">この話を読む</button><details><summary>参考資料</summary><ul>'+r.sources.map(x=>'<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.name)+'</a></li>').join('')+'</ul></details></article>').join('')+'</div>';
+  section.innerHTML=detailTimelineHtml(timeline,esc);
   section.addEventListener('click',e=>{const b=e.target.closest('[data-detail-event-episode]');if(b)jumpDetailTarget(episodeHeading(b.dataset.detailEventEpisode));});note.before(section);targets.set('timeline',section);
  }
  const scenes=currentSceneRows().filter(r=>r.person.id===person.id&&SCENE_TOPICS.some(t=>t.id===r.id));

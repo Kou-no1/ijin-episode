@@ -18,7 +18,10 @@
             "014-01",
             "014-02"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "014-01",
+            "014-02"
+          ]
         },
         {
           "personId": "015",
@@ -27,7 +30,10 @@
             "015-01",
             "015-02"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "015-01",
+            "015-02"
+          ]
         },
         {
           "personId": "N33",
@@ -35,12 +41,14 @@
           "episodeIds": [
             "N33-01"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "N33-01"
+          ]
         }
       ],
-      "reviewedCount": 0,
-      "pendingCount": 5,
-      "status": "source-review-needed"
+      "reviewedCount": 5,
+      "pendingCount": 0,
+      "status": "available-with-reviewed-entry"
     },
     {
       "gradeId": "g12",
@@ -124,11 +132,14 @@
             "030-01",
             "030-02"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "030-01",
+            "030-02"
+          ]
         }
       ],
-      "reviewedCount": 3,
-      "pendingCount": 4,
+      "reviewedCount": 5,
+      "pendingCount": 2,
       "status": "available-with-reviewed-entry"
     },
     {
@@ -251,7 +262,10 @@
             "014-01",
             "014-02"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "014-01",
+            "014-02"
+          ]
         },
         {
           "personId": "N33",
@@ -259,7 +273,9 @@
           "episodeIds": [
             "N33-01"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "N33-01"
+          ]
         },
         {
           "personId": "030",
@@ -268,12 +284,15 @@
             "030-01",
             "030-02"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "030-01",
+            "030-02"
+          ]
         }
       ],
-      "reviewedCount": 0,
-      "pendingCount": 5,
-      "status": "source-review-needed"
+      "reviewedCount": 5,
+      "pendingCount": 0,
+      "status": "available-with-reviewed-entry"
     },
     {
       "gradeId": "g6",
@@ -446,7 +465,10 @@
             "030-01",
             "030-02"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "030-01",
+            "030-02"
+          ]
         },
         {
           "personId": "J71",
@@ -469,8 +491,8 @@
           ]
         }
       ],
-      "reviewedCount": 2,
-      "pendingCount": 5,
+      "reviewedCount": 4,
+      "pendingCount": 3,
       "status": "available-with-reviewed-entry"
     },
     {

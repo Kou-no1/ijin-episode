@@ -95,16 +95,28 @@ window.IJIN_EVIDENCE = {
   },
   "030": {
     "title": "会社と社会事業の両方を調べる",
-    "summary": "渋沢栄一は第一国立銀行を拠点として企業の創設などに取り組み、教育や社会公共事業の支援にも力を注いだ。",
+    "summary": "1867年の欧州訪問、1873年の第一国立銀行での活動、企業約500と教育機関・社会公共事業約600への関わり、1916年の実業界引退を資料から確認。2024年7月3日に新一万円券の発行が始まった。",
     "question": "会社を作ることと、教育や福祉を支えることは、どんな点でつながるかな？",
     "answer": "どちらも人のくらしや社会のしくみを支える活動として考えることができる。",
     "sources": [
       {
         "name": "渋沢栄一記念財団：渋沢栄一略歴",
         "url": "https://www.shibusawa.or.jp/eiichi/eiichi.html"
+      },
+      {
+        "name": "国立国会図書館：渋沢栄一",
+        "url": "https://www.ndl.go.jp/portrait/datas/104"
+      },
+      {
+        "name": "日本銀行：新しい日本銀行券の発行開始",
+        "url": "https://www.boj.or.jp/about/press/koen_2024/ko240703a.htm"
       }
     ],
-    "reviewed": []
+    "reviewed": [
+      "030-01",
+      "030-02"
+    ],
+    "reviewedAt": "2026-12-12"
   },
   "N07": {
     "title": "資料と本文を読み比べる",
@@ -777,5 +789,79 @@ window.IJIN_EVIDENCE = {
       "003-02"
     ],
     "reviewedAt": "2026-12-11"
+  },
+  "014": {
+    "title": "発明を支えた学びと仕組み",
+    "summary": "米国国立公園局の伝記によれば、幼少期の学校教育は数か月で、母の教育と読書・電信の経験が学びを支えた。1879年の電球改良は照明システム全体の開発につながり、米国特許は1093件。",
+    "question": "電球を一つ作るだけで、家で電気を使えるようになるかな？",
+    "answer": "発電所や電線など、電気を届ける仕組みも必要になる。",
+    "sources": [
+      {
+        "name": "米国国立公園局：エジソンの伝記",
+        "url": "https://home.nps.gov/edis/learn/historyculture/edison-biography.htm"
+      },
+      {
+        "name": "米国国立公園局：エジソンの発明と特許（FAQ）",
+        "url": "https://www.nps.gov/edis/faqs.htm"
+      },
+      {
+        "name": "ラトガース大学：エジソンの伝記",
+        "url": "https://edison.sas.rutgers.edu/life-of-edison/biography"
+      }
+    ],
+    "reviewed": [
+      "014-01",
+      "014-02"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "015": {
+    "title": "飛行実験と記録を読み比べる",
+    "summary": "1892年の自転車事業、1901年の風洞実験、1903年12月17日の動力飛行を資料から確認。米国議会図書館の年表では最初は12秒・120フィート、4回目は59秒・852フィートと記録される。",
+    "question": "飛行時間と距離を記録して比べると、どんなことが分かるかな？",
+    "answer": "同じ項目を測ることで、変化を数字で捉えられる。ただし一回ごとの風などの条件も考える必要がある。",
+    "sources": [
+      {
+        "name": "米国国立公園局：ライト兄弟と風洞実験",
+        "url": "https://www.nps.gov/articles/wright-brothers.htm"
+      },
+      {
+        "name": "米国議会図書館：ライト兄弟年表（1901–1910）",
+        "url": "https://www.loc.gov/collections/wilbur-and-orville-wright-papers/articles-and-essays/the-wilbur-and-orville-wright-timeline-1846-to-1948/1901-to-1910/"
+      },
+      {
+        "name": "スミソニアン国立航空宇宙博物館：1903 Wright Flyer",
+        "url": "https://airandspace.si.edu/collection-objects/1903-wrightflyer/nasm_A19610048000"
+      }
+    ],
+    "reviewed": [
+      "015-01",
+      "015-02"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "N33": {
+    "title": "ものづくりと仕事の分担を調べる",
+    "summary": "Honda公式の事業史には1946年の自転車補助エンジンへの転用、1947年のA型、1948年の創業、1949年の藤澤との出会い、1959年のマン島TT初参戦と1961年の優勝が記載される。企業自身の歴史資料であることにも留意する。",
+    "question": "技術が得意な人と販売が得意な人が協力すると、どんなよさがあるかな？",
+    "answer": "異なる技能を生かし、製品を作るところから必要とする人に届けるところまで支えられる。",
+    "sources": [
+      {
+        "name": "Honda：パワープロダクツ事業の歩み",
+        "url": "https://www.honda.co.jp/life-creation-guide/about/"
+      },
+      {
+        "name": "Honda：社会貢献活動のあゆみ",
+        "url": "https://global.honda/jp/philanthropy/contents/special/ayumi/"
+      },
+      {
+        "name": "Honda：1950年代 チャレンジの軌跡",
+        "url": "https://global.honda/jp/guide/history-digest/1950/"
+      }
+    ],
+    "reviewed": [
+      "N33-01"
+    ],
+    "reviewedAt": "2026-12-12"
   }
 };

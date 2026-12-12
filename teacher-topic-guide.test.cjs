@@ -29,3 +29,12 @@ test('every teacher story link targets the same person and episode',()=>{
  assert.equal(links.length,(html.match(/data-episode="/g)||[]).length);
  for(const [,id,person,ep] of links){assert.equal(id,ep);assert.equal(person,id.split('-')[0]);}
 });
+
+test('invention and industry themes have reviewed entries and guide counts track live data',()=>{
+ const {rows,evidence}=inputs(),stored=JSON.parse(fs.readFileSync('planning/grade-topic-coverage-v281.json','utf8'));
+ assert.deepEqual(JSON.parse(JSON.stringify(rows)),stored.rows);
+ for(const unitId of ['invent','industry']){
+  const row=rows.find(r=>r.unitId===unitId);assert.equal(row.reviewedCount,5);assert.equal(row.pendingCount,0);
+ }
+ for(const id of ['014-01','014-02','015-01','015-02','N33-01','030-01','030-02'])assert(evidence[id.split('-')[0]].reviewed.includes(id));
+});

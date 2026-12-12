@@ -24,7 +24,7 @@ test('real grade map preserves IDs and exposes review gaps without formal-curric
  for(const n of ['PEOPLE','EPISODES'])vm.runInContext(html.match(new RegExp('var '+n+' = \\[[\\s\\S]*?\\n\\];'))[0],c);
  vm.runInContext(js.slice(0,js.indexOf('(function(){')),c);vm.runInContext(fs.readFileSync('evidence.js','utf8'),c);
  const courses=vm.runInContext('IJIN_COURSES',c),rows=api.coverage(courses,c.PEOPLE,c.EPISODES,c.window.IJIN_EVIDENCE);
- assert.equal(rows.length,courses.reduce((n,g)=>n+g.units.length,0));assert(rows.some(r=>r.status==='source-review-needed'));
+ assert.equal(rows.length,courses.reduce((n,g)=>n+g.units.length,0));assert(rows.every(r=>r.status===(r.reviewedCount?'available-with-reviewed-entry':'source-review-needed')));assert(rows.filter(r=>['invent','industry'].includes(r.unitId)).every(r=>r.reviewedCount===5&&r.pendingCount===0));
  for(const row of rows){assert.equal(row.alignment,'developmental-recommendation');assert(row.members.length>=3);}
  const first=api.recommend({people:c.PEOPLE,episodes:c.EPISODES,evidence:c.window.IJIN_EVIDENCE});assert.equal(first.reviewed,true);
 });

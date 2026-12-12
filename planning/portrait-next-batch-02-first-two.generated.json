@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "documentKind": "portrait-draft-generation-receipt",
+  "batchId": "portrait-batch-02-first-two",
+  "createdAt": "2026-12-12",
+  "baseCommit": "2635baa6f0dac3c521528ac531706a66fea608f9",
+  "status": "review_pending",
+  "generator": {
+    "interface": "image_gen.imagegen",
+    "mode": "new_image",
+    "sourceUse": "source-informed-text-only",
+    "referenceImagePixelsPassed": false,
+    "transparentBackground": false,
+    "requestedAspectRatio": "4:5"
+  },
+  "archiveFilename": "ijin_portrait_batch02_drafts_20261212.zip",
+  "publication": {
+    "includedInRuntimeManifest": false,
+    "sourcePhotographsIncluded": false,
+    "publicImageAssetsChanged": false
+  },
+  "sourceObservationsFile": "portrait-next-batch-02-first-two.sources.json",
+  "entries": [
+    {
+      "personId": "W07",
+      "name": "マイケル・ファラデー",
+      "original": {
+        "format": "PNG",
+        "mode": "RGB",
+        "width": 1122,
+        "height": 1402,
+        "bytes": 2740297,
+        "sha256": "70651e717f3e6ee9a008c2fb11ebb0feb8a50b4ed683e1f27ece85a61b26ae75",
+        "archivePath": "originals/W07-draft-v01.png",
+        "resampled": false
+      },
+      "depictionPeriod": "1850年代後半・60代頃を想定。RI写真の撮影年を確定する主張ではない。",
+      "sourceId": "ri-faraday-photo",
+      "nextWork": "資料と照合して髪の量感と顔の輪郭を調整する。RI写真の個別利用条件を確認する。",
+      "generationStatus": "received",
+      "reviewStatus": "review_pending",
+      "prompt": "Use case: historical-scene\nAsset type: educational encyclopedia portrait, museum-painted-portrait-v1, new unpublished draft.\nマイケル・ファラデーを1人だけ描いた、博物館の教育図鑑向けの精密な彩色肖像画。1850年代後半、60代頃を想定した再構成イラスト。縦4:5、胸から上、顔はほぼ正面でごく軽く斜めを向き、目線が見えやすい。人物を中央に置き、頭頂、左右の髪、両肩が切れない余白を確保する。広い額、長くしっかりした鼻、目の周りの穏やかな皺、耳の両側へ柔らかく波打つ白銀色に見える髪、短いもみあげ、口ひげとあごひげのない細長い顔。眼鏡なし。口を閉じた自然で思慮深い表情。19世紀半ばの濃いチャコール色の広い襟の上着、控えめな光沢のある淡いベスト、明るいシャツの前面、首元に横長の大きめの布の結び目。衣装の重なりを自然に描く。温かい象牙色の無地背景、紺・茶・くすんだ金を中心にした穏やかな統一色調、精密で柔らかな油彩の筆致、自然な人体と肌。全体をシャープかつ丹念に仕上げ、顔の細部が読める高品質の図鑑用原画。腕、手、実験器具、棒磁石、文字、ロゴ、額縁、透かしは入れない。古写真の複製や写真風の偽装ではなく、明確に絵画として描く。細部の誇張や漫画化を避ける。ファラデー特有の顔立ちを保ち、ニュートンやアインシュタインに似せない。",
+      "assistantVisualObservation": {
+        "date": "2026-12-12",
+        "method": "Generated PNGs and source photographs were opened and compared.",
+        "notes": [
+          "顔と目線が見やすく、手・道具・文字・ロゴの混入や大きな描画破綻は見当たらない。",
+          "資料写真より髪の量感が豊かで左右対称に近く、頬と顎の輪郭が丸い。髪のボリュームと輪郭の差を容貌確認事項として残す。",
+          "頭頂の余白は小さめ。将来の正方形サムネイルでは髪を切らない配置を確認する。"
+        ]
+      },
+      "approvals": {
+        "appearance": null,
+        "historicalAccuracy": null,
+        "rights": null,
+        "publication": null
+      }
+    },
+    {
+      "personId": "W14",
+      "name": "ドミートリー・メンデレーエフ",
+      "original": {
+        "format": "PNG",
+        "mode": "RGB",
+        "width": 1122,
+        "height": 1402,
+        "bytes": 3011157,
+        "sha256": "13d9bb69beeb4082981d32aec8b069119e1b6aa86bc1483b5a527e424764625a",
+        "archivePath": "originals/W14-draft-v01.png",
+        "resampled": false
+      },
+      "depictionPeriod": "1900年頃・約66歳相当。1869年の周期表発表時の顔として使わない。",
+      "sourceId": "shi-6682x411q",
+      "nextWork": "資料との容貌比較とカード寸法での視認性を確認する。",
+      "generationStatus": "received",
+      "reviewStatus": "review_pending",
+      "prompt": "Use case: historical-scene\nAsset type: educational encyclopedia portrait, museum-painted-portrait-v1, new unpublished draft.\nドミートリー・メンデレーエフを1人だけ描いた、博物館の教育図鑑向けの精密な彩色肖像画。1900年頃、約66歳の時期を想定した再構成イラスト。縦4:5、胸から上、ほぼ正面、目線と顔が見やすい。人物を中央に置き、頭頂、左右の長い髪、ひげの先、両肩が切れない余白を確保する。高く広い額、後退した生え際、頭の両側から肩近くまで伸びる長めの髪、口ひげとつながる豊かな長いひげ、眼鏡なし。やや面長の顔、深いまぶた、強い眉、大きな鼻、自然な口元。サンタクロースのような丸顔や誇張したひげにしない。白髪交じりに見える髪とひげを自然な濃淡で描く。ひげの中央は明るく両脇に暗い毛が混じり、長いひげの輪郭は自然に少し不揃い。口を閉じた自然で思慮深い表情。濃いチャコール色の19世紀末の上着とベスト、明るいシャツ襟。温かい象牙色の無地背景、紺・茶・くすんだ金を中心にした穏やかな統一色調、精密で柔らかな油彩の筆致、自然な人体と肌。全体をシャープかつ丹念に仕上げ、顔の細部が読める高品質の図鑑用原画。腕、手、椅子、書物、周期表、文字、署名、ロゴ、額縁、透かしは入れない。古写真の複製や写真風の偽装ではなく、明確に絵画として描く。台紙の傷や汚れを再現せず、落ち着いた図鑑の肖像にする。",
+      "assistantVisualObservation": {
+        "date": "2026-12-12",
+        "method": "Generated PNGs and source photographs were opened and compared.",
+        "notes": [
+          "長い髪とひげ、広い額、暗色の上着と明るいシャツという特徴があり、手・文字・署名の混入や大きな描画破綻は見当たらない。",
+          "資料写真より正面性が強く、髪とひげの量感と目元が強調されている。顔の忠実な再現を保証する観察ではない。",
+          "目・肌・髪の色は単色資料から確定できない。将来のサムネイルでは目鼻とひげの明暗の残り方を確認する。"
+        ]
+      },
+      "approvals": {
+        "appearance": null,
+        "historicalAccuracy": null,
+        "rights": null,
+        "publication": null
+      }
+    }
+  ]
+}

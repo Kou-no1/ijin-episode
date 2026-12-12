@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "documentKind": "portrait-source-observations",
+  "batchId": "portrait-batch-02-candidates",
+  "preparedAt": "2026-12-12",
+  "preparedFromCommit": "2635baa6f0dac3c521528ac531706a66fea608f9",
+  "planStatus": "planned",
+  "scope": "W07とW14の生成前資料観察。生成物の状態、ハッシュ、承認を管理するファイルではない。",
+  "sourceImagesIncluded": false,
+  "entries": [
+    {
+      "personId": "W07",
+      "name": "マイケル・ファラデー",
+      "planStatus": "planned",
+      "depictionPlan": {
+        "period": "1850年代後半を想定",
+        "age": "60代頃を想定",
+        "basis": "制作上の指定。採用したRI写真の撮影年は当該ページで未記載。"
+      },
+      "sources": [
+        {
+          "sourceId": "ri-faraday-photo",
+          "title": "Michael Faraday (1791–1867)",
+          "institution": "Royal Institution",
+          "url": "https://www.rigb.org/explore-science/explore/person/michael-faraday-1791-1867",
+          "mediaUrl": "https://www.rigb.org/sites/default/files/styles/alt_banner_image_sm/public/lblock_image_faraday_1_2_61028017f257167.jpg.webp?itok=jHyZRxdQ",
+          "pageStatus": "source_page_located",
+          "pageCheckedAt": "2026-12-12",
+          "observedImageAlt": "Photograph of Michael Faraday",
+          "imageDate": {
+            "value": null,
+            "status": "not_specified_in_page"
+          },
+          "visualObservation": {
+            "status": "observed",
+            "observedAt": "2026-12-12",
+            "method": "配布画像を取得し、画像ビューアーで実際に表示して確認。",
+            "mediaType": "image/webp",
+            "width": 545,
+            "height": 495,
+            "observations": [
+              "明るい白髪に見える髪が耳の両側へ波打って広がる。",
+              "顔はほぼ正面で、口ひげ・あごひげはない。短いもみあげが見える。",
+              "濃色の広い襟の上着、明るく光沢のあるベスト、明るいシャツ前面、横長の大きめの首元の布が見える。"
+            ],
+            "limitations": [
+              "トリミング済みの掲載画像で、頭頂の一部は画面外。",
+              "単色写真なので、目・肌・髪・服の正確な色は確定できない。",
+              "参照元の画像を見た記録であり、生成画の容貌・時代考証・権利承認ではない。"
+            ]
+          },
+          "rightsObservation": {
+            "status": "not_verified",
+            "notes": "写真個別のライセンス・利用条件の正式確認は未完了。参照写真そのものは公開アセットへ複製しない。"
+          }
+        },
+        {
+          "sourceId": "npg-ax7281",
+          "title": "Michael Faraday, NPG Ax7281",
+          "institution": "National Portrait Gallery",
+          "url": "https://www.npg.org.uk/collections/search/portrait/mw14625/Michael-Faraday",
+          "pageStatus": "source_page_located",
+          "pageCheckedAt": "2026-12-12",
+          "creator": "Maull & Polyblank",
+          "catalogueMedium": "albumen print",
+          "imageDate": {
+            "value": "1857-10",
+            "type": "publication",
+            "notes": "刊行年月。撮影日を意味しない。RI掲載写真との同一性は今回断定していない。"
+          },
+          "visualObservation": {
+            "status": "not_observed",
+            "reason": "直接画像はHTTP 403。ブラウザーに人による確認要求が出たため、それ以上の試行はしていない。"
+          },
+          "rightsObservation": {
+            "status": "page_terms_observed",
+            "url": "https://www.npg.org.uk/collections/search/use-this-image/?mkey=mw14625",
+            "checkedAt": "2026-12-12",
+            "notes": "商用・非商用・限定的な非商用Creative Commons利用を分けて案内。自由な商用利用が認められているとは扱わない。"
+          }
+        }
+      ]
+    },
+    {
+      "personId": "W14",
+      "name": "ドミートリー・メンデレーエフ",
+      "planStatus": "planned",
+      "depictionPlan": {
+        "period": "1900年頃",
+        "age": "約66歳相当",
+        "basis": "所蔵ページのCirca 1900と1834年生まれからの目安。厳密な撮影年・年齢は確定しない。"
+      },
+      "sources": [
+        {
+          "sourceId": "shi-6682x411q",
+          "title": "Portrait of Dmitri Mendeleev (1834–1907)",
+          "institution": "Science History Institute",
+          "url": "https://digital.sciencehistory.org/works/6682x411q",
+          "mediaUrl": "https://digital.sciencehistory.org/downloads/deriv/1j92g763g/download_full",
+          "pageStatus": "source_page_located",
+          "pageCheckedAt": "2026-12-12",
+          "collection": "Williams Haynes Portrait Collection",
+          "physicalContainer": "Box 10",
+          "imageDate": {
+            "value": "circa 1900",
+            "type": "catalogue_estimate"
+          },
+          "visualObservation": {
+            "status": "observed",
+            "observedAt": "2026-12-12",
+            "method": "配布JPEGを取得し、画像ビューアーで実際に表示して確認。",
+            "mediaType": "image/jpeg",
+            "width": 2104,
+            "height": 3580,
+            "observations": [
+              "高く広い額と後退した生え際、両側から肩の近くまで伸びる長い髪。",
+              "口ひげからつながる豊かな長いひげ。中央は明るく、両脇に暗い毛が混ざって見える。",
+              "眼鏡なし。濃色の襟付き上着とベスト、明るいシャツ襟。ほぼ正面で椅子に座る。"
+            ],
+            "limitations": [
+              "所蔵資料スキャンには台紙・下部の署名・文字を含む。生成肖像にそれらを再現しない。",
+              "単色写真なので、目・肌・髪・服の正確な色は確定できない。",
+              "参照元の画像を見た記録であり、生成画の容貌・時代考証・権利承認ではない。"
+            ]
+          },
+          "rightsObservation": {
+            "status": "institution_statement_observed",
+            "checkedAt": "2026-12-12",
+            "statement": "Public Domain Mark 1.0",
+            "statementUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "creditLine": "Courtesy of Science History Institute",
+            "notes": "所蔵機関の表示を記録。全法域・用途の保証、所蔵館の推薦、生成画の承認を意味しない。"
+          }
+        }
+      ]
+    }
+  ]
+}

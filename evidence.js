@@ -863,5 +863,104 @@ window.IJIN_EVIDENCE = {
       "N33-01"
     ],
     "reviewedAt": "2026-12-12"
+  },
+  "006": {
+    "title": "測定と科学の社会への応用を調べる",
+    "summary": "1898年のポロニウム・ラジウム発見、1903年の共同物理学賞、1908年の正教授任命、1911年の化学賞、第一次世界大戦中の移動式エックス線活動を公開資料から照合。",
+    "question": "目に見えない放射線を調べるには、何が必要だろう？",
+    "answer": "適切な測定装置を使い、条件と測定結果を記録して比べる。放射線を扱う場合は安全管理も不可欠。",
+    "sources": [
+      {
+        "name": "Science History Institute：Marie Sklodowska Curie",
+        "url": "https://www.sciencehistory.org/education/scientific-biographies/marie-sklodowska-curie/"
+      },
+      {
+        "name": "Institut Curie：マリー・キュリーの遺産",
+        "url": "https://institut-curie.org/legacy-marie-curie-perpetuating-spirit-pioneer"
+      },
+      {
+        "name": "英国赤十字：マリー・キュリーと第一次世界大戦のエックス線活動",
+        "url": "https://www.redcross.org.uk/stories/our-movement/our-history/marie-curie-invisible-light-the-red-cross-and-wwi"
+      },
+      {
+        "name": "ドイツ歴史博物館：マリー・キュリーの年譜",
+        "url": "https://www.dhm.de/lemo/biografie/marie-curie"
+      }
+    ],
+    "reviewed": [
+      "006-01",
+      "006-02"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "W01": {
+    "title": "結晶の性質と研究道具を調べる",
+    "summary": "1880年のキュリー兄弟の圧電効果、1898年のポロニウムとラジウムの発見、1903年のベクレルを含む共同受賞を公開資料から照合。",
+    "question": "研究で発見した性質を、次の研究に使うとどんなよさがある？",
+    "answer": "測定の方法や道具が増え、新しい現象を調べる手がかりになる。",
+    "sources": [
+      {
+        "name": "The Curie Method：圧電効果と測定装置",
+        "url": "https://lamethodecurie.fr/en/article13.html"
+      },
+      {
+        "name": "EPFL：キュリー兄弟の圧電水晶装置",
+        "url": "https://collection-lhst.epfl.ch/?action=singleObject&id=129"
+      },
+      {
+        "name": "Science History Institute：Marie Sklodowska Curie",
+        "url": "https://www.sciencehistory.org/education/scientific-biographies/marie-sklodowska-curie/"
+      }
+    ],
+    "reviewed": [
+      "W01-01"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "008": {
+    "title": "光・運動・重力を調べる",
+    "summary": "ペスト流行期の故郷での研究、1687年のプリンキピア、1668年の反射望遠鏡、1672年の光と色の発表、1704年の光学を資料に照合。りんごの逸話だけで発見過程を断定しない。",
+    "question": "プリズムの実験で分かったことを、ほかの人に確かめてもらうには？",
+    "answer": "使った道具、実験の条件、観察した結果を記録して伝える。",
+    "sources": [
+      {
+        "name": "ケンブリッジ大学フィッツウィリアム博物館：Isaac Newton",
+        "url": "https://fitzmuseum.cam.ac.uk/explore-our-collection/highlights/context/stories-and-histories/sir-isaac-newton"
+      },
+      {
+        "name": "ケンブリッジ大学ウィップル図書館：Newton's Opticks",
+        "url": "https://www.whipplelib.hps.cam.ac.uk/special/exhibitions-and-displays/colour-science/isaac-newton-opticks"
+      }
+    ],
+    "reviewed": [
+      "008-01",
+      "008-02"
+    ],
+    "reviewedAt": "2026-12-12"
+  },
+  "007": {
+    "title": "特許庁での研究と受賞理由を調べる",
+    "summary": "1902年の特許庁勤務、1905年の複数の研究、1915年の一般相対性理論、1921年の光電効果を評価した物理学賞、1933年の米国移住を資料に照合。",
+    "question": "相対性理論が有名なことと、ノーベル賞の受賞理由は同じかな？",
+    "answer": "1921年の物理学賞では光電効果の法則が特に評価された。有名な業績と資料に書かれた受賞理由を区別しよう。",
+    "sources": [
+      {
+        "name": "ETH Zurich図書館：アインシュタインの略歴",
+        "url": "https://library.ethz.ch/en/collections-and-archives/short-portraits/einstein-albert-1879-1955.html"
+      },
+      {
+        "name": "ETH Zurich図書館：特許庁時代と1905年",
+        "url": "https://library.ethz.ch/en/collections-and-archives/platforms/einstein-online/beamter-im-patentamt-1900-1909.html"
+      },
+      {
+        "name": "米国物理学会：光電効果とアインシュタイン",
+        "url": "https://physics.aps.org/articles/v18/15"
+      }
+    ],
+    "reviewed": [
+      "007-01",
+      "007-02"
+    ],
+    "reviewedAt": "2026-12-12"
   }
 };

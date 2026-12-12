@@ -65,7 +65,7 @@ async function main(){
   await first.locator('textarea').fill('SYNTHETIC QA NOTE');
   await page.locator('#review-filter').selectOption('attention');
   check(await page.locator('[data-review-key]:visible').count()===1,'review filter isolates revision requests');
-  for(const w of [320,390,768,1440]){await page.setViewportSize({width:w,height:900});await layout(page,'review notes '+w);}
+  for(const w of [320,390,768,1440]){await page.setViewportSize({width:w,height:900});await layout(page,'review notes '+w);const overflow=await page.locator('.review-wrap .review-note').evaluateAll(nodes=>nodes.some(n=>n.getClientRects().length&&n.scrollWidth>n.clientWidth+2));check(!overflow,'long review build ID and notes wrap at '+w);}
   await page.setViewportSize({width:390,height:844});
   const downloadPromise=page.waitForEvent('download');
   await page.locator('#review-export').click();

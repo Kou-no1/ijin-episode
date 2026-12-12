@@ -38,3 +38,10 @@ test('invention and industry themes have reviewed entries and guide counts track
  }
  for(const id of ['014-01','014-02','015-01','015-02','N33-01','030-01','030-02'])assert(evidence[id.split('-')[0]].reviewed.includes(id));
 });
+
+test('science review batch retains seven verified episode identities',()=>{
+ const {rows,evidence}=inputs();
+ for(const id of ['006-01','006-02','W01-01','008-01','008-02','007-01','007-02'])assert(evidence[id.split('-')[0]].reviewed.includes(id));
+ assert.equal(rows.find(r=>r.unitId==='discover').reviewedCount,8);
+ assert.equal(rows.find(r=>r.unitId==='science').reviewedCount,11);
+});

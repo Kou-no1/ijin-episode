@@ -198,7 +198,10 @@
             "006-01",
             "006-02"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "006-01",
+            "006-02"
+          ]
         },
         {
           "personId": "008",
@@ -207,7 +210,10 @@
             "008-01",
             "008-02"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "008-01",
+            "008-02"
+          ]
         },
         {
           "personId": "002",
@@ -244,8 +250,8 @@
           ]
         }
       ],
-      "reviewedCount": 4,
-      "pendingCount": 6,
+      "reviewedCount": 8,
+      "pendingCount": 2,
       "status": "available-with-reviewed-entry"
     },
     {
@@ -509,7 +515,10 @@
             "006-01",
             "006-02"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "006-01",
+            "006-02"
+          ]
         },
         {
           "personId": "W01",
@@ -517,7 +526,9 @@
           "episodeIds": [
             "W01-01"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "W01-01"
+          ]
         },
         {
           "personId": "007",
@@ -526,7 +537,10 @@
             "007-01",
             "007-02"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "007-01",
+            "007-02"
+          ]
         },
         {
           "personId": "008",
@@ -535,7 +549,10 @@
             "008-01",
             "008-02"
           ],
-          "reviewedEpisodeIds": []
+          "reviewedEpisodeIds": [
+            "008-01",
+            "008-02"
+          ]
         },
         {
           "personId": "W06",
@@ -590,8 +607,8 @@
           ]
         }
       ],
-      "reviewedCount": 4,
-      "pendingCount": 12,
+      "reviewedCount": 11,
+      "pendingCount": 5,
       "status": "available-with-reviewed-entry"
     },
     {

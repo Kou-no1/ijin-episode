@@ -2344,6 +2344,15 @@ function installDetailExplore(person,episodes,toc,note,evidence,connected,person
  d.querySelector('.person-meta').after(menu);update();return update;
 }
 
+/* Four-panel public registry: empty until reviewed assets are installed. */
+const FOUR_PANEL_REGISTRY=Object.freeze({});
+function approvedFourPanels(entry,id,reviewed){
+ if(!reviewed||!entry||entry.schemaVersion!==1||entry.episodeId!==id||!/^(?:\d{3}|[A-Z]\d{2})-\d{2}$/.test(id)||entry.status!=='approved'||entry.historicalConfirmed!==true||entry.rightsConfirmed!==true||typeof entry.reviewer!=='string'||!entry.reviewer.trim()||typeof entry.reviewedAt!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(entry.reviewedAt)||!Array.isArray(entry.panels)||entry.panels.length!==4)return null;
+ return entry.panels.every((p,i)=>p&&p.index===i+1&&typeof p.caption==='string'&&p.caption.trim()&&typeof p.alt==='string'&&p.alt.trim()&&p.assetPath==='assets/comics/'+id+'/panel-'+(i+1)+'.webp'&&typeof p.sha256==='string'&&/^[a-f0-9]{64}$/.test(p.sha256)&&Array.isArray(p.sourceRefs)&&p.sourceRefs.length&&p.sourceRefs.every(u=>typeof u==='string'&&/^https:\/\/[^/\s"'<>\\]+(?:[/?#][^\s"'<>\\]*)?$/.test(u)))?entry.panels:null;
+}
+function fourPanelHtml(panels,esc){
+ return '<details class="ijin-comic"><summary>4コマでわかる</summary><p class="ijin-note">資料をもとにしたAI再構成画です。史料写真ではありません。</p><ol class="ijin-comic-grid">'+panels.map(p=>'<li><figure><img loading="lazy" decoding="async" src="'+esc(p.assetPath)+'" alt="'+esc(p.alt)+'"><figcaption><strong>'+p.index+'　</strong>'+esc(p.caption)+'</figcaption></figure><details><summary>根拠資料</summary><ul>'+p.sourceRefs.map((u,i)=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">参考資料 '+(i+1)+'</a></li>').join('')+'</ul></details></li>').join('')+'</ol><p>どの絵からそう考えた？ 本文と資料を読んで確かめよう。</p></details>';
+}
 function bindMetanControls(person,episodes){
  const sizeMap={small:['16px','19px'],medium:['18px','22px'],large:['22px','26px']};
  const sizeButtons=detailSection.querySelectorAll('[data-size]');
@@ -2385,7 +2394,7 @@ function bindMetanControls(person,episodes){
  function updateToc(){for(const b of toc.querySelectorAll('[data-detail-toc]')){const done=state.read.includes(b.dataset.detailToc);b.dataset.readState=done?'done':'pending';b.querySelector('[data-toc-read]').textContent=done?'✓ 読んだ':'未読';}}
  updateToc();
  const firstHeading=detailSection.querySelector('.episode-title');if(firstHeading)firstHeading.before(toc);
- episodes.forEach(ep=>{const body=detailSection.querySelector('[data-episode-id="'+ep.id+'"]');if(!body)return;const sourceStatus=document.createElement('p');sourceStatus.className='ijin-note ijin-source-status';const reviewed=evidence?.reviewed?.includes(ep.id);sourceStatus.textContent=reviewed?'この話は下の掲載資料と照合しています。':'この話は出典の追加確認が必要です。調べ学習ではほかの資料も参照しましょう。';body.after(sourceStatus);});
+ episodes.forEach(ep=>{const body=detailSection.querySelector('[data-episode-id="'+ep.id+'"]');if(!body)return;const sourceStatus=document.createElement('p');sourceStatus.className='ijin-note ijin-source-status';const reviewed=evidence?.reviewed?.includes(ep.id);sourceStatus.textContent=reviewed?'この話は下の掲載資料と照合しています。':'この話は出典の追加確認が必要です。調べ学習ではほかの資料も参照しましょう。';body.after(sourceStatus);const panels=approvedFourPanels(FOUR_PANEL_REGISTRY[ep.id],ep.id,reviewed);if(panels){const host=document.createElement('div');host.innerHTML=fourPanelHtml(panels,esc);body.before(host);for(const img of host.querySelectorAll('img'))img.addEventListener('error',()=>{img.hidden=true;},{once:true});}});
  const contemporaries=birthAPI?.sameBirthPeriod(person,PEOPLE)||[];
  if(contemporaries.length){const section=document.createElement('section');section.className='ijin-related ijin-birth-related';section.innerHTML='<h3>近い年代に生まれた人物</h3><p>生年の近さを手がかりに選んでいます。会ったことや交流があることを示すものではありません。</p>'+contemporaries.map(p=>personButton(p.id)).join('');section.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openDetail(b.dataset.open);});detailSection.append(section);}
  const related=similarPeople(person);

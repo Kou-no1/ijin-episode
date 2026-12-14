@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "generator": "GPT Images",
+  "commonPrompt": "児童向け歴史図鑑の高精細イラスト。横4:3、文字なし、同一人物の年齢・服装を資料に合わせる。架空の会話・心情・数値・史実を追加しない。史料写真ではない。暴力や病気は非刺激的に。各コマ独立生成。",
+  "entries": [
+    {
+      "episodeId": "032-01",
+      "name": "伊能忠敬",
+      "status": "draft",
+      "panels": [
+        {
+          "index": 1,
+          "caption": "地図を作るための測量",
+          "scenePrompt": "地図と測量の課題を象徴する静物",
+          "sourceRefs": [
+            "https://service.gsi.go.jp/kochizu/app/about/inoutaizu_saisyokuzu"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 2,
+          "caption": "1800年、測量開始",
+          "scenePrompt": "測量隊の出発を示す再構成",
+          "sourceRefs": [
+            "https://service.gsi.go.jp/kochizu/app/about/inoutaizu_saisyokuzu"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 3,
+          "caption": "1816年、10回の測量を終える",
+          "scenePrompt": "測量記録を整理する隊員",
+          "sourceRefs": [
+            "https://service.gsi.go.jp/kochizu/app/about/inoutaizu_saisyokuzu"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 4,
+          "caption": "1821年、死後に仲間が伊能図を完成",
+          "scenePrompt": "完成地図と後継者のみ。忠敬は描かない",
+          "sourceRefs": [
+            "https://service.gsi.go.jp/kochizu/app/about/inoutaizu_saisyokuzu"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        }
+      ]
+    },
+    {
+      "episodeId": "W07-02",
+      "name": "ファラデー",
+      "status": "draft",
+      "panels": [
+        {
+          "index": 1,
+          "caption": "電気と磁気の関係を調べる",
+          "scenePrompt": "実験室の資料中心構図",
+          "sourceRefs": [
+            "https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 2,
+          "caption": "1831年、鉄の輪とコイルを使う",
+          "scenePrompt": "王立研究所所蔵装置を確認して描く",
+          "sourceRefs": [
+            "https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 3,
+          "caption": "電流の変化を観察する",
+          "scenePrompt": "装置の観察、架空の計器目盛なし",
+          "sourceRefs": [
+            "https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 4,
+          "caption": "電磁誘導の発見",
+          "scenePrompt": "装置と研究記録の象徴的構図",
+          "sourceRefs": [
+            "https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        }
+      ]
+    },
+    {
+      "episodeId": "064-03",
+      "name": "ナイチンゲール",
+      "status": "draft",
+      "panels": [
+        {
+          "index": 1,
+          "caption": "傷病者のいる病院",
+          "scenePrompt": "非刺激的な病院の概念図",
+          "sourceRefs": [
+            "https://www.nam.ac.uk/explore/florence-nightingale-lady-lamp"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 2,
+          "caption": "1854年、看護師たちと病院へ",
+          "scenePrompt": "看護師の一団、服装は要確認",
+          "sourceRefs": [
+            "https://www.nam.ac.uk/explore/florence-nightingale-lady-lamp"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 3,
+          "caption": "1855年、人手不足を手紙で伝える",
+          "scenePrompt": "手紙と筆記具、架空の文面なし",
+          "sourceRefs": [
+            "https://collection.nam.ac.uk/detail.php?acc=1968-07-293-9"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 4,
+          "caption": "記録や図で問題を伝える",
+          "scenePrompt": "統計資料の概念図、数値を創作しない",
+          "sourceRefs": [
+            "https://www.stat.go.jp/naruhodo/15_episode/episode/nightingale.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        }
+      ]
+    },
+    {
+      "episodeId": "N16-02",
+      "name": "吉野彰",
+      "status": "draft",
+      "panels": [
+        {
+          "index": 1,
+          "caption": "先行する材料研究",
+          "scenePrompt": "研究材料の静物",
+          "sourceRefs": [
+            "https://scienceportal.jst.go.jp/stories/20191101_01/"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 2,
+          "caption": "材料を組み合わせる研究",
+          "scenePrompt": "研究室の概念図",
+          "sourceRefs": [
+            "https://scienceportal.jst.go.jp/stories/20191101_01/"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 3,
+          "caption": "1985年、電池の原型",
+          "scenePrompt": "電池原型、形状は資料確認",
+          "sourceRefs": [
+            "https://scienceportal.jst.go.jp/stories/20191101_01/"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 4,
+          "caption": "1991年以降、商品化が進む",
+          "scenePrompt": "製品化の概念図、特定企業ロゴなし",
+          "sourceRefs": [
+            "https://scienceportal.jst.go.jp/stories/20191101_01/"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        }
+      ]
+    },
+    {
+      "episodeId": "N07-02",
+      "name": "山中伸弥",
+      "status": "draft",
+      "panels": [
+        {
+          "index": 1,
+          "caption": "細胞の研究",
+          "scenePrompt": "細胞研究の概念図",
+          "sourceRefs": [
+            "https://www.cira.kyoto-u.ac.jp/j/faq/faq_ips.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 2,
+          "caption": "2006年、マウスiPS細胞を報告",
+          "scenePrompt": "培養容器、実物形状確認",
+          "sourceRefs": [
+            "https://www.cira.kyoto-u.ac.jp/j/faq/faq_ips.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 3,
+          "caption": "2007年、ヒトiPS細胞を報告",
+          "scenePrompt": "ヒト細胞研究の概念図",
+          "sourceRefs": [
+            "https://www.cira.kyoto-u.ac.jp/j/faq/faq_ips.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 4,
+          "caption": "安全性や効果を確かめる研究へ",
+          "scenePrompt": "研究者と資料、治療成功を描かない",
+          "sourceRefs": [
+            "https://www.cira.kyoto-u.ac.jp/j/faq/faq_ips.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        }
+      ]
+    },
+    {
+      "episodeId": "N10-02",
+      "name": "赤崎勇",
+      "status": "draft",
+      "panels": [
+        {
+          "index": 1,
+          "caption": "材料の研究",
+          "scenePrompt": "結晶材料の概念図",
+          "sourceRefs": [
+            "https://www.nagoya-u.ac.jp/info/press/ledieee_milestone.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 2,
+          "caption": "1980年代、窒化ガリウム研究",
+          "scenePrompt": "研究室、共同研究を示す",
+          "sourceRefs": [
+            "https://www.nagoya-u.ac.jp/info/press/ledieee_milestone.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 3,
+          "caption": "青色LEDの研究成果",
+          "scenePrompt": "青色LED、構造は資料確認",
+          "sourceRefs": [
+            "https://www.nagoya-u.ac.jp/info/press/ledieee_milestone.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 4,
+          "caption": "2014年、3人が共同受賞",
+          "scenePrompt": "共同受賞を象徴する構図、式典再現なし",
+          "sourceRefs": [
+            "https://www.nagoya-u.ac.jp/info/press/ledieee_milestone.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        }
+      ]
+    },
+    {
+      "episodeId": "N27-02",
+      "name": "与謝蕪村",
+      "status": "draft",
+      "panels": [
+        {
+          "index": 1,
+          "caption": "芭蕉の旅の文章",
+          "scenePrompt": "旅の文章を象徴する書物",
+          "sourceRefs": [
+            "https://knmdb.kyohaku.go.jp/980.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 2,
+          "caption": "蕪村が文章を書写",
+          "scenePrompt": "書写の概念図",
+          "sourceRefs": [
+            "https://knmdb.kyohaku.go.jp/980.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 3,
+          "caption": "挿絵を添える",
+          "scenePrompt": "筆と絵巻の概念図",
+          "sourceRefs": [
+            "https://knmdb.kyohaku.go.jp/980.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 4,
+          "caption": "1778年の奥之細道図",
+          "scenePrompt": "二巻の作品、実物と誤認させない",
+          "sourceRefs": [
+            "https://knmdb.kyohaku.go.jp/980.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        }
+      ]
+    },
+    {
+      "episodeId": "J23-02",
+      "name": "世阿弥",
+      "status": "draft",
+      "panels": [
+        {
+          "index": 1,
+          "caption": "能の芸を学ぶ",
+          "scenePrompt": "能の稽古の概念図",
+          "sourceRefs": [
+            "https://www2.ntj.jac.go.jp/unesco/noh/jp/history/history2.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 2,
+          "caption": "舞台で伝える芸",
+          "scenePrompt": "舞台の時代考証を確認",
+          "sourceRefs": [
+            "https://www2.ntj.jac.go.jp/unesco/noh/jp/history/history2.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 3,
+          "caption": "稽古や演技の心得を伝書に残す",
+          "scenePrompt": "伝書と筆、架空の文字なし",
+          "sourceRefs": [
+            "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc9/zeami/auther/index.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 4,
+          "caption": "後の人が学ぶ手がかり",
+          "scenePrompt": "伝書を読む後世の人の概念図",
+          "sourceRefs": [
+            "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc9/zeami/auther/index.html"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        }
+      ]
+    },
+    {
+      "episodeId": "J69-02",
+      "name": "久坂玄瑞",
+      "status": "draft",
+      "panels": [
+        {
+          "index": 1,
+          "caption": "江戸への遊学",
+          "scenePrompt": "旅の概念図、経路を断定しない",
+          "sourceRefs": [
+            "https://api.online.bunka.go.jp/heritages/detail/76122"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 2,
+          "caption": "旅の途中",
+          "scenePrompt": "旅装の資料確認",
+          "sourceRefs": [
+            "https://api.online.bunka.go.jp/heritages/detail/76122"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 3,
+          "caption": "1858年、吉田松陰へ書簡",
+          "scenePrompt": "書簡の概念図、文面を創作しない",
+          "sourceRefs": [
+            "https://api.online.bunka.go.jp/heritages/detail/76122"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 4,
+          "caption": "残った手紙から旅を調べる",
+          "scenePrompt": "博物館資料を調べる現代の手元",
+          "sourceRefs": [
+            "https://api.online.bunka.go.jp/heritages/detail/76122"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        }
+      ]
+    },
+    {
+      "episodeId": "N31-02",
+      "name": "高杉晋作",
+      "status": "draft",
+      "panels": [
+        {
+          "index": 1,
+          "caption": "1862年、上海視察",
+          "scenePrompt": "視察の概念図",
+          "sourceRefs": [
+            "https://crd.ndl.go.jp/reference/entry/index.php?id=1000001216&page=ref_view"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 2,
+          "caption": "航海と滞在",
+          "scenePrompt": "船や街の具体形状は資料確認",
+          "sourceRefs": [
+            "https://crd.ndl.go.jp/reference/entry/index.php?id=1000001216&page=ref_view"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 3,
+          "caption": "体験を遊清五録に記録",
+          "scenePrompt": "記録の概念図、架空の文面なし",
+          "sourceRefs": [
+            "https://crd.ndl.go.jp/reference/entry/index.php?id=1000001216&page=ref_view"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        },
+        {
+          "index": 4,
+          "caption": "日記から旅を調べる",
+          "scenePrompt": "日記と別資料を比較する現代の手元",
+          "sourceRefs": [
+            "https://crd.ndl.go.jp/reference/entry/index.php?id=1000001216&page=ref_view"
+          ],
+          "reviewNote": "既存照合記録に基づく制作候補。原資料・本文・外見・構図を制作前に再確認。"
+        }
+      ]
+    }
+  ]
+}
